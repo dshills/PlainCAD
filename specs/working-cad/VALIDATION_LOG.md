@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-17.
 - Change: Separate sketch solver time budget from equation preparation.
 - Result: Type checks, 1693 unit/component tests, four real WASM contracts, build/bundle budget (69 bundles, largest 497.49 kB), 347 development and 75 production browser cases passed. Six fresh WebKit mounting-plate workflows also passed.
-- Completed items since that full gate: **1**.
-- Next full gate: after 4 more completed items.
+- Completed items since that full gate: **2**.
+- Next full gate: after 3 more completed items.
 
 ## Completed batch
 
@@ -1846,3 +1846,20 @@ gallery projects and two development cases failed on PlainSolid's `main`.
 
 Independent internal review approved the diff with no actionable findings.
 The full gate is due after three more completed items.
+
+## Rebuild Dock app with latest PlainSolid (2026-11-29)
+
+Item 2 after the solver full-release gate. Updated the kernel pin from
+`d084fa43` to published main `463c79ea`, which records the qualification of the
+same runtime source. Fetched and built committed source with Go 1.27.4. The WASM
+hash matched `a868183fe3c81d4d2edf1cff403b214a5432b4e83695e6fd68d48c2b0ab41fa6`.
+
+The reduced gate passed type checks, 1693 unit/component tests, four WASM
+contracts, production build/bundle budget (largest 497.49 kB), six development
+and 16 production smoke cases. Twelve production gallery cases also passed.
+
+The new standalone Mac bundle passed signature and relocated-runtime checks,
+including native parameter editing, PNG export, exact WASM hash and shutdown.
+Installed it at the existing Applications/Dock path with the previous bundle
+backed up under ignored build output. Native launch and the running server's
+kernel manifest confirmed the new pin. Independent internal review approved.
