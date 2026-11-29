@@ -1821,3 +1821,28 @@ contracts, the production build and bundle budget (largest 497.49 kB), six
 development and 16 production smoke cases. The development cases used port
 5293 after the default 5279 was occupied by an independent PlainSolid test run.
 All reduced-gate stages passed.
+
+## PlainSolid kernel pin d084fa43 (2026-11-29)
+
+Item 2 after the solver full-release gate. The kernel pin moves from
+`c10afb21`, the tip of PlainSolid's `codex/plaincad-gallery` branch, to
+`d084fa43` on its `main`. That branch had never been merged into PlainSolid's
+`main`; it now is, so the pinned kernel has the gallery support together with
+PlainSolid's general plane-and-cylinder Boolean. The capability matrix links
+the upstream readiness record at the matching revision. No application code
+changed.
+
+`npm run kernel:plainsolid` fetched the pinned revision from GitHub and built
+WASM `a868183f…41fa6`. The reduced gate passed type checks, all 1693
+unit/component tests, four WASM contracts, the production build and bundle
+budget (largest 497.49 kB), six development and 16 production smoke cases.
+
+Upstream, the same WASM passed PlainSolid's nine-gate qualification against
+this application at `66a61ba`, the commit before the macOS launcher: 347
+development, 75 production, 15 cross-browser and 54 AI browser cases and 1693
+unit tests, none skipped, failed or flaky. Before the upstream merge, five
+gallery projects and two development cases failed on PlainSolid's `main`.
+[Upstream record](https://github.com/dshills/PlainSolid/blob/463c79eaa8bcb344c44bce948f878dd521776451/docs/evidence/plaincad-main-d084fa43-2026-11-29.json)
+
+Independent internal review approved the diff with no actionable findings.
+The full gate is due after three more completed items.
