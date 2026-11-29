@@ -9,10 +9,10 @@ test("built gallery serves native assets, previews under CSP, opens an editable 
   await page.goto("/"); await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
   await page.getByText("File", { exact: true }).click(); await page.getByRole("button", { name: "Project gallery", exact: true }).click();
   const gallery = page.getByRole("dialog", { name: "Project gallery", exact: true });
-  await expect(gallery.getByRole("img")).toHaveCount(33);
+  await expect(gallery.getByRole("img")).toHaveCount(36);
   await expect(async () => expect(await gallery.getByRole("img").first().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(100)).toPass();
   await gallery.getByLabel("Live native previews").check();
-  await expect(gallery.getByRole("button", { name: /^Open /, disabled: false })).toHaveCount(33);
+  await expect(gallery.getByRole("button", { name: /^Open /, disabled: false })).toHaveCount(36);
   await gallery.getByRole("button", { name: "Preview Cable guide mount", exact: true }).focus();
   const canvas = gallery.getByLabel("Native rotating preview of Cable guide mount");
   await expect(canvas).toBeVisible({ timeout: 40000 });
@@ -43,7 +43,7 @@ test("compact gallery filters open the sample rack and its suggested edit rebuil
   await gallery.getByLabel("Difficulty").selectOption("Advanced");
   await gallery.getByLabel("Find a project").fill("rack_clearance");
   await expect(gallery.getByRole("img")).toHaveCount(1);
-  await expect(gallery.getByText("1 of 33 examples")).toBeVisible();
+  await expect(gallery.getByText("1 of 36 examples")).toBeVisible();
   expect(await gallery.evaluate(element => element.scrollWidth)).toBeLessThanOrEqual(
     await gallery.evaluate(element => element.clientWidth),
   );
@@ -200,5 +200,62 @@ for (const example of threadedExamples) {
         { size: example.size, side: "internal" },
       ]);
     }
+  });
+}
+
+const detailedExamples = [
+  { name: "Precision linear stage", parameter: "table_thickness", edited: 12, parts: 30, volume: 280650.468161, delta: (82 * 78 - 4 * Math.PI * 2.5 ** 2) * 4, height: 38, editedHeight: 42 },
+  { name: "Finned cooling manifold concept", parameter: "fin_height", edited: 40, parts: 38, volume: 252936.724852, delta: 12 * 124 * 2 * 10, height: 55, editedHeight: 65 },
+  { name: "Spindle cartridge inspection layout", parameter: "housing_length", edited: 75, parts: 32, volume: 170869.548325, delta: Math.PI * (27 ** 2 - 20 ** 2 + 8 ** 2) * 15, height: 109, editedHeight: 124 },
+];
+for (const example of detailedExamples) {
+  test(`detailed gallery rebuilds and round-trips ${example.name} with analytical parameter changes`, async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
+    await page.getByText("File", { exact: true }).click();
+    await page.getByRole("button", { name: "Project gallery", exact: true }).click();
+    const gallery = page.getByRole("dialog", { name: "Project gallery", exact: true });
+    await gallery.getByLabel("Find a project").fill(example.name);
+    const cover = gallery.getByRole("img", { name: `${example.name} actual native CAD geometry` });
+    await expect.poll(() => cover.evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([768, 480]);
+    await gallery.getByRole("button", { name: `Open ${example.name}`, exact: true }).click();
+    await expect(page.locator(".project-title")).toHaveText(example.name);
+    const result = await page.evaluate(async ({ parameter, edited }) => {
+      const commands = window.plaincadCommands;
+      async function execute(command: string, session?: number, args?: Record<string, unknown>) {
+        const result = await commands.execute({ command, ...(session === undefined ? {} : { session }), ...(args ? { arguments: args } : {}) });
+        if (!result.ok) throw new Error(result.error.message);
+        return result.value;
+      }
+      const snapshot = await execute("runtime.snapshot") as { session: number; document: { parameters: Record<string, { id: string }> } };
+      async function geometry(session: number) {
+        const { rebuild } = await execute("runtime.awaitNative", session, { timeoutMs: 45000 }) as { rebuild: {
+          native: boolean; errors: unknown[]; bodies: Array<{ id: string; bounds: { max: number[] }; assertions: { valid: boolean; solidCount: number; volume: number } }>;
+        } };
+        return { native: rebuild.native, errors: rebuild.errors, bodies: rebuild.bodies, volume: rebuild.bodies.reduce((sum, body) => sum + body.assertions.volume, 0), height: Math.max(...rebuild.bodies.map(body => body.bounds.max[2])) };
+      }
+      const original = await geometry(snapshot.session);
+      await execute("parameter.update", snapshot.session, { parameterId: snapshot.document.parameters[parameter].id, patch: { expression: `${edited}mm` } });
+      const changed = await geometry(snapshot.session);
+      const { text } = await execute("document.serialize", snapshot.session) as { text: string };
+      await execute("document.import", snapshot.session, { text });
+      const reopenedSession = (await execute("runtime.snapshot") as { session: number }).session;
+      return { original, changed, reopened: await geometry(reopenedSession) };
+    }, { parameter: example.parameter, edited: example.edited });
+    for (const state of [result.original, result.changed, result.reopened]) {
+      expect(state.native).toBe(true);
+      expect(state.errors).toEqual([]);
+      expect(state.bodies).toHaveLength(example.parts);
+      for (const body of state.bodies) {
+        expect(body.assertions).toMatchObject({ valid: true, solidCount: 1 });
+        expect(body.assertions.volume).toBeGreaterThan(0);
+      }
+      expect(state.bodies.map(body => body.id)).toEqual(result.original.bodies.map(body => body.id));
+    }
+    expect(result.original.volume).toBeCloseTo(example.volume, 3);
+    expect(result.changed.volume - result.original.volume).toBeCloseTo(example.delta, 3);
+    expect(result.original.height).toBeCloseTo(example.height, 5);
+    expect(result.changed.height).toBeCloseTo(example.editedHeight, 5);
+    expect(result.reopened.bodies).toEqual(result.changed.bodies);
   });
 }

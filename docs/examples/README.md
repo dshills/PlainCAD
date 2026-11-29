@@ -1,7 +1,7 @@
 # PlainCAD example projects
 
-The built-in gallery contains 33 editable projects, from a one-part bench stop
-to a 40-part rotary fixture. All 33 open with the default PlainSolid kernel,
+The built-in gallery contains 36 editable projects, from a one-part bench stop
+to a 40-part rotary fixture. All 36 open with the default PlainSolid kernel,
 including the six original projects that needed OpenCascade in an earlier build.
 [PlainSolid qualification record](https://github.com/dshills/PlainSolid/blob/f16da30106d323e7ebf7ceba6d09d20c1ef1ed70/docs/evidence/plaincad-gallery-complete-2026-11-17.json)
 
@@ -34,6 +34,35 @@ load calculations. Clearance and inter-body interference are not qualified.
 Some non-mating components deliberately have display clearances. Sketch points are anchored
 with fixed constraints for reliable example rebuilds; the named parameter is the
 supported starting point for editing each design.
+
+## Detailed assemblies
+
+These three inspection models add 100 individually named component bodies. Their
+covers use the same native geometry, camera, lighting, and framing as the rest
+of the gallery. Open **Project** to isolate the hidden details.
+
+| Project | Parts | Features / sketches | Suggested edit (mm) | Cover |
+| --- | ---: | ---: | --- | --- |
+| [Precision linear stage](33-linear-stage.pcaddoc) | 30 | 34 / 34 | `table_thickness`: 8 → 12 | [PNG](images/33-linear-stage.png) |
+| [Finned cooling manifold concept](34-cooling-manifold.pcaddoc) | 38 | 41 / 41 | `fin_height`: 30 → 40 | [PNG](images/34-cooling-manifold.png) |
+| [Spindle cartridge inspection layout](35-spindle-cartridge.pcaddoc) | 32 | 33 / 33 | `housing_length`: 60 → 75 | [PNG](images/35-spindle-cartridge.png) |
+
+The linear stage has a slotted foundation, two rails, four carriage shoes, a
+four-bore tooling table, bearing blocks, bronze bushes, washers, and a handwheel.
+Its drive shaft and screw heads are unthreaded; this example does not simulate motion.
+
+The cooling manifold has twelve fins, two drilled rails, ten hollow brass port
+collars, vibration feet, and mounting hardware. It is an exterior design concept;
+internal fluid routing, seals, and thermal performance are not modeled.
+
+The spindle layout exposes the upper bearing races and twelve rollers, separates
+the retaining ring and labyrinth cap, and places a stepped inspection shaft beside
+the hollow barrel. It is a display arrangement rather than a tolerance-qualified
+bearing or an assembly with mechanical joints. Lower bearing parts can be isolated.
+
+Production-browser tests rebuild every body, check solid validity and reference
+volumes, verify analytical volume/height changes after each suggested edit, and
+serialize/reopen the edited projects with stable body identities.
 
 ## Gallery
 

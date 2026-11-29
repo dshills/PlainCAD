@@ -1,0 +1,3938 @@
+{
+  "schemaVersion": 26,
+  "id": "33-linear-stage",
+  "name": "Precision linear stage",
+  "units": "metric",
+  "unitSettings": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "createdAt": "2026-11-29T12:00:00.000Z",
+  "updatedAt": "2026-11-29T12:00:00.000Z",
+  "rootComponentId": "33-linear-stage-root-1",
+  "components": {
+    "33-linear-stage-root-1": {
+      "id": "33-linear-stage-root-1",
+      "name": "Project reference"
+    },
+    "33-linear-stage-part-3": {
+      "id": "33-linear-stage-part-3",
+      "name": "Slotted foundation",
+      "appearance": "aluminum"
+    },
+    "33-linear-stage-part-42": {
+      "id": "33-linear-stage-part-42",
+      "name": "Ground guide rail -32",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-57": {
+      "id": "33-linear-stage-part-57",
+      "name": "Carriage shoe -25 -32",
+      "appearance": "polymer"
+    },
+    "33-linear-stage-part-72": {
+      "id": "33-linear-stage-part-72",
+      "name": "Carriage shoe 25 -32",
+      "appearance": "polymer"
+    },
+    "33-linear-stage-part-87": {
+      "id": "33-linear-stage-part-87",
+      "name": "Ground guide rail 32",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-102": {
+      "id": "33-linear-stage-part-102",
+      "name": "Carriage shoe -25 32",
+      "appearance": "polymer"
+    },
+    "33-linear-stage-part-117": {
+      "id": "33-linear-stage-part-117",
+      "name": "Carriage shoe 25 32",
+      "appearance": "polymer"
+    },
+    "33-linear-stage-part-132": {
+      "id": "33-linear-stage-part-132",
+      "name": "Moving tooling table",
+      "appearance": "aluminum"
+    },
+    "33-linear-stage-part-157": {
+      "id": "33-linear-stage-part-157",
+      "name": "Drive shaft (unthreaded)",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-163": {
+      "id": "33-linear-stage-part-163",
+      "name": "Bronze drive sleeve",
+      "appearance": "brass"
+    },
+    "33-linear-stage-part-172": {
+      "id": "33-linear-stage-part-172",
+      "name": "Drive sleeve saddle",
+      "appearance": "aluminum"
+    },
+    "33-linear-stage-part-191": {
+      "id": "33-linear-stage-part-191",
+      "name": "End bearing block -79",
+      "appearance": "aluminum"
+    },
+    "33-linear-stage-part-210": {
+      "id": "33-linear-stage-part-210",
+      "name": "Shaft collar -79",
+      "appearance": "brass"
+    },
+    "33-linear-stage-part-219": {
+      "id": "33-linear-stage-part-219",
+      "name": "End bearing block 79",
+      "appearance": "aluminum"
+    },
+    "33-linear-stage-part-238": {
+      "id": "33-linear-stage-part-238",
+      "name": "Shaft collar 79",
+      "appearance": "brass"
+    },
+    "33-linear-stage-part-247": {
+      "id": "33-linear-stage-part-247",
+      "name": "Handwheel rim",
+      "appearance": "polymer"
+    },
+    "33-linear-stage-part-256": {
+      "id": "33-linear-stage-part-256",
+      "name": "Handwheel crossbar",
+      "appearance": "polymer"
+    },
+    "33-linear-stage-part-271": {
+      "id": "33-linear-stage-part-271",
+      "name": "Handwheel hub",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-280": {
+      "id": "33-linear-stage-part-280",
+      "name": "Rail washer -62 -32",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-289": {
+      "id": "33-linear-stage-part-289",
+      "name": "Rail screw head -62 -32",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-295": {
+      "id": "33-linear-stage-part-295",
+      "name": "Rail washer 62 -32",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-304": {
+      "id": "33-linear-stage-part-304",
+      "name": "Rail screw head 62 -32",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-310": {
+      "id": "33-linear-stage-part-310",
+      "name": "Rail washer -62 32",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-319": {
+      "id": "33-linear-stage-part-319",
+      "name": "Rail screw head -62 32",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-325": {
+      "id": "33-linear-stage-part-325",
+      "name": "Rail washer 62 32",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-334": {
+      "id": "33-linear-stage-part-334",
+      "name": "Rail screw head 62 32",
+      "appearance": "steel"
+    },
+    "33-linear-stage-part-340": {
+      "id": "33-linear-stage-part-340",
+      "name": "Table mounting bush -29 -24",
+      "appearance": "brass"
+    },
+    "33-linear-stage-part-349": {
+      "id": "33-linear-stage-part-349",
+      "name": "Table mounting bush -29 24",
+      "appearance": "brass"
+    },
+    "33-linear-stage-part-358": {
+      "id": "33-linear-stage-part-358",
+      "name": "Table mounting bush 29 -24",
+      "appearance": "brass"
+    },
+    "33-linear-stage-part-367": {
+      "id": "33-linear-stage-part-367",
+      "name": "Table mounting bush 29 24",
+      "appearance": "brass"
+    }
+  },
+  "parameters": {
+    "table_thickness": {
+      "id": "33-linear-stage-parameter-2",
+      "name": "table_thickness",
+      "expression": "8mm",
+      "value": 8,
+      "unit": "mm"
+    }
+  },
+  "sketches": {
+    "33-linear-stage-sketch-4": {
+      "id": "33-linear-stage-sketch-4",
+      "name": "Slotted foundation profile",
+      "componentId": "33-linear-stage-part-3",
+      "plane": {
+        "type": "origin",
+        "plane": "XY"
+      },
+      "timelineStep": 1,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-5": {
+          "id": "33-linear-stage-point-5",
+          "type": "point",
+          "x": {
+            "expression": "-95mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-50mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-7": {
+          "id": "33-linear-stage-point-7",
+          "type": "point",
+          "x": {
+            "expression": "95mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-50mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-9": {
+          "id": "33-linear-stage-point-9",
+          "type": "point",
+          "x": {
+            "expression": "95mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "50mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-11": {
+          "id": "33-linear-stage-point-11",
+          "type": "point",
+          "x": {
+            "expression": "-95mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "50mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-13": {
+          "id": "33-linear-stage-line-13",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-5",
+          "endPointId": "33-linear-stage-point-7"
+        },
+        "33-linear-stage-line-14": {
+          "id": "33-linear-stage-line-14",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-7",
+          "endPointId": "33-linear-stage-point-9"
+        },
+        "33-linear-stage-line-15": {
+          "id": "33-linear-stage-line-15",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-9",
+          "endPointId": "33-linear-stage-point-11"
+        },
+        "33-linear-stage-line-16": {
+          "id": "33-linear-stage-line-16",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-11",
+          "endPointId": "33-linear-stage-point-5"
+        },
+        "33-linear-stage-point-17": {
+          "id": "33-linear-stage-point-17",
+          "type": "point",
+          "x": {
+            "expression": "-80mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-21mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-19": {
+          "id": "33-linear-stage-point-19",
+          "type": "point",
+          "x": {
+            "expression": "-72mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-21mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-21": {
+          "id": "33-linear-stage-point-21",
+          "type": "point",
+          "x": {
+            "expression": "-72mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "21mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-23": {
+          "id": "33-linear-stage-point-23",
+          "type": "point",
+          "x": {
+            "expression": "-80mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "21mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-25": {
+          "id": "33-linear-stage-line-25",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-17",
+          "endPointId": "33-linear-stage-point-19"
+        },
+        "33-linear-stage-line-26": {
+          "id": "33-linear-stage-line-26",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-19",
+          "endPointId": "33-linear-stage-point-21"
+        },
+        "33-linear-stage-line-27": {
+          "id": "33-linear-stage-line-27",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-21",
+          "endPointId": "33-linear-stage-point-23"
+        },
+        "33-linear-stage-line-28": {
+          "id": "33-linear-stage-line-28",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-23",
+          "endPointId": "33-linear-stage-point-17"
+        },
+        "33-linear-stage-point-29": {
+          "id": "33-linear-stage-point-29",
+          "type": "point",
+          "x": {
+            "expression": "72mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-21mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-31": {
+          "id": "33-linear-stage-point-31",
+          "type": "point",
+          "x": {
+            "expression": "80mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-21mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-33": {
+          "id": "33-linear-stage-point-33",
+          "type": "point",
+          "x": {
+            "expression": "80mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "21mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-35": {
+          "id": "33-linear-stage-point-35",
+          "type": "point",
+          "x": {
+            "expression": "72mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "21mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-37": {
+          "id": "33-linear-stage-line-37",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-29",
+          "endPointId": "33-linear-stage-point-31"
+        },
+        "33-linear-stage-line-38": {
+          "id": "33-linear-stage-line-38",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-31",
+          "endPointId": "33-linear-stage-point-33"
+        },
+        "33-linear-stage-line-39": {
+          "id": "33-linear-stage-line-39",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-33",
+          "endPointId": "33-linear-stage-point-35"
+        },
+        "33-linear-stage-line-40": {
+          "id": "33-linear-stage-line-40",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-35",
+          "endPointId": "33-linear-stage-point-29"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-6",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-5"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-8",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-7"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-10",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-9"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-12",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-11"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-18",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-17"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-20",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-19"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-22",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-21"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-24",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-23"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-30",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-29"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-32",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-31"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-34",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-33"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-36",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-35"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-43": {
+      "id": "33-linear-stage-sketch-43",
+      "name": "Ground guide rail -32 profile",
+      "componentId": "33-linear-stage-part-42",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 3,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-44": {
+          "id": "33-linear-stage-point-44",
+          "type": "point",
+          "x": {
+            "expression": "-74mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-46": {
+          "id": "33-linear-stage-point-46",
+          "type": "point",
+          "x": {
+            "expression": "74mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-48": {
+          "id": "33-linear-stage-point-48",
+          "type": "point",
+          "x": {
+            "expression": "74mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-27mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-50": {
+          "id": "33-linear-stage-point-50",
+          "type": "point",
+          "x": {
+            "expression": "-74mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-27mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-52": {
+          "id": "33-linear-stage-line-52",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-44",
+          "endPointId": "33-linear-stage-point-46"
+        },
+        "33-linear-stage-line-53": {
+          "id": "33-linear-stage-line-53",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-46",
+          "endPointId": "33-linear-stage-point-48"
+        },
+        "33-linear-stage-line-54": {
+          "id": "33-linear-stage-line-54",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-48",
+          "endPointId": "33-linear-stage-point-50"
+        },
+        "33-linear-stage-line-55": {
+          "id": "33-linear-stage-line-55",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-50",
+          "endPointId": "33-linear-stage-point-44"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-45",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-44"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-47",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-46"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-49",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-48"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-51",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-50"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-58": {
+      "id": "33-linear-stage-sketch-58",
+      "name": "Carriage shoe -25 -32 profile",
+      "componentId": "33-linear-stage-part-57",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "20mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 5,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-59": {
+          "id": "33-linear-stage-point-59",
+          "type": "point",
+          "x": {
+            "expression": "-37mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-42mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-61": {
+          "id": "33-linear-stage-point-61",
+          "type": "point",
+          "x": {
+            "expression": "-13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-42mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-63": {
+          "id": "33-linear-stage-point-63",
+          "type": "point",
+          "x": {
+            "expression": "-13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-22mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-65": {
+          "id": "33-linear-stage-point-65",
+          "type": "point",
+          "x": {
+            "expression": "-37mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-22mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-67": {
+          "id": "33-linear-stage-line-67",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-59",
+          "endPointId": "33-linear-stage-point-61"
+        },
+        "33-linear-stage-line-68": {
+          "id": "33-linear-stage-line-68",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-61",
+          "endPointId": "33-linear-stage-point-63"
+        },
+        "33-linear-stage-line-69": {
+          "id": "33-linear-stage-line-69",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-63",
+          "endPointId": "33-linear-stage-point-65"
+        },
+        "33-linear-stage-line-70": {
+          "id": "33-linear-stage-line-70",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-65",
+          "endPointId": "33-linear-stage-point-59"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-60",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-59"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-62",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-61"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-64",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-63"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-66",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-65"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-73": {
+      "id": "33-linear-stage-sketch-73",
+      "name": "Carriage shoe 25 -32 profile",
+      "componentId": "33-linear-stage-part-72",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "20mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 7,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-74": {
+          "id": "33-linear-stage-point-74",
+          "type": "point",
+          "x": {
+            "expression": "13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-42mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-76": {
+          "id": "33-linear-stage-point-76",
+          "type": "point",
+          "x": {
+            "expression": "37mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-42mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-78": {
+          "id": "33-linear-stage-point-78",
+          "type": "point",
+          "x": {
+            "expression": "37mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-22mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-80": {
+          "id": "33-linear-stage-point-80",
+          "type": "point",
+          "x": {
+            "expression": "13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-22mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-82": {
+          "id": "33-linear-stage-line-82",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-74",
+          "endPointId": "33-linear-stage-point-76"
+        },
+        "33-linear-stage-line-83": {
+          "id": "33-linear-stage-line-83",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-76",
+          "endPointId": "33-linear-stage-point-78"
+        },
+        "33-linear-stage-line-84": {
+          "id": "33-linear-stage-line-84",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-78",
+          "endPointId": "33-linear-stage-point-80"
+        },
+        "33-linear-stage-line-85": {
+          "id": "33-linear-stage-line-85",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-80",
+          "endPointId": "33-linear-stage-point-74"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-75",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-74"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-77",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-76"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-79",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-78"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-81",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-80"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-88": {
+      "id": "33-linear-stage-sketch-88",
+      "name": "Ground guide rail 32 profile",
+      "componentId": "33-linear-stage-part-87",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 9,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-89": {
+          "id": "33-linear-stage-point-89",
+          "type": "point",
+          "x": {
+            "expression": "-74mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "27mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-91": {
+          "id": "33-linear-stage-point-91",
+          "type": "point",
+          "x": {
+            "expression": "74mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "27mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-93": {
+          "id": "33-linear-stage-point-93",
+          "type": "point",
+          "x": {
+            "expression": "74mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-95": {
+          "id": "33-linear-stage-point-95",
+          "type": "point",
+          "x": {
+            "expression": "-74mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-97": {
+          "id": "33-linear-stage-line-97",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-89",
+          "endPointId": "33-linear-stage-point-91"
+        },
+        "33-linear-stage-line-98": {
+          "id": "33-linear-stage-line-98",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-91",
+          "endPointId": "33-linear-stage-point-93"
+        },
+        "33-linear-stage-line-99": {
+          "id": "33-linear-stage-line-99",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-93",
+          "endPointId": "33-linear-stage-point-95"
+        },
+        "33-linear-stage-line-100": {
+          "id": "33-linear-stage-line-100",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-95",
+          "endPointId": "33-linear-stage-point-89"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-90",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-89"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-92",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-91"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-94",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-93"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-96",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-95"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-103": {
+      "id": "33-linear-stage-sketch-103",
+      "name": "Carriage shoe -25 32 profile",
+      "componentId": "33-linear-stage-part-102",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "20mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 11,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-104": {
+          "id": "33-linear-stage-point-104",
+          "type": "point",
+          "x": {
+            "expression": "-37mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "22mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-106": {
+          "id": "33-linear-stage-point-106",
+          "type": "point",
+          "x": {
+            "expression": "-13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "22mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-108": {
+          "id": "33-linear-stage-point-108",
+          "type": "point",
+          "x": {
+            "expression": "-13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "42mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-110": {
+          "id": "33-linear-stage-point-110",
+          "type": "point",
+          "x": {
+            "expression": "-37mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "42mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-112": {
+          "id": "33-linear-stage-line-112",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-104",
+          "endPointId": "33-linear-stage-point-106"
+        },
+        "33-linear-stage-line-113": {
+          "id": "33-linear-stage-line-113",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-106",
+          "endPointId": "33-linear-stage-point-108"
+        },
+        "33-linear-stage-line-114": {
+          "id": "33-linear-stage-line-114",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-108",
+          "endPointId": "33-linear-stage-point-110"
+        },
+        "33-linear-stage-line-115": {
+          "id": "33-linear-stage-line-115",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-110",
+          "endPointId": "33-linear-stage-point-104"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-105",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-104"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-107",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-106"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-109",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-108"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-111",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-110"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-118": {
+      "id": "33-linear-stage-sketch-118",
+      "name": "Carriage shoe 25 32 profile",
+      "componentId": "33-linear-stage-part-117",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "20mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 13,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-119": {
+          "id": "33-linear-stage-point-119",
+          "type": "point",
+          "x": {
+            "expression": "13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "22mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-121": {
+          "id": "33-linear-stage-point-121",
+          "type": "point",
+          "x": {
+            "expression": "37mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "22mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-123": {
+          "id": "33-linear-stage-point-123",
+          "type": "point",
+          "x": {
+            "expression": "37mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "42mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-125": {
+          "id": "33-linear-stage-point-125",
+          "type": "point",
+          "x": {
+            "expression": "13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "42mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-127": {
+          "id": "33-linear-stage-line-127",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-119",
+          "endPointId": "33-linear-stage-point-121"
+        },
+        "33-linear-stage-line-128": {
+          "id": "33-linear-stage-line-128",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-121",
+          "endPointId": "33-linear-stage-point-123"
+        },
+        "33-linear-stage-line-129": {
+          "id": "33-linear-stage-line-129",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-123",
+          "endPointId": "33-linear-stage-point-125"
+        },
+        "33-linear-stage-line-130": {
+          "id": "33-linear-stage-line-130",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-125",
+          "endPointId": "33-linear-stage-point-119"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-120",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-119"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-122",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-121"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-124",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-123"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-126",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-125"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-133": {
+      "id": "33-linear-stage-sketch-133",
+      "name": "Moving tooling table profile",
+      "componentId": "33-linear-stage-part-132",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "28mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 15,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-134": {
+          "id": "33-linear-stage-point-134",
+          "type": "point",
+          "x": {
+            "expression": "-41mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-39mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-136": {
+          "id": "33-linear-stage-point-136",
+          "type": "point",
+          "x": {
+            "expression": "41mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-39mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-138": {
+          "id": "33-linear-stage-point-138",
+          "type": "point",
+          "x": {
+            "expression": "41mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "39mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-140": {
+          "id": "33-linear-stage-point-140",
+          "type": "point",
+          "x": {
+            "expression": "-41mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "39mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-142": {
+          "id": "33-linear-stage-line-142",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-134",
+          "endPointId": "33-linear-stage-point-136"
+        },
+        "33-linear-stage-line-143": {
+          "id": "33-linear-stage-line-143",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-136",
+          "endPointId": "33-linear-stage-point-138"
+        },
+        "33-linear-stage-line-144": {
+          "id": "33-linear-stage-line-144",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-138",
+          "endPointId": "33-linear-stage-point-140"
+        },
+        "33-linear-stage-line-145": {
+          "id": "33-linear-stage-line-145",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-140",
+          "endPointId": "33-linear-stage-point-134"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-135",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-134"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-137",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-136"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-139",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-138"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-141",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-140"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-147": {
+      "id": "33-linear-stage-sketch-147",
+      "name": "Moving tooling table bore centers",
+      "componentId": "33-linear-stage-part-132",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "28mm + table_thickness",
+          "unit": "mm",
+          "parameterRefs": {
+            "table_thickness": "33-linear-stage-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 17,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-149": {
+          "id": "33-linear-stage-point-149",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-151": {
+          "id": "33-linear-stage-point-151",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-153": {
+          "id": "33-linear-stage-point-153",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-155": {
+          "id": "33-linear-stage-point-155",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "24mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-150",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-149"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-152",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-151"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-154",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-153"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-156",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-155"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-158": {
+      "id": "33-linear-stage-sketch-158",
+      "name": "Drive shaft (unthreaded) profile",
+      "componentId": "33-linear-stage-part-157",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "-83mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 19,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-160": {
+          "id": "33-linear-stage-point-160",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-159": {
+          "id": "33-linear-stage-circle-159",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-160",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-161",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-160"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-164": {
+      "id": "33-linear-stage-sketch-164",
+      "name": "Bronze drive sleeve profile",
+      "componentId": "33-linear-stage-part-163",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "-12mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 21,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-166": {
+          "id": "33-linear-stage-point-166",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-165": {
+          "id": "33-linear-stage-circle-165",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-166",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-169": {
+          "id": "33-linear-stage-point-169",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-168": {
+          "id": "33-linear-stage-circle-168",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-169",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-167",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-166"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-170",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-169"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-173": {
+      "id": "33-linear-stage-sketch-173",
+      "name": "Drive sleeve saddle profile",
+      "componentId": "33-linear-stage-part-172",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "-12mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 23,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-174": {
+          "id": "33-linear-stage-point-174",
+          "type": "point",
+          "x": {
+            "expression": "-11mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "10mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-176": {
+          "id": "33-linear-stage-point-176",
+          "type": "point",
+          "x": {
+            "expression": "11mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "10mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-178": {
+          "id": "33-linear-stage-point-178",
+          "type": "point",
+          "x": {
+            "expression": "11mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "28mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-180": {
+          "id": "33-linear-stage-point-180",
+          "type": "point",
+          "x": {
+            "expression": "-11mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "28mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-182": {
+          "id": "33-linear-stage-line-182",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-174",
+          "endPointId": "33-linear-stage-point-176"
+        },
+        "33-linear-stage-line-183": {
+          "id": "33-linear-stage-line-183",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-176",
+          "endPointId": "33-linear-stage-point-178"
+        },
+        "33-linear-stage-line-184": {
+          "id": "33-linear-stage-line-184",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-178",
+          "endPointId": "33-linear-stage-point-180"
+        },
+        "33-linear-stage-line-185": {
+          "id": "33-linear-stage-line-185",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-180",
+          "endPointId": "33-linear-stage-point-174"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-175",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-174"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-177",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-176"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-179",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-178"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-181",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-180"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-187": {
+      "id": "33-linear-stage-sketch-187",
+      "name": "Drive sleeve saddle bore centers",
+      "componentId": "33-linear-stage-part-172",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "12mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 25,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-189": {
+          "id": "33-linear-stage-point-189",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-190",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-189"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-192": {
+      "id": "33-linear-stage-sketch-192",
+      "name": "End bearing block -79 profile",
+      "componentId": "33-linear-stage-part-191",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "-84mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 27,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-193": {
+          "id": "33-linear-stage-point-193",
+          "type": "point",
+          "x": {
+            "expression": "-13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-195": {
+          "id": "33-linear-stage-point-195",
+          "type": "point",
+          "x": {
+            "expression": "13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-197": {
+          "id": "33-linear-stage-point-197",
+          "type": "point",
+          "x": {
+            "expression": "13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "30mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-199": {
+          "id": "33-linear-stage-point-199",
+          "type": "point",
+          "x": {
+            "expression": "-13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "30mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-201": {
+          "id": "33-linear-stage-line-201",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-193",
+          "endPointId": "33-linear-stage-point-195"
+        },
+        "33-linear-stage-line-202": {
+          "id": "33-linear-stage-line-202",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-195",
+          "endPointId": "33-linear-stage-point-197"
+        },
+        "33-linear-stage-line-203": {
+          "id": "33-linear-stage-line-203",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-197",
+          "endPointId": "33-linear-stage-point-199"
+        },
+        "33-linear-stage-line-204": {
+          "id": "33-linear-stage-line-204",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-199",
+          "endPointId": "33-linear-stage-point-193"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-194",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-193"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-196",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-195"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-198",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-197"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-200",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-199"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-206": {
+      "id": "33-linear-stage-sketch-206",
+      "name": "End bearing block -79 bore centers",
+      "componentId": "33-linear-stage-part-191",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "-74mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 29,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-208": {
+          "id": "33-linear-stage-point-208",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-209",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-208"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-211": {
+      "id": "33-linear-stage-sketch-211",
+      "name": "Shaft collar -79 profile",
+      "componentId": "33-linear-stage-part-210",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "-88mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 31,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-213": {
+          "id": "33-linear-stage-point-213",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-212": {
+          "id": "33-linear-stage-circle-212",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-213",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-216": {
+          "id": "33-linear-stage-point-216",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-215": {
+          "id": "33-linear-stage-circle-215",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-216",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-214",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-213"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-217",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-216"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-220": {
+      "id": "33-linear-stage-sketch-220",
+      "name": "End bearing block 79 profile",
+      "componentId": "33-linear-stage-part-219",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "74mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 33,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-221": {
+          "id": "33-linear-stage-point-221",
+          "type": "point",
+          "x": {
+            "expression": "-13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-223": {
+          "id": "33-linear-stage-point-223",
+          "type": "point",
+          "x": {
+            "expression": "13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-225": {
+          "id": "33-linear-stage-point-225",
+          "type": "point",
+          "x": {
+            "expression": "13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "30mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-227": {
+          "id": "33-linear-stage-point-227",
+          "type": "point",
+          "x": {
+            "expression": "-13mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "30mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-229": {
+          "id": "33-linear-stage-line-229",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-221",
+          "endPointId": "33-linear-stage-point-223"
+        },
+        "33-linear-stage-line-230": {
+          "id": "33-linear-stage-line-230",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-223",
+          "endPointId": "33-linear-stage-point-225"
+        },
+        "33-linear-stage-line-231": {
+          "id": "33-linear-stage-line-231",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-225",
+          "endPointId": "33-linear-stage-point-227"
+        },
+        "33-linear-stage-line-232": {
+          "id": "33-linear-stage-line-232",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-227",
+          "endPointId": "33-linear-stage-point-221"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-222",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-221"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-224",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-223"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-226",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-225"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-228",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-227"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-234": {
+      "id": "33-linear-stage-sketch-234",
+      "name": "End bearing block 79 bore centers",
+      "componentId": "33-linear-stage-part-219",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "84mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 35,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-236": {
+          "id": "33-linear-stage-point-236",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-237",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-236"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-239": {
+      "id": "33-linear-stage-sketch-239",
+      "name": "Shaft collar 79 profile",
+      "componentId": "33-linear-stage-part-238",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "84mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 37,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-241": {
+          "id": "33-linear-stage-point-241",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-240": {
+          "id": "33-linear-stage-circle-240",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-241",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-244": {
+          "id": "33-linear-stage-point-244",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-243": {
+          "id": "33-linear-stage-circle-243",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-244",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-242",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-241"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-245",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-244"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-248": {
+      "id": "33-linear-stage-sketch-248",
+      "name": "Handwheel rim profile",
+      "componentId": "33-linear-stage-part-247",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "90mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 39,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-250": {
+          "id": "33-linear-stage-point-250",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-249": {
+          "id": "33-linear-stage-circle-249",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-250",
+          "radius": {
+            "expression": "18mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-253": {
+          "id": "33-linear-stage-point-253",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-252": {
+          "id": "33-linear-stage-circle-252",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-253",
+          "radius": {
+            "expression": "11mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-251",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-250"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-254",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-253"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-257": {
+      "id": "33-linear-stage-sketch-257",
+      "name": "Handwheel crossbar profile",
+      "componentId": "33-linear-stage-part-256",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "90mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 41,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-258": {
+          "id": "33-linear-stage-point-258",
+          "type": "point",
+          "x": {
+            "expression": "-15mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "17mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-260": {
+          "id": "33-linear-stage-point-260",
+          "type": "point",
+          "x": {
+            "expression": "15mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "17mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-262": {
+          "id": "33-linear-stage-point-262",
+          "type": "point",
+          "x": {
+            "expression": "15mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "21mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-264": {
+          "id": "33-linear-stage-point-264",
+          "type": "point",
+          "x": {
+            "expression": "-15mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "21mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-line-266": {
+          "id": "33-linear-stage-line-266",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-258",
+          "endPointId": "33-linear-stage-point-260"
+        },
+        "33-linear-stage-line-267": {
+          "id": "33-linear-stage-line-267",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-260",
+          "endPointId": "33-linear-stage-point-262"
+        },
+        "33-linear-stage-line-268": {
+          "id": "33-linear-stage-line-268",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-262",
+          "endPointId": "33-linear-stage-point-264"
+        },
+        "33-linear-stage-line-269": {
+          "id": "33-linear-stage-line-269",
+          "type": "line",
+          "startPointId": "33-linear-stage-point-264",
+          "endPointId": "33-linear-stage-point-258"
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-259",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-258"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-261",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-260"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-263",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-262"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-265",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-264"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-272": {
+      "id": "33-linear-stage-sketch-272",
+      "name": "Handwheel hub profile",
+      "componentId": "33-linear-stage-part-271",
+      "plane": {
+        "type": "offset",
+        "base": "YZ",
+        "offset": {
+          "expression": "88mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 43,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-274": {
+          "id": "33-linear-stage-point-274",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-273": {
+          "id": "33-linear-stage-circle-273",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-274",
+          "radius": {
+            "expression": "6mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-277": {
+          "id": "33-linear-stage-point-277",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-276": {
+          "id": "33-linear-stage-circle-276",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-277",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-275",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-274"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-278",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-277"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-281": {
+      "id": "33-linear-stage-sketch-281",
+      "name": "Rail washer -62 -32 profile",
+      "componentId": "33-linear-stage-part-280",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "20mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 45,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-283": {
+          "id": "33-linear-stage-point-283",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-282": {
+          "id": "33-linear-stage-circle-282",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-283",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-286": {
+          "id": "33-linear-stage-point-286",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-285": {
+          "id": "33-linear-stage-circle-285",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-286",
+          "radius": {
+            "expression": "2mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-284",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-283"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-287",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-286"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-290": {
+      "id": "33-linear-stage-sketch-290",
+      "name": "Rail screw head -62 -32 profile",
+      "componentId": "33-linear-stage-part-289",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "21mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 47,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-292": {
+          "id": "33-linear-stage-point-292",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-291": {
+          "id": "33-linear-stage-circle-291",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-292",
+          "radius": {
+            "expression": "3.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-293",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-292"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-296": {
+      "id": "33-linear-stage-sketch-296",
+      "name": "Rail washer 62 -32 profile",
+      "componentId": "33-linear-stage-part-295",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "20mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 49,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-298": {
+          "id": "33-linear-stage-point-298",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-297": {
+          "id": "33-linear-stage-circle-297",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-298",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-301": {
+          "id": "33-linear-stage-point-301",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-300": {
+          "id": "33-linear-stage-circle-300",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-301",
+          "radius": {
+            "expression": "2mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-299",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-298"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-302",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-301"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-305": {
+      "id": "33-linear-stage-sketch-305",
+      "name": "Rail screw head 62 -32 profile",
+      "componentId": "33-linear-stage-part-304",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "21mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 51,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-307": {
+          "id": "33-linear-stage-point-307",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-306": {
+          "id": "33-linear-stage-circle-306",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-307",
+          "radius": {
+            "expression": "3.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-308",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-307"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-311": {
+      "id": "33-linear-stage-sketch-311",
+      "name": "Rail washer -62 32 profile",
+      "componentId": "33-linear-stage-part-310",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "20mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 53,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-313": {
+          "id": "33-linear-stage-point-313",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-312": {
+          "id": "33-linear-stage-circle-312",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-313",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-316": {
+          "id": "33-linear-stage-point-316",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-315": {
+          "id": "33-linear-stage-circle-315",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-316",
+          "radius": {
+            "expression": "2mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-314",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-313"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-317",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-316"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-320": {
+      "id": "33-linear-stage-sketch-320",
+      "name": "Rail screw head -62 32 profile",
+      "componentId": "33-linear-stage-part-319",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "21mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 55,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-322": {
+          "id": "33-linear-stage-point-322",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-321": {
+          "id": "33-linear-stage-circle-321",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-322",
+          "radius": {
+            "expression": "3.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-323",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-322"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-326": {
+      "id": "33-linear-stage-sketch-326",
+      "name": "Rail washer 62 32 profile",
+      "componentId": "33-linear-stage-part-325",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "20mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 57,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-328": {
+          "id": "33-linear-stage-point-328",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-327": {
+          "id": "33-linear-stage-circle-327",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-328",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-331": {
+          "id": "33-linear-stage-point-331",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-330": {
+          "id": "33-linear-stage-circle-330",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-331",
+          "radius": {
+            "expression": "2mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-329",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-328"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-332",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-331"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-335": {
+      "id": "33-linear-stage-sketch-335",
+      "name": "Rail screw head 62 32 profile",
+      "componentId": "33-linear-stage-part-334",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "21mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 59,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-337": {
+          "id": "33-linear-stage-point-337",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-336": {
+          "id": "33-linear-stage-circle-336",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-337",
+          "radius": {
+            "expression": "3.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-338",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-337"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-341": {
+      "id": "33-linear-stage-sketch-341",
+      "name": "Table mounting bush -29 -24 profile",
+      "componentId": "33-linear-stage-part-340",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "28mm + table_thickness",
+          "unit": "mm",
+          "parameterRefs": {
+            "table_thickness": "33-linear-stage-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 61,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-343": {
+          "id": "33-linear-stage-point-343",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-342": {
+          "id": "33-linear-stage-circle-342",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-343",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-346": {
+          "id": "33-linear-stage-point-346",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-345": {
+          "id": "33-linear-stage-circle-345",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-346",
+          "radius": {
+            "expression": "2.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-344",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-343"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-347",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-346"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-350": {
+      "id": "33-linear-stage-sketch-350",
+      "name": "Table mounting bush -29 24 profile",
+      "componentId": "33-linear-stage-part-349",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "28mm + table_thickness",
+          "unit": "mm",
+          "parameterRefs": {
+            "table_thickness": "33-linear-stage-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 63,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-352": {
+          "id": "33-linear-stage-point-352",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-351": {
+          "id": "33-linear-stage-circle-351",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-352",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-355": {
+          "id": "33-linear-stage-point-355",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-354": {
+          "id": "33-linear-stage-circle-354",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-355",
+          "radius": {
+            "expression": "2.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-353",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-352"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-356",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-355"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-359": {
+      "id": "33-linear-stage-sketch-359",
+      "name": "Table mounting bush 29 -24 profile",
+      "componentId": "33-linear-stage-part-358",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "28mm + table_thickness",
+          "unit": "mm",
+          "parameterRefs": {
+            "table_thickness": "33-linear-stage-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 65,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-361": {
+          "id": "33-linear-stage-point-361",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-360": {
+          "id": "33-linear-stage-circle-360",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-361",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-364": {
+          "id": "33-linear-stage-point-364",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-363": {
+          "id": "33-linear-stage-circle-363",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-364",
+          "radius": {
+            "expression": "2.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-362",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-361"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-365",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-364"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "33-linear-stage-sketch-368": {
+      "id": "33-linear-stage-sketch-368",
+      "name": "Table mounting bush 29 24 profile",
+      "componentId": "33-linear-stage-part-367",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "28mm + table_thickness",
+          "unit": "mm",
+          "parameterRefs": {
+            "table_thickness": "33-linear-stage-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 67,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "33-linear-stage-point-370": {
+          "id": "33-linear-stage-point-370",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-369": {
+          "id": "33-linear-stage-circle-369",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-370",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-point-373": {
+          "id": "33-linear-stage-point-373",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "24mm",
+            "unit": "mm"
+          }
+        },
+        "33-linear-stage-circle-372": {
+          "id": "33-linear-stage-circle-372",
+          "type": "circle",
+          "centerPointId": "33-linear-stage-point-373",
+          "radius": {
+            "expression": "2.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "33-linear-stage-fixed-371",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-370"
+          ]
+        },
+        {
+          "id": "33-linear-stage-fixed-374",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "33-linear-stage-point-373"
+          ]
+        }
+      ],
+      "dimensions": []
+    }
+  },
+  "features": [
+    {
+      "id": "33-linear-stage-feature-41",
+      "name": "Slotted foundation",
+      "componentId": "33-linear-stage-part-3",
+      "timelineStep": 2,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-4",
+      "profileId": "33-linear-stage-sketch-4:profile:pbhllzg",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-56",
+      "name": "Ground guide rail -32",
+      "componentId": "33-linear-stage-part-42",
+      "timelineStep": 4,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-43",
+      "profileId": "33-linear-stage-sketch-43:profile:p1qsyhxd",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "12mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-71",
+      "name": "Carriage shoe -25 -32",
+      "componentId": "33-linear-stage-part-57",
+      "timelineStep": 6,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-58",
+      "profileId": "33-linear-stage-sketch-58:profile:p1tmrfiy",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-86",
+      "name": "Carriage shoe 25 -32",
+      "componentId": "33-linear-stage-part-72",
+      "timelineStep": 8,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-73",
+      "profileId": "33-linear-stage-sketch-73:profile:psaotg5",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-101",
+      "name": "Ground guide rail 32",
+      "componentId": "33-linear-stage-part-87",
+      "timelineStep": 10,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-88",
+      "profileId": "33-linear-stage-sketch-88:profile:p1izp6dp",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "12mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-116",
+      "name": "Carriage shoe -25 32",
+      "componentId": "33-linear-stage-part-102",
+      "timelineStep": 12,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-103",
+      "profileId": "33-linear-stage-sketch-103:profile:p1mlt9od",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-131",
+      "name": "Carriage shoe 25 32",
+      "componentId": "33-linear-stage-part-117",
+      "timelineStep": 14,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-118",
+      "profileId": "33-linear-stage-sketch-118:profile:pbdhvp2",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-146",
+      "name": "Moving tooling table",
+      "componentId": "33-linear-stage-part-132",
+      "timelineStep": 16,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-133",
+      "profileId": "33-linear-stage-sketch-133:profile:p18log9p",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "table_thickness",
+        "unit": "mm",
+        "parameterRefs": {
+          "table_thickness": "33-linear-stage-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-148",
+      "name": "Moving tooling table bores",
+      "componentId": "33-linear-stage-part-132",
+      "timelineStep": 18,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "hole",
+      "sketchId": "33-linear-stage-sketch-147",
+      "targetBodyIds": [
+        "body:33-linear-stage-feature-146"
+      ],
+      "centerPointIds": [
+        "33-linear-stage-point-149",
+        "33-linear-stage-point-151",
+        "33-linear-stage-point-153",
+        "33-linear-stage-point-155"
+      ],
+      "diameter": {
+        "expression": "5mm",
+        "unit": "mm"
+      },
+      "direction": "negative",
+      "depth": "throughAll"
+    },
+    {
+      "id": "33-linear-stage-feature-162",
+      "name": "Drive shaft (unthreaded)",
+      "componentId": "33-linear-stage-part-157",
+      "timelineStep": 20,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-158",
+      "profileId": "33-linear-stage-sketch-158:profile:p1uipxv9",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "166mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-171",
+      "name": "Bronze drive sleeve",
+      "componentId": "33-linear-stage-part-163",
+      "timelineStep": 22,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-164",
+      "profileId": "33-linear-stage-sketch-164:profile:p1xp6n6e",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "24mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-186",
+      "name": "Drive sleeve saddle",
+      "componentId": "33-linear-stage-part-172",
+      "timelineStep": 24,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-173",
+      "profileId": "33-linear-stage-sketch-173:profile:p10v5wp1",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "24mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-188",
+      "name": "Drive sleeve saddle bores",
+      "componentId": "33-linear-stage-part-172",
+      "timelineStep": 26,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "hole",
+      "sketchId": "33-linear-stage-sketch-187",
+      "targetBodyIds": [
+        "body:33-linear-stage-feature-186"
+      ],
+      "centerPointIds": [
+        "33-linear-stage-point-189"
+      ],
+      "diameter": {
+        "expression": "14mm",
+        "unit": "mm"
+      },
+      "direction": "negative",
+      "depth": "throughAll"
+    },
+    {
+      "id": "33-linear-stage-feature-205",
+      "name": "End bearing block -79",
+      "componentId": "33-linear-stage-part-191",
+      "timelineStep": 28,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-192",
+      "profileId": "33-linear-stage-sketch-192:profile:p1pjj80x",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "10mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-207",
+      "name": "End bearing block -79 bores",
+      "componentId": "33-linear-stage-part-191",
+      "timelineStep": 30,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "hole",
+      "sketchId": "33-linear-stage-sketch-206",
+      "targetBodyIds": [
+        "body:33-linear-stage-feature-205"
+      ],
+      "centerPointIds": [
+        "33-linear-stage-point-208"
+      ],
+      "diameter": {
+        "expression": "6mm",
+        "unit": "mm"
+      },
+      "direction": "negative",
+      "depth": "throughAll"
+    },
+    {
+      "id": "33-linear-stage-feature-218",
+      "name": "Shaft collar -79",
+      "componentId": "33-linear-stage-part-210",
+      "timelineStep": 32,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-211",
+      "profileId": "33-linear-stage-sketch-211:profile:p1wv4jg4",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "4mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-233",
+      "name": "End bearing block 79",
+      "componentId": "33-linear-stage-part-219",
+      "timelineStep": 34,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-220",
+      "profileId": "33-linear-stage-sketch-220:profile:p80hvc",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "10mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-235",
+      "name": "End bearing block 79 bores",
+      "componentId": "33-linear-stage-part-219",
+      "timelineStep": 36,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "hole",
+      "sketchId": "33-linear-stage-sketch-234",
+      "targetBodyIds": [
+        "body:33-linear-stage-feature-233"
+      ],
+      "centerPointIds": [
+        "33-linear-stage-point-236"
+      ],
+      "diameter": {
+        "expression": "6mm",
+        "unit": "mm"
+      },
+      "direction": "negative",
+      "depth": "throughAll"
+    },
+    {
+      "id": "33-linear-stage-feature-246",
+      "name": "Shaft collar 79",
+      "componentId": "33-linear-stage-part-238",
+      "timelineStep": 38,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-239",
+      "profileId": "33-linear-stage-sketch-239:profile:p14trim8",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "4mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-255",
+      "name": "Handwheel rim",
+      "componentId": "33-linear-stage-part-247",
+      "timelineStep": 40,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-248",
+      "profileId": "33-linear-stage-sketch-248:profile:paf9un9",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "7mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-270",
+      "name": "Handwheel crossbar",
+      "componentId": "33-linear-stage-part-256",
+      "timelineStep": 42,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-257",
+      "profileId": "33-linear-stage-sketch-257:profile:pedoxv5",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "7mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-279",
+      "name": "Handwheel hub",
+      "componentId": "33-linear-stage-part-271",
+      "timelineStep": 44,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-272",
+      "profileId": "33-linear-stage-sketch-272:profile:p6b98w6",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "11mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-288",
+      "name": "Rail washer -62 -32",
+      "componentId": "33-linear-stage-part-280",
+      "timelineStep": 46,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-281",
+      "profileId": "33-linear-stage-sketch-281:profile:p3bhm5w",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-294",
+      "name": "Rail screw head -62 -32",
+      "componentId": "33-linear-stage-part-289",
+      "timelineStep": 48,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-290",
+      "profileId": "33-linear-stage-sketch-290:profile:p1jvpt2o",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "3mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-303",
+      "name": "Rail washer 62 -32",
+      "componentId": "33-linear-stage-part-295",
+      "timelineStep": 50,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-296",
+      "profileId": "33-linear-stage-sketch-296:profile:pvtte6u",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-309",
+      "name": "Rail screw head 62 -32",
+      "componentId": "33-linear-stage-part-304",
+      "timelineStep": 52,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-305",
+      "profileId": "33-linear-stage-sketch-305:profile:p1kuplt7",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "3mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-318",
+      "name": "Rail washer -62 32",
+      "componentId": "33-linear-stage-part-310",
+      "timelineStep": 54,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-311",
+      "profileId": "33-linear-stage-sketch-311:profile:p1lzgj2g",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-324",
+      "name": "Rail screw head -62 32",
+      "componentId": "33-linear-stage-part-319",
+      "timelineStep": 56,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-320",
+      "profileId": "33-linear-stage-sketch-320:profile:ph6iy7w",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "3mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-333",
+      "name": "Rail washer 62 32",
+      "componentId": "33-linear-stage-part-325",
+      "timelineStep": 58,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-326",
+      "profileId": "33-linear-stage-sketch-326:profile:p1mjy39l",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-339",
+      "name": "Rail screw head 62 32",
+      "componentId": "33-linear-stage-part-334",
+      "timelineStep": 60,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-335",
+      "profileId": "33-linear-stage-sketch-335:profile:pgcgzn0",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "3mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-348",
+      "name": "Table mounting bush -29 -24",
+      "componentId": "33-linear-stage-part-340",
+      "timelineStep": 62,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-341",
+      "profileId": "33-linear-stage-sketch-341:profile:p1olxuss",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "2mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-357",
+      "name": "Table mounting bush -29 24",
+      "componentId": "33-linear-stage-part-349",
+      "timelineStep": 64,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-350",
+      "profileId": "33-linear-stage-sketch-350:profile:p1x7au3y",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "2mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-366",
+      "name": "Table mounting bush 29 -24",
+      "componentId": "33-linear-stage-part-358",
+      "timelineStep": 66,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-359",
+      "profileId": "33-linear-stage-sketch-359:profile:p1rfgx4g",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "2mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "33-linear-stage-feature-375",
+      "name": "Table mounting bush 29 24",
+      "componentId": "33-linear-stage-part-367",
+      "timelineStep": 68,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "33-linear-stage-sketch-368",
+      "profileId": "33-linear-stage-sketch-368:profile:pgvfsah",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "2mm",
+        "unit": "mm"
+      }
+    }
+  ]
+}

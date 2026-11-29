@@ -1,0 +1,4902 @@
+{
+  "schemaVersion": 26,
+  "id": "34-cooling-manifold",
+  "name": "Finned cooling manifold concept",
+  "units": "metric",
+  "unitSettings": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "createdAt": "2026-11-29T12:00:00.000Z",
+  "updatedAt": "2026-11-29T12:00:00.000Z",
+  "rootComponentId": "34-cooling-manifold-root-1",
+  "components": {
+    "34-cooling-manifold-root-1": {
+      "id": "34-cooling-manifold-root-1",
+      "name": "Project reference"
+    },
+    "34-cooling-manifold-part-3": {
+      "id": "34-cooling-manifold-part-3",
+      "name": "Cold plate foundation",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-28": {
+      "id": "34-cooling-manifold-part-28",
+      "name": "Heat transfer fin 1",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-43": {
+      "id": "34-cooling-manifold-part-43",
+      "name": "Heat transfer fin 2",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-58": {
+      "id": "34-cooling-manifold-part-58",
+      "name": "Heat transfer fin 3",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-73": {
+      "id": "34-cooling-manifold-part-73",
+      "name": "Heat transfer fin 4",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-88": {
+      "id": "34-cooling-manifold-part-88",
+      "name": "Heat transfer fin 5",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-103": {
+      "id": "34-cooling-manifold-part-103",
+      "name": "Heat transfer fin 6",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-118": {
+      "id": "34-cooling-manifold-part-118",
+      "name": "Heat transfer fin 7",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-133": {
+      "id": "34-cooling-manifold-part-133",
+      "name": "Heat transfer fin 8",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-148": {
+      "id": "34-cooling-manifold-part-148",
+      "name": "Heat transfer fin 9",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-163": {
+      "id": "34-cooling-manifold-part-163",
+      "name": "Heat transfer fin 10",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-178": {
+      "id": "34-cooling-manifold-part-178",
+      "name": "Heat transfer fin 11",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-193": {
+      "id": "34-cooling-manifold-part-193",
+      "name": "Heat transfer fin 12",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-208": {
+      "id": "34-cooling-manifold-part-208",
+      "name": "Bored distribution rail -26",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-235": {
+      "id": "34-cooling-manifold-part-235",
+      "name": "Port collar -52 -26",
+      "appearance": "brass"
+    },
+    "34-cooling-manifold-part-244": {
+      "id": "34-cooling-manifold-part-244",
+      "name": "Port collar -26 -26",
+      "appearance": "brass"
+    },
+    "34-cooling-manifold-part-253": {
+      "id": "34-cooling-manifold-part-253",
+      "name": "Port collar 0 -26",
+      "appearance": "brass"
+    },
+    "34-cooling-manifold-part-262": {
+      "id": "34-cooling-manifold-part-262",
+      "name": "Port collar 26 -26",
+      "appearance": "brass"
+    },
+    "34-cooling-manifold-part-271": {
+      "id": "34-cooling-manifold-part-271",
+      "name": "Port collar 52 -26",
+      "appearance": "brass"
+    },
+    "34-cooling-manifold-part-280": {
+      "id": "34-cooling-manifold-part-280",
+      "name": "Bored distribution rail 26",
+      "appearance": "aluminum"
+    },
+    "34-cooling-manifold-part-307": {
+      "id": "34-cooling-manifold-part-307",
+      "name": "Port collar -52 26",
+      "appearance": "brass"
+    },
+    "34-cooling-manifold-part-316": {
+      "id": "34-cooling-manifold-part-316",
+      "name": "Port collar -26 26",
+      "appearance": "brass"
+    },
+    "34-cooling-manifold-part-325": {
+      "id": "34-cooling-manifold-part-325",
+      "name": "Port collar 0 26",
+      "appearance": "brass"
+    },
+    "34-cooling-manifold-part-334": {
+      "id": "34-cooling-manifold-part-334",
+      "name": "Port collar 26 26",
+      "appearance": "brass"
+    },
+    "34-cooling-manifold-part-343": {
+      "id": "34-cooling-manifold-part-343",
+      "name": "Port collar 52 26",
+      "appearance": "brass"
+    },
+    "34-cooling-manifold-part-352": {
+      "id": "34-cooling-manifold-part-352",
+      "name": "Vibration foot -65 -37",
+      "appearance": "polymer"
+    },
+    "34-cooling-manifold-part-361": {
+      "id": "34-cooling-manifold-part-361",
+      "name": "Mount washer -65 -37",
+      "appearance": "steel"
+    },
+    "34-cooling-manifold-part-370": {
+      "id": "34-cooling-manifold-part-370",
+      "name": "Mount screw head -65 -37",
+      "appearance": "steel"
+    },
+    "34-cooling-manifold-part-376": {
+      "id": "34-cooling-manifold-part-376",
+      "name": "Vibration foot -65 37",
+      "appearance": "polymer"
+    },
+    "34-cooling-manifold-part-385": {
+      "id": "34-cooling-manifold-part-385",
+      "name": "Mount washer -65 37",
+      "appearance": "steel"
+    },
+    "34-cooling-manifold-part-394": {
+      "id": "34-cooling-manifold-part-394",
+      "name": "Mount screw head -65 37",
+      "appearance": "steel"
+    },
+    "34-cooling-manifold-part-400": {
+      "id": "34-cooling-manifold-part-400",
+      "name": "Vibration foot 65 -37",
+      "appearance": "polymer"
+    },
+    "34-cooling-manifold-part-409": {
+      "id": "34-cooling-manifold-part-409",
+      "name": "Mount washer 65 -37",
+      "appearance": "steel"
+    },
+    "34-cooling-manifold-part-418": {
+      "id": "34-cooling-manifold-part-418",
+      "name": "Mount screw head 65 -37",
+      "appearance": "steel"
+    },
+    "34-cooling-manifold-part-424": {
+      "id": "34-cooling-manifold-part-424",
+      "name": "Vibration foot 65 37",
+      "appearance": "polymer"
+    },
+    "34-cooling-manifold-part-433": {
+      "id": "34-cooling-manifold-part-433",
+      "name": "Mount washer 65 37",
+      "appearance": "steel"
+    },
+    "34-cooling-manifold-part-442": {
+      "id": "34-cooling-manifold-part-442",
+      "name": "Mount screw head 65 37",
+      "appearance": "steel"
+    },
+    "34-cooling-manifold-part-448": {
+      "id": "34-cooling-manifold-part-448",
+      "name": "Front identification strip",
+      "appearance": "polymer"
+    }
+  },
+  "parameters": {
+    "fin_height": {
+      "id": "34-cooling-manifold-parameter-2",
+      "name": "fin_height",
+      "expression": "30mm",
+      "value": 30,
+      "unit": "mm"
+    }
+  },
+  "sketches": {
+    "34-cooling-manifold-sketch-4": {
+      "id": "34-cooling-manifold-sketch-4",
+      "name": "Cold plate foundation profile",
+      "componentId": "34-cooling-manifold-part-3",
+      "plane": {
+        "type": "origin",
+        "plane": "XY"
+      },
+      "timelineStep": 1,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-5": {
+          "id": "34-cooling-manifold-point-5",
+          "type": "point",
+          "x": {
+            "expression": "-75mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-47mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-7": {
+          "id": "34-cooling-manifold-point-7",
+          "type": "point",
+          "x": {
+            "expression": "75mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-47mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-9": {
+          "id": "34-cooling-manifold-point-9",
+          "type": "point",
+          "x": {
+            "expression": "75mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "47mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-11": {
+          "id": "34-cooling-manifold-point-11",
+          "type": "point",
+          "x": {
+            "expression": "-75mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "47mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-13": {
+          "id": "34-cooling-manifold-line-13",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-5",
+          "endPointId": "34-cooling-manifold-point-7"
+        },
+        "34-cooling-manifold-line-14": {
+          "id": "34-cooling-manifold-line-14",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-7",
+          "endPointId": "34-cooling-manifold-point-9"
+        },
+        "34-cooling-manifold-line-15": {
+          "id": "34-cooling-manifold-line-15",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-9",
+          "endPointId": "34-cooling-manifold-point-11"
+        },
+        "34-cooling-manifold-line-16": {
+          "id": "34-cooling-manifold-line-16",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-11",
+          "endPointId": "34-cooling-manifold-point-5"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-6",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-5"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-8",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-7"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-10",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-9"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-12",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-11"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-18": {
+      "id": "34-cooling-manifold-sketch-18",
+      "name": "Cold plate foundation bore centers",
+      "componentId": "34-cooling-manifold-part-3",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 3,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-20": {
+          "id": "34-cooling-manifold-point-20",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-22": {
+          "id": "34-cooling-manifold-point-22",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-24": {
+          "id": "34-cooling-manifold-point-24",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-26": {
+          "id": "34-cooling-manifold-point-26",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-21",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-20"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-23",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-22"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-25",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-24"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-27",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-26"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-29": {
+      "id": "34-cooling-manifold-sketch-29",
+      "name": "Heat transfer fin 1 profile",
+      "componentId": "34-cooling-manifold-part-28",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 5,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-30": {
+          "id": "34-cooling-manifold-point-30",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-34mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-32": {
+          "id": "34-cooling-manifold-point-32",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-34mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-34": {
+          "id": "34-cooling-manifold-point-34",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-36": {
+          "id": "34-cooling-manifold-point-36",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-38": {
+          "id": "34-cooling-manifold-line-38",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-30",
+          "endPointId": "34-cooling-manifold-point-32"
+        },
+        "34-cooling-manifold-line-39": {
+          "id": "34-cooling-manifold-line-39",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-32",
+          "endPointId": "34-cooling-manifold-point-34"
+        },
+        "34-cooling-manifold-line-40": {
+          "id": "34-cooling-manifold-line-40",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-34",
+          "endPointId": "34-cooling-manifold-point-36"
+        },
+        "34-cooling-manifold-line-41": {
+          "id": "34-cooling-manifold-line-41",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-36",
+          "endPointId": "34-cooling-manifold-point-30"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-31",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-30"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-33",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-32"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-35",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-34"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-37",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-36"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-44": {
+      "id": "34-cooling-manifold-sketch-44",
+      "name": "Heat transfer fin 2 profile",
+      "componentId": "34-cooling-manifold-part-43",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 7,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-45": {
+          "id": "34-cooling-manifold-point-45",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-28mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-47": {
+          "id": "34-cooling-manifold-point-47",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-28mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-49": {
+          "id": "34-cooling-manifold-point-49",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-51": {
+          "id": "34-cooling-manifold-point-51",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-53": {
+          "id": "34-cooling-manifold-line-53",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-45",
+          "endPointId": "34-cooling-manifold-point-47"
+        },
+        "34-cooling-manifold-line-54": {
+          "id": "34-cooling-manifold-line-54",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-47",
+          "endPointId": "34-cooling-manifold-point-49"
+        },
+        "34-cooling-manifold-line-55": {
+          "id": "34-cooling-manifold-line-55",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-49",
+          "endPointId": "34-cooling-manifold-point-51"
+        },
+        "34-cooling-manifold-line-56": {
+          "id": "34-cooling-manifold-line-56",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-51",
+          "endPointId": "34-cooling-manifold-point-45"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-46",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-45"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-48",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-47"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-50",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-49"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-52",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-51"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-59": {
+      "id": "34-cooling-manifold-sketch-59",
+      "name": "Heat transfer fin 3 profile",
+      "componentId": "34-cooling-manifold-part-58",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 9,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-60": {
+          "id": "34-cooling-manifold-point-60",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-22mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-62": {
+          "id": "34-cooling-manifold-point-62",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-22mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-64": {
+          "id": "34-cooling-manifold-point-64",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-20mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-66": {
+          "id": "34-cooling-manifold-point-66",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-20mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-68": {
+          "id": "34-cooling-manifold-line-68",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-60",
+          "endPointId": "34-cooling-manifold-point-62"
+        },
+        "34-cooling-manifold-line-69": {
+          "id": "34-cooling-manifold-line-69",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-62",
+          "endPointId": "34-cooling-manifold-point-64"
+        },
+        "34-cooling-manifold-line-70": {
+          "id": "34-cooling-manifold-line-70",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-64",
+          "endPointId": "34-cooling-manifold-point-66"
+        },
+        "34-cooling-manifold-line-71": {
+          "id": "34-cooling-manifold-line-71",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-66",
+          "endPointId": "34-cooling-manifold-point-60"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-61",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-60"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-63",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-62"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-65",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-64"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-67",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-66"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-74": {
+      "id": "34-cooling-manifold-sketch-74",
+      "name": "Heat transfer fin 4 profile",
+      "componentId": "34-cooling-manifold-part-73",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 11,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-75": {
+          "id": "34-cooling-manifold-point-75",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-16mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-77": {
+          "id": "34-cooling-manifold-point-77",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-16mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-79": {
+          "id": "34-cooling-manifold-point-79",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-14mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-81": {
+          "id": "34-cooling-manifold-point-81",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-14mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-83": {
+          "id": "34-cooling-manifold-line-83",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-75",
+          "endPointId": "34-cooling-manifold-point-77"
+        },
+        "34-cooling-manifold-line-84": {
+          "id": "34-cooling-manifold-line-84",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-77",
+          "endPointId": "34-cooling-manifold-point-79"
+        },
+        "34-cooling-manifold-line-85": {
+          "id": "34-cooling-manifold-line-85",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-79",
+          "endPointId": "34-cooling-manifold-point-81"
+        },
+        "34-cooling-manifold-line-86": {
+          "id": "34-cooling-manifold-line-86",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-81",
+          "endPointId": "34-cooling-manifold-point-75"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-76",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-75"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-78",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-77"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-80",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-79"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-82",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-81"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-89": {
+      "id": "34-cooling-manifold-sketch-89",
+      "name": "Heat transfer fin 5 profile",
+      "componentId": "34-cooling-manifold-part-88",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 13,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-90": {
+          "id": "34-cooling-manifold-point-90",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-10mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-92": {
+          "id": "34-cooling-manifold-point-92",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-10mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-94": {
+          "id": "34-cooling-manifold-point-94",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-8mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-96": {
+          "id": "34-cooling-manifold-point-96",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-8mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-98": {
+          "id": "34-cooling-manifold-line-98",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-90",
+          "endPointId": "34-cooling-manifold-point-92"
+        },
+        "34-cooling-manifold-line-99": {
+          "id": "34-cooling-manifold-line-99",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-92",
+          "endPointId": "34-cooling-manifold-point-94"
+        },
+        "34-cooling-manifold-line-100": {
+          "id": "34-cooling-manifold-line-100",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-94",
+          "endPointId": "34-cooling-manifold-point-96"
+        },
+        "34-cooling-manifold-line-101": {
+          "id": "34-cooling-manifold-line-101",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-96",
+          "endPointId": "34-cooling-manifold-point-90"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-91",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-90"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-93",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-92"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-95",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-94"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-97",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-96"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-104": {
+      "id": "34-cooling-manifold-sketch-104",
+      "name": "Heat transfer fin 6 profile",
+      "componentId": "34-cooling-manifold-part-103",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 15,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-105": {
+          "id": "34-cooling-manifold-point-105",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-4mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-107": {
+          "id": "34-cooling-manifold-point-107",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-4mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-109": {
+          "id": "34-cooling-manifold-point-109",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-2mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-111": {
+          "id": "34-cooling-manifold-point-111",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-2mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-113": {
+          "id": "34-cooling-manifold-line-113",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-105",
+          "endPointId": "34-cooling-manifold-point-107"
+        },
+        "34-cooling-manifold-line-114": {
+          "id": "34-cooling-manifold-line-114",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-107",
+          "endPointId": "34-cooling-manifold-point-109"
+        },
+        "34-cooling-manifold-line-115": {
+          "id": "34-cooling-manifold-line-115",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-109",
+          "endPointId": "34-cooling-manifold-point-111"
+        },
+        "34-cooling-manifold-line-116": {
+          "id": "34-cooling-manifold-line-116",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-111",
+          "endPointId": "34-cooling-manifold-point-105"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-106",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-105"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-108",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-107"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-110",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-109"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-112",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-111"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-119": {
+      "id": "34-cooling-manifold-sketch-119",
+      "name": "Heat transfer fin 7 profile",
+      "componentId": "34-cooling-manifold-part-118",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 17,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-120": {
+          "id": "34-cooling-manifold-point-120",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "2mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-122": {
+          "id": "34-cooling-manifold-point-122",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "2mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-124": {
+          "id": "34-cooling-manifold-point-124",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-126": {
+          "id": "34-cooling-manifold-point-126",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-128": {
+          "id": "34-cooling-manifold-line-128",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-120",
+          "endPointId": "34-cooling-manifold-point-122"
+        },
+        "34-cooling-manifold-line-129": {
+          "id": "34-cooling-manifold-line-129",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-122",
+          "endPointId": "34-cooling-manifold-point-124"
+        },
+        "34-cooling-manifold-line-130": {
+          "id": "34-cooling-manifold-line-130",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-124",
+          "endPointId": "34-cooling-manifold-point-126"
+        },
+        "34-cooling-manifold-line-131": {
+          "id": "34-cooling-manifold-line-131",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-126",
+          "endPointId": "34-cooling-manifold-point-120"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-121",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-120"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-123",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-122"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-125",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-124"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-127",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-126"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-134": {
+      "id": "34-cooling-manifold-sketch-134",
+      "name": "Heat transfer fin 8 profile",
+      "componentId": "34-cooling-manifold-part-133",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 19,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-135": {
+          "id": "34-cooling-manifold-point-135",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-137": {
+          "id": "34-cooling-manifold-point-137",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-139": {
+          "id": "34-cooling-manifold-point-139",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "10mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-141": {
+          "id": "34-cooling-manifold-point-141",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "10mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-143": {
+          "id": "34-cooling-manifold-line-143",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-135",
+          "endPointId": "34-cooling-manifold-point-137"
+        },
+        "34-cooling-manifold-line-144": {
+          "id": "34-cooling-manifold-line-144",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-137",
+          "endPointId": "34-cooling-manifold-point-139"
+        },
+        "34-cooling-manifold-line-145": {
+          "id": "34-cooling-manifold-line-145",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-139",
+          "endPointId": "34-cooling-manifold-point-141"
+        },
+        "34-cooling-manifold-line-146": {
+          "id": "34-cooling-manifold-line-146",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-141",
+          "endPointId": "34-cooling-manifold-point-135"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-136",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-135"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-138",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-137"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-140",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-139"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-142",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-141"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-149": {
+      "id": "34-cooling-manifold-sketch-149",
+      "name": "Heat transfer fin 9 profile",
+      "componentId": "34-cooling-manifold-part-148",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 21,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-150": {
+          "id": "34-cooling-manifold-point-150",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "14mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-152": {
+          "id": "34-cooling-manifold-point-152",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "14mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-154": {
+          "id": "34-cooling-manifold-point-154",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "16mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-156": {
+          "id": "34-cooling-manifold-point-156",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "16mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-158": {
+          "id": "34-cooling-manifold-line-158",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-150",
+          "endPointId": "34-cooling-manifold-point-152"
+        },
+        "34-cooling-manifold-line-159": {
+          "id": "34-cooling-manifold-line-159",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-152",
+          "endPointId": "34-cooling-manifold-point-154"
+        },
+        "34-cooling-manifold-line-160": {
+          "id": "34-cooling-manifold-line-160",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-154",
+          "endPointId": "34-cooling-manifold-point-156"
+        },
+        "34-cooling-manifold-line-161": {
+          "id": "34-cooling-manifold-line-161",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-156",
+          "endPointId": "34-cooling-manifold-point-150"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-151",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-150"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-153",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-152"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-155",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-154"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-157",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-156"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-164": {
+      "id": "34-cooling-manifold-sketch-164",
+      "name": "Heat transfer fin 10 profile",
+      "componentId": "34-cooling-manifold-part-163",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 23,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-165": {
+          "id": "34-cooling-manifold-point-165",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "20mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-167": {
+          "id": "34-cooling-manifold-point-167",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "20mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-169": {
+          "id": "34-cooling-manifold-point-169",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "22mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-171": {
+          "id": "34-cooling-manifold-point-171",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "22mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-173": {
+          "id": "34-cooling-manifold-line-173",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-165",
+          "endPointId": "34-cooling-manifold-point-167"
+        },
+        "34-cooling-manifold-line-174": {
+          "id": "34-cooling-manifold-line-174",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-167",
+          "endPointId": "34-cooling-manifold-point-169"
+        },
+        "34-cooling-manifold-line-175": {
+          "id": "34-cooling-manifold-line-175",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-169",
+          "endPointId": "34-cooling-manifold-point-171"
+        },
+        "34-cooling-manifold-line-176": {
+          "id": "34-cooling-manifold-line-176",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-171",
+          "endPointId": "34-cooling-manifold-point-165"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-166",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-165"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-168",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-167"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-170",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-169"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-172",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-171"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-179": {
+      "id": "34-cooling-manifold-sketch-179",
+      "name": "Heat transfer fin 11 profile",
+      "componentId": "34-cooling-manifold-part-178",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 25,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-180": {
+          "id": "34-cooling-manifold-point-180",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-182": {
+          "id": "34-cooling-manifold-point-182",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-184": {
+          "id": "34-cooling-manifold-point-184",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "28mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-186": {
+          "id": "34-cooling-manifold-point-186",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "28mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-188": {
+          "id": "34-cooling-manifold-line-188",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-180",
+          "endPointId": "34-cooling-manifold-point-182"
+        },
+        "34-cooling-manifold-line-189": {
+          "id": "34-cooling-manifold-line-189",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-182",
+          "endPointId": "34-cooling-manifold-point-184"
+        },
+        "34-cooling-manifold-line-190": {
+          "id": "34-cooling-manifold-line-190",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-184",
+          "endPointId": "34-cooling-manifold-point-186"
+        },
+        "34-cooling-manifold-line-191": {
+          "id": "34-cooling-manifold-line-191",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-186",
+          "endPointId": "34-cooling-manifold-point-180"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-181",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-180"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-183",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-182"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-185",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-184"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-187",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-186"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-194": {
+      "id": "34-cooling-manifold-sketch-194",
+      "name": "Heat transfer fin 12 profile",
+      "componentId": "34-cooling-manifold-part-193",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 27,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-195": {
+          "id": "34-cooling-manifold-point-195",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-197": {
+          "id": "34-cooling-manifold-point-197",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-199": {
+          "id": "34-cooling-manifold-point-199",
+          "type": "point",
+          "x": {
+            "expression": "62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "34mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-201": {
+          "id": "34-cooling-manifold-point-201",
+          "type": "point",
+          "x": {
+            "expression": "-62mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "34mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-203": {
+          "id": "34-cooling-manifold-line-203",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-195",
+          "endPointId": "34-cooling-manifold-point-197"
+        },
+        "34-cooling-manifold-line-204": {
+          "id": "34-cooling-manifold-line-204",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-197",
+          "endPointId": "34-cooling-manifold-point-199"
+        },
+        "34-cooling-manifold-line-205": {
+          "id": "34-cooling-manifold-line-205",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-199",
+          "endPointId": "34-cooling-manifold-point-201"
+        },
+        "34-cooling-manifold-line-206": {
+          "id": "34-cooling-manifold-line-206",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-201",
+          "endPointId": "34-cooling-manifold-point-195"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-196",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-195"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-198",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-197"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-200",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-199"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-202",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-201"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-209": {
+      "id": "34-cooling-manifold-sketch-209",
+      "name": "Bored distribution rail -26 profile",
+      "componentId": "34-cooling-manifold-part-208",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 29,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-210": {
+          "id": "34-cooling-manifold-point-210",
+          "type": "point",
+          "x": {
+            "expression": "-70mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-35mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-212": {
+          "id": "34-cooling-manifold-point-212",
+          "type": "point",
+          "x": {
+            "expression": "70mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-35mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-214": {
+          "id": "34-cooling-manifold-point-214",
+          "type": "point",
+          "x": {
+            "expression": "70mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-17mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-216": {
+          "id": "34-cooling-manifold-point-216",
+          "type": "point",
+          "x": {
+            "expression": "-70mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-17mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-218": {
+          "id": "34-cooling-manifold-line-218",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-210",
+          "endPointId": "34-cooling-manifold-point-212"
+        },
+        "34-cooling-manifold-line-219": {
+          "id": "34-cooling-manifold-line-219",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-212",
+          "endPointId": "34-cooling-manifold-point-214"
+        },
+        "34-cooling-manifold-line-220": {
+          "id": "34-cooling-manifold-line-220",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-214",
+          "endPointId": "34-cooling-manifold-point-216"
+        },
+        "34-cooling-manifold-line-221": {
+          "id": "34-cooling-manifold-line-221",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-216",
+          "endPointId": "34-cooling-manifold-point-210"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-211",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-210"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-213",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-212"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-215",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-214"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-217",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-216"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-223": {
+      "id": "34-cooling-manifold-sketch-223",
+      "name": "Bored distribution rail -26 bore centers",
+      "componentId": "34-cooling-manifold-part-208",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 31,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-225": {
+          "id": "34-cooling-manifold-point-225",
+          "type": "point",
+          "x": {
+            "expression": "-52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-227": {
+          "id": "34-cooling-manifold-point-227",
+          "type": "point",
+          "x": {
+            "expression": "-26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-229": {
+          "id": "34-cooling-manifold-point-229",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-231": {
+          "id": "34-cooling-manifold-point-231",
+          "type": "point",
+          "x": {
+            "expression": "26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-233": {
+          "id": "34-cooling-manifold-point-233",
+          "type": "point",
+          "x": {
+            "expression": "52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-226",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-225"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-228",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-227"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-230",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-229"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-232",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-231"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-234",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-233"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-236": {
+      "id": "34-cooling-manifold-sketch-236",
+      "name": "Port collar -52 -26 profile",
+      "componentId": "34-cooling-manifold-part-235",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 33,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-238": {
+          "id": "34-cooling-manifold-point-238",
+          "type": "point",
+          "x": {
+            "expression": "-52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-237": {
+          "id": "34-cooling-manifold-circle-237",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-238",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-241": {
+          "id": "34-cooling-manifold-point-241",
+          "type": "point",
+          "x": {
+            "expression": "-52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-240": {
+          "id": "34-cooling-manifold-circle-240",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-241",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-239",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-238"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-242",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-241"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-245": {
+      "id": "34-cooling-manifold-sketch-245",
+      "name": "Port collar -26 -26 profile",
+      "componentId": "34-cooling-manifold-part-244",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 35,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-247": {
+          "id": "34-cooling-manifold-point-247",
+          "type": "point",
+          "x": {
+            "expression": "-26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-246": {
+          "id": "34-cooling-manifold-circle-246",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-247",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-250": {
+          "id": "34-cooling-manifold-point-250",
+          "type": "point",
+          "x": {
+            "expression": "-26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-249": {
+          "id": "34-cooling-manifold-circle-249",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-250",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-248",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-247"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-251",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-250"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-254": {
+      "id": "34-cooling-manifold-sketch-254",
+      "name": "Port collar 0 -26 profile",
+      "componentId": "34-cooling-manifold-part-253",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 37,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-256": {
+          "id": "34-cooling-manifold-point-256",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-255": {
+          "id": "34-cooling-manifold-circle-255",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-256",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-259": {
+          "id": "34-cooling-manifold-point-259",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-258": {
+          "id": "34-cooling-manifold-circle-258",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-259",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-257",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-256"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-260",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-259"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-263": {
+      "id": "34-cooling-manifold-sketch-263",
+      "name": "Port collar 26 -26 profile",
+      "componentId": "34-cooling-manifold-part-262",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 39,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-265": {
+          "id": "34-cooling-manifold-point-265",
+          "type": "point",
+          "x": {
+            "expression": "26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-264": {
+          "id": "34-cooling-manifold-circle-264",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-265",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-268": {
+          "id": "34-cooling-manifold-point-268",
+          "type": "point",
+          "x": {
+            "expression": "26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-267": {
+          "id": "34-cooling-manifold-circle-267",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-268",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-266",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-265"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-269",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-268"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-272": {
+      "id": "34-cooling-manifold-sketch-272",
+      "name": "Port collar 52 -26 profile",
+      "componentId": "34-cooling-manifold-part-271",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 41,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-274": {
+          "id": "34-cooling-manifold-point-274",
+          "type": "point",
+          "x": {
+            "expression": "52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-273": {
+          "id": "34-cooling-manifold-circle-273",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-274",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-277": {
+          "id": "34-cooling-manifold-point-277",
+          "type": "point",
+          "x": {
+            "expression": "52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-276": {
+          "id": "34-cooling-manifold-circle-276",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-277",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-275",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-274"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-278",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-277"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-281": {
+      "id": "34-cooling-manifold-sketch-281",
+      "name": "Bored distribution rail 26 profile",
+      "componentId": "34-cooling-manifold-part-280",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 43,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-282": {
+          "id": "34-cooling-manifold-point-282",
+          "type": "point",
+          "x": {
+            "expression": "-70mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "17mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-284": {
+          "id": "34-cooling-manifold-point-284",
+          "type": "point",
+          "x": {
+            "expression": "70mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "17mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-286": {
+          "id": "34-cooling-manifold-point-286",
+          "type": "point",
+          "x": {
+            "expression": "70mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "35mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-288": {
+          "id": "34-cooling-manifold-point-288",
+          "type": "point",
+          "x": {
+            "expression": "-70mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "35mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-290": {
+          "id": "34-cooling-manifold-line-290",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-282",
+          "endPointId": "34-cooling-manifold-point-284"
+        },
+        "34-cooling-manifold-line-291": {
+          "id": "34-cooling-manifold-line-291",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-284",
+          "endPointId": "34-cooling-manifold-point-286"
+        },
+        "34-cooling-manifold-line-292": {
+          "id": "34-cooling-manifold-line-292",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-286",
+          "endPointId": "34-cooling-manifold-point-288"
+        },
+        "34-cooling-manifold-line-293": {
+          "id": "34-cooling-manifold-line-293",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-288",
+          "endPointId": "34-cooling-manifold-point-282"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-283",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-282"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-285",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-284"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-287",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-286"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-289",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-288"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-295": {
+      "id": "34-cooling-manifold-sketch-295",
+      "name": "Bored distribution rail 26 bore centers",
+      "componentId": "34-cooling-manifold-part-280",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 45,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-297": {
+          "id": "34-cooling-manifold-point-297",
+          "type": "point",
+          "x": {
+            "expression": "-52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-299": {
+          "id": "34-cooling-manifold-point-299",
+          "type": "point",
+          "x": {
+            "expression": "-26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-301": {
+          "id": "34-cooling-manifold-point-301",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-303": {
+          "id": "34-cooling-manifold-point-303",
+          "type": "point",
+          "x": {
+            "expression": "26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-305": {
+          "id": "34-cooling-manifold-point-305",
+          "type": "point",
+          "x": {
+            "expression": "52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-298",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-297"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-300",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-299"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-302",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-301"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-304",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-303"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-306",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-305"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-308": {
+      "id": "34-cooling-manifold-sketch-308",
+      "name": "Port collar -52 26 profile",
+      "componentId": "34-cooling-manifold-part-307",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 47,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-310": {
+          "id": "34-cooling-manifold-point-310",
+          "type": "point",
+          "x": {
+            "expression": "-52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-309": {
+          "id": "34-cooling-manifold-circle-309",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-310",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-313": {
+          "id": "34-cooling-manifold-point-313",
+          "type": "point",
+          "x": {
+            "expression": "-52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-312": {
+          "id": "34-cooling-manifold-circle-312",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-313",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-311",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-310"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-314",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-313"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-317": {
+      "id": "34-cooling-manifold-sketch-317",
+      "name": "Port collar -26 26 profile",
+      "componentId": "34-cooling-manifold-part-316",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 49,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-319": {
+          "id": "34-cooling-manifold-point-319",
+          "type": "point",
+          "x": {
+            "expression": "-26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-318": {
+          "id": "34-cooling-manifold-circle-318",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-319",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-322": {
+          "id": "34-cooling-manifold-point-322",
+          "type": "point",
+          "x": {
+            "expression": "-26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-321": {
+          "id": "34-cooling-manifold-circle-321",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-322",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-320",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-319"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-323",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-322"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-326": {
+      "id": "34-cooling-manifold-sketch-326",
+      "name": "Port collar 0 26 profile",
+      "componentId": "34-cooling-manifold-part-325",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 51,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-328": {
+          "id": "34-cooling-manifold-point-328",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-327": {
+          "id": "34-cooling-manifold-circle-327",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-328",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-331": {
+          "id": "34-cooling-manifold-point-331",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-330": {
+          "id": "34-cooling-manifold-circle-330",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-331",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-329",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-328"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-332",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-331"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-335": {
+      "id": "34-cooling-manifold-sketch-335",
+      "name": "Port collar 26 26 profile",
+      "componentId": "34-cooling-manifold-part-334",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 53,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-337": {
+          "id": "34-cooling-manifold-point-337",
+          "type": "point",
+          "x": {
+            "expression": "26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-336": {
+          "id": "34-cooling-manifold-circle-336",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-337",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-340": {
+          "id": "34-cooling-manifold-point-340",
+          "type": "point",
+          "x": {
+            "expression": "26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-339": {
+          "id": "34-cooling-manifold-circle-339",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-340",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-338",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-337"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-341",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-340"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-344": {
+      "id": "34-cooling-manifold-sketch-344",
+      "name": "Port collar 52 26 profile",
+      "componentId": "34-cooling-manifold-part-343",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "16mm + fin_height",
+          "unit": "mm",
+          "parameterRefs": {
+            "fin_height": "34-cooling-manifold-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 55,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-346": {
+          "id": "34-cooling-manifold-point-346",
+          "type": "point",
+          "x": {
+            "expression": "52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-345": {
+          "id": "34-cooling-manifold-circle-345",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-346",
+          "radius": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-349": {
+          "id": "34-cooling-manifold-point-349",
+          "type": "point",
+          "x": {
+            "expression": "52mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-348": {
+          "id": "34-cooling-manifold-circle-348",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-349",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-347",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-346"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-350",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-349"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-353": {
+      "id": "34-cooling-manifold-sketch-353",
+      "name": "Vibration foot -65 -37 profile",
+      "componentId": "34-cooling-manifold-part-352",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "-6mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 57,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-355": {
+          "id": "34-cooling-manifold-point-355",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-354": {
+          "id": "34-cooling-manifold-circle-354",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-355",
+          "radius": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-358": {
+          "id": "34-cooling-manifold-point-358",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-357": {
+          "id": "34-cooling-manifold-circle-357",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-358",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-356",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-355"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-359",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-358"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-362": {
+      "id": "34-cooling-manifold-sketch-362",
+      "name": "Mount washer -65 -37 profile",
+      "componentId": "34-cooling-manifold-part-361",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 59,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-364": {
+          "id": "34-cooling-manifold-point-364",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-363": {
+          "id": "34-cooling-manifold-circle-363",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-364",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-367": {
+          "id": "34-cooling-manifold-point-367",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-366": {
+          "id": "34-cooling-manifold-circle-366",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-367",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-365",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-364"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-368",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-367"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-371": {
+      "id": "34-cooling-manifold-sketch-371",
+      "name": "Mount screw head -65 -37 profile",
+      "componentId": "34-cooling-manifold-part-370",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "9mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 61,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-373": {
+          "id": "34-cooling-manifold-point-373",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-372": {
+          "id": "34-cooling-manifold-circle-372",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-373",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-374",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-373"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-377": {
+      "id": "34-cooling-manifold-sketch-377",
+      "name": "Vibration foot -65 37 profile",
+      "componentId": "34-cooling-manifold-part-376",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "-6mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 63,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-379": {
+          "id": "34-cooling-manifold-point-379",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-378": {
+          "id": "34-cooling-manifold-circle-378",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-379",
+          "radius": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-382": {
+          "id": "34-cooling-manifold-point-382",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-381": {
+          "id": "34-cooling-manifold-circle-381",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-382",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-380",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-379"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-383",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-382"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-386": {
+      "id": "34-cooling-manifold-sketch-386",
+      "name": "Mount washer -65 37 profile",
+      "componentId": "34-cooling-manifold-part-385",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 65,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-388": {
+          "id": "34-cooling-manifold-point-388",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-387": {
+          "id": "34-cooling-manifold-circle-387",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-388",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-391": {
+          "id": "34-cooling-manifold-point-391",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-390": {
+          "id": "34-cooling-manifold-circle-390",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-391",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-389",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-388"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-392",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-391"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-395": {
+      "id": "34-cooling-manifold-sketch-395",
+      "name": "Mount screw head -65 37 profile",
+      "componentId": "34-cooling-manifold-part-394",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "9mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 67,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-397": {
+          "id": "34-cooling-manifold-point-397",
+          "type": "point",
+          "x": {
+            "expression": "-65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-396": {
+          "id": "34-cooling-manifold-circle-396",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-397",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-398",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-397"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-401": {
+      "id": "34-cooling-manifold-sketch-401",
+      "name": "Vibration foot 65 -37 profile",
+      "componentId": "34-cooling-manifold-part-400",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "-6mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 69,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-403": {
+          "id": "34-cooling-manifold-point-403",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-402": {
+          "id": "34-cooling-manifold-circle-402",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-403",
+          "radius": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-406": {
+          "id": "34-cooling-manifold-point-406",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-405": {
+          "id": "34-cooling-manifold-circle-405",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-406",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-404",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-403"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-407",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-406"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-410": {
+      "id": "34-cooling-manifold-sketch-410",
+      "name": "Mount washer 65 -37 profile",
+      "componentId": "34-cooling-manifold-part-409",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 71,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-412": {
+          "id": "34-cooling-manifold-point-412",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-411": {
+          "id": "34-cooling-manifold-circle-411",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-412",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-415": {
+          "id": "34-cooling-manifold-point-415",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-414": {
+          "id": "34-cooling-manifold-circle-414",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-415",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-413",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-412"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-416",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-415"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-419": {
+      "id": "34-cooling-manifold-sketch-419",
+      "name": "Mount screw head 65 -37 profile",
+      "componentId": "34-cooling-manifold-part-418",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "9mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 73,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-421": {
+          "id": "34-cooling-manifold-point-421",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-420": {
+          "id": "34-cooling-manifold-circle-420",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-421",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-422",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-421"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-425": {
+      "id": "34-cooling-manifold-sketch-425",
+      "name": "Vibration foot 65 37 profile",
+      "componentId": "34-cooling-manifold-part-424",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "-6mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 75,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-427": {
+          "id": "34-cooling-manifold-point-427",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-426": {
+          "id": "34-cooling-manifold-circle-426",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-427",
+          "radius": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-430": {
+          "id": "34-cooling-manifold-point-430",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-429": {
+          "id": "34-cooling-manifold-circle-429",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-430",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-428",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-427"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-431",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-430"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-434": {
+      "id": "34-cooling-manifold-sketch-434",
+      "name": "Mount washer 65 37 profile",
+      "componentId": "34-cooling-manifold-part-433",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 77,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-436": {
+          "id": "34-cooling-manifold-point-436",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-435": {
+          "id": "34-cooling-manifold-circle-435",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-436",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-439": {
+          "id": "34-cooling-manifold-point-439",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-438": {
+          "id": "34-cooling-manifold-circle-438",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-439",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-437",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-436"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-440",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-439"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-443": {
+      "id": "34-cooling-manifold-sketch-443",
+      "name": "Mount screw head 65 37 profile",
+      "componentId": "34-cooling-manifold-part-442",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "9mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 79,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-445": {
+          "id": "34-cooling-manifold-point-445",
+          "type": "point",
+          "x": {
+            "expression": "65mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "37mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-circle-444": {
+          "id": "34-cooling-manifold-circle-444",
+          "type": "circle",
+          "centerPointId": "34-cooling-manifold-point-445",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-446",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-445"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "34-cooling-manifold-sketch-449": {
+      "id": "34-cooling-manifold-sketch-449",
+      "name": "Front identification strip profile",
+      "componentId": "34-cooling-manifold-part-448",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "8mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 81,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "34-cooling-manifold-point-450": {
+          "id": "34-cooling-manifold-point-450",
+          "type": "point",
+          "x": {
+            "expression": "-49mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-45.5mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-452": {
+          "id": "34-cooling-manifold-point-452",
+          "type": "point",
+          "x": {
+            "expression": "49mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-45.5mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-454": {
+          "id": "34-cooling-manifold-point-454",
+          "type": "point",
+          "x": {
+            "expression": "49mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-40.5mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-point-456": {
+          "id": "34-cooling-manifold-point-456",
+          "type": "point",
+          "x": {
+            "expression": "-49mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-40.5mm",
+            "unit": "mm"
+          }
+        },
+        "34-cooling-manifold-line-458": {
+          "id": "34-cooling-manifold-line-458",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-450",
+          "endPointId": "34-cooling-manifold-point-452"
+        },
+        "34-cooling-manifold-line-459": {
+          "id": "34-cooling-manifold-line-459",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-452",
+          "endPointId": "34-cooling-manifold-point-454"
+        },
+        "34-cooling-manifold-line-460": {
+          "id": "34-cooling-manifold-line-460",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-454",
+          "endPointId": "34-cooling-manifold-point-456"
+        },
+        "34-cooling-manifold-line-461": {
+          "id": "34-cooling-manifold-line-461",
+          "type": "line",
+          "startPointId": "34-cooling-manifold-point-456",
+          "endPointId": "34-cooling-manifold-point-450"
+        }
+      },
+      "constraints": [
+        {
+          "id": "34-cooling-manifold-fixed-451",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-450"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-453",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-452"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-455",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-454"
+          ]
+        },
+        {
+          "id": "34-cooling-manifold-fixed-457",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "34-cooling-manifold-point-456"
+          ]
+        }
+      ],
+      "dimensions": []
+    }
+  },
+  "features": [
+    {
+      "id": "34-cooling-manifold-feature-17",
+      "name": "Cold plate foundation",
+      "componentId": "34-cooling-manifold-part-3",
+      "timelineStep": 2,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-4",
+      "profileId": "34-cooling-manifold-sketch-4:profile:pa5m6c1",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-19",
+      "name": "Cold plate foundation bores",
+      "componentId": "34-cooling-manifold-part-3",
+      "timelineStep": 4,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "hole",
+      "sketchId": "34-cooling-manifold-sketch-18",
+      "targetBodyIds": [
+        "body:34-cooling-manifold-feature-17"
+      ],
+      "centerPointIds": [
+        "34-cooling-manifold-point-20",
+        "34-cooling-manifold-point-22",
+        "34-cooling-manifold-point-24",
+        "34-cooling-manifold-point-26"
+      ],
+      "diameter": {
+        "expression": "6mm",
+        "unit": "mm"
+      },
+      "direction": "negative",
+      "depth": "throughAll"
+    },
+    {
+      "id": "34-cooling-manifold-feature-42",
+      "name": "Heat transfer fin 1",
+      "componentId": "34-cooling-manifold-part-28",
+      "timelineStep": 6,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-29",
+      "profileId": "34-cooling-manifold-sketch-29:profile:p1doptzp",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-57",
+      "name": "Heat transfer fin 2",
+      "componentId": "34-cooling-manifold-part-43",
+      "timelineStep": 8,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-44",
+      "profileId": "34-cooling-manifold-sketch-44:profile:p1st7gx",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-72",
+      "name": "Heat transfer fin 3",
+      "componentId": "34-cooling-manifold-part-58",
+      "timelineStep": 10,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-59",
+      "profileId": "34-cooling-manifold-sketch-59:profile:p1gpec79",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-87",
+      "name": "Heat transfer fin 4",
+      "componentId": "34-cooling-manifold-part-73",
+      "timelineStep": 12,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-74",
+      "profileId": "34-cooling-manifold-sketch-74:profile:p1ymys5h",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-102",
+      "name": "Heat transfer fin 5",
+      "componentId": "34-cooling-manifold-part-88",
+      "timelineStep": 14,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-89",
+      "profileId": "34-cooling-manifold-sketch-89:profile:p1l2adr7",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-117",
+      "name": "Heat transfer fin 6",
+      "componentId": "34-cooling-manifold-part-103",
+      "timelineStep": 16,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-104",
+      "profileId": "34-cooling-manifold-sketch-104:profile:pg9gn35",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-132",
+      "name": "Heat transfer fin 7",
+      "componentId": "34-cooling-manifold-part-118",
+      "timelineStep": 18,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-119",
+      "profileId": "34-cooling-manifold-sketch-119:profile:pm43pdr",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-147",
+      "name": "Heat transfer fin 8",
+      "componentId": "34-cooling-manifold-part-133",
+      "timelineStep": 20,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-134",
+      "profileId": "34-cooling-manifold-sketch-134:profile:p4uj891",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-162",
+      "name": "Heat transfer fin 9",
+      "componentId": "34-cooling-manifold-part-148",
+      "timelineStep": 22,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-149",
+      "profileId": "34-cooling-manifold-sketch-149:profile:p1ypzlnb",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-177",
+      "name": "Heat transfer fin 10",
+      "componentId": "34-cooling-manifold-part-163",
+      "timelineStep": 24,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-164",
+      "profileId": "34-cooling-manifold-sketch-164:profile:py0yhlx",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-192",
+      "name": "Heat transfer fin 11",
+      "componentId": "34-cooling-manifold-part-178",
+      "timelineStep": 26,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-179",
+      "profileId": "34-cooling-manifold-sketch-179:profile:pq9fqzz",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-207",
+      "name": "Heat transfer fin 12",
+      "componentId": "34-cooling-manifold-part-193",
+      "timelineStep": 28,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-194",
+      "profileId": "34-cooling-manifold-sketch-194:profile:p1fn3foh",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "fin_height",
+        "unit": "mm",
+        "parameterRefs": {
+          "fin_height": "34-cooling-manifold-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-222",
+      "name": "Bored distribution rail -26",
+      "componentId": "34-cooling-manifold-part-208",
+      "timelineStep": 30,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-209",
+      "profileId": "34-cooling-manifold-sketch-209:profile:pbx92v7",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-224",
+      "name": "Bored distribution rail -26 bores",
+      "componentId": "34-cooling-manifold-part-208",
+      "timelineStep": 32,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "hole",
+      "sketchId": "34-cooling-manifold-sketch-223",
+      "targetBodyIds": [
+        "body:34-cooling-manifold-feature-222"
+      ],
+      "centerPointIds": [
+        "34-cooling-manifold-point-225",
+        "34-cooling-manifold-point-227",
+        "34-cooling-manifold-point-229",
+        "34-cooling-manifold-point-231",
+        "34-cooling-manifold-point-233"
+      ],
+      "diameter": {
+        "expression": "8mm",
+        "unit": "mm"
+      },
+      "direction": "negative",
+      "depth": "throughAll"
+    },
+    {
+      "id": "34-cooling-manifold-feature-243",
+      "name": "Port collar -52 -26",
+      "componentId": "34-cooling-manifold-part-235",
+      "timelineStep": 34,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-236",
+      "profileId": "34-cooling-manifold-sketch-236:profile:pov3toz",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "9mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-252",
+      "name": "Port collar -26 -26",
+      "componentId": "34-cooling-manifold-part-244",
+      "timelineStep": 36,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-245",
+      "profileId": "34-cooling-manifold-sketch-245:profile:piax8m4",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "9mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-261",
+      "name": "Port collar 0 -26",
+      "componentId": "34-cooling-manifold-part-253",
+      "timelineStep": 38,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-254",
+      "profileId": "34-cooling-manifold-sketch-254:profile:p9rk142",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "9mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-270",
+      "name": "Port collar 26 -26",
+      "componentId": "34-cooling-manifold-part-262",
+      "timelineStep": 40,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-263",
+      "profileId": "34-cooling-manifold-sketch-263:profile:purf0qg",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "9mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-279",
+      "name": "Port collar 52 -26",
+      "componentId": "34-cooling-manifold-part-271",
+      "timelineStep": 42,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-272",
+      "profileId": "34-cooling-manifold-sketch-272:profile:pa8ekxu",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "9mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-294",
+      "name": "Bored distribution rail 26",
+      "componentId": "34-cooling-manifold-part-280",
+      "timelineStep": 44,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-281",
+      "profileId": "34-cooling-manifold-sketch-281:profile:py5gpp5",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-296",
+      "name": "Bored distribution rail 26 bores",
+      "componentId": "34-cooling-manifold-part-280",
+      "timelineStep": 46,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "hole",
+      "sketchId": "34-cooling-manifold-sketch-295",
+      "targetBodyIds": [
+        "body:34-cooling-manifold-feature-294"
+      ],
+      "centerPointIds": [
+        "34-cooling-manifold-point-297",
+        "34-cooling-manifold-point-299",
+        "34-cooling-manifold-point-301",
+        "34-cooling-manifold-point-303",
+        "34-cooling-manifold-point-305"
+      ],
+      "diameter": {
+        "expression": "8mm",
+        "unit": "mm"
+      },
+      "direction": "negative",
+      "depth": "throughAll"
+    },
+    {
+      "id": "34-cooling-manifold-feature-315",
+      "name": "Port collar -52 26",
+      "componentId": "34-cooling-manifold-part-307",
+      "timelineStep": 48,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-308",
+      "profileId": "34-cooling-manifold-sketch-308:profile:pnag9qd",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "9mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-324",
+      "name": "Port collar -26 26",
+      "componentId": "34-cooling-manifold-part-316",
+      "timelineStep": 50,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-317",
+      "profileId": "34-cooling-manifold-sketch-317:profile:p1qwkax1",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "9mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-333",
+      "name": "Port collar 0 26",
+      "componentId": "34-cooling-manifold-part-325",
+      "timelineStep": 52,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-326",
+      "profileId": "34-cooling-manifold-sketch-326:profile:p35qyx1",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "9mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-342",
+      "name": "Port collar 26 26",
+      "componentId": "34-cooling-manifold-part-334",
+      "timelineStep": 54,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-335",
+      "profileId": "34-cooling-manifold-sketch-335:profile:pwnskck",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "9mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-351",
+      "name": "Port collar 52 26",
+      "componentId": "34-cooling-manifold-part-343",
+      "timelineStep": 56,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-344",
+      "profileId": "34-cooling-manifold-sketch-344:profile:p1uu523e",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "9mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-360",
+      "name": "Vibration foot -65 -37",
+      "componentId": "34-cooling-manifold-part-352",
+      "timelineStep": 58,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-353",
+      "profileId": "34-cooling-manifold-sketch-353:profile:p8k4hfc",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "6mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-369",
+      "name": "Mount washer -65 -37",
+      "componentId": "34-cooling-manifold-part-361",
+      "timelineStep": 60,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-362",
+      "profileId": "34-cooling-manifold-sketch-362:profile:p4v1kka",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-375",
+      "name": "Mount screw head -65 -37",
+      "componentId": "34-cooling-manifold-part-370",
+      "timelineStep": 62,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-371",
+      "profileId": "34-cooling-manifold-sketch-371:profile:pkd9nwt",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "4mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-384",
+      "name": "Vibration foot -65 37",
+      "componentId": "34-cooling-manifold-part-376",
+      "timelineStep": 64,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-377",
+      "profileId": "34-cooling-manifold-sketch-377:profile:p1rpu2ut",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "6mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-393",
+      "name": "Mount washer -65 37",
+      "componentId": "34-cooling-manifold-part-385",
+      "timelineStep": 66,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-386",
+      "profileId": "34-cooling-manifold-sketch-386:profile:p1wg4nl1",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-399",
+      "name": "Mount screw head -65 37",
+      "componentId": "34-cooling-manifold-part-394",
+      "timelineStep": 68,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-395",
+      "profileId": "34-cooling-manifold-sketch-395:profile:pes51u7",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "4mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-408",
+      "name": "Vibration foot 65 -37",
+      "componentId": "34-cooling-manifold-part-400",
+      "timelineStep": 70,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-401",
+      "profileId": "34-cooling-manifold-sketch-401:profile:pvf8e5o",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "6mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-417",
+      "name": "Mount washer 65 -37",
+      "componentId": "34-cooling-manifold-part-409",
+      "timelineStep": 72,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-410",
+      "profileId": "34-cooling-manifold-sketch-410:profile:pws6gr2",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-423",
+      "name": "Mount screw head 65 -37",
+      "componentId": "34-cooling-manifold-part-418",
+      "timelineStep": 74,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-419",
+      "profileId": "34-cooling-manifold-sketch-419:profile:pi7ybl3",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "4mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-432",
+      "name": "Vibration foot 65 37",
+      "componentId": "34-cooling-manifold-part-424",
+      "timelineStep": 76,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-425",
+      "profileId": "34-cooling-manifold-sketch-425:profile:p2aara4",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "6mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-441",
+      "name": "Mount washer 65 37",
+      "componentId": "34-cooling-manifold-part-433",
+      "timelineStep": 78,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-434",
+      "profileId": "34-cooling-manifold-sketch-434:profile:phfrlua",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-447",
+      "name": "Mount screw head 65 37",
+      "componentId": "34-cooling-manifold-part-442",
+      "timelineStep": 80,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-443",
+      "profileId": "34-cooling-manifold-sketch-443:profile:pi7d6zh",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "4mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "34-cooling-manifold-feature-462",
+      "name": "Front identification strip",
+      "componentId": "34-cooling-manifold-part-448",
+      "timelineStep": 82,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "34-cooling-manifold-sketch-449",
+      "profileId": "34-cooling-manifold-sketch-449:profile:p1hqq6nj",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "2mm",
+        "unit": "mm"
+      }
+    }
+  ]
+}

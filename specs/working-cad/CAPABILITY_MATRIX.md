@@ -317,7 +317,7 @@ preview still has to prove the result before Apply. See the upstream
 [PlainCAD readiness record](https://github.com/dshills/PlainSolid/blob/463c79eaa8bcb344c44bce948f878dd521776451/docs/PLAINCAD_READINESS.md)
 for tested combinations and explicit gaps.
 
-The default kernel rebuilds all 33 built-in gallery designs. Qualified feature
+The default kernel rebuilds all 36 built-in gallery designs. Qualified feature
 chains include the angle fixture's rounded-cap chamfer, the motor flange's
 filleted stock and joined boss, the valve cartridge's chamfered annular join
 and bolt holes, the gripper's rounded blind pocket, the pulleys' coaxial

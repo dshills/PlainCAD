@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-17.
 - Change: Separate sketch solver time budget from equation preparation.
 - Result: Type checks, 1693 unit/component tests, four real WASM contracts, build/bundle budget (69 bundles, largest 497.49 kB), 347 development and 75 production browser cases passed. Six fresh WebKit mounting-plate workflows also passed.
-- Completed items since that full gate: **2**.
-- Next full gate: after 3 more completed items.
+- Completed items since that full gate: **3**.
+- Next full gate: after 2 more completed items.
 
 ## Completed batch
 
@@ -1863,3 +1863,30 @@ including native parameter editing, PNG export, exact WASM hash and shutdown.
 Installed it at the existing Applications/Dock path with the previous bundle
 backed up under ignored build output. Native launch and the running server's
 kernel manifest confirmed the new pin. Independent internal review approved.
+
+
+## Detailed gallery assemblies (2026-11-29)
+
+Item 3 after the solver full-release gate. Added a 30-body precision linear
+stage, a 38-body finned cooling manifold concept, and a 32-body spindle
+inspection layout: 100 named bodies and 108 editable feature/sketch pairs.
+All three have native 768×480 covers, collection/difficulty metadata and a
+suggested named-parameter edit. The gallery now contains 36 projects. The guide
+explains their inspection arrangements and the unmodeled threads, fluid routing,
+mechanical joints and engineering qualification.
+
+Independent internal review approved the final data, covers, catalog, docs and
+analytical browser assertions with no actionable findings. Type checks, 1693
+unit/component tests, four real WASM contracts, build/bundle budget (69 bundles,
+largest 497.49 kB) and six development smoke tests passed. All 31 production
+smoke/gallery cases and both development gallery cases passed. The three new
+production cases check every solid, reference volumes, analytical parameter
+volume/height changes, stable identities and serialized/reopened native geometry.
+
+The initial reduced run had one trace-cleanup ENOENT when an overlapping
+browser runner cleared its shared artifact directory. Its modeling assertions
+completed; after stopping the overlap, all 16 production smoke tests passed
+in the sequential 31-case production run. No application failure remained.
+
+Cadence: 3 completed items since the last full gate; the next full gate is due
+after two more items. The full release suite was not due for this request.

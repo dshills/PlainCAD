@@ -40,6 +40,9 @@ const rows = [
   ["30-lab-rack", "Eight-position sample rack", "Two drilled decks spaced by four posts with one shared clearance parameter.", 6, 8, "Shop tools", "Advanced", "changing rack_clearance from 28 to 36 mm"],
   ["31-reel-stand", "Reel stand assembly", "Side plates, spindle, and base model a multi-part stand with linked width.", 4, 4, "Motion", "Advanced", "changing stand_width from 48 to 56 mm"],
   ["32-bending-die", "Bench bending die set", "A V-block and matching wedge punch on an offset blank plate.", 3, 3, "Fixtures", "Advanced", "changing die_length from 34 to 42 mm"],
+  ["33-linear-stage", "Precision linear stage", "Slotted bed, paired guide rails, four carriage shoes, drilled table and handwheel drive.", 30, 34, "Motion", "Highly complex", "changing table_thickness from 8 to 12 mm"],
+  ["34-cooling-manifold", "Finned cooling manifold concept", "Twelve fins, two bored distribution rails, ten hollow port collars and isolated mounts.", 38, 41, "Hardware", "Highly complex", "changing fin_height from 30 to 40 mm"],
+  ["35-spindle-cartridge", "Spindle cartridge inspection layout", "Hollow barrel, bearing races, twelve rollers, exploded caps and a separate stepped shaft.", 32, 33, "Motion", "Highly complex", "changing housing_length from 60 to 75 mm"],
   ["orbit-drive-housing", "ORBIT drive housing", "A recessed drive housing with a bearing bore, counterbores, and relief slots.", 1, 16, "Enclosures", "Advanced", "changing bore_diameter from 40 to 38 mm"],
 ] as const satisfies ReadonlyArray<readonly [string, string, string, number, number, Collection, Difficulty, string]>;
 export const GALLERY_EXAMPLES: GalleryExample[] = rows.map(([id, name, description, parts, features, collection, complexity, parameter]) => ({

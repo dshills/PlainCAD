@@ -1,0 +1,3192 @@
+{
+  "schemaVersion": 26,
+  "id": "35-spindle-cartridge",
+  "name": "Spindle cartridge inspection layout",
+  "units": "metric",
+  "unitSettings": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "createdAt": "2026-11-29T12:00:00.000Z",
+  "updatedAt": "2026-11-29T12:00:00.000Z",
+  "rootComponentId": "35-spindle-cartridge-root-1",
+  "components": {
+    "35-spindle-cartridge-root-1": {
+      "id": "35-spindle-cartridge-root-1",
+      "name": "Project reference"
+    },
+    "35-spindle-cartridge-part-3": {
+      "id": "35-spindle-cartridge-part-3",
+      "name": "Mounting flange",
+      "appearance": "aluminum"
+    },
+    "35-spindle-cartridge-part-70": {
+      "id": "35-spindle-cartridge-part-70",
+      "name": "Hollow cartridge barrel",
+      "appearance": "aluminum"
+    },
+    "35-spindle-cartridge-part-79": {
+      "id": "35-spindle-cartridge-part-79",
+      "name": "Lower bearing outer race",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-88": {
+      "id": "35-spindle-cartridge-part-88",
+      "name": "Lower bearing inner race",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-97": {
+      "id": "35-spindle-cartridge-part-97",
+      "name": "Upper bearing outer race",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-106": {
+      "id": "35-spindle-cartridge-part-106",
+      "name": "Upper bearing inner race",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-115": {
+      "id": "35-spindle-cartridge-part-115",
+      "name": "Upper bearing roller 1",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-121": {
+      "id": "35-spindle-cartridge-part-121",
+      "name": "Upper bearing roller 2",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-127": {
+      "id": "35-spindle-cartridge-part-127",
+      "name": "Upper bearing roller 3",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-133": {
+      "id": "35-spindle-cartridge-part-133",
+      "name": "Upper bearing roller 4",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-139": {
+      "id": "35-spindle-cartridge-part-139",
+      "name": "Upper bearing roller 5",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-145": {
+      "id": "35-spindle-cartridge-part-145",
+      "name": "Upper bearing roller 6",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-151": {
+      "id": "35-spindle-cartridge-part-151",
+      "name": "Upper bearing roller 7",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-157": {
+      "id": "35-spindle-cartridge-part-157",
+      "name": "Upper bearing roller 8",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-163": {
+      "id": "35-spindle-cartridge-part-163",
+      "name": "Upper bearing roller 9",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-169": {
+      "id": "35-spindle-cartridge-part-169",
+      "name": "Upper bearing roller 10",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-175": {
+      "id": "35-spindle-cartridge-part-175",
+      "name": "Upper bearing roller 11",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-181": {
+      "id": "35-spindle-cartridge-part-181",
+      "name": "Upper bearing roller 12",
+      "appearance": "brass"
+    },
+    "35-spindle-cartridge-part-187": {
+      "id": "35-spindle-cartridge-part-187",
+      "name": "Exploded retaining ring",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-196": {
+      "id": "35-spindle-cartridge-part-196",
+      "name": "Exploded labyrinth cap",
+      "appearance": "polymer"
+    },
+    "35-spindle-cartridge-part-205": {
+      "id": "35-spindle-cartridge-part-205",
+      "name": "Inspection shaft lower journal",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-211": {
+      "id": "35-spindle-cartridge-part-211",
+      "name": "Inspection shaft shoulder",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-217": {
+      "id": "35-spindle-cartridge-part-217",
+      "name": "Inspection shaft upper journal",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-223": {
+      "id": "35-spindle-cartridge-part-223",
+      "name": "Drive-end journal",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-229": {
+      "id": "35-spindle-cartridge-part-229",
+      "name": "Flange washer -29 -29",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-238": {
+      "id": "35-spindle-cartridge-part-238",
+      "name": "Flange screw head -29 -29",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-244": {
+      "id": "35-spindle-cartridge-part-244",
+      "name": "Flange washer -29 29",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-253": {
+      "id": "35-spindle-cartridge-part-253",
+      "name": "Flange screw head -29 29",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-259": {
+      "id": "35-spindle-cartridge-part-259",
+      "name": "Flange washer 29 -29",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-268": {
+      "id": "35-spindle-cartridge-part-268",
+      "name": "Flange screw head 29 -29",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-274": {
+      "id": "35-spindle-cartridge-part-274",
+      "name": "Flange washer 29 29",
+      "appearance": "steel"
+    },
+    "35-spindle-cartridge-part-283": {
+      "id": "35-spindle-cartridge-part-283",
+      "name": "Flange screw head 29 29",
+      "appearance": "steel"
+    }
+  },
+  "parameters": {
+    "housing_length": {
+      "id": "35-spindle-cartridge-parameter-2",
+      "name": "housing_length",
+      "expression": "60mm",
+      "value": 60,
+      "unit": "mm"
+    }
+  },
+  "sketches": {
+    "35-spindle-cartridge-sketch-4": {
+      "id": "35-spindle-cartridge-sketch-4",
+      "name": "Mounting flange profile",
+      "componentId": "35-spindle-cartridge-part-3",
+      "plane": {
+        "type": "origin",
+        "plane": "XY"
+      },
+      "timelineStep": 1,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-5": {
+          "id": "35-spindle-cartridge-point-5",
+          "type": "point",
+          "x": {
+            "expression": "-40mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-40mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-7": {
+          "id": "35-spindle-cartridge-point-7",
+          "type": "point",
+          "x": {
+            "expression": "40mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-40mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-9": {
+          "id": "35-spindle-cartridge-point-9",
+          "type": "point",
+          "x": {
+            "expression": "40mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "40mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-11": {
+          "id": "35-spindle-cartridge-point-11",
+          "type": "point",
+          "x": {
+            "expression": "-40mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "40mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-line-13": {
+          "id": "35-spindle-cartridge-line-13",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-5",
+          "endPointId": "35-spindle-cartridge-point-7"
+        },
+        "35-spindle-cartridge-line-14": {
+          "id": "35-spindle-cartridge-line-14",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-7",
+          "endPointId": "35-spindle-cartridge-point-9"
+        },
+        "35-spindle-cartridge-line-15": {
+          "id": "35-spindle-cartridge-line-15",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-9",
+          "endPointId": "35-spindle-cartridge-point-11"
+        },
+        "35-spindle-cartridge-line-16": {
+          "id": "35-spindle-cartridge-line-16",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-11",
+          "endPointId": "35-spindle-cartridge-point-5"
+        },
+        "35-spindle-cartridge-point-17": {
+          "id": "35-spindle-cartridge-point-17",
+          "type": "point",
+          "x": {
+            "expression": "-32mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-19": {
+          "id": "35-spindle-cartridge-point-19",
+          "type": "point",
+          "x": {
+            "expression": "-26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-21": {
+          "id": "35-spindle-cartridge-point-21",
+          "type": "point",
+          "x": {
+            "expression": "-26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-23": {
+          "id": "35-spindle-cartridge-point-23",
+          "type": "point",
+          "x": {
+            "expression": "-32mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-line-25": {
+          "id": "35-spindle-cartridge-line-25",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-17",
+          "endPointId": "35-spindle-cartridge-point-19"
+        },
+        "35-spindle-cartridge-line-26": {
+          "id": "35-spindle-cartridge-line-26",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-19",
+          "endPointId": "35-spindle-cartridge-point-21"
+        },
+        "35-spindle-cartridge-line-27": {
+          "id": "35-spindle-cartridge-line-27",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-21",
+          "endPointId": "35-spindle-cartridge-point-23"
+        },
+        "35-spindle-cartridge-line-28": {
+          "id": "35-spindle-cartridge-line-28",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-23",
+          "endPointId": "35-spindle-cartridge-point-17"
+        },
+        "35-spindle-cartridge-point-29": {
+          "id": "35-spindle-cartridge-point-29",
+          "type": "point",
+          "x": {
+            "expression": "26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-31": {
+          "id": "35-spindle-cartridge-point-31",
+          "type": "point",
+          "x": {
+            "expression": "32mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-32mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-33": {
+          "id": "35-spindle-cartridge-point-33",
+          "type": "point",
+          "x": {
+            "expression": "32mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-35": {
+          "id": "35-spindle-cartridge-point-35",
+          "type": "point",
+          "x": {
+            "expression": "26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-26mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-line-37": {
+          "id": "35-spindle-cartridge-line-37",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-29",
+          "endPointId": "35-spindle-cartridge-point-31"
+        },
+        "35-spindle-cartridge-line-38": {
+          "id": "35-spindle-cartridge-line-38",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-31",
+          "endPointId": "35-spindle-cartridge-point-33"
+        },
+        "35-spindle-cartridge-line-39": {
+          "id": "35-spindle-cartridge-line-39",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-33",
+          "endPointId": "35-spindle-cartridge-point-35"
+        },
+        "35-spindle-cartridge-line-40": {
+          "id": "35-spindle-cartridge-line-40",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-35",
+          "endPointId": "35-spindle-cartridge-point-29"
+        },
+        "35-spindle-cartridge-point-41": {
+          "id": "35-spindle-cartridge-point-41",
+          "type": "point",
+          "x": {
+            "expression": "-32mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-43": {
+          "id": "35-spindle-cartridge-point-43",
+          "type": "point",
+          "x": {
+            "expression": "-26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-45": {
+          "id": "35-spindle-cartridge-point-45",
+          "type": "point",
+          "x": {
+            "expression": "-26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-47": {
+          "id": "35-spindle-cartridge-point-47",
+          "type": "point",
+          "x": {
+            "expression": "-32mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-line-49": {
+          "id": "35-spindle-cartridge-line-49",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-41",
+          "endPointId": "35-spindle-cartridge-point-43"
+        },
+        "35-spindle-cartridge-line-50": {
+          "id": "35-spindle-cartridge-line-50",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-43",
+          "endPointId": "35-spindle-cartridge-point-45"
+        },
+        "35-spindle-cartridge-line-51": {
+          "id": "35-spindle-cartridge-line-51",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-45",
+          "endPointId": "35-spindle-cartridge-point-47"
+        },
+        "35-spindle-cartridge-line-52": {
+          "id": "35-spindle-cartridge-line-52",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-47",
+          "endPointId": "35-spindle-cartridge-point-41"
+        },
+        "35-spindle-cartridge-point-53": {
+          "id": "35-spindle-cartridge-point-53",
+          "type": "point",
+          "x": {
+            "expression": "26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-55": {
+          "id": "35-spindle-cartridge-point-55",
+          "type": "point",
+          "x": {
+            "expression": "32mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "26mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-57": {
+          "id": "35-spindle-cartridge-point-57",
+          "type": "point",
+          "x": {
+            "expression": "32mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-59": {
+          "id": "35-spindle-cartridge-point-59",
+          "type": "point",
+          "x": {
+            "expression": "26mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "32mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-line-61": {
+          "id": "35-spindle-cartridge-line-61",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-53",
+          "endPointId": "35-spindle-cartridge-point-55"
+        },
+        "35-spindle-cartridge-line-62": {
+          "id": "35-spindle-cartridge-line-62",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-55",
+          "endPointId": "35-spindle-cartridge-point-57"
+        },
+        "35-spindle-cartridge-line-63": {
+          "id": "35-spindle-cartridge-line-63",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-57",
+          "endPointId": "35-spindle-cartridge-point-59"
+        },
+        "35-spindle-cartridge-line-64": {
+          "id": "35-spindle-cartridge-line-64",
+          "type": "line",
+          "startPointId": "35-spindle-cartridge-point-59",
+          "endPointId": "35-spindle-cartridge-point-53"
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-6",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-5"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-8",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-7"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-10",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-9"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-12",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-11"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-18",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-17"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-20",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-19"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-22",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-21"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-24",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-23"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-30",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-29"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-32",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-31"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-34",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-33"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-36",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-35"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-42",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-41"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-44",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-43"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-46",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-45"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-48",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-47"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-54",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-53"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-56",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-55"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-58",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-57"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-60",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-59"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-66": {
+      "id": "35-spindle-cartridge-sketch-66",
+      "name": "Mounting flange bore centers",
+      "componentId": "35-spindle-cartridge-part-3",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 3,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-68": {
+          "id": "35-spindle-cartridge-point-68",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-69",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-68"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-71": {
+      "id": "35-spindle-cartridge-sketch-71",
+      "name": "Hollow cartridge barrel profile",
+      "componentId": "35-spindle-cartridge-part-70",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 5,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-73": {
+          "id": "35-spindle-cartridge-point-73",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-72": {
+          "id": "35-spindle-cartridge-circle-72",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-73",
+          "radius": {
+            "expression": "27mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-76": {
+          "id": "35-spindle-cartridge-point-76",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-75": {
+          "id": "35-spindle-cartridge-circle-75",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-76",
+          "radius": {
+            "expression": "20mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-74",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-73"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-77",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-76"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-80": {
+      "id": "35-spindle-cartridge-sketch-80",
+      "name": "Lower bearing outer race profile",
+      "componentId": "35-spindle-cartridge-part-79",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 7,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-82": {
+          "id": "35-spindle-cartridge-point-82",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-81": {
+          "id": "35-spindle-cartridge-circle-81",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-82",
+          "radius": {
+            "expression": "20mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-85": {
+          "id": "35-spindle-cartridge-point-85",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-84": {
+          "id": "35-spindle-cartridge-circle-84",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-85",
+          "radius": {
+            "expression": "16mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-83",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-82"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-86",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-85"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-89": {
+      "id": "35-spindle-cartridge-sketch-89",
+      "name": "Lower bearing inner race profile",
+      "componentId": "35-spindle-cartridge-part-88",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 9,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-91": {
+          "id": "35-spindle-cartridge-point-91",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-90": {
+          "id": "35-spindle-cartridge-circle-90",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-91",
+          "radius": {
+            "expression": "12mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-94": {
+          "id": "35-spindle-cartridge-point-94",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-93": {
+          "id": "35-spindle-cartridge-circle-93",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-94",
+          "radius": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-92",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-91"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-95",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-94"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-98": {
+      "id": "35-spindle-cartridge-sketch-98",
+      "name": "Upper bearing outer race profile",
+      "componentId": "35-spindle-cartridge-part-97",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 11,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-100": {
+          "id": "35-spindle-cartridge-point-100",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-99": {
+          "id": "35-spindle-cartridge-circle-99",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-100",
+          "radius": {
+            "expression": "20mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-103": {
+          "id": "35-spindle-cartridge-point-103",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-102": {
+          "id": "35-spindle-cartridge-circle-102",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-103",
+          "radius": {
+            "expression": "16mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-101",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-100"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-104",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-103"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-107": {
+      "id": "35-spindle-cartridge-sketch-107",
+      "name": "Upper bearing inner race profile",
+      "componentId": "35-spindle-cartridge-part-106",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 13,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-109": {
+          "id": "35-spindle-cartridge-point-109",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-108": {
+          "id": "35-spindle-cartridge-circle-108",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-109",
+          "radius": {
+            "expression": "12mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-112": {
+          "id": "35-spindle-cartridge-point-112",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-111": {
+          "id": "35-spindle-cartridge-circle-111",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-112",
+          "radius": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-110",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-109"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-113",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-112"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-116": {
+      "id": "35-spindle-cartridge-sketch-116",
+      "name": "Upper bearing roller 1 profile",
+      "componentId": "35-spindle-cartridge-part-115",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 15,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-118": {
+          "id": "35-spindle-cartridge-point-118",
+          "type": "point",
+          "x": {
+            "expression": "14mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-117": {
+          "id": "35-spindle-cartridge-circle-117",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-118",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-119",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-118"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-122": {
+      "id": "35-spindle-cartridge-sketch-122",
+      "name": "Upper bearing roller 2 profile",
+      "componentId": "35-spindle-cartridge-part-121",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 17,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-124": {
+          "id": "35-spindle-cartridge-point-124",
+          "type": "point",
+          "x": {
+            "expression": "12.124356mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-123": {
+          "id": "35-spindle-cartridge-circle-123",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-124",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-125",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-124"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-128": {
+      "id": "35-spindle-cartridge-sketch-128",
+      "name": "Upper bearing roller 3 profile",
+      "componentId": "35-spindle-cartridge-part-127",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 19,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-130": {
+          "id": "35-spindle-cartridge-point-130",
+          "type": "point",
+          "x": {
+            "expression": "7mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "12.124356mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-129": {
+          "id": "35-spindle-cartridge-circle-129",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-130",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-131",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-130"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-134": {
+      "id": "35-spindle-cartridge-sketch-134",
+      "name": "Upper bearing roller 4 profile",
+      "componentId": "35-spindle-cartridge-part-133",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 21,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-136": {
+          "id": "35-spindle-cartridge-point-136",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "14mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-135": {
+          "id": "35-spindle-cartridge-circle-135",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-136",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-137",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-136"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-140": {
+      "id": "35-spindle-cartridge-sketch-140",
+      "name": "Upper bearing roller 5 profile",
+      "componentId": "35-spindle-cartridge-part-139",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 23,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-142": {
+          "id": "35-spindle-cartridge-point-142",
+          "type": "point",
+          "x": {
+            "expression": "-7mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "12.124356mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-141": {
+          "id": "35-spindle-cartridge-circle-141",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-142",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-143",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-142"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-146": {
+      "id": "35-spindle-cartridge-sketch-146",
+      "name": "Upper bearing roller 6 profile",
+      "componentId": "35-spindle-cartridge-part-145",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 25,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-148": {
+          "id": "35-spindle-cartridge-point-148",
+          "type": "point",
+          "x": {
+            "expression": "-12.124356mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-147": {
+          "id": "35-spindle-cartridge-circle-147",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-148",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-149",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-148"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-152": {
+      "id": "35-spindle-cartridge-sketch-152",
+      "name": "Upper bearing roller 7 profile",
+      "componentId": "35-spindle-cartridge-part-151",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 27,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-154": {
+          "id": "35-spindle-cartridge-point-154",
+          "type": "point",
+          "x": {
+            "expression": "-14mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-153": {
+          "id": "35-spindle-cartridge-circle-153",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-154",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-155",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-154"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-158": {
+      "id": "35-spindle-cartridge-sketch-158",
+      "name": "Upper bearing roller 8 profile",
+      "componentId": "35-spindle-cartridge-part-157",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 29,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-160": {
+          "id": "35-spindle-cartridge-point-160",
+          "type": "point",
+          "x": {
+            "expression": "-12.124356mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-7mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-159": {
+          "id": "35-spindle-cartridge-circle-159",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-160",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-161",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-160"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-164": {
+      "id": "35-spindle-cartridge-sketch-164",
+      "name": "Upper bearing roller 9 profile",
+      "componentId": "35-spindle-cartridge-part-163",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 31,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-166": {
+          "id": "35-spindle-cartridge-point-166",
+          "type": "point",
+          "x": {
+            "expression": "-7mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-12.124356mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-165": {
+          "id": "35-spindle-cartridge-circle-165",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-166",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-167",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-166"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-170": {
+      "id": "35-spindle-cartridge-sketch-170",
+      "name": "Upper bearing roller 10 profile",
+      "componentId": "35-spindle-cartridge-part-169",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 33,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-172": {
+          "id": "35-spindle-cartridge-point-172",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-14mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-171": {
+          "id": "35-spindle-cartridge-circle-171",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-172",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-173",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-172"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-176": {
+      "id": "35-spindle-cartridge-sketch-176",
+      "name": "Upper bearing roller 11 profile",
+      "componentId": "35-spindle-cartridge-part-175",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 35,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-178": {
+          "id": "35-spindle-cartridge-point-178",
+          "type": "point",
+          "x": {
+            "expression": "7mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-12.124356mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-177": {
+          "id": "35-spindle-cartridge-circle-177",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-178",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-179",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-178"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-182": {
+      "id": "35-spindle-cartridge-sketch-182",
+      "name": "Upper bearing roller 12 profile",
+      "componentId": "35-spindle-cartridge-part-181",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 37,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-184": {
+          "id": "35-spindle-cartridge-point-184",
+          "type": "point",
+          "x": {
+            "expression": "12.124356mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-7mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-183": {
+          "id": "35-spindle-cartridge-circle-183",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-184",
+          "radius": {
+            "expression": "1.5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-185",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-184"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-188": {
+      "id": "35-spindle-cartridge-sketch-188",
+      "name": "Exploded retaining ring profile",
+      "componentId": "35-spindle-cartridge-part-187",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "28mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 39,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-190": {
+          "id": "35-spindle-cartridge-point-190",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-189": {
+          "id": "35-spindle-cartridge-circle-189",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-190",
+          "radius": {
+            "expression": "27mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-193": {
+          "id": "35-spindle-cartridge-point-193",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-192": {
+          "id": "35-spindle-cartridge-circle-192",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-193",
+          "radius": {
+            "expression": "12mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-191",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-190"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-194",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-193"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-197": {
+      "id": "35-spindle-cartridge-sketch-197",
+      "name": "Exploded labyrinth cap profile",
+      "componentId": "35-spindle-cartridge-part-196",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "42mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 41,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-199": {
+          "id": "35-spindle-cartridge-point-199",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-198": {
+          "id": "35-spindle-cartridge-circle-198",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-199",
+          "radius": {
+            "expression": "23mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-202": {
+          "id": "35-spindle-cartridge-point-202",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-201": {
+          "id": "35-spindle-cartridge-circle-201",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-202",
+          "radius": {
+            "expression": "9mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-200",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-199"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-203",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-202"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-206": {
+      "id": "35-spindle-cartridge-sketch-206",
+      "name": "Inspection shaft lower journal profile",
+      "componentId": "35-spindle-cartridge-part-205",
+      "plane": {
+        "type": "origin",
+        "plane": "XY"
+      },
+      "timelineStep": 43,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-208": {
+          "id": "35-spindle-cartridge-point-208",
+          "type": "point",
+          "x": {
+            "expression": "76mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-207": {
+          "id": "35-spindle-cartridge-circle-207",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-208",
+          "radius": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-209",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-208"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-212": {
+      "id": "35-spindle-cartridge-sketch-212",
+      "name": "Inspection shaft shoulder profile",
+      "componentId": "35-spindle-cartridge-part-211",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "18mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 45,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-214": {
+          "id": "35-spindle-cartridge-point-214",
+          "type": "point",
+          "x": {
+            "expression": "76mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-213": {
+          "id": "35-spindle-cartridge-circle-213",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-214",
+          "radius": {
+            "expression": "14mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-215",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-214"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-218": {
+      "id": "35-spindle-cartridge-sketch-218",
+      "name": "Inspection shaft upper journal profile",
+      "componentId": "35-spindle-cartridge-part-217",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "26mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 47,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-220": {
+          "id": "35-spindle-cartridge-point-220",
+          "type": "point",
+          "x": {
+            "expression": "76mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-219": {
+          "id": "35-spindle-cartridge-circle-219",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-220",
+          "radius": {
+            "expression": "8mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-221",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-220"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-224": {
+      "id": "35-spindle-cartridge-sketch-224",
+      "name": "Drive-end journal profile",
+      "componentId": "35-spindle-cartridge-part-223",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "26mm + housing_length",
+          "unit": "mm",
+          "parameterRefs": {
+            "housing_length": "35-spindle-cartridge-parameter-2"
+          }
+        }
+      },
+      "timelineStep": 49,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-226": {
+          "id": "35-spindle-cartridge-point-226",
+          "type": "point",
+          "x": {
+            "expression": "76mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-225": {
+          "id": "35-spindle-cartridge-circle-225",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-226",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-227",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-226"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-230": {
+      "id": "35-spindle-cartridge-sketch-230",
+      "name": "Flange washer -29 -29 profile",
+      "componentId": "35-spindle-cartridge-part-229",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 51,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-232": {
+          "id": "35-spindle-cartridge-point-232",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-231": {
+          "id": "35-spindle-cartridge-circle-231",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-232",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-235": {
+          "id": "35-spindle-cartridge-point-235",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-234": {
+          "id": "35-spindle-cartridge-circle-234",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-235",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-233",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-232"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-236",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-235"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-239": {
+      "id": "35-spindle-cartridge-sketch-239",
+      "name": "Flange screw head -29 -29 profile",
+      "componentId": "35-spindle-cartridge-part-238",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "11mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 53,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-241": {
+          "id": "35-spindle-cartridge-point-241",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-240": {
+          "id": "35-spindle-cartridge-circle-240",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-241",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-242",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-241"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-245": {
+      "id": "35-spindle-cartridge-sketch-245",
+      "name": "Flange washer -29 29 profile",
+      "componentId": "35-spindle-cartridge-part-244",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 55,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-247": {
+          "id": "35-spindle-cartridge-point-247",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-246": {
+          "id": "35-spindle-cartridge-circle-246",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-247",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-250": {
+          "id": "35-spindle-cartridge-point-250",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-249": {
+          "id": "35-spindle-cartridge-circle-249",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-250",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-248",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-247"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-251",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-250"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-254": {
+      "id": "35-spindle-cartridge-sketch-254",
+      "name": "Flange screw head -29 29 profile",
+      "componentId": "35-spindle-cartridge-part-253",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "11mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 57,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-256": {
+          "id": "35-spindle-cartridge-point-256",
+          "type": "point",
+          "x": {
+            "expression": "-29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-255": {
+          "id": "35-spindle-cartridge-circle-255",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-256",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-257",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-256"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-260": {
+      "id": "35-spindle-cartridge-sketch-260",
+      "name": "Flange washer 29 -29 profile",
+      "componentId": "35-spindle-cartridge-part-259",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 59,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-262": {
+          "id": "35-spindle-cartridge-point-262",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-261": {
+          "id": "35-spindle-cartridge-circle-261",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-262",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-265": {
+          "id": "35-spindle-cartridge-point-265",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-264": {
+          "id": "35-spindle-cartridge-circle-264",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-265",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-263",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-262"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-266",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-265"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-269": {
+      "id": "35-spindle-cartridge-sketch-269",
+      "name": "Flange screw head 29 -29 profile",
+      "componentId": "35-spindle-cartridge-part-268",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "11mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 61,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-271": {
+          "id": "35-spindle-cartridge-point-271",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "-29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-270": {
+          "id": "35-spindle-cartridge-circle-270",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-271",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-272",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-271"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-275": {
+      "id": "35-spindle-cartridge-sketch-275",
+      "name": "Flange washer 29 29 profile",
+      "componentId": "35-spindle-cartridge-part-274",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "10mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 63,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-277": {
+          "id": "35-spindle-cartridge-point-277",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-276": {
+          "id": "35-spindle-cartridge-circle-276",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-277",
+          "radius": {
+            "expression": "5mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-point-280": {
+          "id": "35-spindle-cartridge-point-280",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-279": {
+          "id": "35-spindle-cartridge-circle-279",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-280",
+          "radius": {
+            "expression": "3mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-278",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-277"
+          ]
+        },
+        {
+          "id": "35-spindle-cartridge-fixed-281",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-280"
+          ]
+        }
+      ],
+      "dimensions": []
+    },
+    "35-spindle-cartridge-sketch-284": {
+      "id": "35-spindle-cartridge-sketch-284",
+      "name": "Flange screw head 29 29 profile",
+      "componentId": "35-spindle-cartridge-part-283",
+      "plane": {
+        "type": "offset",
+        "base": "XY",
+        "offset": {
+          "expression": "11mm",
+          "unit": "mm"
+        }
+      },
+      "timelineStep": 65,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "entities": {
+        "35-spindle-cartridge-point-286": {
+          "id": "35-spindle-cartridge-point-286",
+          "type": "point",
+          "x": {
+            "expression": "29mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "29mm",
+            "unit": "mm"
+          }
+        },
+        "35-spindle-cartridge-circle-285": {
+          "id": "35-spindle-cartridge-circle-285",
+          "type": "circle",
+          "centerPointId": "35-spindle-cartridge-point-286",
+          "radius": {
+            "expression": "4mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [
+        {
+          "id": "35-spindle-cartridge-fixed-287",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "35-spindle-cartridge-point-286"
+          ]
+        }
+      ],
+      "dimensions": []
+    }
+  },
+  "features": [
+    {
+      "id": "35-spindle-cartridge-feature-65",
+      "name": "Mounting flange",
+      "componentId": "35-spindle-cartridge-part-3",
+      "timelineStep": 2,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-4",
+      "profileId": "35-spindle-cartridge-sketch-4:profile:p9ebwud",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "10mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-67",
+      "name": "Mounting flange bores",
+      "componentId": "35-spindle-cartridge-part-3",
+      "timelineStep": 4,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "hole",
+      "sketchId": "35-spindle-cartridge-sketch-66",
+      "targetBodyIds": [
+        "body:35-spindle-cartridge-feature-65"
+      ],
+      "centerPointIds": [
+        "35-spindle-cartridge-point-68"
+      ],
+      "diameter": {
+        "expression": "34mm",
+        "unit": "mm"
+      },
+      "direction": "negative",
+      "depth": "throughAll"
+    },
+    {
+      "id": "35-spindle-cartridge-feature-78",
+      "name": "Hollow cartridge barrel",
+      "componentId": "35-spindle-cartridge-part-70",
+      "timelineStep": 6,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-71",
+      "profileId": "35-spindle-cartridge-sketch-71:profile:p1ntesbw",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "housing_length",
+        "unit": "mm",
+        "parameterRefs": {
+          "housing_length": "35-spindle-cartridge-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-87",
+      "name": "Lower bearing outer race",
+      "componentId": "35-spindle-cartridge-part-79",
+      "timelineStep": 8,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-80",
+      "profileId": "35-spindle-cartridge-sketch-80:profile:p1gxf5by",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-96",
+      "name": "Lower bearing inner race",
+      "componentId": "35-spindle-cartridge-part-88",
+      "timelineStep": 10,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-89",
+      "profileId": "35-spindle-cartridge-sketch-89:profile:p3hb138",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-105",
+      "name": "Upper bearing outer race",
+      "componentId": "35-spindle-cartridge-part-97",
+      "timelineStep": 12,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-98",
+      "profileId": "35-spindle-cartridge-sketch-98:profile:ps0lsrg",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-114",
+      "name": "Upper bearing inner race",
+      "componentId": "35-spindle-cartridge-part-106",
+      "timelineStep": 14,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-107",
+      "profileId": "35-spindle-cartridge-sketch-107:profile:p1ni0ezp",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-120",
+      "name": "Upper bearing roller 1",
+      "componentId": "35-spindle-cartridge-part-115",
+      "timelineStep": 16,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-116",
+      "profileId": "35-spindle-cartridge-sketch-116:profile:p1rks5da",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-126",
+      "name": "Upper bearing roller 2",
+      "componentId": "35-spindle-cartridge-part-121",
+      "timelineStep": 18,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-122",
+      "profileId": "35-spindle-cartridge-sketch-122:profile:poq2br9",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-132",
+      "name": "Upper bearing roller 3",
+      "componentId": "35-spindle-cartridge-part-127",
+      "timelineStep": 20,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-128",
+      "profileId": "35-spindle-cartridge-sketch-128:profile:pqdzxx3",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-138",
+      "name": "Upper bearing roller 4",
+      "componentId": "35-spindle-cartridge-part-133",
+      "timelineStep": 22,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-134",
+      "profileId": "35-spindle-cartridge-sketch-134:profile:p1norenq",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-144",
+      "name": "Upper bearing roller 5",
+      "componentId": "35-spindle-cartridge-part-139",
+      "timelineStep": 24,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-140",
+      "profileId": "35-spindle-cartridge-sketch-140:profile:ptpov8t",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-150",
+      "name": "Upper bearing roller 6",
+      "componentId": "35-spindle-cartridge-part-145",
+      "timelineStep": 26,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-146",
+      "profileId": "35-spindle-cartridge-sketch-146:profile:ps1r92z",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-156",
+      "name": "Upper bearing roller 7",
+      "componentId": "35-spindle-cartridge-part-151",
+      "timelineStep": 28,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-152",
+      "profileId": "35-spindle-cartridge-sketch-152:profile:pmi2cpi",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-162",
+      "name": "Upper bearing roller 8",
+      "componentId": "35-spindle-cartridge-part-157",
+      "timelineStep": 30,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-158",
+      "profileId": "35-spindle-cartridge-sketch-158:profile:po5zyvc",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-168",
+      "name": "Upper bearing roller 9",
+      "componentId": "35-spindle-cartridge-part-163",
+      "timelineStep": 32,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-164",
+      "profileId": "35-spindle-cartridge-sketch-164:profile:p1r04nvr",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-174",
+      "name": "Upper bearing roller 10",
+      "componentId": "35-spindle-cartridge-part-169",
+      "timelineStep": 34,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-170",
+      "profileId": "35-spindle-cartridge-sketch-170:profile:p1r07tdq",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-180",
+      "name": "Upper bearing roller 11",
+      "componentId": "35-spindle-cartridge-part-175",
+      "timelineStep": 36,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-176",
+      "profileId": "35-spindle-cartridge-sketch-176:profile:p1rk70ro",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-186",
+      "name": "Upper bearing roller 12",
+      "componentId": "35-spindle-cartridge-part-181",
+      "timelineStep": 38,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-182",
+      "profileId": "35-spindle-cartridge-sketch-182:profile:p1m05ieb",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-195",
+      "name": "Exploded retaining ring",
+      "componentId": "35-spindle-cartridge-part-187",
+      "timelineStep": 40,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-188",
+      "profileId": "35-spindle-cartridge-sketch-188:profile:p1p8q50l",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "6mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-204",
+      "name": "Exploded labyrinth cap",
+      "componentId": "35-spindle-cartridge-part-196",
+      "timelineStep": 42,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-197",
+      "profileId": "35-spindle-cartridge-sketch-197:profile:p1x0sxzq",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "7mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-210",
+      "name": "Inspection shaft lower journal",
+      "componentId": "35-spindle-cartridge-part-205",
+      "timelineStep": 44,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-206",
+      "profileId": "35-spindle-cartridge-sketch-206:profile:psnt4pe",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "18mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-216",
+      "name": "Inspection shaft shoulder",
+      "componentId": "35-spindle-cartridge-part-211",
+      "timelineStep": 46,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-212",
+      "profileId": "35-spindle-cartridge-sketch-212:profile:p1xq0y9j",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "8mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-222",
+      "name": "Inspection shaft upper journal",
+      "componentId": "35-spindle-cartridge-part-217",
+      "timelineStep": 48,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-218",
+      "profileId": "35-spindle-cartridge-sketch-218:profile:p1w23c3p",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "housing_length",
+        "unit": "mm",
+        "parameterRefs": {
+          "housing_length": "35-spindle-cartridge-parameter-2"
+        }
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-228",
+      "name": "Drive-end journal",
+      "componentId": "35-spindle-cartridge-part-223",
+      "timelineStep": 50,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-224",
+      "profileId": "35-spindle-cartridge-sketch-224:profile:p1x5yldm",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "12mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-237",
+      "name": "Flange washer -29 -29",
+      "componentId": "35-spindle-cartridge-part-229",
+      "timelineStep": 52,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-230",
+      "profileId": "35-spindle-cartridge-sketch-230:profile:p1oi42ka",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-243",
+      "name": "Flange screw head -29 -29",
+      "componentId": "35-spindle-cartridge-part-238",
+      "timelineStep": 54,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-239",
+      "profileId": "35-spindle-cartridge-sketch-239:profile:p1xgjbo7",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "4mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-252",
+      "name": "Flange washer -29 29",
+      "componentId": "35-spindle-cartridge-part-244",
+      "timelineStep": 56,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-245",
+      "profileId": "35-spindle-cartridge-sketch-245:profile:p192xqe4",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-258",
+      "name": "Flange screw head -29 29",
+      "componentId": "35-spindle-cartridge-part-253",
+      "timelineStep": 58,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-254",
+      "profileId": "35-spindle-cartridge-sketch-254:profile:p1x6gkh9",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "4mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-267",
+      "name": "Flange washer 29 -29",
+      "componentId": "35-spindle-cartridge-part-259",
+      "timelineStep": 60,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-260",
+      "profileId": "35-spindle-cartridge-sketch-260:profile:p114q9q8",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-273",
+      "name": "Flange screw head 29 -29",
+      "componentId": "35-spindle-cartridge-part-268",
+      "timelineStep": 62,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-269",
+      "profileId": "35-spindle-cartridge-sketch-269:profile:psxvvwc",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "4mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-282",
+      "name": "Flange washer 29 29",
+      "componentId": "35-spindle-cartridge-part-274",
+      "timelineStep": 64,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-275",
+      "profileId": "35-spindle-cartridge-sketch-275:profile:ppnwuku",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "1mm",
+        "unit": "mm"
+      }
+    },
+    {
+      "id": "35-spindle-cartridge-feature-288",
+      "name": "Flange screw head 29 29",
+      "componentId": "35-spindle-cartridge-part-283",
+      "timelineStep": 66,
+      "createdAt": "2026-11-29T12:00:00.000Z",
+      "type": "extrude",
+      "sketchId": "35-spindle-cartridge-sketch-284",
+      "profileId": "35-spindle-cartridge-sketch-284:profile:p1w1f204",
+      "direction": "positive",
+      "operation": "newBody",
+      "distance": {
+        "expression": "4mm",
+        "unit": "mm"
+      }
+    }
+  ]
+}
