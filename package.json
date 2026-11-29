@@ -23,7 +23,8 @@
     "test:production:smoke": "playwright test -c playwright.production.config.ts production-e2e/csp.spec.ts production-e2e/focused-workspace.spec.ts production-e2e/workbench.spec.ts production-e2e/ai-drawer.spec.ts",
     "test:ai:browser": "playwright test -c playwright.ai.config.ts",
     "test:ai:live": "playwright test -c playwright.ai-live.config.ts",
-    "test:cross-browser": "npm run build && playwright test -c playwright.cross-browser.config.ts"
+    "test:cross-browser": "npm run build && playwright test -c playwright.cross-browser.config.ts",
+    "package:mac": "npm run build && node scripts/package-macos.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-17.
 - Change: Separate sketch solver time budget from equation preparation.
 - Result: Type checks, 1693 unit/component tests, four real WASM contracts, build/bundle budget (69 bundles, largest 497.49 kB), 347 development and 75 production browser cases passed. Six fresh WebKit mounting-plate workflows also passed.
-- Completed items since that full gate: **0**.
-- Next full gate: after 5 more completed items.
+- Completed items since that full gate: **1**.
+- Next full gate: after 4 more completed items.
 
 ## Completed batch
 
@@ -1801,3 +1801,23 @@ numerical phase itself exhausts the budget.
 Independent internal review approved the diff. The full release stages passed
 with three Chromium development workers and one production worker. The original
 WebKit mounting-plate AI test passed six times in fresh local browser workers.
+
+## Local macOS Dock application (2026-11-29)
+
+Item 1 after the solver full-release gate. Added a native Mac launcher with a
+bundled standalone Node runtime, production web assets and the pinned PlainSolid
+WASM. It starts on loopback port 5277, opens Chrome, and stops its server on Quit.
+Installed in the user's Applications folder, added through Finder's Add to Dock,
+and verified the persistent Dock entry. Native launch, Quit and reopen succeeded.
+
+Independent internal re-review approved packaging after checking standalone
+runtime libraries and source type checking. The relocated package check passed
+with an isolated HOME and PATH, production CSP, Host/origin/traversal rejection,
+a refused duplicate server, exact WASM hash, native parameter editing, PNG export
+and shutdown. The local bundle is ad-hoc signed for this Mac.
+
+The reduced gate passed type checks, all 1693 unit/component tests, four WASM
+contracts, the production build and bundle budget (largest 497.49 kB), six
+development and 16 production smoke cases. The development cases used port
+5293 after the default 5279 was occupied by an independent PlainSolid test run.
+All reduced-gate stages passed.

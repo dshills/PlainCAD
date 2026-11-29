@@ -18,3 +18,6 @@ design-artifacts/
 /src/cad/kernel/plainsolid-kernel.json
 /src/cad/kernel/plainsolid-NOTICE.txt
 /src/cad/kernel/.plainsolid-*/
+
+# Local macOS application bundles
+/build/

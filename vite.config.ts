@@ -9,7 +9,7 @@ import {
 } from "./deployment/securityHeaders";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
-import { aiPlugin } from "./server/aiMiddleware";
+import { aiPlugin } from "./server/aiPlugin";
 import { liveSessionPlugin } from "./server/liveSessionMiddleware";
 import { commandInstrumentation } from "./scripts/command-instrumentation";
 

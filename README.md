@@ -126,6 +126,38 @@ records working behavior and limits; the [roadmap](specs/working-cad/PLAN.md) re
 planned work. Unsupported or invalid operations produce diagnostics. Native
 booleans and edge treatments must change actual geometry before they succeed.
 
+## Launch from the Mac Dock
+
+The Mac application bundles the built workbench, PlainSolid WASM, and Node.
+Opening **PlainCAD.app** starts its local server and opens Chrome. Keep the
+launcher running while you work. **Quit PlainCAD** stops its server.
+
+Build a local app on macOS with Xcode command-line tools and standalone Node
+from the official installer or nvm.
+
+```sh
+npm run package:mac
+```
+
+Move `build/macos/PlainCAD.app` to `~/Applications`, open it, and choose
+**Options → Keep in Dock** from its Dock menu. The package is built for the
+current Mac architecture and requires macOS 13 or later. Local builds use ad-hoc
+signing. Building again uses a new output path, for example
+`npm run package:mac -- --output build/macos-next/PlainCAD.app`.
+
+The app uses `http://127.0.0.1:5277/`. Browser recovery and recent projects belong
+to that origin. Downloaded `.pcaddoc` files can be opened from any PlainCAD
+workspace. Save a portable copy before closing a browser tab.
+
+Optional AI credentials and model preferences can be supplied in
+`~/Library/Application Support/PlainCAD/.env` using the names in
+`.env.example`. Restart the launcher after editing that file. Its **Settings and
+log folder** button opens the directory. Credentials stay outside the app bundle.
+
+Verify a built package with `node scripts/verify-macos.mjs`. The check copies it
+to a temporary folder, runs the bundled server without developer tools, rebuilds
+and edits native geometry, exports PNG, and checks shutdown.
+
 ## Quick Start
 
 Install Node.js `^20.19.0` or `>=22.12.0`, npm, Git, `tar`, and the exact

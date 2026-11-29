@@ -2,8 +2,6 @@ import { generateCommandAgentProposal, validateCommandAgentRequest, type Command
 import { generateAiSketchProposal, validateSketchAiRequest, type SketchAiRequest } from "./sketchAiProvider";
 import { generateAiFeatureAddProposal, validateFeatureAddAiRequest, type FeatureAddAiRequest } from "./featureAddAiProvider";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import type { Plugin } from "vite";
-import { loadEnv } from "vite";
 import { SECURITY_HEADERS } from "../deployment/securityHeaders";
 import { AI_LIMITS } from "../src/ai/plan";
 import { parseProjectJson } from "../src/persistence/importSafety";
@@ -185,20 +183,5 @@ export function createAiMiddleware(
       response.off("close", abort);
       request.off("aborted", abort);
     });
-  };
-}
-export function aiPlugin(): Plugin {
-  let env: AiEnvironment = {};
-  return {
-    name: "plaincad-local-ai",
-    configResolved(config) {
-      env = { ...loadEnv(config.mode, config.envDir, ""), ...process.env };
-    },
-    configureServer(server) {
-      server.middlewares.use(createAiMiddleware(env));
-    },
-    configurePreviewServer(server) {
-      server.middlewares.use(createAiMiddleware(env));
-    },
   };
 }

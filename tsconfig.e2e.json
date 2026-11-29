@@ -18,6 +18,7 @@
     "playwright.ai-live.config.ts",
     "live-e2e",
     "playwright.cross-browser.config.ts",
-    "cross-browser-e2e"
+    "cross-browser-e2e",
+    "server"
   ]
 }
