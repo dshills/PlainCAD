@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-17.
 - Change: Separate sketch solver time budget from equation preparation.
 - Result: Type checks, 1693 unit/component tests, four real WASM contracts, build/bundle budget (69 bundles, largest 497.49 kB), 347 development and 75 production browser cases passed. Six fresh WebKit mounting-plate workflows also passed.
-- Completed items since that full gate: **3**.
-- Next full gate: after 2 more completed items.
+- Completed items since that full gate: **4**.
+- Next full gate: after 1 more completed item.
 
 ## Completed batch
 
@@ -1890,3 +1890,49 @@ in the sequential 31-case production run. No application failure remained.
 
 Cadence: 3 completed items since the last full gate; the next full gate is due
 after two more items. The full release suite was not due for this request.
+
+
+## Default Model appearance and consistent gallery rendering (2026-11-30)
+
+Item 4 after the solver full-release gate. Model now uses saved component
+finishes, softbox environment reflections, restrained direct lighting and neutral
+tone mapping. Native CAD edges have a neutral, subdued stroke. Fine native
+display meshes with analytical normals prepare at rest, including a fitted
+assembly, and are cached for the current accepted revision. Motion keeps its
+reduced rendering path. Native/per-body tessellation-budget failures retry once
+at the accepted mesh tolerances with analytical normals; other failures retain
+the accepted display mesh. Modeling, picking, geometry history and STL are unchanged.
+
+All 36 gallery covers were regenerated at 768×480 using shared viewer materials,
+HDR lighting, tone mapping, ambient occlusion and ground shadows, with fine
+native surfaces and 2× supersampling. All 36 projects produced their expected
+valid native bodies; the heat exchanger and three turned-part projects exercised
+the bounded detail retry. No project JSON or geometry kernel pin changed.
+
+Independent internal review approved the final runtime, tests, docs and covers.
+Collision indication overrides component finishes in both views. PNG capture now
+waits for Model lighting; its strengthened regression finishes independent mesh
+preparation before holding the export on lighting alone.
+
+Reduced-gate stages passed: type checks, 1697 unit/component tests, four real
+WASM contracts, production build/bundle budget (69 bundles, largest 497.49 kB),
+six development and all 16 production smoke cases. The initial production run
+found an audit assumption that every forwarded WASM download produces a browser
+response event. Optional detail workers terminated on document replacement can
+cancel their consumer first. The corrected audit still requires every forwarded
+payload to have status 200 and the exact manifest hash, every observed response
+to be 200, successful native geometry, matching security headers and no CSP
+violations. The complete sequential repeat passed all 19 smoke/studio/Render/
+gallery production cases. Final type checks passed after the test changes.
+
+All 13 additional native rendering cases passed: fitted assembly appearance,
+PNG readiness, Render/STL/save/open, finish persistence, idle GPU behavior,
+40-body edit/Undo/reopen buffer reuse and detail restoration within the existing
+500 ms navigation limit. The strengthened cold Model PNG case separately passed.
+The standalone Mac bundle passed signature, isolated runtime, CSP/WASM, native
+edit, PNG and shutdown checks. Installed assets match all 171 production files;
+the prior Dock bundle is backed up. The updated app launched in Chrome and
+successfully recovered/rebuilt the spindle inspection project.
+
+Cadence: 4 completed items since the last full gate. The next requested change
+requires the full release gate before its handoff or commit.

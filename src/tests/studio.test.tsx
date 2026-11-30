@@ -212,7 +212,7 @@ describe("product photo studio", () => {
       expect(material).toMatchObject({ roughness: 0.85, metalness: 0 });
       expect(material.color.getHexString()).toBe("e03020");
       cache.setPresentationMode("model", "metal");
-      expect(material).toMatchObject({ roughness: 0.55, metalness: 0.05 });
+      expect(material).toMatchObject({ roughness: 0.38, metalness: 0.18 });
       expect(material.color.getHexString()).toBe("e03020");
       expect(dispose).not.toHaveBeenCalled();
       expect(source).toEqual(saved);

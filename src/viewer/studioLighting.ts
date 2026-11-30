@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { PresentationMode, StudioLighting } from "../state/viewerState";
+import { MODEL_LIGHTING } from "./studioAppearance";
 
 export function createStudioLighting(scene: THREE.Scene, renderer: THREE.WebGLRenderer, invalidate: () => void) {
   let current: StudioLighting | undefined;
@@ -24,13 +25,9 @@ export function createStudioLighting(scene: THREE.Scene, renderer: THREE.WebGLRe
 
   return {
     apply(mode: PresentationMode, settings: StudioLighting) {
-      current = mode === "render" ? settings : undefined;
-      renderer.toneMapping = current ? THREE.NeutralToneMapping : THREE.NoToneMapping;
-      renderer.toneMappingExposure = current ? 2 ** current.exposure : 1;
-      if (!current) {
-        scene.environment = null;
-        return;
-      }
+      current = mode === "render" ? settings : MODEL_LIGHTING;
+      renderer.toneMapping = THREE.NeutralToneMapping;
+      renderer.toneMappingExposure = 2 ** current.exposure;
       if (factory) applyEnvironment();
       else if (!pending) {
         loading = true;
@@ -49,7 +46,7 @@ export function createStudioLighting(scene: THREE.Scene, renderer: THREE.WebGLRe
     async ready() {
       await pending;
       if (current && !scene.environment)
-        throw new Error("Studio lighting is unavailable. Reload the view or switch to Model view before exporting PNG.");
+        throw new Error("Display lighting is unavailable. Reload the view before exporting PNG.");
     },
     inspect() {
       return { ...current, ready: Boolean(scene.environment), toneMapped: renderer.toneMapping !== THREE.NoToneMapping };

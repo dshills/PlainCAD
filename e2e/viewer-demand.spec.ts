@@ -21,7 +21,11 @@ async function loadOrbit(page: Page) {
   }).toPass();
   await idle(page);
 }
-async function idle(page: Page) { await expect.poll(async () => (await viewer(page)).performance?.scheduled).toBe(false); }
+async function idle(page: Page) {
+  await expect.poll(async () => (await viewer(page)).displayDetail?.status).toMatch(/ready|unavailable/);
+  await expect.poll(async () => (await viewer(page)).studioLighting?.ready).toBe(true);
+  await expect.poll(async () => (await viewer(page)).performance?.scheduled).toBe(false);
+}
 async function drawsAfter(page: Page, action: () => Promise<unknown>) {
   const before = (await viewer(page)).performance!.frameCount;
   await action();

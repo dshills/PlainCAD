@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import type { RenderMesh } from "../cad/kernel/KernelAdapter";
 import { ModelMeshes } from "../viewer/modelMeshes";
+import { createBoxTemplate } from "../templates/templates";
 
 function mesh(bodyId = "body"): RenderMesh {
   return { id: bodyId, bodyId, positions: [0, 0, 0, 10, 0, 0, 0, 10, 0], normals: [0, 0, 1, 0, 0, 1, 0, 0, 1], indices: [0, 1, 2], bounds: { min: [0, 0, 0], max: [10, 10, 0] } };
@@ -9,6 +10,28 @@ function mesh(bodyId = "body"): RenderMesh {
 function body(cache: ModelMeshes, index = 0) { return cache.group.children[index] as THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; }
 
 describe("viewer body buffer ownership", () => {
+  it("shows saved component finishes in Model while preserving collision colors in both views", () => {
+    const document = createBoxTemplate();
+    const componentId = document.features[0].componentId ?? document.rootComponentId;
+    document.components[componentId] = { ...document.components[componentId], appearance: "brass" };
+    const source = { ...mesh(`body:${document.features[0].id}`), color: "#ff922b" };
+    const cache = new ModelMeshes();
+    try {
+      cache.setComponentFinishes(document);
+      cache.update([source]);
+      const geometry = body(cache).geometry;
+      expect(body(cache).material.color.getHexString()).toBe("c9a261");
+      cache.update([{ ...source, assemblyCollision: true }]);
+      for (const mode of ["model", "render"] as const) {
+        cache.setPresentationMode(mode, "metal");
+        expect(body(cache).material.color.getHexString()).toBe("ff922b");
+        expect(body(cache).userData.presentationColor).toBe(source.color);
+        expect(body(cache).geometry).toBe(geometry);
+      }
+      cache.update([source]);
+      expect(body(cache).material.color.getHexString()).toBe("c9a261");
+    } finally { cache.dispose(); }
+  });
   it("switches presentation with identical buffers, IDs, native normals and source data, including new rebuilt bodies", () => {
     const cache = new ModelMeshes(), source = mesh();
     const saved = structuredClone(source);
@@ -30,7 +53,7 @@ describe("viewer body buffer ownership", () => {
       expect(body(cache, 1).material).toMatchObject({ roughness: 0.32, metalness: 0.22, flatShading: false });
       cache.setPresentationMode("model");
       cache.setEdgesVisible(true);
-      expect(original.material).toMatchObject({ roughness: 0.55, metalness: 0.05, flatShading: false });
+      expect(original.material).toMatchObject({ roughness: 0.38, metalness: 0.18, flatShading: false });
       expect(original.children[0]).toBe(edges);
       expect(dispose).not.toHaveBeenCalled();
       expect(source).toEqual(saved);

@@ -18,7 +18,7 @@ Backdrops are the current UI theme, neutral gray, warm paper or midnight.
 Hero, Top, Front and Right use the existing standard CAD camera directions and
 fit the currently visible bodies. Manual orbit/pan/zoom stays available. Studio
 settings persist while switching Model/Render within a project session; opening
-any project resets them. Model restores the original colors, lighting and theme
+any project resets them. Model restores its softbox lighting, saved component finishes and theme
 background. Saved named camera views remain the existing way to retain a pose.
 Lighting, backdrop and the studio finish stay in the session.
 
@@ -35,6 +35,11 @@ visible solids onto the XY plane just below the visible model and blur the resul
 in a 256-pixel buffer. The ground shadow cache follows geometry, placement,
 visibility and clipping. Both effects wait for orbit to settle and apply to
 studio PNGs. They leave Model view and project data untouched.
+
+Gallery covers share the viewer’s component finishes, HDR lighting, neutral tone
+mapping, ambient occlusion and ground-shadow effects. Covers use fine native
+display meshes and a fixed isometric composition; 2× supersampling is reduced
+to the common 768×480 card size.
 
 Lighting changes reuse existing native mesh buffers and request a frame only when
 needed. The viewer stops drawing once idle. Studio controls and the environment

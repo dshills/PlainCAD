@@ -22,6 +22,8 @@ async function ready(page: Page, volume: number) {
   }).toPass({ timeout: 30000 });
 }
 async function idle(page: Page) {
+  await expect.poll(async () => (await viewer(page)).displayDetail?.status).toMatch(/ready|unavailable/);
+  await expect.poll(async () => (await viewer(page)).studioLighting?.ready).toBe(true);
   await expect.poll(async () => (await viewer(page)).performance?.scheduled).toBe(false);
   const settled = await viewer(page);
   expect(settled.performance?.frameCount).toEqual(expect.any(Number));
@@ -53,21 +55,19 @@ test("render status tracks studio loading and fine detail without blocking viewp
     const render = page.getByRole("button", { name: "Render view", exact: true });
     const model = page.getByRole("button", { name: "Model view", exact: true });
     const status = page.locator(".viewer-render-status[role='status']");
-    await expect(status).toBeEmpty();
+    await expect(status).toHaveText("Preparing model lighting…");
     await render.click();
     await expect(status).toHaveText("Preparing studio render…");
     expect(await status.evaluate(node => getComputedStyle(node, "::before").animationName)).toBe("none");
     await model.click();
-    await expect(status).toBeEmpty();
+    await expect(status).toHaveText("Preparing model lighting…");
     await render.click();
     await expect(status).toHaveText("Preparing studio render…");
     releaseLighting();
-    await expect(status).toBeEmpty();
+    await expect(status).toHaveText("Rendering fine detail…");
     await expect.poll(async () => (await viewer(page)).studioLighting?.ready).toBe(true);
 
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.getByLabel("3D modeling canvas", { exact: true }).hover();
-    await page.mouse.wheel(0, -1300);
     await expect(status).toHaveText("Rendering fine detail…");
     expect(await status.evaluate(node => getComputedStyle(node, "::before").animationName)).toBe("viewer-render-spin");
     await expect(status).toHaveCSS("pointer-events", "none");
@@ -144,7 +144,7 @@ test("studio finishes/backdrops reuse native buffers, preserve history and camer
   expect(after.past).toBe(before.past);
   await page.getByRole("button", { name: "Model view", exact: true }).click();
   await expect.poll(async () => (await viewer(page)).background).toBe(model.background);
-  await expect.poll(async () => (await viewer(page)).studioLighting).toMatchObject({ ready: false, toneMapped: false });
+  await expect.poll(async () => (await viewer(page)).studioLighting).toMatchObject({ environment: "softbox", rotation: 0, exposure: -0.25, ready: true, toneMapped: true });
   await expect.poll(async () => (await viewer(page)).meshes[0].appearance).toEqual(model.meshes[0].appearance);
   await page.getByRole("button", { name: "Render view", exact: true }).click();
   await expect(page.getByLabel("Studio finish")).toHaveValue("powder");

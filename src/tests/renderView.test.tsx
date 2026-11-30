@@ -61,7 +61,7 @@ describe("Model and Render presets", () => {
     expect(useViewerState.getState()).toMatchObject({ presentationMode: "render", showGrid: false, showModelEdges: false });
   });
 
-  it("uses fixed key/fill/rim lights without shadows or texture resources and restores original Model lighting", () => {
+  it("uses fixed key/fill/rim lights without shadows or texture resources and restores restrained Model lighting", () => {
     const scene = new THREE.Scene(), lights = createPresentationLights(scene);
     lights.setMode("model");
     expect(scene.children.filter((light) => light.visible)).toHaveLength(2);
@@ -72,7 +72,7 @@ describe("Model and Render presets", () => {
     expect(scene.children.every((light) => light instanceof THREE.Light && !light.castShadow)).toBe(true);
     lights.setMode("model");
     expect(scene.children.filter((light) => light.visible)).toHaveLength(2);
-    expect((scene.children[0] as THREE.HemisphereLight).intensity).toBe(2.6);
-    expect((scene.children[1] as THREE.DirectionalLight).intensity).toBe(2);
+    expect((scene.children[0] as THREE.HemisphereLight).intensity).toBe(0.9);
+    expect((scene.children[1] as THREE.DirectionalLight).intensity).toBe(1.6);
   });
 });

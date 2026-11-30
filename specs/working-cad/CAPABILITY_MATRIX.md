@@ -1260,14 +1260,16 @@ reference visibility, undo/redo, project round trips and STL.
 
 Public viewport and Views commands switch presentation without changing the
 camera or part visibility. Model shows native CAD edges and can show dim
-occluded edges. Render hides edit overlays by default and uses local HDR
-lighting with neutral tone mapping. Screen-space ambient occlusion and the
+occluded edges. Both views use local HDR lighting, neutral tone mapping and
+saved component finishes. Render hides edit overlays by default. Screen-space ambient occlusion and the
 ground shadow use bounded buffers on settled Render frames and PNG capture.
 Component finishes are durable visual presets. Lighting, exposure and effects
 are session settings.
 
-A close zoom or PNG request can use a cached finer native display mesh for
-the current rebuild. The normal modeling mesh remains available for picking and
+A settled view, including a fitted assembly, prepares a cached finer native
+display mesh with analytical normals for the current rebuild. Tessellation budget
+failures retry once at the accepted mesh tolerances with analytical normals;
+other failures keep the accepted display mesh. The normal modeling mesh remains available for picking and
 fabrication. PNG captures use the active preset and can export at viewport,
 1920 × 1080 or 3840 × 2160 resolution. The viewer restores its camera, buffer
 size and visibility after capture.

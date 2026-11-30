@@ -582,8 +582,13 @@ Use the viewport **Model / Render** controls or the matching **Views** presets.
 Model shows editing overlays and native CAD edges. Render hides grid, axes,
 edges, sketches, dimensions and selection highlights by default. Each view
 remembers its grid and edge settings until a project opens. The viewer keeps the
-same camera pose and part visibility when switching views. A close zoom or PNG
-capture can use a finer native display mesh.
+same camera pose and part visibility when switching views. Model uses component finishes, neutral tone mapping and a softbox environment.
+Fine native display meshes with analytical curve normals prepare automatically
+at rest, including the fitted assembly view. They are cached for the current
+revision, with a coarser analytical-normal retry when native tessellation limits
+are reached; modeling, picking and STL retain their accepted native meshes. A small
+status indicator shows lighting/detail preparation. Model keeps inexpensive
+lighting during navigation; ambient occlusion and ground shadows remain in Render.
 
 Open **Photo studio** in Render to choose HDR lighting, exposure, backdrop and
 camera composition. Ambient occlusion and soft ground shadows appear on settled

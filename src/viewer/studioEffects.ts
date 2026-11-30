@@ -262,7 +262,7 @@ export function createStudioEffects() {
       active = { ambientOcclusion: false, groundShadow: false };
       drawCalls = triangles = 0;
     },
-    render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, model: THREE.Group, settings: StudioEffectsSettings, section?: THREE.Plane) {
+    render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera | THREE.OrthographicCamera, model: THREE.Group, settings: StudioEffectsSettings, section?: THREE.Plane) {
       const shapeKey = fillProxies(model, section);
       active = bounds.isEmpty() ? { ambientOcclusion: false, groundShadow: false } : { ...settings };
       const previousAutoClear = renderer.autoClear;

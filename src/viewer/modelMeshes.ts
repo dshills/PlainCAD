@@ -4,7 +4,7 @@ import type { PresentationMode, StudioMaterial } from "../state/viewerState";
 import type { CadDocument } from "../cad/document/schema";
 import { bodyComponentId } from "../cad/document/components";
 import { COMPONENT_FINISHES } from "./componentFinishes";
-import { STUDIO_MATERIALS } from "./studioAppearance";
+import { MODEL_EDGE_COLOR, MODEL_MATERIAL, STUDIO_MATERIALS } from "./studioAppearance";
 import type { RenderMesh } from "../cad/kernel/KernelAdapter";
 
 interface RenderedBody {
@@ -31,11 +31,11 @@ function createBody(source: RenderMesh): RenderedBody {
     geometry.setAttribute("position", new THREE.Float32BufferAttribute(source.positions, 3));
     geometry.setAttribute("normal", new THREE.Float32BufferAttribute(source.normals, 3));
     geometry.setIndex(source.indices);
-    material = new THREE.MeshStandardMaterial({ color: source.color ?? "#8fb7b4", roughness: 0.55, metalness: 0.05, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    material = new THREE.MeshStandardMaterial({ color: source.color ?? "#8fb7b4", ...MODEL_MATERIAL, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
     const object = new THREE.Mesh(geometry, material);
     object.userData.bodyId = source.bodyId;
     object.userData.baseColor = source.color ?? "#8fb7b4";
-    object.userData.edgeColor = "#31413c";
+    object.userData.edgeColor = MODEL_EDGE_COLOR;
     return { source, object };
   } catch (error) {
     geometry.dispose();
@@ -107,14 +107,14 @@ export class ModelMeshes {
   private applyAppearance(body: RenderedBody) {
     const material = body.object.material;
     const document = this.appearanceDocument;
-    const componentId = this.mode === "render" && document ? bodyComponentId(document, body.source.bodyId) : undefined;
+    const componentId = document ? bodyComponentId(document, body.source.bodyId) : undefined;
     const finish = componentId && document ? document.components[componentId]?.appearance : undefined;
     const component = finish ? COMPONENT_FINISHES[finish] : undefined;
-    const appearance = component ?? (this.mode === "render" ? STUDIO_MATERIALS[this.studioMaterial] : { roughness: 0.55, metalness: 0.05 });
+    const appearance = component ?? (this.mode === "render" ? STUDIO_MATERIALS[this.studioMaterial] : MODEL_MATERIAL);
     material.roughness = appearance.roughness;
     material.metalness = appearance.metalness;
-    body.object.userData.presentationColor = component?.color ??
-      (this.mode === "render" && this.studioMaterial === "metal" ? "#bbc4cc" : body.object.userData.baseColor);
+    body.object.userData.presentationColor = body.source.assemblyCollision ? body.object.userData.baseColor :
+      component?.color ?? (this.mode === "render" && this.studioMaterial === "metal" ? "#bbc4cc" : body.object.userData.baseColor);
     material.color.set(body.object.userData.presentationColor);
     // Interpolate the existing per-face native vertex normals. Keep hard-edge
     // splits, positions and triangulation intact; STL still uses native data.
@@ -132,12 +132,12 @@ export class ModelMeshes {
         let material: THREE.LineBasicMaterial | undefined;
         try {
           if (native && segments) geometry.setAttribute("position", new THREE.BufferAttribute(segments, 3));
-          material = new THREE.LineBasicMaterial({ color: "#31413c", depthWrite: false });
+          material = new THREE.LineBasicMaterial({ color: MODEL_EDGE_COLOR, depthWrite: false, transparent: true, opacity: 0.72 });
           const edges = new THREE.LineSegments(geometry, material);
           edges.renderOrder = 1;
           edges.raycast = () => undefined;
           edges.userData.edgeOwner = true;
-          edges.userData.edgeColor = "#31413c";
+          edges.userData.edgeColor = MODEL_EDGE_COLOR;
           object.add(edges);
           body.edges = edges;
           created = true;
@@ -152,12 +152,12 @@ export class ModelMeshes {
         // The opaque solid depth decides which segments are behind a surface.
         // This layer shares its buffer and contributes no new depth values.
         const material = new THREE.LineBasicMaterial({
-          color: "#31413c", depthFunc: THREE.GreaterDepth, depthWrite: false, transparent: true, opacity: 0.28,
+          color: MODEL_EDGE_COLOR, depthFunc: THREE.GreaterDepth, depthWrite: false, transparent: true, opacity: 0.22,
         });
         const hiddenEdges = new THREE.LineSegments(body.edges.geometry, material);
         hiddenEdges.raycast = () => undefined;
         hiddenEdges.userData.edgeOwner = true;
-        hiddenEdges.userData.edgeColor = "#31413c";
+        hiddenEdges.userData.edgeColor = MODEL_EDGE_COLOR;
         object.add(hiddenEdges);
         body.hiddenEdges = hiddenEdges;
         created = true;

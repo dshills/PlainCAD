@@ -217,9 +217,9 @@ export function CadViewer() {
       if (moving || !modelGroup.visible || currentAiCanvasPreview(useCadStore.getState())) return false;
       const bounds = boundsFromMeshes(meshesRef.current);
       if (!bounds) return false;
-      const span = new THREE.Vector3(...bounds.min).distanceTo(new THREE.Vector3(...bounds.max));
-      const visibleHeight = 2 * camera.position.distanceTo(controls.target) * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      return visibleHeight <= span * .8;
+      // Prepare detail once per accepted revision, including an assembly fitted
+      // to the viewport. Moving still uses the inexpensive accepted mesh.
+      return true;
     };
     let shownRenderStatus = "";
     const publishRenderStatus = (status: string) => {
@@ -254,7 +254,8 @@ export function CadViewer() {
       drawScene(camera, fine, changed);
       const render = view.session === state.documentSession && view.presentationMode === "render";
       const loadingStudio = studioLighting.isLoading() || studioEffects.isLoading(view.studioEffects);
-      publishRenderStatus(!render ? "" : loadingStudio ? "Preparing studio render…" : refining ? "Rendering fine detail…" : "");
+      publishRenderStatus(loadingStudio ? (render ? "Preparing studio render…" : "Preparing model lighting…") :
+        refining ? (render ? "Rendering fine detail…" : "Refining display…") : "");
       frameListeners.current.forEach((listener) => listener());
       return changed || (moving && !interacting);
     });
@@ -389,7 +390,7 @@ export function CadViewer() {
         exportCamera.updateProjectionMatrix();
       }
       await Promise.all([
-        appearance.presentationMode === "render" ? studioLighting.ready() : undefined,
+        studioLighting.ready(),
         appearance.presentationMode === "render" ? studioEffects.ready(appearance.studioEffects) : undefined,
         frame ? refinement.request(frame, request.signal) : undefined,
       ]);
@@ -831,7 +832,7 @@ export function CadViewer() {
     if (!hit) { useCadStore.getState().setFileError("This view cannot place a part on the XY ground plane. Use an angled or top view, or Insert at origin."); return; }
     void beginLibraryPlacement(id, { x: hit.x, y: hit.y, z: hit.z });
   }}>
-    <div className="viewer-render-status" role="status">{presentationMode === "render" ? renderStatus : ""}</div>
+    <div className="viewer-render-status" role="status">{renderStatus}</div>
     {presentationMode === "model" && (!aiPreview || aiPreviewMode === "before") ? <ModelMeasurementReadout project={dimensionProjector.current} subscribeFrames={subscribeFrames.current} /> : null}
     {presentationMode === "model" && (!aiPreview || aiPreviewMode === "before") && !inspection.picking ? <SolidDimensionOverlay dimensions={dimensions} project={dimensionProjector.current} subscribeFrames={subscribeFrames.current} /> : null}
     <ViewerToolbar hasGeometry={(aiPreviewMode === "after" && currentAiCanvasPreview(useCadStore.getState(), aiPreview) ? aiPreview!.result.meshes : meshes).some((mesh) => !hidden.includes(mesh.bodyId))} />

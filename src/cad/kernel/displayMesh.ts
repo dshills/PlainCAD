@@ -3,6 +3,7 @@ import type { CadDocument } from "../document/schema";
 import type { BoundingBox, KernelAdapter, KernelShape, RenderMesh } from "./KernelAdapter";
 import { MODEL_RESOURCE_LIMITS } from "../resourceLimits";
 import { MAX_PROJECT_EDGE_SEGMENTS, MAX_PROJECT_EDGE_USES } from "./nativeDisplayEdges";
+import { TESSELLATION_LOD } from "./tessellationCache";
 
 // Close-ups intentionally use denser boundary polylines. Retain the same
 // project-wide byte cap while giving the individual body under inspection room.
@@ -22,6 +23,18 @@ export interface DisplayMeshRequest {
 }
 
 type NativeBody = { shape: KernelShape; mesh?: RenderMesh };
+
+function tessellateDisplay(kernel: KernelAdapter, shape: KernelShape, linearDeflection: number) {
+  try {
+    return kernel.tessellate(shape, { linearDeflection, angularDeflection: .08, analyticNormals: true });
+  } catch (error) {
+    // Fine parametric surfaces can exceed a native mesh budget even when their
+    // accepted modeling mesh is valid. Retry once at that known working detail,
+    // preserving smooth analytical normals. Do not conceal geometry failures.
+    if (!(error instanceof Error) || !/tessellation budget exceeded|Mesh exceeds .*resource limit/i.test(error.message)) throw error;
+    return kernel.tessellate(shape, { ...TESSELLATION_LOD.default, analyticNormals: true });
+  }
+}
 
 /** Tighten chord error by model scale and keep angular error bounded for small rounds and helices. */
 export function refineNativeDisplayMeshes(
@@ -43,11 +56,7 @@ export function refineNativeDisplayMeshes(
           Math.abs(value - request.bounds[bound][index]) <= 1e-6)))
       throw new Error("The close-up rebuild did not match the accepted geometry.");
     const span = Math.hypot(...mesh.bounds.max.map((value, i) => value - mesh.bounds.min[i]));
-    const detail = kernel.tessellate(source.shape, {
-      linearDeflection: Math.min(.08, Math.max(.0001, span * .00035)),
-      angularDeflection: .08,
-      analyticNormals: true,
-    });
+    const detail = tessellateDisplay(kernel, source.shape, Math.min(.08, Math.max(.0001, span * .00035)));
     if (!isNativeGeometrySource(detail.geometrySource) || !detail.geometryAssertions?.valid)
       throw new Error("Fine display requires valid native tessellation.");
     triangles += detail.indices.length / 3;

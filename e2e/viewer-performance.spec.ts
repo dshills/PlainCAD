@@ -23,6 +23,8 @@ async function ready(page: Page, name: string, count: number) {
     }
   }).toPass();
   await expect.poll(async () => (await viewer(page)).meshes.length).toBe(count);
+  await expect.poll(async () => (await viewer(page)).displayDetail?.status).toMatch(/ready|unavailable/);
+  await expect.poll(async () => (await viewer(page)).studioLighting?.ready).toBe(true);
 }
 
 
