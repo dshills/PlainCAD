@@ -77,6 +77,7 @@ export interface KernelAdapter {
   cloneShape?(shape: KernelShape): KernelShape;
   /** Rigidly position a complete component with independent native ownership. */
   placeShape?(shape: KernelShape, placement: ComponentPlacement): KernelShape;
+  inspectPlanarFace?(shape: KernelShape, origin: Point3, normal: Point3): { origin: Point3; normal: Point3 };
   nativeBounds?(shape: KernelShape): BoundingBox;
   nativeDisplayEdges?(shape: KernelShape, maxSegments: number, budget?: import("./nativeDisplayEdges").DisplayEdgeBudget): Float32Array;
   nativeDrawingGeometry?(shape: KernelShape): NativeDrawingGeometry;

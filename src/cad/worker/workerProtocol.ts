@@ -1,7 +1,7 @@
 import type { ComponentPlacement } from "../document/schema";
 import type { SketchProfile } from "../sketch/profileDetection";
 import type { ResolvedSketch } from "../sketch/SketchSolver";
-import type { AvailableFace, SketchPlaneTransform } from "../sketch/planes";
+import type { AvailableFace, Point3, SketchPlaneTransform } from "../sketch/planes";
 import { RenderMesh, type AvailableCapEdge } from "../kernel/KernelAdapter";
 import type { Quantity } from "../parameters/units";
 import type { NativeStepExport } from "../kernel/nativeStep";
@@ -31,6 +31,14 @@ export interface AvailableHoleRim {
   radius: number;
 }
 
+export interface AvailablePocketEdge {
+  id: string;
+  bodyId: string;
+  label: string;
+  start: Point3;
+  end: Point3;
+}
+
 export interface RebuildResult {
   documentId: string;
   success: boolean;
@@ -54,6 +62,7 @@ export interface RebuildResult {
   /** Native-validated current sharp authored edges, never persisted. */
   availableEdges?: AvailableEdge[];
   availableHoleRims?: AvailableHoleRim[];
+  availablePocketEdges?: AvailablePocketEdge[];
   /** Actual loaded native STEP bindings; not inferred from optional adapter types. */
   stepExportAvailable?: boolean;
   stepExportDiagnostic?: string;

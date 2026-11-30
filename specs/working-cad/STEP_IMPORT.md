@@ -18,8 +18,11 @@ The native reader interprets STEP units in millimetres and retains coordinates
 and orientation. BRep validity, positive exact volume and area, finite bounds,
 one solid and tessellation limits must pass. Bounds are limited to ±100,000,000
 mm. Imported solids can be moved as components, used as explicit native boolean
-targets and exported to validated STEP/STL. Imported topology has no authored
-face or edge roles for drawing or edge treatment.
+targets and exported to validated STEP/STL. On the original PlainSolid import,
+Draw on Face and Measure expose native-verified unique planar supports.
+A sketch keeps its saved plane through component placement and save/open.
+Moving a modifying operation before the sketch invalidates that reference.
+Imported edge treatments and curved face sketches remain unavailable.
 
 Each plain ASCII source is limited to 512 KiB and 12,000 entity declarations.
 The combined embedded source limit is 2 MiB per project; the existing portable

@@ -38,6 +38,12 @@ async function measureMachinedGeometry(page: Page, depth: number, diameter: numb
   await panel.getByRole("button", { name: "Pick in model", exact: true }).click();
   await panel.getByText("Choose model geometry by name", { exact: true }).click();
   const target = panel.getByRole("combobox", { name: "Model measurement target" });
+  const floorEdge = await target.locator("option").evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value).find(value => value.startsWith("edge:pocket:machined-pocket:floor:")));
+  expect(floorEdge).toBeDefined();
+  await target.selectOption(floorEdge!);
+  await expect(panel.getByLabel("Model measured length")).toHaveText(/^(8|12)\.0000 mm$/);
+  await panel.getByRole("button", { name: "Clear measurements" }).click();
   await target.selectOption(`edge:${rimId}`);
   await expect(panel.getByLabel("Model measured diameter")).toHaveText(`${diameter.toFixed(4)} mm`);
   await expect(panel.getByLabel("Model measured radius")).toHaveText(`${(diameter / 2).toFixed(4)} mm`);

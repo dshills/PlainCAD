@@ -10,6 +10,8 @@ import { attachDisplayEdges } from "./displayEdges";
 import { placedPoint, placedVector, placementTransform } from "../document/componentPlacement";
 import { bodyComponentId } from "../document/components";
 import { nativeFeatureSignature } from "./nativeFeatureSignature";
+import { currentNativePocketEdges } from "./nativePocketEdges";
+import { currentImportedPlanes } from "../sketch/importedPlanes";
 import { currentNativeEdges } from "./nativeEdgeTargets";
 import { NativeEdgeProofCache } from "./nativeEdgeProofCache";
 import { materializeSketchProjections } from "../sketch/sketchProjection";
@@ -691,12 +693,25 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
   if (!errors.length && document.assemblyJoints?.length) {
     try {
       if (!nativeReferences) throw new Error("Assembly joints require native solid geometry.");
-      document = resolveAssemblyPlacements(document, currentNativeFaces(planes.faces.filter(face => face.role !== "pocketFloor"), kernel, runtimeBodies, failedBodies));
+      document = resolveAssemblyPlacements(document, currentNativeFaces(planes.faces.filter(face => face.id.startsWith(`extrude:${face.featureId}:`) && face.role !== "pocketFloor"), kernel, runtimeBodies, failedBodies));
     } catch (error) { errors.push({ id: "assembly:joints", source: "kernel", message: error instanceof Error ? error.message : String(error) }); }
   }
   if (!errors.length) {
     try { document = followFittedPlacements(document); }
     catch (error) { errors.push({ id: "fit:placement", source: "kernel", message: error instanceof Error ? error.message : String(error) }); }
+  }
+  if (nativeReferences && !errors.length) {
+    const imports = document.features.filter(feature => feature.type === "stepImport");
+    const importIds = new Set(imports.map(feature => feature.id));
+    // Stored references belong to the upstream timeline stage. Publish only
+    // fresh native candidates on currently unmodified imported solids.
+    planes.faces = planes.faces.filter(face => !importIds.has(face.featureId));
+    for (const feature of imports) {
+      if (feature.suppressed) continue;
+      const body = runtimeBodies.get(stableBodyIdForFeature(feature.id));
+      if (body?.mesh?.kernelOperation !== "stepImport" || !body.mesh.geometryAssertions?.valid) continue;
+      planes.faces.push(...currentImportedPlanes(feature, body.shape, body.mesh, kernel));
+    }
   }
   const placedPlanes = placeDocumentPlanes(document, planes);
   if (!errors.length && options.includeDisplayEdges) attachDisplayEdges(kernel, runtimeBodies.values(), warnings);
@@ -794,6 +809,8 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
         "Model exceeds the total triangle resource limit. Simplify or suppress bodies.",
     });
   const availableFaces = nativeReferences ? currentNativeFaces(placedPlanes.faces, kernel, runtimeBodies, failedBodies, placedPlanes.pocketFloorProfiles, nativePlanes?.retainedFloors) : undefined;
+  const availablePocketEdges = availableFaces && placedPlanes.pocketFloorProfiles && !errors.length
+    ? currentNativePocketEdges(document, availableFaces, placedPlanes.pocketFloorProfiles) : undefined;
   const availableHoleRims = nativeReferences && !errors.length ? currentNativeHoleRims(document, kernel, runtimeBodies, failedBodies, solvedSketches, placedPlanes.transforms, evaluated.values) : undefined;
   const edgeProofStarted = performance.now();
   const availableEdges = nativeReferences ? currentNativeEdges(document, kernel, runtimeBodies, failedBodies, warnings, edgeProofCache) : undefined;
@@ -859,6 +876,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     ...(availableFaces !== undefined ? { availableFaces } : {}),
     ...(availableEdges !== undefined ? { availableEdges } : {}),
     ...(availableHoleRims?.length ? { availableHoleRims } : {}),
+    ...(availablePocketEdges?.length ? { availablePocketEdges } : {}),
     parameterValues: evaluated.values,
     stepExportAvailable: nativeReferences && !stepDiagnostic,
     shellAvailable,

@@ -1,4 +1,5 @@
 import type { CadDocument, FacePlaneReference, Feature, Sketch, SketchEntity, SketchPlaneReference, TopologyRef } from "../cad/document/schema";
+import { importedPlaneFromId, importedPlanePrefix } from "../cad/sketch/importedPlanes";
 import { stableFaceId } from "../cad/sketch/planes";
 import { faceReferenceBodyId, pocketFloorId } from "../cad/document/faceReferences";
 import { createId, stableBodyIdForFeature } from "../cad/document/ids";
@@ -94,6 +95,15 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
       if (!targetBodyId) throw new Error("Source pocket floor has no supported cut target. Repair it before insertion.");
       body(targetBodyId); // Prove the cut's original target belongs to the same copied scope.
       return { ...ref, featureId, stableFaceId: pocketFloorId(featureId) };
+    }
+    if (importedPlaneFromId(ref.featureId, ref.stableFaceId))
+      return { ...ref, featureId, stableFaceId: importedPlanePrefix(featureId) + ref.stableFaceId.slice(importedPlanePrefix(ref.featureId).length) };
+    const revolvePrefix = `revolve:${ref.featureId}:`;
+    if (ref.stableFaceId.startsWith(revolvePrefix)) {
+      const role = ref.stableFaceId.slice(revolvePrefix.length);
+      if (role === "start" || role === "end") return { ...ref, featureId, stableFaceId: `revolve:${featureId}:${role}` };
+      if (role.startsWith("radial:"))
+        return { ...ref, featureId, stableFaceId: `revolve:${featureId}:radial:${remap(role.slice(7))}` };
     }
     return { ...ref, featureId, stableFaceId: stable(ref.stableFaceId, ref.featureId) };
   };

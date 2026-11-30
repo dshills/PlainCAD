@@ -382,8 +382,16 @@ export class PlainSolidKernel implements KernelAdapter {
     state.disposed = true;
   }
   // Unproved reference queries reject or return no eligible references.
+  inspectPlanarFace(shape: KernelShape, origin: SketchPlaneTransform["origin"], normal: SketchPlaneTransform["normal"]) {
+    const face = request<{ origin: number[]; normal: number[]; area: number }>({
+      op: "planarFace", handle: handle(shape).proof.handle, origin: xyz(origin), normal: xyz(normal),
+    });
+    if (!Number.isFinite(face.area) || face.area <= 0) throw new Error("Native plane has no finite positive area.");
+    const point = ([x, y, z]: number[]) => ({ x, y, z });
+    return { origin: point(face.origin), normal: point(face.normal) };
+  }
   validatePlanarFace(shape: KernelShape, plane: SketchPlaneTransform): void {
-    request({ op: "planarFace", handle: handle(shape).proof.handle, origin: xyz(plane.origin), normal: xyz(plane.normal) });
+    this.inspectPlanarFace(shape, plane.origin, plane.normal);
   }
   validatePocketFloor(shape: KernelShape, plane: SketchPlaneTransform, profile: SketchProfile): void {
     const segments = profile.outerLoop.segments;

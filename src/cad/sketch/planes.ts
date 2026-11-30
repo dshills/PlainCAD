@@ -1,3 +1,5 @@
+import { importedPlaneFromId } from "./importedPlanes";
+import { revolvePlanes } from "./revolvePlanes";
 import { extrusionSweep } from "../features/extrusionSweep";
 import { targetBodyIds } from "../document/bodyScopes";
 import { KERNEL_LINEAR_TOLERANCE } from "./tolerances";
@@ -168,6 +170,18 @@ export function resolveDocumentPlanes(
   };
   const publishOwner = (ref: FacePlaneReference, consumerId?: string) => {
     const owner = document.features.find((f) => f.id === ref.featureId);
+    if (owner?.type === "stepImport") {
+      const consumer = consumerId ? document.sketches[consumerId] : undefined;
+      const transform = importedPlaneFromId(owner.id, ref.stableFaceId);
+      if (!allowModifiedFaces || owner.suppressed || !transform || !consumer ||
+          (owner.timelineStep !== undefined && consumer.timelineStep !== undefined && owner.timelineStep >= consumer.timelineStep) ||
+          faceOwnerModifiedBefore(document, owner.id, consumer))
+        throw new Error("Imported face reference requires an unchanged upstream STEP solid. Reselect a supported planar face.");
+      if (!faceMap.has(ref.stableFaceId))
+        faces.push({ id: ref.stableFaceId, featureId: owner.id, label: `${owner.name} — planar face`, transform });
+      faceMap.set(ref.stableFaceId, transform);
+      return;
+    }
     const floorId = pocketFloorId(ref.featureId);
     const floorTarget = owner && ref.stableFaceId === floorId ? pocketFloorTarget(owner) : undefined;
     if (ref.stableFaceId === floorId && (!floorTarget || !allowModifiedFaces)) throw new Error(
@@ -175,13 +189,13 @@ export function resolveDocumentPlanes(
     );
     if (
       !owner ||
-      owner.type !== "extrude" ||
+      (owner.type !== "extrude" && owner.type !== "revolve") ||
       owner.suppressed ||
       (owner.operation !== "newBody" && !floorTarget) ||
-      (owner.termination && owner.termination.type !== "distance")
+      (owner.type === "extrude" && owner.termination && owner.termination.type !== "distance")
     )
       throw new Error(
-        "Sketch plane reference lost: owner is missing, suppressed, or no longer a supported distance extrusion. Reselect a planar face.",
+        "Sketch plane reference lost: owner is missing, suppressed, or no longer supports this planar face. Reselect a planar face.",
       );
     if (consumerId) {
       const consumer = document.sketches[consumerId];
@@ -203,7 +217,7 @@ export function resolveDocumentPlanes(
     if (published.has(owner.id)) {
       if (
         !faceMap.has(ref.stableFaceId) ||
-        !ref.stableFaceId.startsWith(`extrude:${owner.id}:`)
+        !ref.stableFaceId.startsWith(`${owner.type}:${owner.id}:`)
       )
         throw new Error(
           "Sketch plane reference lost: the named face no longer exists. Reselect a supported planar face.",
@@ -226,6 +240,17 @@ export function resolveDocumentPlanes(
       throw new Error(
         "Sketch plane reference lost: the owner profile failed to rebuild.",
       );
+    if (owner.type === "revolve") {
+      if (!allowModifiedFaces) throw new Error("Revolved face references require native geometry.");
+      for (const face of revolvePlanes(owner, profile, solved, authoredBase, parameters)) {
+        faces.push(face);
+        faceMap.set(face.id, face.transform);
+      }
+      published.add(owner.id);
+      if (consumerId && !faceMap.has(ref.stableFaceId))
+        throw new Error("Revolved face was lost. Reselect a current upstream planar face.");
+      return;
+    }
     const size = evaluateExpressionRef(
       owner.termination?.type === "distance"
         ? (owner.termination.distance ?? owner.distance)
@@ -324,7 +349,7 @@ export function resolveDocumentPlanes(
     }
   }
   for (const feature of document.features)
-    if (feature.type === "extrude") {
+    if (feature.type === "extrude" || (allowModifiedFaces && feature.type === "revolve")) {
       try {
         publishOwner({
           type: "face",
@@ -353,10 +378,10 @@ export function placeDocumentPlanes(document: CadDocument, planes: ReturnType<ty
 export function resolvePlacedDocumentPlanes(document: CadDocument, parameters: Record<string, Quantity>, solvedSketches?: Map<string, ReturnType<typeof solveSketch>>, allowModifiedFaces = false): ReturnType<typeof resolveDocumentPlanes> {
   return placeDocumentPlanes(document, resolveDocumentPlanes(document, parameters, solvedSketches, allowModifiedFaces));
 }
-function scale(p: Point3, s: number): Point3 {
+export function scale(p: Point3, s: number): Point3 {
   return { x: p.x * s, y: p.y * s, z: p.z * s };
 }
-function cross(a: Point3, b: Point3): Point3 {
+export function cross(a: Point3, b: Point3): Point3 {
   return {
     x: a.y * b.z - a.z * b.y,
     y: a.z * b.x - a.x * b.z,

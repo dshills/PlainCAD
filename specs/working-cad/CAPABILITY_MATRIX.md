@@ -1343,8 +1343,8 @@ Native STEP import previews a bounded local exchange file containing one root
 and one closed solid. Apply adds an independent component with stable body
 identity and exact native geometry; Cancel and Undo leave the accepted project
 unchanged or restore it. Schema 21 stores the original STEP source, never runtime
-proofs or meshes. Source dimensions and placement survive save/open; imported
-faces do not acquire authored topology references. See [STEP import](STEP_IMPORT.md).
+proofs or meshes. Source dimensions and placement survive save/open. Supported planar faces
+can anchor sketches before modifiers, as described below. See [STEP import](STEP_IMPORT.md).
 
 ## Assembly joints (schema 18)
 
@@ -1507,3 +1507,22 @@ pitch, hand, diameter and starts. Native validation checks each cut, every
 start's phase and native occupancy across both flanks against the nominal
 coaxial clearance envelope. Parts initially appear side by side. The
 profiles use explicit radial clearance, with no assigned tolerance class.
+
+### More native face and edge picks
+
+Draw on Face and Measure offer current native planar faces from partial
+revolutions and straight radial profile edges that sweep a planar face. References
+use the owning feature and authored profile entity or sweep end. Changing the
+revolve angle moves the end plane, while a full turn removes both sweep ends.
+Lost and ambiguous roles require explicit repair.
+
+Native STEP imports expose up to 32 unambiguous planar supports per original
+solid, with up to 96 candidate probes. The tessellation suggests where to query
+the BRep. Only an exact native support can publish a selectable plane. Sketches
+recheck the saved plane against the original imported solid at their timeline
+position. New picks on modified STEP bodies are unavailable.
+
+Measure also offers the native-proved straight boundary of a retained blind
+pocket floor, including each segment length and endpoints. Trimmed or lost
+floors lose their edge picks. These picks do not extend Fillet or Chamfer
+eligibility, or the existing To Face termination scope.

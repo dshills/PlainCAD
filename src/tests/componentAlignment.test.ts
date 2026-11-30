@@ -58,10 +58,10 @@ describe("component native-reference alignment", () => {
     const document = createBoxTemplate(), result = rebuildDocument(document), bodyId = result.meshes[0].bodyId;
     const model = { ...result, meshes: result.meshes.map(mesh => ({ ...mesh, geometrySource: "opencascade" as const, geometryAssertions: { valid: true as const, volume: 24000, surfaceArea: 10000, solidCount: 1 } })) };
     const spy = vi.spyOn(measurements, "modelMeasurementTargets").mockReturnValue([
-      { id: "degenerate", label: "Bad normal", bodyId, kind: "face", paths: [], plane: { origin: { x: 0, y: 0, z: 0 }, normal: { x: 0, y: 0, z: 0 } } },
-      { id: "valid", label: "Good normal", bodyId, kind: "face", paths: [], plane: { origin: { x: 0, y: 0, z: 20 }, normal: { x: 0, y: 0, z: 1 } } },
+      { id: "face:extrude:stock:startCap", label: "Bad normal", bodyId, kind: "face", paths: [], plane: { origin: { x: 0, y: 0, z: 0 }, normal: { x: 0, y: 0, z: 0 } } },
+      { id: "face:extrude:stock:endCap", label: "Good normal", bodyId, kind: "face", paths: [], plane: { origin: { x: 0, y: 0, z: 20 }, normal: { x: 0, y: 0, z: 1 } } },
     ]);
-    try { expect(componentAlignmentTargets(document, model).map(target => target.id)).toEqual(["valid"]); }
+    try { expect(componentAlignmentTargets(document, model).map(target => target.id)).toEqual(["face:extrude:stock:endCap"]); }
     finally { spy.mockRestore(); }
   });
 });

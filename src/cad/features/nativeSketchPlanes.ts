@@ -2,8 +2,9 @@ import type { CadDocument } from "../document/schema";
 import { documentTimeline, timelineItemId } from "../document/timelineOrdering";
 import { stableBodyIdForFeature } from "./featureGraph";
 import { faceReferenceBodyId } from "../document/faceReferences";
-import { PocketFloorMismatchError, type KernelAdapter, type KernelShape } from "../kernel/KernelAdapter";
+import { PocketFloorMismatchError, type KernelAdapter, type KernelShape, type RenderMesh } from "../kernel/KernelAdapter";
 import type { RebuildError } from "../worker/workerProtocol";
+import { importedPlanePrefix } from "../sketch/importedPlanes";
 import type { AvailableFace, resolveDocumentPlanes } from "../sketch/planes";
 
 type PlaneResolution = ReturnType<typeof resolveDocumentPlanes>;
@@ -35,7 +36,7 @@ export function nativeSketchPlaneValidator(
   document: CadDocument,
   planes: PlaneResolution,
   kernel: KernelAdapter,
-  bodies: ReadonlyMap<string, { shape: KernelShape }>,
+  bodies: ReadonlyMap<string, { shape: KernelShape; mesh?: RenderMesh }>,
   failedBodies: ReadonlySet<string>,
   errors: RebuildError[],
 ) {
@@ -82,7 +83,17 @@ export function nativeSketchPlaneValidator(
           );
         const lostFloor = lostFloorErrors.get(face.id);
         if (lostFloor) throw new Error(lostFloor);
-        validateRetainedFace(kernel, body.shape, face, planes.pocketFloorProfiles, retainedFloors);
+        const imported = importedPlanePrefix(ref.featureId);
+        if (face.id.startsWith(imported)) {
+          if (body.mesh?.kernelOperation !== "stepImport")
+            throw new Error("The original imported solid was modified before this sketch. Reselect a supported upstream face.");
+          const plane = kernel.inspectPlanarFace?.(body.shape, face.transform.origin, face.transform.normal);
+          const coordinates = plane && [plane.origin.x, plane.origin.y, plane.origin.z, plane.normal.x, plane.normal.y, plane.normal.z];
+          if (!coordinates || imported + coordinates.join(",") !== face.id)
+            throw new Error("Imported STEP plane identity changed. Reselect a supported planar face.");
+        } else {
+          validateRetainedFace(kernel, body.shape, face, planes.pocketFloorProfiles, retainedFloors);
+        }
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         invalidSketchIds.add(sketch.id);

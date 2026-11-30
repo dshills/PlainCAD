@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Saved finishes and current-format files for the older gallery examples.
 - Result: Type checks, 1698 unit/component tests, four real WASM contracts and build/bundle budget (69 bundles, largest 497.49 kB) passed. All 349 development cases were verified across the full run and corrected rendering checks; all 78 production cases passed. Three outdated material/detail-warmup expectations were updated; see the checkpoint record below.
-- Completed items since that full gate: **0**.
-- Next full gate: after 5 more completed items.
+- Completed items since that full gate: **1**.
+- Next full gate: after 4 more completed items.
 
 ## Completed batch
 
@@ -2002,3 +2002,18 @@ rebuild comparisons remain in place; geometry or resource failures are not ignor
   development native smoke tests and sixteen production browser smoke tests.
 - This test-only correction belongs to the gallery checkpoint above and does
   not advance the completed-item count. Runtime sources and gallery files are unchanged.
+
+## Item 1: more native face and edge picks (2026-11-30)
+
+Revolved planar roles and original native STEP planar supports can anchor
+sketches and measurements. A proved blind pocket floor supplies its straight
+boundary measurements. Independent internal review caught an existing joint
+scope mismatch. The updated selection and worker guards passed re-review.
+
+- Reduced gate passed across isolated stages: 1698 unit/component tests, four
+  native WASM contracts, type checks, build (69 bundles, largest 497.97 kB),
+  six development smoke cases and sixteen production smoke cases.
+- Three focused native workflows passed, covering revolve angle edits and
+  lost references, STEP face save/open, and exact pocket-floor edge lengths.
+- PlainSolid qualification occupied the standard port. Checks used dedicated
+  local ports, with test-only storage origins matched to the preview server.

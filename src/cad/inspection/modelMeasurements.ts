@@ -58,6 +58,15 @@ export function modelMeasurementTargets(document: CadDocument, result: RebuildRe
     add({ id: `edge:${rim.id}`, label: rim.label, kind: "curve", bodyId: rim.bodyId, paths: [path], closed: true,
       curve: { radius: rim.radius, diameter: 2 * rim.radius, length: 2 * Math.PI * rim.radius } });
   }
+  for (const edge of result.availablePocketEdges ?? []) {
+    if (!native.has(edge.bodyId)) continue;
+    const measured = pointDistance(edge.start, edge.end);
+    const id = `edge:${edge.id}`;
+    add({ id, label: edge.label, kind: "curve", bodyId: edge.bodyId, paths: [[edge.start, edge.end]],
+      closed: false, curve: { length: measured.length }, direction: measured.delta });
+    for (const [index, point] of [edge.start, edge.end].entries())
+      add({ id: `${id}:point:${index}`, label: `${edge.label} · endpoint ${index + 1}`, kind: "point", bodyId: edge.bodyId, paths: [[point]], point });
+  }
   for (const edge of result.availableEdges ?? []) {
     if (!edge.sourceEntityId || !native.has(edge.bodyId) || (edge.role !== "startCapPerimeter" && edge.role !== "endCapPerimeter")) continue;
     const feature = document.features.find((item) => item.id === edge.featureId);
