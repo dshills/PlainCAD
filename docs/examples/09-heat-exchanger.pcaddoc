@@ -1,38 +1,47 @@
 {
   "components": {
     "component_1b56edb8": {
+      "appearance": "steel",
       "id": "component_1b56edb8",
       "name": "Tube 16"
     },
     "component_1d07b04a": {
+      "appearance": "steel",
       "id": "component_1d07b04a",
       "name": "Tube 01"
     },
     "component_283ce8c1": {
+      "appearance": "steel",
       "id": "component_283ce8c1",
       "name": "Tube 04"
     },
     "component_2addd0f3": {
+      "appearance": "steel",
       "id": "component_2addd0f3",
       "name": "Tube 09"
     },
     "component_2da2ec5e": {
+      "appearance": "steel",
       "id": "component_2da2ec5e",
       "name": "Tube 13"
     },
     "component_382ed4fa": {
+      "appearance": "steel",
       "id": "component_382ed4fa",
       "name": "Tube 02"
     },
     "component_3de7c696": {
+      "appearance": "steel",
       "id": "component_3de7c696",
       "name": "Tube 07"
     },
     "component_4ac620f1": {
+      "appearance": "steel",
       "id": "component_4ac620f1",
       "name": "Guard screw 2"
     },
     "component_4b819ccc": {
+      "appearance": "steel",
       "id": "component_4b819ccc",
       "name": "Guard post 3"
     },
@@ -41,78 +50,97 @@
       "name": "Project reference"
     },
     "component_5893a4a6": {
+      "appearance": "steel",
       "id": "component_5893a4a6",
       "name": "Tube 11"
     },
     "component_5aba8b70": {
+      "appearance": "steel",
       "id": "component_5aba8b70",
       "name": "Tube 08"
     },
     "component_5b7cbd8a": {
+      "appearance": "steel",
       "id": "component_5b7cbd8a",
       "name": "Tube 12"
     },
     "component_5e1c4fab": {
+      "appearance": "steel",
       "id": "component_5e1c4fab",
       "name": "Tube 03"
     },
     "component_691af2b1": {
+      "appearance": "aluminum",
       "id": "component_691af2b1",
       "name": "Header 1"
     },
     "component_6ce10d4b": {
+      "appearance": "steel",
       "id": "component_6ce10d4b",
       "name": "Tube 14"
     },
     "component_7d54c15e": {
+      "appearance": "steel",
       "id": "component_7d54c15e",
       "name": "Tube 06"
     },
     "component_869d4755": {
+      "appearance": "aluminum",
       "id": "component_869d4755",
       "name": "Header 2"
     },
     "component_99c51d79": {
+      "appearance": "steel",
       "id": "component_99c51d79",
       "name": "Tube 05"
     },
     "component_9d2568a5": {
+      "appearance": "steel",
       "id": "component_9d2568a5",
       "name": "Guard screw 4"
     },
     "component_b0c83a11": {
+      "appearance": "steel",
       "id": "component_b0c83a11",
       "name": "Tube 10"
     },
     "component_b329515a": {
+      "appearance": "steel",
       "id": "component_b329515a",
       "name": "Tube 15"
     },
     "component_b419bc99": {
+      "appearance": "aluminum",
       "id": "component_b419bc99",
       "name": "Exchanger base"
     },
     "component_bfc3dbe3": {
+      "appearance": "steel",
       "id": "component_bfc3dbe3",
       "name": "Guard screw 1"
     },
     "component_c49a6d55": {
+      "appearance": "polymer",
       "id": "component_c49a6d55",
       "name": "Windowed guard"
     },
     "component_c6089db1": {
+      "appearance": "steel",
       "id": "component_c6089db1",
       "name": "Guard post 2"
     },
     "component_d54aaff3": {
+      "appearance": "steel",
       "id": "component_d54aaff3",
       "name": "Guard post 1"
     },
     "component_d6f43ece": {
+      "appearance": "steel",
       "id": "component_d6f43ece",
       "name": "Guard screw 3"
     },
     "component_e4de04f2": {
+      "appearance": "steel",
       "id": "component_e4de04f2",
       "name": "Guard post 4"
     }
@@ -1033,7 +1061,7 @@
     }
   },
   "rootComponentId": "component_4f903e53",
-  "schemaVersion": 13,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_0290020c": {
       "componentId": "component_c49a6d55",

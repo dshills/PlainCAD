@@ -1,50 +1,62 @@
 {
   "components": {
     "component_00eebc54": {
+      "appearance": "brass",
       "id": "component_00eebc54",
       "name": "Spacer 2"
     },
     "component_0fe83aa2": {
+      "appearance": "steel",
       "id": "component_0fe83aa2",
       "name": "Column 4"
     },
     "component_1d7e8810": {
+      "appearance": "steel",
       "id": "component_1d7e8810",
       "name": "Bearing 1"
     },
     "component_2d506db6": {
+      "appearance": "aluminum",
       "id": "component_2d506db6",
       "name": "Cassette base"
     },
     "component_39573b22": {
+      "appearance": "steel",
       "id": "component_39573b22",
       "name": "Cover screw 1"
     },
     "component_485fbda7": {
+      "appearance": "aluminum",
       "id": "component_485fbda7",
       "name": "Pulley 2"
     },
     "component_4d2bf7b9": {
+      "appearance": "steel",
       "id": "component_4d2bf7b9",
       "name": "Column 2"
     },
     "component_601970e5": {
+      "appearance": "steel",
       "id": "component_601970e5",
       "name": "Cover screw 4"
     },
     "component_737fc3a2": {
+      "appearance": "steel",
       "id": "component_737fc3a2",
       "name": "Shaft 2"
     },
     "component_89d4f69a": {
+      "appearance": "steel",
       "id": "component_89d4f69a",
       "name": "Shaft 1"
     },
     "component_ba697845": {
+      "appearance": "steel",
       "id": "component_ba697845",
       "name": "Cover screw 2"
     },
     "component_cdbfc507": {
+      "appearance": "steel",
       "id": "component_cdbfc507",
       "name": "Bearing 2"
     },
@@ -53,26 +65,32 @@
       "name": "Project reference"
     },
     "component_e1a196e5": {
+      "appearance": "brass",
       "id": "component_e1a196e5",
       "name": "Spacer 1"
     },
     "component_e2f1441c": {
+      "appearance": "aluminum",
       "id": "component_e2f1441c",
       "name": "Pulley 1"
     },
     "component_e4be21c5": {
+      "appearance": "steel",
       "id": "component_e4be21c5",
       "name": "Column 3"
     },
     "component_e6cbe8b1": {
+      "appearance": "steel",
       "id": "component_e6cbe8b1",
       "name": "Column 1"
     },
     "component_ecba45e0": {
+      "appearance": "polymer",
       "id": "component_ecba45e0",
       "name": "Windowed cover"
     },
     "component_f3fa9b7a": {
+      "appearance": "steel",
       "id": "component_f3fa9b7a",
       "name": "Cover screw 3"
     }
@@ -744,7 +762,7 @@
     }
   },
   "rootComponentId": "component_d8a2ab09",
-  "schemaVersion": 13,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_0a280007": {
       "componentId": "component_e6cbe8b1",

@@ -18,6 +18,13 @@ test("Render effects add real shadow and occlusion pixels and reuse the shadow m
   await page.locator('input[type="file"]').setInputFiles("docs/examples/orbit-drive-housing.pcaddoc");
   await expect.poll(async () => (await aiSnapshot(page)).status).toBe("succeeded");
   await expect.poll(async () => (await viewer(page)).meshes.length).toBe(1);
+  // Warm the fitted display before measuring shadow reuse. A detail mesh
+  // arriving during the camera gesture legitimately changes the shadow source.
+  await expect.poll(async () => (await viewer(page)).displayDetail?.status).toBe("ready");
+  await expect.poll(async () => {
+    const frame = await viewer(page);
+    return frame.performance?.triangles === frame.displayDetail?.triangles;
+  }).toBe(true);
   const before = await aiSnapshot(page);
   expect(before.result?.meshes[0].geometryAssertions?.valid).toBe(true);
   await page.getByRole("button", { name: "Render view", exact: true }).click();

@@ -5,6 +5,16 @@ to a 40-part rotary fixture. All 36 open with the default PlainSolid kernel,
 including the six original projects that needed OpenCascade in an earlier build.
 [PlainSolid qualification record](https://github.com/dshills/PlainSolid/blob/f16da30106d323e7ebf7ceba6d09d20c1ef1ed70/docs/evidence/plaincad-gallery-complete-2026-11-17.json)
 
+Every example saves component finishes, so the same aluminum, steel, brass and
+polymer appearance appears in the gallery cover, Model view and Render view.
+Finishes describe visual appearance, rather than a certified material grade.
+The original designs now use blue structural parts, steel shafts and fasteners,
+brass bushes/nuts, and dark polymer pads, guards and seals where appropriate.
+The appearance refresh saves older projects in the current file format so their
+finishes survive import. This changes file hashes; hashes in
+`VALIDATION.json` identify the historical snapshot. Feature geometry, parameter
+expressions, component placements and stable IDs are preserved.
+
 ## Open and explore
 
 1. In Workbench, choose **File → Project gallery** and open a project.

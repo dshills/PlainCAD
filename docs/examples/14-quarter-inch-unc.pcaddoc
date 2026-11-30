@@ -1,6 +1,7 @@
 {
   "components": {
     "component_1d46bb50": {
+      "appearance": "aluminum",
       "id": "component_1d46bb50",
       "name": "Tapped block",
       "placement": {
@@ -21,6 +22,7 @@
       "name": "Root Component"
     },
     "component_e9c77c30": {
+      "appearance": "steel",
       "id": "component_e9c77c30",
       "name": "1/4-20 UNC socket screw",
       "placement": {
@@ -149,7 +151,7 @@
   "name": "Quarter-inch UNC screw and tapped block",
   "parameters": {},
   "rootComponentId": "component_8c5c803d",
-  "schemaVersion": 25,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_2271f0f2": {
       "componentId": "component_e9c77c30",

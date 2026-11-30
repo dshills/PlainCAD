@@ -1,26 +1,32 @@
 {
   "components": {
     "component_06ef61ec": {
+      "appearance": "steel",
       "id": "component_06ef61ec",
       "name": "Mounting bolt 4"
     },
     "component_1c2bdcf2": {
+      "appearance": "steel",
       "id": "component_1c2bdcf2",
       "name": "Mounting bolt 3"
     },
     "component_581fe135": {
+      "appearance": "steel",
       "id": "component_581fe135",
       "name": "Drive shaft"
     },
     "component_6c8abe82": {
+      "appearance": "steel",
       "id": "component_6c8abe82",
       "name": "Mounting bolt 1"
     },
     "component_b01d466c": {
+      "appearance": "steel",
       "id": "component_b01d466c",
       "name": "Mounting bolt 2"
     },
     "component_f0bd5c3d": {
+      "appearance": "aluminum",
       "id": "component_f0bd5c3d",
       "name": "Motor flange"
     },
@@ -422,7 +428,7 @@
     }
   },
   "rootComponentId": "component_f108fb8e",
-  "schemaVersion": 13,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_05839f85": {
       "componentId": "component_f0bd5c3d",

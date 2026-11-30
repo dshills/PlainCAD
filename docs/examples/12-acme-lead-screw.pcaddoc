@@ -1,6 +1,7 @@
 {
   "components": {
     "component_3503aed5": {
+      "appearance": "steel",
       "id": "component_3503aed5",
       "name": "Lead screw",
       "placement": {
@@ -17,6 +18,7 @@
       }
     },
     "component_b71ef911": {
+      "appearance": "brass",
       "id": "component_b71ef911",
       "name": "Matching nut",
       "placement": {
@@ -95,7 +97,7 @@
   "name": "Left-hand Acme lead screw and nut",
   "parameters": {},
   "rootComponentId": "component_e294508c",
-  "schemaVersion": 25,
+  "schemaVersion": 26,
   "sketches": {},
   "timelineCursor": 2,
   "units": "metric",

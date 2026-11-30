@@ -8,11 +8,11 @@ missing or the count cannot be determined, establish a baseline with the full ga
 
 ## Last successful full gate
 
-- Date: 2026-11-17.
-- Change: Separate sketch solver time budget from equation preparation.
-- Result: Type checks, 1693 unit/component tests, four real WASM contracts, build/bundle budget (69 bundles, largest 497.49 kB), 347 development and 75 production browser cases passed. Six fresh WebKit mounting-plate workflows also passed.
-- Completed items since that full gate: **4**.
-- Next full gate: after 1 more completed item.
+- Date: 2026-11-30.
+- Change: Saved finishes and current-format files for the older gallery examples.
+- Result: Type checks, 1698 unit/component tests, four real WASM contracts and build/bundle budget (69 bundles, largest 497.49 kB) passed. All 349 development cases were verified across the full run and corrected rendering checks; all 78 production cases passed. Three outdated material/detail-warmup expectations were updated; see the checkpoint record below.
+- Completed items since that full gate: **0**.
+- Next full gate: after 5 more completed items.
 
 ## Completed batch
 
@@ -1936,3 +1936,50 @@ successfully recovered/rebuilt the spindle inspection project.
 
 Cadence: 4 completed items since the last full gate. The next requested change
 requires the full release gate before its handoff or commit.
+
+
+## Older gallery finishes and full release checkpoint (2026-11-30)
+
+Completed item 5 after the solver checkpoint. Added 133 component finish presets
+to the original fourteen examples and ORBIT, and regenerated their fifteen
+768×480 native covers. Structural parts, shafts, hardware, bushes/nuts, guards,
+pads and seals use the same aluminum/steel/brass/polymer palette as newer models.
+The finishes appear in the saved project, Model/Render view and gallery cover.
+
+These older files were schema 13 or 25. They now save schema 26: otherwise the
+existing migration correctly discards an appearance field unsupported by the
+older schema. The importer-based gallery regression proves all actual feature
+owners across all 36 examples retain a valid finish. Officially importing HEAD
+and the updated files, then stripping the new appearances, produced identical
+effective documents: geometry, bound expressions, ownership, placements and IDs
+are preserved. Raw source changes are exactly fifteen version updates and 133
+finish fields. Historical validation hashes remain identified in the guide.
+All fifteen cover captures matched the expected valid PlainSolid body counts
+and native volumes. No application, worker or geometry-kernel code changed.
+
+Full checkpoint stages passed: type checks, 1698 unit/component tests in 221
+files, four real WASM contracts, and the production build/bundle budget
+(69 bundles, largest 497.49 kB). The full development run passed 346 of 349
+cases. Its three failures were outdated test expectations: ORBIT's new saved
+aluminum finish replaces its generic material, fine detail now prepares at fit
+rather than only after zoom, and shadow reuse must be measured after that
+initial geometry preparation. Reviewed test updates preserve native buffers,
+body identity, complete accepted rebuild data, camera/visibility, pixel, shadow
+cache and idle checks. All four cases in the affected test files then passed.
+This verifies all 349 distinct development cases. The complete 78-case
+production suite passed, including the original gallery parameter edits,
+threaded examples, old-schema migrations, CSP, native save/open and exports.
+Final type checks passed after the test updates. The initial failed command is
+not reported as a clean first-pass run; the full stages were completed through
+these corrected checks and the complete production run.
+
+Independent internal review approved the data, import regression, covers, docs
+and rendering-test adjustments, with no actionable findings. The standalone Mac
+bundle passed signature and isolated runtime/CSP/WASM/native edit/PNG/shutdown
+checks. Its 36 projects and 36 PNGs match current source bytes, and installed
+web resources match all 171 production assets. The previous Dock bundle was
+backed up, and the updated app was launched in Chrome with the gallery open and
+the existing spindle project recovered underneath.
+
+Cadence resets to 0 after this completed full checkpoint. The next full gate is
+due after five more requested changes.

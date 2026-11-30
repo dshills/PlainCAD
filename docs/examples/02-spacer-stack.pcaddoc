@@ -1,10 +1,12 @@
 {
   "components": {
     "component_466ec00f": {
+      "appearance": "steel",
       "id": "component_466ec00f",
       "name": "Lower washer"
     },
     "component_693dfdfb": {
+      "appearance": "aluminum",
       "id": "component_693dfdfb",
       "name": "Long spacer"
     },
@@ -13,6 +15,7 @@
       "name": "Project reference"
     },
     "component_c760f320": {
+      "appearance": "steel",
       "id": "component_c760f320",
       "name": "Upper washer"
     }
@@ -118,7 +121,7 @@
     }
   },
   "rootComponentId": "component_8f614276",
-  "schemaVersion": 13,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_1ae7a08d": {
       "componentId": "component_693dfdfb",

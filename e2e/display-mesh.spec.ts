@@ -13,14 +13,19 @@ function view(page: Page): Promise<ViewerSnapshot> {
   });
 }
 
-test("zoomed native display uses finer triangles without replacing the pick geometry or issuing another rebuild", async ({ page }, info) => {
+test("fitted and zoomed native display reuse fine triangles without replacing pick geometry or issuing another rebuild", async ({ page }, info) => {
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles(orbitFile);
   await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
   await expect.poll(async () => (await view(page))?.meshes.length).toBe(1);
   const accepted = await aiSnapshot(page);
+  await expect.poll(async () => (await view(page)).displayDetail?.status, { timeout: 25000 }).toBe("ready");
+  await expect.poll(async () => {
+    const frame = await view(page);
+    return frame.performance?.triangles === frame.displayDetail?.triangles;
+  }).toBe(true);
   const first = await view(page);
-  expect(first.displayDetail).toBeUndefined();
+  expect(first.displayDetail!.triangles).toBeGreaterThan(first.meshes[0].indices.length / 3);
   const canvas = page.getByLabel("3D modeling canvas", { exact: true });
   await canvas.hover();
   await page.mouse.wheel(0, -1300);
@@ -30,11 +35,11 @@ test("zoomed native display uses finer triangles without replacing the pick geom
     return frame.performance?.triangles === frame.displayDetail?.triangles;
   }).toBe(true);
   const sharp = await view(page);
-  expect(sharp.displayDetail!.triangles).toBeGreaterThan(first.meshes[0].indices.length / 3);
+  expect(sharp.displayDetail).toEqual(first.displayDetail);
   expect(sharp.performance!.triangles).toBe(sharp.displayDetail!.triangles);
   expect(sharp.meshes[0].geometryId).toBe(first.meshes[0].geometryId);
   expect(sharp.meshes[0].positions).toEqual(first.meshes[0].positions);
-  expect((await aiSnapshot(page)).result?.meshes[0].geometryAssertions).toEqual(accepted.result?.meshes[0].geometryAssertions);
+  expect((await aiSnapshot(page)).result).toEqual(accepted.result);
 
   const download = page.waitForEvent("download");
   await page.evaluate(async () => {
@@ -49,7 +54,14 @@ test("zoomed native display uses finer triangles without replacing the pick geom
 
   await page.locator('input[type="file"]').setInputFiles(leadFile);
   await expect.poll(async () => (await aiSnapshot(page)).document.name).toBe("Trapezoidal lead screw and nut");
-  await expect.poll(async () => (await view(page)).displayDetail).toBeUndefined();
   await expect(page.locator(".rebuild-pill")).toHaveText("succeeded", { timeout: 40000 });
   await expect.poll(async () => (await view(page))?.meshes.length).toBe(2);
+  await expect.poll(async () => (await view(page)).displayDetail?.status, { timeout: 25000 }).toBe("ready");
+  await expect.poll(async () => {
+    const frame = await view(page);
+    return frame.performance?.triangles === frame.displayDetail?.triangles;
+  }).toBe(true);
+  const replaced = await view(page), current = await aiSnapshot(page);
+  expect(replaced.meshes.map(mesh => mesh.bodyId)).toEqual(current.result!.meshes.map(mesh => mesh.bodyId));
+  expect(replaced.meshes.every(mesh => mesh.geometryId !== first.meshes[0].geometryId)).toBe(true);
 });

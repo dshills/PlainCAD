@@ -1,118 +1,147 @@
 {
   "components": {
     "component_127d06c8": {
+      "appearance": "steel",
       "id": "component_127d06c8",
       "name": "Platter screw 3"
     },
     "component_138025ae": {
+      "appearance": "steel",
       "id": "component_138025ae",
       "name": "Platter washer 6"
     },
     "component_16a0734a": {
+      "appearance": "steel",
       "id": "component_16a0734a",
       "name": "Platter screw 1"
     },
     "component_1d333d21": {
+      "appearance": "steel",
       "id": "component_1d333d21",
       "name": "Slotted platter"
     },
     "component_1d63000a": {
+      "appearance": "steel",
       "id": "component_1d63000a",
       "name": "Platter screw 2"
     },
     "component_2756cf4b": {
+      "appearance": "steel",
       "id": "component_2756cf4b",
       "name": "Platter washer 5"
     },
     "component_2b5180b8": {
+      "appearance": "steel",
       "id": "component_2b5180b8",
       "name": "Platter screw 4"
     },
     "component_2eb5be76": {
+      "appearance": "steel",
       "id": "component_2eb5be76",
       "name": "Platter screw 6"
     },
     "component_31b42488": {
+      "appearance": "aluminum",
       "id": "component_31b42488",
       "name": "Fixture base"
     },
     "component_41d90725": {
+      "appearance": "steel",
       "id": "component_41d90725",
       "name": "Base bolt 1"
     },
     "component_42a27e1f": {
+      "appearance": "steel",
       "id": "component_42a27e1f",
       "name": "Base bolt 3"
     },
     "component_5481c0f9": {
+      "appearance": "steel",
       "id": "component_5481c0f9",
       "name": "Platter washer 8"
     },
     "component_57a3f5c1": {
+      "appearance": "steel",
       "id": "component_57a3f5c1",
       "name": "Clamp 1"
     },
     "component_5d52b397": {
+      "appearance": "polymer",
       "id": "component_5d52b397",
       "name": "Bearing seal 1"
     },
     "component_5daf9a29": {
+      "appearance": "steel",
       "id": "component_5daf9a29",
       "name": "Base bolt 2"
     },
     "component_6474cd52": {
+      "appearance": "polymer",
       "id": "component_6474cd52",
       "name": "Bearing seal 2"
     },
     "component_7c9722b1": {
+      "appearance": "steel",
       "id": "component_7c9722b1",
       "name": "Platter washer 4"
     },
     "component_7f108d5f": {
+      "appearance": "steel",
       "id": "component_7f108d5f",
       "name": "Base bolt 4"
     },
     "component_81e6f863": {
+      "appearance": "brass",
       "id": "component_81e6f863",
       "name": "Clamp shoe 3"
     },
     "component_86159a8b": {
+      "appearance": "brass",
       "id": "component_86159a8b",
       "name": "Clamp shoe 1"
     },
     "component_8752303c": {
+      "appearance": "steel",
       "id": "component_8752303c",
       "name": "Clamp 2"
     },
     "component_881badf7": {
+      "appearance": "brass",
       "id": "component_881badf7",
       "name": "Spindle cap"
     },
     "component_94f63fd5": {
+      "appearance": "aluminum",
       "id": "component_94f63fd5",
       "name": "Mounting riser 1"
     },
     "component_956b0f7e": {
+      "appearance": "steel",
       "id": "component_956b0f7e",
       "name": "Clamp 3"
     },
     "component_a1cb0474": {
+      "appearance": "aluminum",
       "id": "component_a1cb0474",
       "name": "Mounting riser 3"
     },
     "component_a610197c": {
+      "appearance": "steel",
       "id": "component_a610197c",
       "name": "Platter washer 7"
     },
     "component_aafc8c96": {
+      "appearance": "steel",
       "id": "component_aafc8c96",
       "name": "Platter screw 5"
     },
     "component_ad76447b": {
+      "appearance": "steel",
       "id": "component_ad76447b",
       "name": "Platter washer 2"
     },
     "component_af7c0fac": {
+      "appearance": "steel",
       "id": "component_af7c0fac",
       "name": "Platter screw 7"
     },
@@ -121,46 +150,57 @@
       "name": "Project reference"
     },
     "component_b46cc66a": {
+      "appearance": "steel",
       "id": "component_b46cc66a",
       "name": "Platter washer 3"
     },
     "component_b7256e6a": {
+      "appearance": "steel",
       "id": "component_b7256e6a",
       "name": "Clamp 4"
     },
     "component_b8f1c54c": {
+      "appearance": "aluminum",
       "id": "component_b8f1c54c",
       "name": "Mounting riser 4"
     },
     "component_ba6d1ee7": {
+      "appearance": "steel",
       "id": "component_ba6d1ee7",
       "name": "Stepped spindle"
     },
     "component_bb5a0f70": {
+      "appearance": "brass",
       "id": "component_bb5a0f70",
       "name": "Clamp shoe 2"
     },
     "component_bc70549e": {
+      "appearance": "aluminum",
       "id": "component_bc70549e",
       "name": "Mounting riser 2"
     },
     "component_be85fa38": {
+      "appearance": "brass",
       "id": "component_be85fa38",
       "name": "Clamp shoe 4"
     },
     "component_bfa1b137": {
+      "appearance": "steel",
       "id": "component_bfa1b137",
       "name": "Platter screw 8"
     },
     "component_c1edbf54": {
+      "appearance": "steel",
       "id": "component_c1edbf54",
       "name": "Platter washer 1"
     },
     "component_dd141bb8": {
+      "appearance": "steel",
       "id": "component_dd141bb8",
       "name": "Spindle bearing 1"
     },
     "component_f5a848c3": {
+      "appearance": "steel",
       "id": "component_f5a848c3",
       "name": "Spindle bearing 2"
     }
@@ -1688,7 +1728,7 @@
     }
   },
   "rootComponentId": "component_b3830716",
-  "schemaVersion": 13,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_03770da2": {
       "componentId": "component_a610197c",

@@ -54,7 +54,7 @@ test("native Render keeps geometry/camera/visibility, hides overlays, idles with
   await expect(async () => {
     const render = await viewer(page);
     expect(render.presentation).toEqual({ mode: "render", gridVisible: false, axesVisible: false, sketchVisible: false, measurementVisible: false, lights: 4, shadowMaps: false });
-    expect(render.meshes[0]).toMatchObject({ bodyId: model.meshes[0].bodyId, geometryId: model.meshes[0].geometryId, positions: model.meshes[0].positions, normals: model.meshes[0].normals, indices: model.meshes[0].indices, visible: true, highlighted: false, appearance: { roughness: 0.32, metalness: 0.22, flatShading: false } });
+    expect(render.meshes[0]).toMatchObject({ bodyId: model.meshes[0].bodyId, geometryId: model.meshes[0].geometryId, positions: model.meshes[0].positions, normals: model.meshes[0].normals, indices: model.meshes[0].indices, visible: true, highlighted: false, appearance: { roughness: 0.42, metalness: 0.7, flatShading: false, color: "426991" } });
     for (let axis = 0; axis < 3; axis++) {
       expect(render.cameraPosition[axis]).toBeCloseTo(model.cameraPosition[axis], 8);
       expect(render.cameraTarget[axis]).toBeCloseTo(model.cameraTarget[axis], 8);

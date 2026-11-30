@@ -1,22 +1,27 @@
 {
   "components": {
     "component_2c20f645": {
+      "appearance": "brass",
       "id": "component_2c20f645",
       "name": "Support 4"
     },
     "component_3659f8e9": {
+      "appearance": "brass",
       "id": "component_3659f8e9",
       "name": "Support 3"
     },
     "component_46bf06f4": {
+      "appearance": "aluminum",
       "id": "component_46bf06f4",
       "name": "Instrument panel"
     },
     "component_4b9715b3": {
+      "appearance": "brass",
       "id": "component_4b9715b3",
       "name": "Support 2"
     },
     "component_d1eb13b0": {
+      "appearance": "brass",
       "id": "component_d1eb13b0",
       "name": "Support 1"
     },
@@ -223,7 +228,7 @@
     }
   },
   "rootComponentId": "component_fd880227",
-  "schemaVersion": 13,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_0df3ad44": {
       "componentId": "component_3659f8e9",

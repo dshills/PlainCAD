@@ -1,22 +1,27 @@
 {
   "components": {
     "component_052f2f02": {
+      "appearance": "steel",
       "id": "component_052f2f02",
       "name": "Pivot pin 2"
     },
     "component_0910acfa": {
+      "appearance": "aluminum",
       "id": "component_0910acfa",
       "name": "Gripper palm"
     },
     "component_33d02091": {
+      "appearance": "steel",
       "id": "component_33d02091",
       "name": "Pivot pin 1"
     },
     "component_3ab40018": {
+      "appearance": "steel",
       "id": "component_3ab40018",
       "name": "Palm fastener 2"
     },
     "component_4d23f9c2": {
+      "appearance": "steel",
       "id": "component_4d23f9c2",
       "name": "Palm fastener 4"
     },
@@ -25,26 +30,32 @@
       "name": "Project reference"
     },
     "component_58711392": {
+      "appearance": "polymer",
       "id": "component_58711392",
       "name": "Contact pad 2"
     },
     "component_7cd8dcdc": {
+      "appearance": "steel",
       "id": "component_7cd8dcdc",
       "name": "Palm fastener 3"
     },
     "component_8d3483db": {
+      "appearance": "steel",
       "id": "component_8d3483db",
       "name": "Jaw 1"
     },
     "component_dc42b934": {
+      "appearance": "polymer",
       "id": "component_dc42b934",
       "name": "Contact pad 1"
     },
     "component_f53ba09f": {
+      "appearance": "steel",
       "id": "component_f53ba09f",
       "name": "Jaw 2"
     },
     "component_f57acf02": {
+      "appearance": "steel",
       "id": "component_f57acf02",
       "name": "Palm fastener 1"
     }
@@ -563,7 +574,7 @@
     }
   },
   "rootComponentId": "component_560e0ac5",
-  "schemaVersion": 13,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_04882321": {
       "componentId": "component_7cd8dcdc",

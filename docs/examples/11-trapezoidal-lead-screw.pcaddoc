@@ -1,6 +1,7 @@
 {
   "components": {
     "component_108fb4ef": {
+      "appearance": "brass",
       "id": "component_108fb4ef",
       "name": "Matching nut",
       "placement": {
@@ -21,6 +22,7 @@
       "name": "Root Component"
     },
     "component_f7f90547": {
+      "appearance": "steel",
       "id": "component_f7f90547",
       "name": "Lead screw",
       "placement": {
@@ -95,7 +97,7 @@
   "name": "Trapezoidal lead screw and nut",
   "parameters": {},
   "rootComponentId": "component_5ee35cfc",
-  "schemaVersion": 25,
+  "schemaVersion": 26,
   "sketches": {},
   "timelineCursor": 2,
   "units": "metric",

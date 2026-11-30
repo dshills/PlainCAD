@@ -1,6 +1,7 @@
 {
   "components": {
     "component_e2eff4b4": {
+      "appearance": "aluminum",
       "id": "component_e2eff4b4",
       "name": "Precision housing"
     }
@@ -433,7 +434,7 @@
     }
   },
   "rootComponentId": "component_e2eff4b4",
-  "schemaVersion": 13,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_07711985": {
       "componentId": "component_e2eff4b4",

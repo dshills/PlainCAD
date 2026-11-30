@@ -5,12 +5,21 @@ import { beginProjectGallery, closeProjectGallery } from "../ui/workspace/projec
 import { GALLERY_EXAMPLES } from "../ui/workspace/projectGalleryCatalog";
 import { projectComplexity } from "../persistence/projectGallery";
 import { galleryPreviewFaces, drawGalleryPreview } from "../viewer/galleryPreview";
+import { importProjectText } from "../persistence/projectCodec";
 import type { RenderMesh } from "../cad/kernel/KernelAdapter";
 vi.mock("../persistence/autosave", () => ({ listRecoveryRecords: vi.fn(async () => []) }));
 vi.mock("../cad/worker/extrudePreviewClient", () => ({ previewModeling: vi.fn() }));
 vi.mock("../ui/commands/projectDropCommand", () => ({ prepareProjectDrop: vi.fn() }));
 afterEach(() => { closeProjectGallery(); vi.restoreAllMocks(); });
 describe("Project gallery", () => {
+  it("gives every gallery feature owner a valid saved component finish", () => {
+    const texts = import.meta.glob<string>("../../docs/examples/*.pcaddoc", { query: "?raw", import: "default", eager: true });
+    for (const example of GALLERY_EXAMPLES) {
+      const document = importProjectText(texts[`../../docs/examples/${example.id}.pcaddoc`]);
+      const owners = new Set(document.features.map(feature => feature.componentId ?? document.rootComponentId));
+      for (const id of owners) expect(document.components[id].appearance, `${example.id}: ${id}`).toMatch(/^(steel|aluminum|brass|polymer)$/);
+    }
+  });
   it("remains absent until explicitly opened", () => {
     render(<ProjectGalleryPanel/>);
     expect(screen.queryByRole("dialog")).toBeNull();

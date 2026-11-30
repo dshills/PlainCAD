@@ -1,6 +1,7 @@
 {
   "components": {
     "component_2a599b9f": {
+      "appearance": "steel",
       "id": "component_2a599b9f",
       "name": "M6 × 1 socket screw",
       "placement": {
@@ -21,6 +22,7 @@
       "name": "Root Component"
     },
     "component_fe3ccdcc": {
+      "appearance": "brass",
       "id": "component_fe3ccdcc",
       "name": "Tapped collar",
       "placement": {
@@ -149,7 +151,7 @@
   "name": "M6 socket screw and tapped collar",
   "parameters": {},
   "rootComponentId": "component_87579082",
-  "schemaVersion": 25,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_3cc07dd9": {
       "componentId": "component_2a599b9f",

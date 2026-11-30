@@ -1,18 +1,22 @@
 {
   "components": {
     "component_1b1975a7": {
+      "appearance": "steel",
       "id": "component_1b1975a7",
       "name": "Plunger"
     },
     "component_23dab773": {
+      "appearance": "steel",
       "id": "component_23dab773",
       "name": "Cover bolt 1"
     },
     "component_2b4777d3": {
+      "appearance": "steel",
       "id": "component_2b4777d3",
       "name": "Cover bolt 2"
     },
     "component_39c4bd55": {
+      "appearance": "brass",
       "id": "component_39c4bd55",
       "name": "Valve body"
     },
@@ -21,18 +25,22 @@
       "name": "Project reference"
     },
     "component_a8654f11": {
+      "appearance": "aluminum",
       "id": "component_a8654f11",
       "name": "Removable cover"
     },
     "component_d492600b": {
+      "appearance": "steel",
       "id": "component_d492600b",
       "name": "Cover bolt 3"
     },
     "component_d762f0ef": {
+      "appearance": "polymer",
       "id": "component_d762f0ef",
       "name": "Gasket"
     },
     "component_ded97e91": {
+      "appearance": "steel",
       "id": "component_ded97e91",
       "name": "Cover bolt 4"
     }
@@ -434,7 +442,7 @@
     }
   },
   "rootComponentId": "component_670b4e76",
-  "schemaVersion": 13,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_276f1d9d": {
       "componentId": "component_23dab773",

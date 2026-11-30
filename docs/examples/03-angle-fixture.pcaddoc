@@ -5,14 +5,17 @@
       "name": "Project reference"
     },
     "component_77e61486": {
+      "appearance": "steel",
       "id": "component_77e61486",
       "name": "Web fastener 2"
     },
     "component_cfcb0f2a": {
+      "appearance": "steel",
       "id": "component_cfcb0f2a",
       "name": "Web fastener 1"
     },
     "component_f4176d0d": {
+      "appearance": "aluminum",
       "id": "component_f4176d0d",
       "name": "L bracket"
     }
@@ -202,7 +205,7 @@
     }
   },
   "rootComponentId": "component_192a6318",
-  "schemaVersion": 13,
+  "schemaVersion": 26,
   "sketches": {
     "sketch_46cbe921": {
       "componentId": "component_f4176d0d",
