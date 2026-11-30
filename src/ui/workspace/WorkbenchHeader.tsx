@@ -21,6 +21,7 @@ import {
 } from "../design-system/Icons";
 import { ThemeSelector } from "../themes/ThemeSelector";
 import { useWorkbenchState } from "../../state/useWorkbenchState";
+import { ProjectFileStatus } from "./ProjectFileStatus";
 
 type Mode = "draw" | "solid" | "inspect";
 const groups = {
@@ -69,9 +70,10 @@ export function WorkbenchHeader({ context }: { context: CommandContext }) {
             <CubeIcon size={24} aria-hidden={true} />
             <strong>PlainCAD</strong>
           </div>
-          <strong className="project-title" title={name}>
-            {name}
-          </strong>
+          <div className="workbench-project-identity">
+            <strong className="project-title" title={name}>{name}</strong>
+            <ProjectFileStatus />
+          </div>
           <details className="ds-menu file-menu">
             <summary>
               File <CaretDownIcon size={14} aria-hidden={true} />
@@ -96,6 +98,8 @@ export function WorkbenchHeader({ context }: { context: CommandContext }) {
                 label="Open project"
                 context={context}
               />
+              <CommandButton command="file.saveProjectAs" label="Save As…" context={context} />
+              <CommandButton command="file.downloadProject" label="Download editable copy" context={context} />
               <CommandButton command="file.importStep" label="Import STEP solid" context={context} />
               <CommandButton command="file.projectGallery" label="Project gallery" context={context} />
               <CommandButton

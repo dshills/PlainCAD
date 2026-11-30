@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Expanded native picking, focused AI, Sweep/Loft, shop drawings, and assembly motion.
 - Result: `npm run release:check` passed: type checks, 1708 unit/component tests, 4 native WASM contracts, production build and bundle budget (72 bundles, largest 492.50 kB), 358 development and 78 production browser tests.
-- Completed items since that full gate: **1**.
-- Next full gate: after 4 more completed items.
+- Completed items since that full gate: **2**.
+- Next full gate: after 3 more completed items.
 
 ## Completed batch
 
@@ -2099,3 +2099,18 @@ the final update to the Cable guide keyboard preview tests.
 - The signed macOS bundle passed standalone verification. The installed Dock
   app loaded all six screenshots and rebuilt each example with the expected
   PlainSolid solid count and volume.
+
+## Local project files (priority 1 of 5, 2026-11-30)
+
+Open and Save As can connect a local editable file for the session. Save compares
+the file contents before committing, preserves external changes, and reports
+refused writes through the registry. Portable downloads remain available.
+Opening the same connected file while saving retains the current editing session.
+
+- Independent internal review and re-review passed after fixing same-file
+  replacement and command error propagation.
+- Reduced gate passed: type checks, 1708 unit/component tests, four native WASM
+  contracts, 72 production bundles (largest 497.16 kB), six development smoke
+  tests, and sixteen production smoke tests.
+- One focused built-app browser case passed with simulated picker selection,
+  native file reads/writes, Undo/Redo, conflict rejection, and Save As.

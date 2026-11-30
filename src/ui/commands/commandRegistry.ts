@@ -61,7 +61,8 @@ import {
   useFileJobs,
   openFabrication,
 } from "../../persistence/fileJobs";
-import { saveRecovery } from "../../persistence/autosave";
+import { projectFilePickers } from "../../persistence/localProjectFile";
+import { saveEditableProject } from "./projectFileCommand";
 import { RefObject } from "react";
 import { CadStore, markProjectOpening, useCadStore } from "../../state/useCadStore";
 import { useStepImport } from "./stepImportState";
@@ -74,7 +75,6 @@ import {
 import { importProjectFile } from "../../persistence/importProject";
 import {
   downloadArrayBuffer,
-  downloadProject,
   projectFilename as makeProjectFilename,
   serializeProject,
 } from "../../persistence/exportProject";
@@ -203,6 +203,7 @@ export interface CommandEnablement {
   operationTarget: boolean;
   repairModel: boolean;
   document: boolean;
+  editableFile: boolean;
   editProject: boolean;
   insertFastener: boolean;
   createThread: boolean;
@@ -322,6 +323,7 @@ export function selectCommandEnablement(state: CadStore, scopeCaptureBusy = useT
     selectAllSketchEntities: !targetPickerActive && canvasActive && canSelectAllCanvasEntities(state),
     deleteSketchEntity: !targetPickerActive && canvasActive && Boolean(selectedCanvasEntity(state)),
     document: Boolean(state.history.present),
+    editableFile: !state.fileBusy,
     toggleHiddenModelEdges: canToggleHiddenModelEdges(state.documentSession),
     saveNamedView: !targetPickerActive && (state.history.present.viewState?.namedViews?.length ?? 0) < MAX_NAMED_VIEWS,
     restoreNamedView: Boolean(state.history.present.viewState?.namedViews?.length),
@@ -561,6 +563,7 @@ export const commands: CadCommand[] = [
     enablementKey: "outsideGuidedHole",
     run: async (ctx) => {
       if (!ctx.file) {
+        if (projectFilePickers()?.showOpenFilePicker) return prepareProjectDrop();
         ctx.fileInputRef?.current?.click();
         return;
       }
@@ -599,43 +602,12 @@ export const commands: CadCommand[] = [
   {
     id: "file.saveProject",
     label: "Save Project",
-    enablementKey: "document",
-    run: async () => {
-      const state = useCadStore.getState();
-      try {
-        const document = state.history.present;
-        if (!document) {
-          state.setFileError(
-            "Project save is unavailable until a project is loaded.",
-          );
-          return;
-        }
-        await downloadProject(document);
-        state.setFileError(undefined);
-        try {
-          await saveRecovery(document, true);
-          const current = useCadStore.getState();
-          if (current.history.present === document && current.documentSession === state.documentSession && current.rebuild.status === "succeeded") {
-            const result = current.rebuild.result;
-            // Covers are optional; a successful project download remains successful.
-            try {
-              const { rememberGalleryProject } = await import("../../persistence/projectGallery");
-              await rememberGalleryProject(document, result);
-            } catch { /* The saved editable project does not depend on its optional cover. */ }
-          }
-        } catch (error) {
-          state.setFileError(
-            `Project download started, but its recovery save marker could not be stored: ${error instanceof Error ? error.message : String(error)}`,
-          );
-        }
-      } catch (error) {
-        console.error(error);
-        state.setFileError(
-          error instanceof Error ? error.message : "Project save failed.",
-        );
-      }
-    },
+    description: "Save to the open file or download a portable project when no file is connected.",
+    enablementKey: "editableFile",
+    run: () => saveEditableProject("save"),
   },
+  { id: "file.saveProjectAs", label: "Save As…", description: "Choose a file for this project, or download it where a save picker is unavailable.", enablementKey: "editableFile", run: () => saveEditableProject("saveAs") },
+  { id: "file.downloadProject", label: "Download editable copy", description: "Download a portable project without changing the open file.", enablementKey: "editableFile", run: () => saveEditableProject("download") },
   {
     id: "file.exportJson",
     label: "Export Project JSON",
@@ -910,9 +882,16 @@ for (const command of commands) bindCommand({ id: command.id, label: command.lab
     if (context.documentSession !== undefined && context.documentSession !== useCadStore.getState().documentSession) throw new Error("Project replaced. Refresh discovery.");
     if (["file.openProject", "file.dropProject"].includes(command.id) && !context.file) throw new Error("Supply file {name,text,type} to open a project from a script.");
     const sourceSession = useCadStore.getState().documentSession;
-    // Legacy UI actions confirm dispatch. Opening a supplied file additionally
-    // promises replacement; verify that outcome without consuming global alerts.
-    const checkOutcome = () => { const state = useCadStore.getState(); if (command.id === "file.openProject" && state.documentSession === sourceSession) throw new Error(state.fileError ?? "Project import did not complete. Inspect current diagnostics."); };
+    // File operations also report a failed write or replacement to script callers.
+    const checkOutcome = () => {
+      const state = useCadStore.getState();
+      if (command.id === "file.openProject" && state.documentSession === sourceSession)
+        throw new Error(state.fileError ?? "Project import did not complete. Inspect current diagnostics.");
+      if (["file.saveProject", "file.saveProjectAs", "file.downloadProject"].includes(command.id)) {
+        if (state.documentSession !== sourceSession) throw new Error("Project changed while saving. Check the current project before saving again.");
+        if (state.fileError) throw new Error(state.fileError);
+      }
+    };
     const result = command.run(context);
     if (result && typeof (result as Promise<unknown>).then === "function") return Promise.resolve(result).then(checkOutcome);
     checkOutcome();

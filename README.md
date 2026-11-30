@@ -528,10 +528,16 @@ for per-mode limits.
 
 ## Save, Recovery, STL, STEP, and Images
 
-**Save** downloads one deterministic `.pcaddoc` with durable CAD intent. **Export
-Project JSON** creates a `.json` copy. **Open** or a single project-file drop uses
-bounded validation and supported migrations before replacement. Nonempty projects
-get keep/save/replace choices when dropping a file.
+In browsers with a local file picker, **Open project** connects the chosen
+`.pcaddoc` file to the current session. **Save** updates that file, and the
+app displays its filename and unsaved status. **Save As…** chooses a new
+file, and **Download editable copy** downloads a portable copy. If another
+application changes the open file, reopen it or save under a different name.
+Without a connected file, Save downloads a portable copy. Reopen a file through
+the picker to reconnect it after restarting PlainCAD. **Export Project JSON**
+creates a `.json` copy. Open and file drops validate and migrate the project
+before replacement. The local picker and file drops offer keep/save/replace
+choices when the previous project has work to save.
 
 Edited projects autosave to IndexedDB after 500 ms idle. Recovery retains up to
 five projects with latest, previous, and last manually saved snapshots; startup

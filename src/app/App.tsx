@@ -12,6 +12,7 @@ import { WorkspacePanels, PinPanel } from "../ui/workspace/WorkspacePanels";
 import { WorkspaceControls } from "../ui/workspace/WorkspaceControls";
 import { ProjectStart } from "../ui/workspace/ProjectStart";
 import { ProjectFileDrop } from "../ui/workspace/ProjectFileDrop";
+import { ProjectFileStatus } from "../ui/workspace/ProjectFileStatus";
 import { ModelingCreationPanel } from "../ui/panels/ModelingCreationPanel";
 import { WorkbenchBottomDock } from "../ui/workspace/WorkbenchBottomDock";
 import { WorkbenchHeader } from "../ui/workspace/WorkbenchHeader";
@@ -107,9 +108,11 @@ const toolbarGroups: ToolbarGroup[] = [
         command: "file.saveProject",
         label: "Save",
         icon: "S",
-        title: "Download this project as a .pcaddoc file",
+        title: "Save to the open file or download an editable copy",
         ariaLabel: "Save project",
       },
+      { command: "file.saveProjectAs", label: "Save As…", icon: "S", title: "Choose a project file", ariaLabel: "Save project as" },
+      { command: "file.downloadProject", label: "Download copy", icon: "S", title: "Download an editable copy without changing the open file", ariaLabel: "Download editable copy" },
       {
         command: "file.exportStl",
         label: "STL",
@@ -479,6 +482,7 @@ export function App() {
             <div>
               <strong>PlainCAD</strong>
               <span>{documentName}</span>
+              <ProjectFileStatus />
             </div>
           </div>
           <nav className="ribbon" aria-label="Main CAD commands">

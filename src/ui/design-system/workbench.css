@@ -72,15 +72,23 @@
   font-weight: 600;
   font-size: 16px;
 }
-.project-title {
+.workbench-project-identity {
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+  display: grid;
+}
+.project-title, .project-file-status {
   max-width: 220px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  padding-left: 12px;
-  border-left: 1px solid var(--border);
   font-size: 13px;
   font-weight: 500;
+}
+.project-file-status {
+  color: var(--muted);
+  font-size: 11px;
 }
 .ds-command {
   display: inline-flex;
@@ -733,7 +741,7 @@ dialog.docked-model-dialog {
   .command-search kbd {
     display: none;
   }
-  .project-title {
+  .project-title, .project-file-status {
     max-width: 160px;
   }
   .workbench-tools {
@@ -778,8 +786,10 @@ dialog.docked-model-dialog {
     padding: 0 8px;
     gap: 4px;
   }
-  .project-title {
+  .project-title, .project-file-status {
     max-width: 110px;
+  }
+  .workbench-project-identity {
     padding-left: 8px;
   }
   .workbench-breadcrumb {

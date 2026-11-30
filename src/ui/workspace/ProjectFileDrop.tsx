@@ -27,6 +27,7 @@ export function ProjectFileDrop({ children }: { children: ReactNode }) {
   const saving = useProjectDrop((s) => s.saving);
   const [feedback, setFeedback] = useState<string>();
   const pending = useProjectDrop((s) => s.pending);
+  const fileError = useCadStore((state) => state.fileError);
   const current = useCadStore((state) =>
     Boolean(pending && isCurrentProjectDrop(pending, state)),
   );
@@ -126,7 +127,7 @@ export function ProjectFileDrop({ children }: { children: ReactNode }) {
             <strong>{pending.previous.name}</strong> and its undo history.
           </p>
           <p>
-            Save the current project first to keep a portable editable copy.
+            Save the current project first to keep your changes.
             Local autosave is recovery only.
           </p>
           {!current && !saving ? (
@@ -134,6 +135,7 @@ export function ProjectFileDrop({ children }: { children: ReactNode }) {
               The current project changed. Keep it and drop the file again.
             </p>
           ) : null}
+          {current && !saving && fileError && <p role="alert">{fileError}</p>}
           <div className="project-drop-actions">
             <button
               type="button"

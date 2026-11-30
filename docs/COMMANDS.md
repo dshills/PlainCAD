@@ -114,7 +114,7 @@ npm run cad -- --project src/persistence/fixtures/schema-v13.pcaddoc \
   {"command":"runtime.awaitNative"},
   {"command":"history.undo"},
   {"command":"runtime.awaitNative"},
-  {"command":"file.saveProject","awaitArtifact":true},
+  {"command":"file.downloadProject","awaitArtifact":true},
   {"command":"file.exportStl","awaitArtifact":true},
   {"command":"drawing.open"},
   {"command":"runtime.waitForCommand","arguments":{"label":"Download drawing SVG","property":"onClick"}},
@@ -129,6 +129,10 @@ it reads JSON lines from stdin. Invoke `node scripts/plaincad-cli.mjs` directly
 for JSON-only stdout without npm's header. Use `--help` for options.
 Use `awaitArtifact:true` on asynchronous download buttons to keep the browser
 running until their work finishes. Artifact paths describe completed saves.
+`file.downloadProject` always requests a portable `.pcaddoc` download.
+`file.saveProject` writes the connected local file when the browser grants write
+access. Connected writes do not produce a download artifact. File handles stay
+in the browser session and cannot be supplied as command arguments.
 
 The CLI starts an isolated Chromium session against a loopback app URL. It does
 not attach to the user's current tab. Pass a saved project or import one through

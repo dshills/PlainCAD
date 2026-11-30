@@ -3,9 +3,10 @@ import { create } from "zustand";
 import { createEmptyDocument } from "../../cad/document/CadDocument";
 import type { CadDocument } from "../../cad/document/schema";
 import { useCadStore, type CadStore } from "../../state/useCadStore";
-import { downloadProject } from "../../persistence/exportProject";
 import { saveRecovery } from "../../persistence/autosave";
 import { importProjectFile } from "../../persistence/importProject";
+import { fingerprintProjectFile, pickProjectToOpen, type LocalProjectFile } from "../../persistence/localProjectFile";
+import { currentProjectFile, isFilePickerCancellation, markOpenedProject, persistEditableProject } from "./projectFileCommand";
 import {
   beginFileJob,
   fileJobCurrent,
@@ -27,23 +28,19 @@ interface PendingProjectDrop {
   session: number;
   filename: string;
   source: ProjectFileSource;
+  localFile?: LocalProjectFile;
 }
 export const useProjectDrop = create<{
   pending?: PendingProjectDrop;
   saving: boolean;
 }>(() => ({ saving: false }));
 
-// Undo restores the original document object. The session prevents a later
-// open of the same object from inheriting the gallery's clean baseline.
-const galleryBaselines = new WeakMap<CadDocument, number>();
-
-function openReplacement(document: CadDocument, source: ProjectFileSource) {
+function openReplacement(document: CadDocument, source: ProjectFileSource, localFile?: LocalProjectFile) {
   const previous = useCadStore.getState();
   previous.setDocument(document);
   const current = useCadStore.getState();
-  if (source === "gallery-example" && previous.documentSession !== current.documentSession) {
-    galleryBaselines.set(current.history.present, current.documentSession);
-  }
+  if ((source === "gallery-example" || localFile) && previous.documentSession !== current.documentSession)
+    markOpenedProject(current, localFile);
 }
 
 function activeModelingTask() {
@@ -78,24 +75,31 @@ export function isCurrentProjectDrop(
   );
 }
 
-export async function prepareProjectDrop(file: File, source: ProjectFileSource = "file") {
+export async function prepareProjectDrop(file?: File, source: ProjectFileSource = "file") {
   const state = useCadStore.getState();
   const blocked = projectDropBlockedReason();
   if (blocked) {
     state.setFileError(blocked);
     return;
   }
-  if (!/\.(pcaddoc|json)$/i.test(file.name)) {
-    state.setFileError(
-      "Drop one .pcaddoc or .json project file. Other file formats cannot be opened.",
-    );
-    return;
-  }
   const previous = state.history.present,
     session = state.documentSession;
-  const controller = beginFileJob("Validating dropped project…");
+  const controller = beginFileJob(file ? "Validating dropped project…" : "Opening local project…");
   state.setFileError(undefined);
   try {
+    let localFile: LocalProjectFile | undefined;
+    if (!file) {
+      const handles = await pickProjectToOpen()?.catch(error => {
+        if (isFilePickerCancellation(error)) return [];
+        throw error;
+      });
+      if (!fileJobCurrent(controller) || !handles?.length) return;
+      const [handle] = handles;
+      file = await handle.getFile();
+      localFile = { handle, fingerprint: await fingerprintProjectFile(file) };
+    }
+    if (!/\.(pcaddoc|json)$/i.test(file.name))
+      throw new Error("Choose one .pcaddoc or .json project file. Other file formats cannot be opened.");
     const document = await importProjectFile(
       file,
       controller.signal,
@@ -111,7 +115,7 @@ export async function prepareProjectDrop(file: File, source: ProjectFileSource =
       activeModelingTask()
     )
       throw new Error(
-        "Project changed while validating the dropped file. Drop it again.",
+        "Project changed while validating the file. Open it again.",
       );
     // Keep the existing protection for work that did not come from a built-in
     // example, including nonempty templates and recovery copies.
@@ -135,12 +139,12 @@ export async function prepareProjectDrop(file: File, source: ProjectFileSource =
       current.history.past.length > 0 ||
       JSON.stringify(comparable(previous)) !==
         JSON.stringify(comparable(createEmptyDocument()));
-    const cleanExample = galleryBaselines.get(previous) === session;
-    if (hasWork && !cleanExample)
+    const clean = currentProjectFile(current)?.document === previous;
+    if (hasWork && !clean)
       useProjectDrop.setState({
-        pending: { document, previous, session, filename: file.name, source },
+        pending: { document, previous, session, filename: file.name, source, localFile },
       });
-    else openReplacement(document, source);
+    else openReplacement(document, source, localFile);
   } catch (error) {
     if (fileJobCurrent(controller))
       state.setFileError(
@@ -169,11 +173,11 @@ export function replaceWithDroppedProject() {
       );
     return;
   }
-  openReplacement(pending.document, pending.source);
+  openReplacement(pending.document, pending.source, pending.localFile);
   useProjectDrop.setState({ pending: undefined });
 }
 
-/** A portable-copy download must start successfully before replacement is allowed. */
+/** The current file must save or its portable download start before replacement. */
 export async function saveAndReplaceDroppedProject() {
   const pending = useProjectDrop.getState().pending;
   if (!pending || useProjectDrop.getState().saving) return;
@@ -187,10 +191,17 @@ export async function saveAndReplaceDroppedProject() {
   let controller: AbortController | undefined;
   try {
     useProjectDrop.setState({ saving: true });
-    controller = beginFileJob("Saving current project before replacement…");
+    const job = beginFileJob("Saving current project before replacement…");
+    controller = job;
     state.setFileError(undefined);
-    await downloadProject(pending.previous);
+    await persistEditableProject(state, "save", () => {
+      const live = useCadStore.getState();
+      return fileJobCurrent(job) && useProjectDrop.getState().pending === pending &&
+        live.documentSession === pending.session && live.history.present === pending.previous;
+    });
     await saveRecovery(pending.previous, true);
+    const savedFile = currentProjectFile(state)?.file;
+    const reopenedSameFile = pending.localFile && savedFile && await savedFile.handle.isSameEntry(pending.localFile.handle);
     if (!fileJobCurrent(controller)) {
       state.setFileError(
         "Saving was interrupted. The current project has not been replaced.",
@@ -206,7 +217,9 @@ export async function saveAndReplaceDroppedProject() {
       throw new Error(
         "Project changed while saving. Keep the current project and drop the file again.",
       );
-    replaceWithDroppedProject();
+    // The earlier import snapshot predates the write to the same file.
+    if (reopenedSameFile) useProjectDrop.setState({ pending: undefined });
+    else replaceWithDroppedProject();
   } catch (error) {
     state.setFileError(
       error instanceof Error
