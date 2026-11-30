@@ -106,3 +106,98 @@ test("places a toleranced native dimension, exports the detailed sheet and resto
   expect((await aiSnapshot(page)).result?.meshes[0].geometryAssertions?.volume)
     .toBe(before.result?.meshes[0].geometryAssertions?.volume);
 });
+
+test("clicks native hole and pocket geometry for associative drawing dimensions, and repairs lost sources", async ({ page }, info) => {
+  const fixture = JSON.parse(await readFile("src/persistence/fixtures/schema-v31.pcaddoc", "utf8"));
+  await page.goto("/");
+  await page.locator('input[type="file"]').first().setInputFiles({
+    name: "undimensioned-part.pcaddoc", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ ...fixture, shopDrawingLayouts: undefined })),
+  });
+  await expect(page.getByRole("banner").getByText(fixture.name, { exact: true })).toBeVisible();
+  await expect.poll(async () => (await aiSnapshot(page)).status).toBe("succeeded");
+  const before = await aiSnapshot(page);
+  expect(before.result!.meshes[0].geometryAssertions?.volume).toBeCloseTo(1000 - 48 - 10 * Math.PI, 5);
+
+  let dialog = await openDrawing(page);
+  const sheet = () => dialog.locator(".drawing-paper > div > svg");
+  const adding = async (kind: string, view = "top") => {
+    await dialog.getByRole("button", { name: "Add feature dimension", exact: true }).click();
+    await dialog.getByLabel("Feature dimension type").selectOption(kind);
+    await dialog.getByLabel("Feature dimension view").selectOption(view);
+  };
+  await adding("hole-location");
+  await dialog.getByRole("button", { name: "Select Datum bores center 1", exact: true }).click();
+  await expect(sheet()).toContainText("X from min X 2.000 mm");
+  await adding("hole-spacing");
+  const first = dialog.getByRole("button", { name: "Select Datum bores center 1", exact: true });
+  await first.press("Enter");
+  await expect(first).toHaveAttribute("aria-pressed", "true");
+  await dialog.getByRole("button", { name: "Select Datum bores center 2", exact: true }).click();
+  await expect(sheet()).toContainText("Center spacing 14.000 mm");
+  await adding("pocket-width");
+  await dialog.getByRole("button", { name: "Select Datum pocket floor edge 1", exact: true }).click();
+  await expect(sheet()).toContainText("Pocket width 6.000 mm");
+  await adding("pocket-depth", "front");
+  await dialog.getByRole("button", { name: "Select Datum pocket depth", exact: true }).click();
+  await expect(sheet()).toContainText("Pocket depth 2.000 mm");
+  await dialog.getByText("Feature dimensions (4)", { exact: true }).click();
+  await dialog.getByLabel(/Pocket depth.*upper tolerance/).fill("0.1");
+  await dialog.getByLabel(/Pocket depth.*lower tolerance/).fill("0.05");
+  await expect(sheet()).toContainText("Pocket depth 2.000 +0.1/−0.05 mm");
+
+  for (const format of ["SVG", "PDF", "DXF"]) {
+    const payload = page.waitForEvent("download");
+    await dialog.getByRole("button", { name: `Download drawing ${format}`, exact: true }).click();
+    const path = info.outputPath(`feature-dimensions.${format.toLowerCase()}`);
+    await (await payload).saveAs(path);
+    const data = await readFile(path, "utf8");
+    expect(data).toContain("Center spacing 14.000 mm");
+    expect(data).toContain("Pocket width 6.000 mm");
+    expect(data).toContain("Pocket depth 2.000 +0.1/");
+  }
+  expect((await aiSnapshot(page)).document).toEqual(before.document);
+  await dialog.getByRole("button", { name: "Save drawing layout" }).click();
+  await expect.poll(async () => (await aiSnapshot(page)).past).toBe(before.past + 1);
+  await dialog.getByRole("button", { name: "Close shop drawing" }).click();
+  const projectDownload = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Save project", exact: true }).click();
+  const saved = info.outputPath("feature-dimensions.pcaddoc");
+  await (await projectDownload).saveAs(saved);
+  await page.locator('input[type="file"]').first().setInputFiles(saved);
+  await expect.poll(async () => (await aiSnapshot(page)).session).toBeGreaterThan(before.session);
+  await expect.poll(async () => (await aiSnapshot(page)).status).toBe("succeeded");
+  dialog = await openDrawing(page);
+  await expect(sheet()).toContainText("Pocket depth 2.000 +0.1/−0.05 mm");
+  await dialog.getByRole("button", { name: "Close shop drawing" }).click();
+
+  const session = (await aiSnapshot(page)).session;
+  for (const [parameterId, expression] of [["second_hole_x-parameter", "17mm"], ["pocket_depth-parameter", "3mm"], ["pocket_wall_x-parameter", "13mm"]]) {
+    const result = await page.evaluate(({ session, parameterId, expression }) =>
+      window.plaincadCommands.execute({ command: "parameter.update", session, arguments: { parameterId, patch: { expression } } }),
+    { session, parameterId, expression });
+    expect(result.ok).toBe(true);
+  }
+  await expect.poll(async () => (await aiSnapshot(page)).status).toBe("succeeded");
+  expect((await aiSnapshot(page)).result!.meshes[0].geometryAssertions?.volume).toBeCloseTo(1000 - 84 - 10 * Math.PI, 5);
+  dialog = await openDrawing(page);
+  await expect(sheet()).toContainText("Center spacing 15.000 mm");
+  await expect(sheet()).toContainText("Pocket width 7.000 mm");
+  await expect(sheet()).toContainText("Pocket depth 3.000 +0.1/−0.05 mm");
+  await dialog.getByRole("button", { name: "Close shop drawing" }).click();
+
+  const suppressed = await page.evaluate(async session => {
+    const selected = await window.plaincadCommands.execute({ command: "selection.set", session, arguments: { kind: "feature", id: "pocket" } });
+    if (!selected.ok) return selected;
+    return window.plaincadCommands.execute({ command: "feature.suppress", session });
+  }, session);
+  expect(suppressed.ok).toBe(true);
+  await expect.poll(async () => (await aiSnapshot(page)).status).toBe("succeeded");
+  dialog = await openDrawing(page);
+  await expect(dialog.getByRole("alert").filter({ hasText: "saved dimension source is lost" })).toHaveCount(2);
+  await expect(dialog.getByRole("button", { name: "Download drawing PDF" })).toBeDisabled();
+  await expect(dialog.getByRole("button", { name: "Save drawing layout" })).toBeDisabled();
+  await dialog.getByRole("button", { name: /Remove Pocket width/ }).click();
+  await dialog.getByRole("button", { name: /Remove Pocket depth/ }).click();
+  await expect(dialog.getByRole("button", { name: "Download drawing PDF" })).toBeEnabled();
+});

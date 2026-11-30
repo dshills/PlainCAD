@@ -1468,11 +1468,13 @@ exact BRep curves. Dimensions describe the native bounding box, and bore lengths
 describe complete cylindrical walls rather than drilling depths. Trimmed
 cylinders require manual dimensions. The BOM has one row per current body with
 quantity one; it does not infer repeated part identities or materials. Add
-machining details and GD&T separately. Placed overall dimensions accept
-bilateral tolerances. Use bore centerlines and a cropped detail view, then
+other machining details and GD&T separately. Place associative hole locations,
+hole spacing, and pocket width and depth dimensions from supported native
+geometry. Overall and feature dimensions accept bilateral tolerances. Lost
+feature references require repair before layout save or export. Use bore centerlines and a cropped detail view, then
 download a vector SVG, A3 PDF or layered DXF sheet. DXF coordinates describe
 the sheet in millimeters. Up to sixteen layouts are saved per project in
-schema 28. See [shop drawing layouts](SHOP_DRAWING.md).
+schema 31. See [shop drawing layouts](SHOP_DRAWING.md).
 Limits are 20,000 triangles per selected part, 4,096 inspected native faces,
 64 bore callouts, an 8 MiB SVG and a 128 KiB CSV. Ambiguous/coplanar sections and
 resource limits produce diagnostics rather than an incomplete downloadable sheet.

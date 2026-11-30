@@ -118,7 +118,7 @@ their existing constraints; free Corner rectangles retain their positional freed
 - Docked Workbench, Minimal and Full layouts, and Light, Dark, and Saturn Command themes.
 - Body visibility, named camera views, section previews, sketch measurements, and linked diagnostics.
 - Click to measure supported edges, endpoints, revolved and STEP planar faces, and retained pocket floor outlines.
-- [Shop drawings](specs/working-cad/SHOP_DRAWING.md) save placed dimensions, tolerances, centerlines, and detail views, with SVG, A3 PDF, and DXF downloads.
+- [Shop drawings](specs/working-cad/SHOP_DRAWING.md) save placed overall, hole and pocket dimensions, tolerances, centerlines, and detail views, with SVG, A3 PDF, and DXF downloads.
 - [Assembly motion](specs/working-cad/ASSEMBLY_MOTION.md) aligns circular rims and couples a modeled lead screw with its matching nut. Sample travel to check for interference.
 - Editable `.pcaddoc`/JSON files, autosave/recovery, validated STL, and native STEP import/export.
 - Reusable-part insertion with independent parameters and safe reference remapping.

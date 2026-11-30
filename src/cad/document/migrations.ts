@@ -67,6 +67,17 @@ const migrations = new Map<number, Migration>([
       throw new Error("Pocket edge treatments require project schema 30 or later.");
     return { ...document, schemaVersion: 30 };
   }],
+  [30, document => ({
+    ...document,
+    schemaVersion: 31,
+    ...(Array.isArray(document.shopDrawingLayouts) ? {
+      shopDrawingLayouts: document.shopDrawingLayouts.map(layout => {
+        if (!isRecord(layout)) return layout;
+        const { featureDimensions: _dimensions, ...legacy } = layout;
+        return legacy;
+      }),
+    } : {}),
+  })],
 ]);
 
 function migrateV16ToV17(document: CadDocument): CadDocument {

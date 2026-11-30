@@ -11,6 +11,18 @@ export interface PlacedDrawingDimension {
   tolerance?: { upper: number; lower: number };
 }
 
+export interface DrawingHoleRef {
+  featureId: string;
+  centerPointId: string;
+}
+
+export type DrawingFeatureDimension = Omit<PlacedDrawingDimension, "axis"> & (
+  | { kind: "hole-location"; hole: DrawingHoleRef; axis: ShopDrawingDimensionAxis }
+  | { kind: "hole-spacing"; first: DrawingHoleRef; second: DrawingHoleRef }
+  | { kind: "pocket-width"; edgeId: string }
+  | { kind: "pocket-depth"; featureId: string }
+);
+
 export interface DrawingDetail {
   view: ShopDrawingView;
   x: number;
@@ -22,11 +34,26 @@ export interface ShopDrawingLayout {
   bodyId: string;
   sectionHeight?: number;
   dimensions: PlacedDrawingDimension[];
+  featureDimensions?: DrawingFeatureDimension[];
   centerlines: boolean;
   detail?: DrawingDetail;
 }
 
 export const MAX_SHOP_DRAWING_LAYOUTS = 16;
+export const MAX_DRAWING_FEATURE_DIMENSIONS = 24;
+
+export const drawingPocketEdgeKey = (featureId: string, segmentId: string) => JSON.stringify([featureId, segmentId]);
+export const drawingHoleKey = (hole: DrawingHoleRef) => JSON.stringify([hole.featureId, hole.centerPointId]);
+
+export function drawingFeatureDimensionKey(dimension: DrawingFeatureDimension): string {
+  const { view, kind } = dimension;
+  switch (kind) {
+    case "hole-location": return JSON.stringify([view, kind, dimension.axis, drawingHoleKey(dimension.hole)]);
+    case "hole-spacing": return JSON.stringify([view, kind, ...[drawingHoleKey(dimension.first), drawingHoleKey(dimension.second)].sort()]);
+    case "pocket-width": return JSON.stringify([view, kind, dimension.edgeId]);
+    case "pocket-depth": return JSON.stringify([view, kind, dimension.featureId]);
+  }
+}
 
 export function defaultDrawingLayout(bodyId: string): ShopDrawingLayout {
   return {
@@ -51,14 +78,34 @@ function validView(value: unknown): value is ShopDrawingView {
   return SHOP_DRAWING_VIEWS.some(view => view === value);
 }
 
-function validDimension(value: unknown): value is PlacedDrawingDimension {
-  if (!record(value) || !validView(value.view) || (value.axis !== "horizontal" && value.axis !== "vertical") ||
-      !bounded(value.offset, 0, 1))
-    return false;
+function validDimensionPlacement(value: Record<string, unknown>): boolean {
+  if (!validView(value.view) || !bounded(value.offset, 0, 1)) return false;
   const tolerance = value.tolerance;
   return tolerance === undefined || (record(tolerance) &&
     bounded(tolerance.upper, 0, 1e8) && bounded(tolerance.lower, 0, 1e8) &&
     (tolerance.upper > 0 || tolerance.lower > 0));
+}
+
+function validDimension(value: unknown): value is PlacedDrawingDimension {
+  return record(value) && (value.axis === "horizontal" || value.axis === "vertical") && validDimensionPlacement(value);
+}
+
+export const isDrawingReferenceId = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0 && value.length <= 512;
+
+export function isDrawingHoleRef(value: unknown): value is DrawingHoleRef {
+  return record(value) && isDrawingReferenceId(value.featureId) && isDrawingReferenceId(value.centerPointId);
+}
+
+function validFeatureDimension(value: unknown): value is DrawingFeatureDimension {
+  if (!record(value) || !validDimensionPlacement(value)) return false;
+  switch (value.kind) {
+    case "hole-location": return isDrawingHoleRef(value.hole) && (value.axis === "horizontal" || value.axis === "vertical");
+    case "hole-spacing": return isDrawingHoleRef(value.first) && isDrawingHoleRef(value.second) &&
+      drawingHoleKey(value.first) !== drawingHoleKey(value.second);
+    case "pocket-width": return isDrawingReferenceId(value.edgeId);
+    case "pocket-depth": return isDrawingReferenceId(value.featureId);
+    default: return false;
+  }
 }
 
 function validDetail(value: unknown): value is DrawingDetail {
@@ -71,6 +118,11 @@ export function isShopDrawingLayout(value: unknown): value is ShopDrawingLayout 
     typeof value.centerlines !== "boolean" || (value.detail !== undefined && !validDetail(value.detail)) ||
     (value.sectionHeight !== undefined && !bounded(value.sectionHeight, -1e8, 1e8)) ||
     !Array.isArray(value.dimensions) || value.dimensions.length > 6 || !value.dimensions.every(validDimension)) return false;
+  const featureDimensions = value.featureDimensions;
+  if (featureDimensions !== undefined && (!Array.isArray(featureDimensions) ||
+      featureDimensions.length > MAX_DRAWING_FEATURE_DIMENSIONS ||
+      !featureDimensions.every(validFeatureDimension) ||
+      new Set(featureDimensions.map(drawingFeatureDimensionKey)).size !== featureDimensions.length)) return false;
   return new Set(value.dimensions.map(dimension => `${dimension.view}:${dimension.axis}`)).size === value.dimensions.length;
 }
 
@@ -80,6 +132,31 @@ export function shopDrawingLayoutIssues(value: unknown): ValidationIssue[] {
     new Set(value.map(layout => layout.bodyId)).size !== value.length)
     return [{ source: "document", message: "Invalid saved shop drawing layouts. Store at most 16 distinct parts with finite annotation and detail settings." }];
   return [];
+}
+
+function sanitizeDimensionPlacement(dimension: Record<string, unknown>) {
+  return {
+    view: dimension.view, offset: dimension.offset,
+    ...(dimension.tolerance !== undefined ? { tolerance: record(dimension.tolerance) ? {
+      upper: dimension.tolerance.upper, lower: dimension.tolerance.lower,
+    } : dimension.tolerance } : {}),
+  };
+}
+
+function sanitizeHoleRef(value: unknown) {
+  return record(value) ? { featureId: value.featureId, centerPointId: value.centerPointId } : value;
+}
+
+function sanitizeFeatureDimension(dimension: unknown): unknown {
+  if (!record(dimension)) return dimension;
+  const placement = { ...sanitizeDimensionPlacement(dimension), kind: dimension.kind };
+  switch (dimension.kind) {
+    case "hole-location": return { ...placement, hole: sanitizeHoleRef(dimension.hole), axis: dimension.axis };
+    case "hole-spacing": return { ...placement, first: sanitizeHoleRef(dimension.first), second: sanitizeHoleRef(dimension.second) };
+    case "pocket-width": return { ...placement, edgeId: dimension.edgeId };
+    case "pocket-depth": return { ...placement, featureId: dimension.featureId };
+    default: return placement;
+  }
 }
 
 /** Preserve malformed known fields for validation while dropping unknown data. */
@@ -96,13 +173,12 @@ export function sanitizeShopDrawingLayouts(value: unknown): unknown {
       } : layout.detail } : {}),
       dimensions: Array.isArray(layout.dimensions) ? layout.dimensions.map(dimension => {
         if (!record(dimension)) return dimension;
-        return {
-          view: dimension.view, axis: dimension.axis, offset: dimension.offset,
-          ...(dimension.tolerance !== undefined ? { tolerance: record(dimension.tolerance) ? {
-            upper: dimension.tolerance.upper, lower: dimension.tolerance.lower,
-          } : dimension.tolerance } : {}),
-        };
+        return { ...sanitizeDimensionPlacement(dimension), axis: dimension.axis };
       }) : layout.dimensions,
+      ...(layout.featureDimensions !== undefined ? {
+        featureDimensions: Array.isArray(layout.featureDimensions)
+          ? layout.featureDimensions.map(sanitizeFeatureDimension) : layout.featureDimensions,
+      } : {}),
     };
   });
 }

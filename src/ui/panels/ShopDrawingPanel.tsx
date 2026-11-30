@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ShopDrawingFeatureDimensions } from "./ShopDrawingFeatureDimensions";
 import { ModalDialog } from "../ModalDialog";
 import { useCadStore } from "../../state/useCadStore";
 import { bodyDisplayNames } from "../../cad/document/bodyDisplayNames";
@@ -62,7 +63,10 @@ function DrawingDialog({ owner }: { owner: DrawingSession }) {
       void previewShopDrawing(frame, controller.signal, value => {
         if (!controller.signal.aborted) setMessage(value);
       }).then(value => {
-        if (!controller.signal.aborted) { setPreview(value); setMessage("Native drawing ready"); }
+        if (!controller.signal.aborted) {
+          setPreview(value);
+          setMessage(value.drawing.dimensionIssues?.length ? "Review lost or invalid dimensions" : "Native drawing ready");
+        }
       }).catch(failure => {
         if (!controller.signal.aborted) setError(failureText(failure));
       }).finally(() => {
@@ -90,7 +94,7 @@ function DrawingDialog({ owner }: { owner: DrawingSession }) {
     try { if (proven) saveShopDrawingLayout(proven); }
     catch (failure) { setError(failureText(failure)); }
   }
-  const canDownload = Boolean(proven && !busy);
+  const canDownload = Boolean(proven && !busy && !proven.drawing.dimensionIssues?.length);
   return <ModalDialog label="Shop drawing" className="file-dialog drawing-dialog" onDismiss={cancelDrawing}><section>
     <h2>Shop drawing</h2>
     <div className="drawing-controls">
@@ -107,7 +111,8 @@ function DrawingDialog({ owner }: { owner: DrawingSession }) {
     <DrawingLayoutControls layout={layout} onEdit={editLayout} disabled={!ready} />
     <p role="status">{message}</p>
     {error ? <p role="alert">{error}</p> : null}
-    {proven ? <><div className="drawing-preview" aria-label="Associative drawing preview" dangerouslySetInnerHTML={{ __html: proven.drawing.svg }} />
+    <ShopDrawingFeatureDimensions key={layout.bodyId} layout={layout} preview={proven} onEdit={editLayout} />
+    {proven ? <>
       <p>Section area: {proven.drawing.sectionAreaMm2.toFixed(3)} mm² · {proven.drawing.bom.length} current bodies in the parts list</p>
       {proven.drawing.warnings.map(warning => <p role="alert" key={warning}>{warning}</p>)}
     </> : null}
@@ -117,7 +122,7 @@ function DrawingDialog({ owner }: { owner: DrawingSession }) {
       <button type="button" disabled={!canDownload || !proven?.drawing.sheet} onClick={() => download("dxf")}>Download drawing DXF</button>
       <button type="button" disabled={!canDownload} onClick={() => download("csv")}>Download parts list CSV</button>
     </div>
-    <p>Dimensions use native bounds. Outlines and sections use tessellation. PDF and DXF use A3 sheet coordinates.</p>
+    <p>Dimensions use native bounds and verified features. Outlines and sections use tessellation. PDF and DXF use A3 sheet coordinates.</p>
   </section></ModalDialog>;
 }
 

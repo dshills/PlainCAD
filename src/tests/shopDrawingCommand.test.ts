@@ -6,7 +6,7 @@ import type { CadDocument } from "../cad/document/schema";
 import type { ShopDrawing } from "../cad/inspection/shopDrawing";
 import { generateDrawing } from "../fabrication/drawingClient";
 import { useCadStore } from "../state/useCadStore";
-import { beginDrawing, cancelDrawing, captureDrawingFrame, currentDrawingFrame, downloadShopDrawing, invalidateDrawingDraft, previewShopDrawing, saveShopDrawingLayout, useShopDrawing } from "../ui/commands/shopDrawingCommand";
+import { beginDrawing, cancelDrawing, captureDrawingFrame, currentDrawingFrame, downloadShopDrawing, downloadShopDrawingVector, invalidateDrawingDraft, previewShopDrawing, saveShopDrawingLayout, useShopDrawing } from "../ui/commands/shopDrawingCommand";
 vi.mock("../fabrication/drawingClient", () => ({ generateDrawing: vi.fn() }));
 const worker = vi.mocked(generateDrawing);
 function native(document: CadDocument) { const result = rebuildDocument(document); return { ...result, success: true, errors: [], meshes: result.meshes.map(mesh => ({ ...mesh, geometrySource: "opencascade" as const, geometryAssertions: { valid: true as const, volume: 1000, surfaceArea: 700, solidCount: 1 } })) }; }
@@ -40,5 +40,19 @@ it("invalidates issued exports and layout saves immediately on a drawing setting
   expect(currentDrawingFrame(frame)).toBe(false);
   expect(() => downloadShopDrawing(preview, "svg")).toThrow(/current native/);
   expect(() => saveShopDrawingLayout(preview)).toThrow(/current native/);
+  expect(useCadStore.getState().history.past).toEqual([]);
+});
+
+it("blocks every download and layout save for an issued but incomplete drawing", async () => {
+  const { frame } = setup();
+  worker.mockResolvedValueOnce({
+    ...drawing(), sheet: { width: 1188, height: 840, groups: [] },
+    dimensionIssues: [{ key: "lost", message: "Reselect the measured geometry." }],
+  });
+  const preview = await previewShopDrawing(frame, new AbortController().signal, () => {});
+  expect(currentDrawingFrame(frame)).toBe(true);
+  expect(() => saveShopDrawingLayout(preview)).toThrow(/dimension issues/);
+  for (const format of ["svg", "csv"] as const) expect(() => downloadShopDrawing(preview, format)).toThrow(/dimension issues/);
+  for (const format of ["pdf", "dxf"] as const) await expect(downloadShopDrawingVector(preview, format)).rejects.toThrow(/dimension issues/);
   expect(useCadStore.getState().history.past).toEqual([]);
 });

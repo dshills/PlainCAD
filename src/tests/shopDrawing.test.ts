@@ -1,11 +1,15 @@
+import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { defaultDrawingLayout } from "../cad/document/shopDrawingLayouts";
+import { defaultDrawingLayout, drawingPocketEdgeKey, type DrawingFeatureDimension } from "../cad/document/shopDrawingLayouts";
 import { exportDrawingPdf, exportDrawingDxf } from "../fabrication/drawingFormats";
 import { importProjectText } from "../persistence/projectCodec";
+import { serializeProject } from "../persistence/exportProject";
 import { createEmptyDocument } from "../cad/document/CadDocument";
 import { createBoxMesh, computeNormals } from "../cad/kernel/meshConversion";
 import { assertDrawingMesh, drawingSection, drawingTolerance, DRAWING_VIEWS, orthographicSvg, projectDrawingPoint } from "../cad/inspection/drawingGeometry";
 import { buildShopDrawing, escapeDrawingText } from "../cad/inspection/shopDrawing";
+import { drawFeatureDimension, drawingFeaturePicks } from "../cad/inspection/drawingFeatureDimensions";
+import { validDrawingDimensionIssues, validDrawingFeaturePicks } from "../cad/inspection/drawingFeaturePicks";
 import type { RebuildResult } from "../cad/worker/workerProtocol";
 const rectangle = { x: 0, y: 0, width: 400, height: 300 };
 function source() { const document = createEmptyDocument("Drawing project"), mesh = { ...createBoxMesh("body:box", 20, 10, 5), geometrySource: "opencascade" as const, geometryAssertions: { valid: true as const, volume: 1000, surfaceArea: 700, solidCount: 1 } }; const result: RebuildResult = { documentId: document.id, success: true, bodies: [{ id: mesh.bodyId, name: '=danger("x") <script>' }], meshes: [mesh], errors: [], warnings: [], durationMs: 0, nativeDrawingGeometry: { bounds: mesh.bounds, bores: [], warnings: [] } }; return { document, mesh, result }; }
@@ -102,4 +106,72 @@ it("uses one annotated vector sheet for PDF and DXF with explicit millimeter pap
   const mark = detail?.marks.find(mark => mark.type === "path" && mark.layer === "OUTLINE");
   expect(mark?.type === "path" && mark.subpaths.length).toBeGreaterThan(0);
   expect(dxf.trimEnd().endsWith("EOF")).toBe(true);
+});
+
+it("round-trips associative references without runtime proof data and rejects ambiguous layouts", () => {
+  const raw = JSON.parse(readFileSync("src/persistence/fixtures/schema-v31.pcaddoc", "utf8"));
+  const layout = raw.shopDrawingLayouts[0];
+  const imported = importProjectText(JSON.stringify({
+    ...raw,
+    shopDrawingLayouts: [{ ...layout, featureDimensions: layout.featureDimensions.map(
+      (dimension: DrawingFeatureDimension) => ({ ...dimension, nativeShape: 17, cachedLength: 100 }),
+    ) }],
+  }));
+  expect(imported.shopDrawingLayouts).toEqual([layout]);
+  expect(importProjectText(serializeProject(imported)).shopDrawingLayouts).toEqual([layout]);
+  const migrated = importProjectText(JSON.stringify({ ...raw, schemaVersion: 30 }));
+  expect(migrated.shopDrawingLayouts?.[0].dimensions).toEqual(layout.dimensions);
+  expect(migrated.shopDrawingLayouts?.[0].featureDimensions).toBeUndefined();
+
+  const spacing = layout.featureDimensions[1];
+  for (const featureDimensions of [
+    [spacing, { ...spacing, first: spacing.second, second: spacing.first }],
+    [{ ...spacing, second: spacing.first }],
+    [{ ...spacing, second: { ...spacing.second, centerPointId: "" } }],
+    [{ ...spacing, tolerance: { upper: -1, lower: 1 } }],
+    [{ ...spacing, offset: 1.5 }],
+  ]) {
+    expect(() => importProjectText(JSON.stringify({ ...raw, shopDrawingLayouts: [{ ...layout, featureDimensions }] })))
+      .toThrow(/Invalid saved shop drawing layouts/);
+  }
+});
+
+it("returns individually repairable dimensions without asserting nonexistent geometry", () => {
+  const { document, mesh, result } = source();
+  const layout = defaultDrawingLayout(mesh.bodyId);
+  layout.featureDimensions = [{ kind: "pocket-depth", featureId: "lost-pocket", view: "front", offset: 0.3 }];
+  const drawing = buildShopDrawing(document, result, mesh.bodyId, undefined, layout);
+  expect(drawing.svg).toContain("X 20.000 mm");
+  expect(drawing.svg).not.toContain("Pocket depth");
+  expect(drawing.featurePicks).toEqual([]);
+  expect(drawing.dimensionIssues?.[0].message).toMatch(/saved dimension source is lost/i);
+  expect(validDrawingDimensionIssues(drawing.dimensionIssues, layout.featureDimensions)).toBe(true);
+  expect(validDrawingDimensionIssues(drawing.dimensionIssues, [])).toBe(false);
+  expect(validDrawingFeaturePicks([{ kind: "hole", view: "top", start: [Infinity, 20], hole: { featureId: "h", centerPointId: "p" }, label: "Hole" }])).toBe(false);
+});
+
+it("omits native feature picks with source identities that cannot fit in saved annotations", () => {
+  const { mesh } = source();
+  const oversized = "a".repeat(513);
+  const picks = drawingFeaturePicks([
+    { kind: "hole", hole: { featureId: oversized, centerPointId: "point-a" }, center: [5, 5, 5], normal: [0, 0, 1], label: "Long hole ID" },
+    { kind: "hole", hole: { featureId: "hole", centerPointId: "point-b" }, center: [10, 5, 5], normal: [0, 0, 1], label: "Ordinary hole" },
+    { kind: "pocket-width", edgeId: oversized, start: [1, 1, 1], end: [2, 1, 1], normal: [0, 0, 1], label: "Long edge ID" },
+    { kind: "pocket-depth", featureId: oversized, start: [1, 1, 1], end: [1, 1, 2], normal: [0, 0, 1], label: "Long pocket ID" },
+  ], mesh.bounds, { top: rectangle, front: rectangle, right: rectangle });
+  expect(validDrawingFeaturePicks(picks)).toBe(true);
+  expect(picks).toMatchObject([{ label: "Ordinary hole" }]);
+});
+
+it("does not reattach a lost pocket width to another retained edge with a similar authored ID", () => {
+  const { mesh } = source();
+  const first = drawingPocketEdgeKey("pocket", "floor:line");
+  const second = drawingPocketEdgeKey("pocket:floor", "line");
+  expect(first).not.toBe(second);
+  const retained: Parameters<typeof drawFeatureDimension>[1] = [
+    { kind: "pocket-width", edgeId: second, start: [1, 1, 1], end: [2, 1, 1], normal: [0, 0, 1], label: "Retained pocket width" },
+  ];
+  const dimension = { kind: "pocket-width", edgeId: first, view: "top", offset: 0.3 } as const;
+  expect(drawFeatureDimension(dimension, retained, mesh.bounds, rectangle)).toBeUndefined();
+  expect(drawFeatureDimension({ ...dimension, edgeId: second }, retained, mesh.bounds, rectangle)).toHaveLength(2);
 });

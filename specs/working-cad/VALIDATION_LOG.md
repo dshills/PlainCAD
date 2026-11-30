@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Expanded native picking, focused AI, Sweep/Loft, shop drawings, and assembly motion.
 - Result: `npm run release:check` passed: type checks, 1708 unit/component tests, 4 native WASM contracts, production build and bundle budget (72 bundles, largest 492.50 kB), 358 development and 78 production browser tests.
-- Completed items since that full gate: **3**.
-- Next full gate: after 2 more completed items.
+- Completed items since that full gate: **4**.
+- Next full gate: after 1 more completed items.
 
 ## Completed batch
 
@@ -2128,3 +2128,17 @@ change. Edge ownership uses a durable tuple and current upstream native proof.
   tests, and sixteen production smoke tests.
 - Two focused Chromium cases passed after applying, resizing, saving and
   reopening, exporting STL, and repairing the native pocket reference.
+
+## Associative feature dimensions (priority 3 of 5, 2026-11-30)
+
+Shop drawing picks place hole-center locations and spacing, pocket widths, and
+pocket depths from native-verified geometry. Schema 31 retains placement and
+tolerances. Lost dimensions require repair or removal before saving or export.
+
+- Independent internal review and re-review passed after reference identity and
+  incomplete export guards were tightened.
+- Reduced gate passed: type checks, 1716 unit/component tests, five native WASM
+  contracts, 72 production bundles (largest 499.50 kB), six development smoke
+  tests, and sixteen production smoke tests.
+- Five native development and two built-app drawing cases passed with mouse and
+  keyboard picks, rebuild, repair, save/open, and SVG/PDF/DXF export.

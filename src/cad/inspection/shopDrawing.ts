@@ -10,13 +10,15 @@ import { holePresetLabel } from "../hardware/fastenerCatalog";
 import { transformPoint } from "../sketch/planes";
 import { evaluateExpressionRef } from "../parameters/expressionEvaluator";
 import { assertDrawingMesh, DRAWING_VIEWS, drawingSection, orthographicLines, projectDrawingPoint, type DrawingRect, type Point2 } from "./drawingGeometry";
-import { defaultDrawingLayout, isShopDrawingLayout, SHOP_DRAWING_VIEWS, type ShopDrawingLayout } from "../document/shopDrawingLayouts";
+import { defaultDrawingLayout, drawingFeatureDimensionKey, isShopDrawingLayout, SHOP_DRAWING_VIEWS, type ShopDrawingLayout } from "../document/shopDrawingLayouts";
+import { drawFeatureDimension, drawingFeatureAnchors, drawingFeaturePicks } from "./drawingFeatureDimensions";
+import type { DrawingDimensionIssue, DrawingFeaturePick } from "./drawingFeaturePicks";
 import { drawBoreCenterlines, drawPlacedDimension, projectDetail } from "./drawingAnnotations";
 import { renderDrawingSvg, sheetPath, sheetRect, sheetText, type DrawingSheet, type SheetPath, type SheetText } from "./drawingSheet";
 export { escapeDrawingText } from "./drawingSheet";
 export const DRAWING_MAX_BYTES = 8 * 1024 * 1024;
 export interface DrawingBomRow { number: number; bodyId: string; name: string; quantity: 1; volumeMm3: number; solids: number }
-export interface ShopDrawing { bodyId: string; name: string; bounds: BoundingBox; dimensions: [number, number, number]; bores: NativeBore[]; sectionHeight: number; sectionAreaMm2: number; bom: DrawingBomRow[]; warnings: string[]; svg: string; bomCsv: string; sheet?: DrawingSheet }
+export interface ShopDrawing { bodyId: string; name: string; bounds: BoundingBox; dimensions: [number, number, number]; bores: NativeBore[]; sectionHeight: number; sectionAreaMm2: number; bom: DrawingBomRow[]; warnings: string[]; svg: string; bomCsv: string; sheet?: DrawingSheet; featurePicks?: DrawingFeaturePick[]; dimensionIssues?: DrawingDimensionIssue[] }
 const number = (value: number) => value.toFixed(3);
 function csv(value: string) { const protectedValue = /^[\s]*[=+\-@]/.test(value) ? `'${value}` : value; return `"${protectedValue.replace(/"/g, '""')}"`; }
 const truncate = (value: string, length: number) => value.length > length ? `${value.slice(0, length - 1)}…` : value;
@@ -68,6 +70,8 @@ export function buildShopDrawing(document: CadDocument, result: RebuildResult, b
     front: { x: 30, y: 390, width: 470, height: 265 },
     right: { x: 525, y: 80, width: 315, height: 285 },
   } satisfies Record<string, DrawingRect>;
+  const anchors = settings ? drawingFeatureAnchors(document, result, bodyId, geometry.bores) : [];
+  const dimensionIssues: DrawingDimensionIssue[] = [];
   const cut = { x: 525, y: 390, width: 315, height: 265 };
   const detailRect = { x: 30, y: 680, width: 810, height: 320 };
   const sheetWidth = 1188;
@@ -98,6 +102,20 @@ export function buildShopDrawing(document: CadDocument, result: RebuildResult, b
     }
     for (const dimension of layout.dimensions) {
       if (dimension.view === key) placed.push(...drawPlacedDimension(dimension, bounds, rect));
+    }
+    for (const dimension of layout.featureDimensions ?? []) {
+      if (dimension.view !== key) continue;
+      try {
+        const annotation = drawFeatureDimension(dimension, anchors, bounds, rect);
+        if (!annotation)
+          throw new Error("The saved dimension source is lost, modified, or unavailable in this view. Reselect the measured geometry.");
+        placed.push(...annotation);
+      } catch (error) {
+        dimensionIssues.push({
+          key: drawingFeatureDimensionKey(dimension),
+          message: error instanceof Error ? error.message : "Reselect the measured geometry.",
+        });
+      }
     }
     if (layout.detail?.view === key) {
       const detail = projectDetail(layout.detail, bounds, rect, detailRect, marks);
@@ -140,7 +158,7 @@ export function buildShopDrawing(document: CadDocument, result: RebuildResult, b
   const footer = layout.detail ? 1042 : 697;
   sheet.groups.push({ marks: [
     ...side,
-    sheetText(30, footer, "Native bounds dimensions and complete cylindrical wall measurements in mm.", 12),
+    sheetText(30, footer, "Native bounds, feature dimensions, and complete cylindrical wall measurements in mm.", 12),
     sheetText(30, footer + 21, "Orthographic outlines and sections use tessellation. Tolerances are authored design requirements.", 12),
     sheetText(30, footer + 42, "Section A–A is a horizontal XY slice at the stated world Z.", 12),
     ...warnings.map((warning, index) => sheetText(30, footer + 73 + index * 20, truncate(warning, 150), 11)),
@@ -150,5 +168,5 @@ export function buildShopDrawing(document: CadDocument, result: RebuildResult, b
   if (new TextEncoder().encode(svg).byteLength > DRAWING_MAX_BYTES) throw new Error("Drawing exceeds the 8 MiB SVG resource limit. Select a simpler part.");
   const bomCsv = ["Item,Part,Quantity,Volume mm3,Solids,Source body", ...bom.map(row => `${row.number},${csv(row.name)},1,${number(row.volumeMm3)},${row.solids},${csv(row.bodyId)}`)].join("\r\n");
   if (new TextEncoder().encode(bomCsv).byteLength > 128 * 1024) throw new Error("Parts list exceeds its 128 KiB resource limit. Shorten part names or identities.");
-  return { bodyId, name, bounds, dimensions, bores: geometry.bores, sectionHeight: height, sectionAreaMm2: section.area, bom, warnings, svg, bomCsv, ...(settings ? { sheet } : {}) };
+  return { bodyId, name, bounds, dimensions, bores: geometry.bores, sectionHeight: height, sectionAreaMm2: section.area, bom, warnings, svg, bomCsv, ...(settings ? { sheet, featurePicks: drawingFeaturePicks(anchors, bounds, viewRects), dimensionIssues } : {}) };
 }

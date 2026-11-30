@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 31,
+  "id": "fixture-v31-drawing",
+  "name": "Schema 31 feature drawing",
+  "units": "metric",
+  "unitSettings": {
+    "length": "mm",
+    "angle": "deg"
+  },
+  "createdAt": "2025-01-01T00:00:00.000Z",
+  "updatedAt": "2025-01-01T00:00:03.000Z",
+  "parameters": {
+    "thickness": {
+      "id": "thickness-parameter",
+      "name": "thickness",
+      "expression": "5",
+      "value": 5,
+      "unit": "mm",
+      "authoredUnit": "mm",
+      "group": "Manufacturing"
+    },
+    "pocket_depth": {
+      "id": "pocket_depth-parameter",
+      "name": "pocket_depth",
+      "expression": "2",
+      "value": 2,
+      "unit": "mm",
+      "authoredUnit": "mm"
+    },
+    "pocket_wall_x": {
+      "id": "pocket_wall_x-parameter",
+      "name": "pocket_wall_x",
+      "expression": "12",
+      "value": 12,
+      "unit": "mm",
+      "authoredUnit": "mm"
+    },
+    "second_hole_x": {
+      "id": "second_hole_x-parameter",
+      "name": "second_hole_x",
+      "expression": "16",
+      "value": 16,
+      "unit": "mm",
+      "authoredUnit": "mm"
+    }
+  },
+  "sketches": {
+    "section": {
+      "id": "section",
+      "name": "Rectangle",
+      "plane": {
+        "type": "origin",
+        "plane": "XY"
+      },
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "entities": {
+        "corner0": {
+          "id": "corner0",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "corner1": {
+          "id": "corner1",
+          "type": "point",
+          "x": {
+            "expression": "20mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "corner2": {
+          "id": "corner2",
+          "type": "point",
+          "x": {
+            "expression": "20mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "10mm",
+            "unit": "mm"
+          }
+        },
+        "corner3": {
+          "id": "corner3",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "10mm",
+            "unit": "mm"
+          }
+        },
+        "side0": {
+          "id": "side0",
+          "type": "line",
+          "startPointId": "corner0",
+          "endPointId": "corner1"
+        },
+        "side1": {
+          "id": "side1",
+          "type": "line",
+          "startPointId": "corner1",
+          "endPointId": "corner2"
+        },
+        "side2": {
+          "id": "side2",
+          "type": "line",
+          "startPointId": "corner2",
+          "endPointId": "corner3"
+        },
+        "side3": {
+          "id": "side3",
+          "type": "line",
+          "startPointId": "corner3",
+          "endPointId": "corner0"
+        }
+      },
+      "constraints": [
+        {
+          "id": "fixed-origin",
+          "type": "fixed",
+          "entityIds": [],
+          "pointIds": [
+            "corner0"
+          ]
+        },
+        {
+          "id": "horizontal-base",
+          "type": "horizontal",
+          "entityIds": [
+            "side0"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "id": "width-dimension",
+          "type": "length",
+          "entityIds": [
+            "side0"
+          ],
+          "expression": {
+            "expression": "20mm",
+            "unit": "mm"
+          }
+        }
+      ],
+      "timelineStep": 1,
+      "solveMode": "driving",
+      "solveRevision": 2,
+      "componentId": "root-component"
+    },
+    "hole-section": {
+      "id": "hole-section",
+      "name": "Hole centers",
+      "plane": {
+        "type": "face",
+        "featureId": "base",
+        "stableFaceId": "extrude:base:endCap"
+      },
+      "createdAt": "2025-01-01T00:00:02.000Z",
+      "entities": {
+        "center": {
+          "id": "center",
+          "type": "point",
+          "x": {
+            "expression": "2mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        },
+        "center-two": {
+          "id": "center-two",
+          "type": "point",
+          "x": {
+            "expression": "second_hole_x",
+            "unit": "mm",
+            "parameterRefs": {
+              "second_hole_x": "second_hole_x-parameter"
+            }
+          },
+          "y": {
+            "expression": "7mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "constraints": [],
+      "dimensions": [],
+      "timelineStep": 5,
+      "componentId": "root-component"
+    },
+    "pocket-sketch": {
+      "id": "pocket-sketch",
+      "name": "Pocket outline",
+      "plane": {
+        "type": "face",
+        "featureId": "base",
+        "stableFaceId": "extrude:base:endCap"
+      },
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "entities": {
+        "pocket-corner0": {
+          "id": "pocket-corner0",
+          "type": "point",
+          "x": {
+            "expression": "6mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "2mm",
+            "unit": "mm"
+          }
+        },
+        "pocket-corner1": {
+          "id": "pocket-corner1",
+          "type": "point",
+          "x": {
+            "expression": "pocket_wall_x",
+            "unit": "mm",
+            "parameterRefs": {
+              "pocket_wall_x": "pocket_wall_x-parameter"
+            }
+          },
+          "y": {
+            "expression": "2mm",
+            "unit": "mm"
+          }
+        },
+        "pocket-corner2": {
+          "id": "pocket-corner2",
+          "type": "point",
+          "x": {
+            "expression": "pocket_wall_x",
+            "unit": "mm",
+            "parameterRefs": {
+              "pocket_wall_x": "pocket_wall_x-parameter"
+            }
+          },
+          "y": {
+            "expression": "6mm",
+            "unit": "mm"
+          }
+        },
+        "pocket-corner3": {
+          "id": "pocket-corner3",
+          "type": "point",
+          "x": {
+            "expression": "6mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "6mm",
+            "unit": "mm"
+          }
+        },
+        "pocket-side0": {
+          "id": "pocket-side0",
+          "type": "line",
+          "startPointId": "pocket-corner0",
+          "endPointId": "pocket-corner1"
+        },
+        "pocket-side1": {
+          "id": "pocket-side1",
+          "type": "line",
+          "startPointId": "pocket-corner1",
+          "endPointId": "pocket-corner2"
+        },
+        "pocket-side2": {
+          "id": "pocket-side2",
+          "type": "line",
+          "startPointId": "pocket-corner2",
+          "endPointId": "pocket-corner3"
+        },
+        "pocket-side3": {
+          "id": "pocket-side3",
+          "type": "line",
+          "startPointId": "pocket-corner3",
+          "endPointId": "pocket-corner0"
+        }
+      },
+      "constraints": [],
+      "dimensions": [],
+      "timelineStep": 3,
+      "solveMode": "driving",
+      "solveRevision": 2,
+      "componentId": "root-component"
+    }
+  },
+  "features": [
+    {
+      "id": "base",
+      "name": "Base",
+      "type": "extrude",
+      "sketchId": "section",
+      "profileId": "section:profile:rectangle",
+      "operation": "newBody",
+      "distance": {
+        "expression": "thickness",
+        "unit": "mm",
+        "parameterRefs": {
+          "thickness": "thickness-parameter"
+        }
+      },
+      "direction": "positive",
+      "createdAt": "2025-01-01T00:00:01.000Z",
+      "timelineStep": 2,
+      "termination": {
+        "type": "distance",
+        "distance": {
+          "expression": "thickness",
+          "unit": "mm",
+          "parameterRefs": {
+            "thickness": "thickness-parameter"
+          }
+        }
+      },
+      "targetBodyIds": [],
+      "componentId": "root-component"
+    },
+    {
+      "id": "pocket",
+      "name": "Datum pocket",
+      "type": "extrude",
+      "sketchId": "pocket-sketch",
+      "profileId": "pocket-sketch:profile:rectangle",
+      "operation": "cut",
+      "direction": "negative",
+      "distance": {
+        "expression": "pocket_depth",
+        "unit": "mm",
+        "parameterRefs": {
+          "pocket_depth": "pocket_depth-parameter"
+        }
+      },
+      "timelineStep": 4,
+      "targetBodyIds": [
+        "body:base"
+      ],
+      "componentId": "root-component",
+      "createdAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "hole",
+      "name": "Datum bores",
+      "type": "hole",
+      "sketchId": "hole-section",
+      "centerPointIds": [
+        "center",
+        "center-two"
+      ],
+      "diameter": {
+        "expression": "2mm",
+        "unit": "mm"
+      },
+      "depth": "throughAll",
+      "createdAt": "2025-01-01T00:00:03.000Z",
+      "timelineStep": 6,
+      "targetBodyIds": [
+        "body:base"
+      ],
+      "componentId": "root-component",
+      "direction": "negative"
+    }
+  ],
+  "timelineCursor": 6,
+  "rootComponentId": "root-component",
+  "components": {
+    "root-component": {
+      "id": "root-component",
+      "name": "Root Component"
+    }
+  },
+  "shopDrawingLayouts": [
+    {
+      "bodyId": "body:base",
+      "centerlines": true,
+      "dimensions": [
+        {
+          "view": "top",
+          "axis": "horizontal",
+          "offset": 0
+        },
+        {
+          "view": "top",
+          "axis": "vertical",
+          "offset": 0
+        },
+        {
+          "view": "front",
+          "axis": "horizontal",
+          "offset": 0
+        },
+        {
+          "view": "front",
+          "axis": "vertical",
+          "offset": 0
+        },
+        {
+          "view": "right",
+          "axis": "horizontal",
+          "offset": 0
+        },
+        {
+          "view": "right",
+          "axis": "vertical",
+          "offset": 0
+        }
+      ],
+      "featureDimensions": [
+        {
+          "view": "top",
+          "kind": "hole-location",
+          "hole": {
+            "featureId": "hole",
+            "centerPointId": "center"
+          },
+          "axis": "horizontal",
+          "offset": 0.3
+        },
+        {
+          "view": "top",
+          "kind": "hole-spacing",
+          "first": {
+            "featureId": "hole",
+            "centerPointId": "center"
+          },
+          "second": {
+            "featureId": "hole",
+            "centerPointId": "center-two"
+          },
+          "offset": 0.3
+        },
+        {
+          "view": "top",
+          "kind": "pocket-width",
+          "edgeId": "[\"pocket\",\"pocket-side0\"]",
+          "offset": 0.5
+        },
+        {
+          "view": "front",
+          "kind": "pocket-depth",
+          "featureId": "pocket",
+          "offset": 0.3,
+          "tolerance": {
+            "upper": 0.1,
+            "lower": 0.05
+          }
+        }
+      ]
+    }
+  ]
+}

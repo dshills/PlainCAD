@@ -33,9 +33,31 @@ project parts list. Each orthographic view fits independently. Follow the
 stated dimensions when fabricating a part. The PDF's standard font covers
 Latin-1 text and common punctuation. Use SVG to retain other scripts in names.
 
-Annotation targets are the six overall dimension slots in the three views.
-Dimension values come from native bounds, and bore axes and diameters come
-from verified native cylinders. Outlines, detail crops, and section loops come
+Choose **Add feature dimension**, then select the dimension type and view.
+Click a highlighted hole center, floor edge, or depth span in the preview.
+Focus a target and press Enter or Space to select it with the keyboard.
+For spacing, select two centers. Under **Feature dimensions**, set the placement
+and tolerance, reselect the geometry, or remove the callout. Save up to 24
+feature dimensions on each part's layout.
+
+- **Hole location** measures from the chosen view axis's native minimum body
+  extent to a verified hole center. **Hole spacing** measures the projected
+  center-to-center distance in an end-on view. Matching requires a unique
+  complete native bore at an authored Hole center. The final series of Hole
+  operations may be associated, including multiple centers in one Hole.
+- **Pocket width** measures an exact side of a retained rectangular pocket
+  floor in an end-on view. **Pocket depth** measures from the retained entry
+  plane to that floor in a perpendicular view. The selectable depth span is a
+  projected measurement marker and can lie inside the orthographic outline.
+  A later body operation other than a Hole prevents depth association.
+
+Overall dimensions use native bounds. Bore axes and diameters come from
+verified native cylinders. The saved feature dimensions reference the owning
+Hole and center, retained pocket edge, or pocket cut. Changes to the model
+regenerate measurement values, while placement and tolerances are preserved.
+Lost or ambiguous geometry leaves the rest of the preview available for repair
+and blocks saving and downloads until the affected dimension is reselected or
+removed. The same callouts appear in SVG, PDF and DXF. Outlines, detail crops, and section loops come
 from tessellated geometry. DXF represents section boundaries as closed lines
 on the section layer. The existing resource bounds for drawing capture,
 section regeneration, and native part validation still apply. Downloads and

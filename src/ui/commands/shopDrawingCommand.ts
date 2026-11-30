@@ -43,8 +43,8 @@ export function sameDrawingLayout(a: ShopDrawingLayout | undefined, b: ShopDrawi
   return JSON.stringify(sanitizeShopDrawingLayouts([a])) === JSON.stringify(sanitizeShopDrawingLayouts([b]));
 }
 export function saveShopDrawingLayout(preview: DrawingPreview) {
-  if (!issued.has(preview) || !currentDrawingFrame(preview.frame))
-    throw new Error("Wait for a current native drawing before saving its layout.");
+  if (!issued.has(preview) || !currentDrawingFrame(preview.frame) || preview.drawing.dimensionIssues?.length)
+    throw new Error("Resolve any dimension issues and wait for a current native drawing before saving its layout.");
   const { layout, document } = preview.frame;
   const saved = document.shopDrawingLayouts ?? [];
   if (sameDrawingLayout(saved.find(item => item.bodyId === layout.bodyId), layout)) return;
@@ -54,14 +54,15 @@ export function saveShopDrawingLayout(preview: DrawingPreview) {
   useCadStore.getState().updateDocument(current => current === document ? { ...current, shopDrawingLayouts: layouts } : current);
 }
 export function downloadShopDrawing(preview: DrawingPreview, kind: "svg" | "csv") {
-  if (!issued.has(preview) || !currentDrawingFrame(preview.frame)) throw new Error("Wait for a current native drawing before downloading.");
+  if (!issued.has(preview) || !currentDrawingFrame(preview.frame) || preview.drawing.dimensionIssues?.length)
+    throw new Error("Resolve any dimension issues and wait for a current native drawing before downloading.");
   const value = kind === "svg" ? preview.drawing.svg : preview.drawing.bomCsv, bytes = new TextEncoder().encode(value).buffer;
   downloadArrayBuffer(bytes, safeFilename(`${preview.frame.document.name}--${kind === "svg" ? preview.drawing.name : "parts-list"}`, kind === "svg" ? ".svg" : ".csv"), kind === "svg" ? "image/svg+xml" : "text/csv;charset=utf-8");
 }
 
 export async function downloadShopDrawingVector(preview: DrawingPreview, kind: "pdf" | "dxf") {
-  if (!issued.has(preview) || !currentDrawingFrame(preview.frame) || !preview.drawing.sheet)
-    throw new Error("Wait for a current native drawing before downloading.");
+  if (!issued.has(preview) || !currentDrawingFrame(preview.frame) || !preview.drawing.sheet || preview.drawing.dimensionIssues?.length)
+    throw new Error("Resolve any dimension issues and wait for a current native drawing before downloading.");
   const { exportDrawingPdf, exportDrawingDxf } = await import("../../fabrication/drawingFormats");
   if (!currentDrawingFrame(preview.frame)) throw new Error("Drawing changed before download.");
   const bytes = (kind === "pdf" ? exportDrawingPdf : exportDrawingDxf)(preview.drawing.sheet);

@@ -10,3 +10,9 @@
 .drawing-annotation label:has(input:not([type="checkbox"]), select) { display: flex; flex-direction: column; gap: 0.3rem; }
 .drawing-annotation input[type="number"] { width: 8em; }
 .drawing-layout label { margin: 0.3rem 0; }
+.drawing-feature-controls { display: flex; flex-direction: column; align-items: start; gap: 0.5rem; }
+.drawing-paper { position: relative; min-width: 900px; }
+.drawing-preview .drawing-feature-picks { position: absolute; inset: 0; height: 100%; pointer-events: none; }
+.drawing-feature-pick { pointer-events: visiblePainted; cursor: crosshair; fill: #14b3d660; stroke: #08738c; stroke-width: 2; }
+.drawing-feature-pick line { stroke-width: 7; stroke-linecap: round; opacity: 0.72; }
+.drawing-feature-pick:is(:focus-visible, :hover, [aria-pressed="true"]) { fill: #ffa90080; stroke: #975000; }
