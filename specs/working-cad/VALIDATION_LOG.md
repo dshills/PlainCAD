@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Expanded native picking, focused AI, Sweep/Loft, shop drawings, and assembly motion.
 - Result: `npm run release:check` passed: type checks, 1708 unit/component tests, 4 native WASM contracts, production build and bundle budget (72 bundles, largest 492.50 kB), 358 development and 78 production browser tests.
-- Completed items since that full gate: **0**.
-- Next full gate: after 5 more completed items.
+- Completed items since that full gate: **1**.
+- Next full gate: after 4 more completed items.
 
 ## Completed batch
 
@@ -2083,3 +2083,19 @@ production browser cases. The Playwright configuration and focused storage
 origins used dedicated ports while another project held the default port.
 The comparison Sweep fixture explicitly tolerates the OpenCascade display
 tessellation's extrema; the native exact-volume assertion remains strict.
+
+## Item 1: six guided examples in the Dock app gallery (2026-11-30)
+
+Added six editable projects with 768 × 480 studio screenshots to the front of
+the 42-project gallery. Independent internal review approved the changes and
+the final update to the Cable guide keyboard preview tests.
+
+- `npm run check:item` passed with type checks, 1708 unit/component tests,
+  four native WASM contracts, the production build and bundle budget
+  (72 bundles, largest 492.50 kB), six development smoke tests, and
+  sixteen production smoke tests.
+- Both focused development gallery cases and all 21 focused production gallery
+  cases passed.
+- The signed macOS bundle passed standalone verification. The installed Dock
+  app loaded all six screenshots and rebuilt each example with the expected
+  PlainSolid solid count and volume.

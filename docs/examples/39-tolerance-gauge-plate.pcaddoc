@@ -1,0 +1,322 @@
+{
+  "components": {
+    "component_63d647c1": {
+      "appearance": "aluminum",
+      "id": "component_63d647c1",
+      "name": "Root Component"
+    }
+  },
+  "createdAt": "2026-11-30T18:53:45.318Z",
+  "displayUnits": {
+    "angle": "deg",
+    "length": "mm"
+  },
+  "features": [
+    {
+      "componentId": "component_63d647c1",
+      "createdAt": "2026-11-30T18:53:45.747Z",
+      "direction": "positive",
+      "distance": {
+        "authoredUnit": "mm",
+        "expression": "plate_thickness",
+        "parameterRefs": {
+          "plate_thickness": "param_5d97b633"
+        },
+        "unit": "mm"
+      },
+      "id": "feature_16fd29ac",
+      "name": "Gauge blank",
+      "operation": "newBody",
+      "profileId": "sketch_6c04bfcc:profile:py1w1tn",
+      "sketchId": "sketch_6c04bfcc",
+      "timelineStep": 2,
+      "type": "extrude"
+    },
+    {
+      "centerPointIds": [
+        "point_42e13016",
+        "point_99b1359e"
+      ],
+      "componentId": "component_63d647c1",
+      "createdAt": "2026-11-30T18:53:45.809Z",
+      "depth": "throughAll",
+      "diameter": {
+        "authoredUnit": "mm",
+        "expression": "bore_diameter",
+        "parameterRefs": {
+          "bore_diameter": "param_94bb199e"
+        },
+        "unit": "mm"
+      },
+      "direction": "negative",
+      "id": "feature_4a86279e",
+      "name": "Gauge bores",
+      "sketchId": "sketch_189e7647",
+      "targetBodyIds": [
+        "body:feature_16fd29ac"
+      ],
+      "timelineStep": 4,
+      "type": "hole"
+    }
+  ],
+  "id": "04-tolerance-gauge-plate",
+  "name": "Twin-bore gauge plate",
+  "parameters": {
+    "bore_diameter": {
+      "authoredUnit": "mm",
+      "expression": "8mm",
+      "id": "param_94bb199e",
+      "name": "bore_diameter",
+      "unit": "mm",
+      "value": 0
+    },
+    "plate_thickness": {
+      "authoredUnit": "mm",
+      "expression": "8mm",
+      "id": "param_5d97b633",
+      "name": "plate_thickness",
+      "unit": "mm",
+      "value": 0
+    }
+  },
+  "rootComponentId": "component_63d647c1",
+  "schemaVersion": 29,
+  "shopDrawingLayouts": [
+    {
+      "bodyId": "body:feature_16fd29ac",
+      "centerlines": true,
+      "detail": {
+        "view": "top",
+        "x": 0.5,
+        "y": 0.5,
+        "zoom": 2
+      },
+      "dimensions": [
+        {
+          "axis": "horizontal",
+          "offset": 0.75,
+          "tolerance": {
+            "lower": 0.05,
+            "upper": 0.1
+          },
+          "view": "top"
+        },
+        {
+          "axis": "vertical",
+          "offset": 0,
+          "view": "top"
+        },
+        {
+          "axis": "horizontal",
+          "offset": 0,
+          "view": "front"
+        },
+        {
+          "axis": "vertical",
+          "offset": 0,
+          "view": "front"
+        },
+        {
+          "axis": "horizontal",
+          "offset": 0,
+          "view": "right"
+        },
+        {
+          "axis": "vertical",
+          "offset": 0,
+          "view": "right"
+        }
+      ]
+    }
+  ],
+  "sketches": {
+    "sketch_189e7647": {
+      "componentId": "component_63d647c1",
+      "constraints": [],
+      "createdAt": "2026-11-30T18:53:45.763Z",
+      "dimensions": [],
+      "entities": {
+        "point_42e13016": {
+          "id": "point_42e13016",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "20mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        },
+        "point_99b1359e": {
+          "id": "point_99b1359e",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "44mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "19mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "id": "sketch_189e7647",
+      "name": "Bore centers",
+      "plane": {
+        "base": "XY",
+        "offset": {
+          "authoredUnit": "mm",
+          "expression": "plate_thickness",
+          "parameterRefs": {
+            "plate_thickness": "param_5d97b633"
+          },
+          "unit": "mm"
+        },
+        "type": "offset"
+      },
+      "solveMode": "driving",
+      "timelineStep": 3
+    },
+    "sketch_6c04bfcc": {
+      "componentId": "component_63d647c1",
+      "constraints": [
+        {
+          "entityIds": [
+            "line_95f55e93"
+          ],
+          "id": "constraint_d8209689",
+          "pointIds": [],
+          "type": "horizontal"
+        },
+        {
+          "entityIds": [
+            "line_b89212a4"
+          ],
+          "id": "constraint_c737234a",
+          "pointIds": [],
+          "type": "vertical"
+        },
+        {
+          "entityIds": [
+            "line_c961da96"
+          ],
+          "id": "constraint_ba611a95",
+          "pointIds": [],
+          "type": "horizontal"
+        },
+        {
+          "entityIds": [
+            "line_bd470172"
+          ],
+          "id": "constraint_74a52b1d",
+          "pointIds": [],
+          "type": "vertical"
+        }
+      ],
+      "createdAt": "2026-11-30T18:53:45.610Z",
+      "dimensions": [],
+      "entities": {
+        "line_95f55e93": {
+          "endPointId": "point_f81b18a5",
+          "id": "line_95f55e93",
+          "startPointId": "point_6124ff9c",
+          "type": "line"
+        },
+        "line_b89212a4": {
+          "endPointId": "point_c5d70f1d",
+          "id": "line_b89212a4",
+          "startPointId": "point_f81b18a5",
+          "type": "line"
+        },
+        "line_bd470172": {
+          "endPointId": "point_6124ff9c",
+          "id": "line_bd470172",
+          "startPointId": "point_f641ef31",
+          "type": "line"
+        },
+        "line_c961da96": {
+          "endPointId": "point_f641ef31",
+          "id": "line_c961da96",
+          "startPointId": "point_c5d70f1d",
+          "type": "line"
+        },
+        "point_6124ff9c": {
+          "id": "point_6124ff9c",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "point_c5d70f1d": {
+          "id": "point_c5d70f1d",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (64mm)",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (38mm)",
+            "unit": "mm"
+          }
+        },
+        "point_f641ef31": {
+          "id": "point_f641ef31",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (38mm)",
+            "unit": "mm"
+          }
+        },
+        "point_f81b18a5": {
+          "id": "point_f81b18a5",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (64mm)",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "id": "sketch_6c04bfcc",
+      "name": "Plate outline",
+      "plane": {
+        "plane": "XY",
+        "type": "origin"
+      },
+      "solveMode": "driving",
+      "timelineStep": 1
+    }
+  },
+  "timelineCursor": 4,
+  "units": "metric",
+  "unitSettings": {
+    "angle": "deg",
+    "length": "mm"
+  },
+  "updatedAt": "2026-11-30T18:53:45.825Z"
+}

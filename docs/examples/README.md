@@ -1,7 +1,7 @@
 # PlainCAD example projects
 
-The built-in gallery contains 36 editable projects, from a one-part bench stop
-to a 40-part rotary fixture. All 36 open with the default PlainSolid kernel,
+The built-in gallery contains 42 editable projects, from a one-part bench stop
+to a 40-part rotary fixture. All 42 open with the default PlainSolid kernel,
 including the six original projects that needed OpenCascade in an earlier build.
 [PlainSolid qualification record](https://github.com/dshills/PlainSolid/blob/f16da30106d323e7ebf7ceba6d09d20c1ef1ed70/docs/evidence/plaincad-gallery-complete-2026-11-17.json)
 
@@ -44,6 +44,23 @@ load calculations. Clearance and inter-body interference are not qualified.
 Some non-mating components deliberately have display clearances. Sketch points are anchored
 with fixed constraints for reliable example rebuilds; the named parameter is the
 supported starting point for editing each design.
+
+## Try the latest features
+
+These six projects appear first in the gallery. Their covers were captured from
+the native PlainSolid geometry using the same studio framing as the other examples.
+
+| Project | Parts | Features | What to try | Cover |
+| --- | ---: | ---: | --- | --- |
+| [Cable routing bend](36-cable-routing-sweep.pcaddoc) | 1 | 1 | Change `section_radius` from 5 to 6 mm to reshape the circular sweep. | [PNG](images/36-cable-routing-sweep.png) |
+| [Offset rectangular transition](37-offset-transition-loft.pcaddoc) | 1 | 1 | Change `outlet_width` from 22 to 26 mm to widen the loft outlet. | [PNG](images/37-offset-transition-loft.png) |
+| [Indexing sector with face layout](38-indexing-sector-face.pcaddoc) | 1 | 1 | Change `turn_angle` from 95° to 125°. Open **Marking layout on sweep end** to examine its attached face. | [PNG](images/38-indexing-sector-face.png) |
+| [Twin-bore gauge plate](39-tolerance-gauge-plate.pcaddoc) | 1 | 2 | Open **Shop drawing** to see the saved tolerance, bore centerlines, and Detail B. Export SVG, PDF, or DXF. | [PNG](images/39-tolerance-gauge-plate.png) |
+| [Coupled trapezoidal drive](40-coupled-lead-screw.pcaddoc) | 2 | 2 | Open **Assembly motion** and preview −90° for 2 mm of nut travel. | [PNG](images/40-coupled-lead-screw.png) |
+| [Cooling manifold for focused edits](41-focused-ai-cooling-manifold.pcaddoc) | 38 | 41 | Select **Heat transfer fin 1**. With a configured provider, use **AI → Command agent → Focused** and ask to set only that fin’s extrusion height to 24 mm. | [PNG](images/41-focused-ai-cooling-manifold.png) |
+
+The focused-edit example uses the same manifold geometry as the inspection
+model below, with a separate project identity and a suggested single-part edit.
 
 ## Detailed assemblies
 

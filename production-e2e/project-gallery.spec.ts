@@ -9,10 +9,12 @@ test("built gallery serves native assets, previews under CSP, opens an editable 
   await page.goto("/"); await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
   await page.getByText("File", { exact: true }).click(); await page.getByRole("button", { name: "Project gallery", exact: true }).click();
   const gallery = page.getByRole("dialog", { name: "Project gallery", exact: true });
-  await expect(gallery.getByRole("img")).toHaveCount(36);
-  await expect(async () => expect(await gallery.getByRole("img").first().evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(100)).toPass();
+  await expect(gallery.getByRole("img")).toHaveCount(42);
+  await expect(gallery.getByRole("button", { name: /^Open /, disabled: false })).toHaveCount(42);
+  await gallery.getByLabel("Find a project").fill("Cable guide mount");
+  const cover = gallery.getByRole("img", { name: "Cable guide mount actual native CAD geometry", exact: true });
+  await expect.poll(() => cover.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(100);
   await gallery.getByLabel("Live native previews").check();
-  await expect(gallery.getByRole("button", { name: /^Open /, disabled: false })).toHaveCount(36);
   await gallery.getByRole("button", { name: "Preview Cable guide mount", exact: true }).focus();
   const canvas = gallery.getByLabel("Native rotating preview of Cable guide mount");
   await expect(canvas).toBeVisible({ timeout: 40000 });
@@ -43,7 +45,7 @@ test("compact gallery filters open the sample rack and its suggested edit rebuil
   await gallery.getByLabel("Difficulty").selectOption("Advanced");
   await gallery.getByLabel("Find a project").fill("rack_clearance");
   await expect(gallery.getByRole("img")).toHaveCount(1);
-  await expect(gallery.getByText("1 of 36 examples")).toBeVisible();
+  await expect(gallery.getByText("1 of 42 examples")).toBeVisible();
   expect(await gallery.evaluate(element => element.scrollWidth)).toBeLessThanOrEqual(
     await gallery.evaluate(element => element.clientWidth),
   );
@@ -257,5 +259,53 @@ for (const example of detailedExamples) {
     expect(result.original.height).toBeCloseTo(example.height, 5);
     expect(result.changed.height).toBeCloseTo(example.editedHeight, 5);
     expect(result.reopened.bodies).toEqual(result.changed.bodies);
+  });
+}
+
+const guidedExamples = [
+  { name: "Cable routing bend", parts: 1, features: 1, volume: 300 * Math.PI ** 2 },
+  { name: "Offset rectangular transition", parts: 1, features: 1, volume: 30_420 },
+  { name: "Indexing sector with face layout", parts: 1, features: 1, volume: 24 ** 2 * 36 * Math.PI * 95 / 360 },
+  { name: "Twin-bore gauge plate", parts: 1, features: 2, volume: 64 * 38 * 8 - 256 * Math.PI },
+  { name: "Coupled trapezoidal drive", parts: 2, features: 2, volume: 1_372.5246 },
+  { name: "Cooling manifold for focused edits", parts: 38, features: 41, volume: 252_936.724852 },
+] as const;
+
+for (const example of guidedExamples) {
+  test(`gallery serves the studio cover and editable native project for ${example.name}`, async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
+    await page.getByText("File", { exact: true }).click();
+    await page.getByRole("button", { name: "Project gallery", exact: true }).click();
+    const gallery = page.getByRole("dialog", { name: "Project gallery", exact: true });
+    await gallery.getByLabel("Find a project").fill(example.name);
+    const cover = gallery.getByRole("img", { name: `${example.name} actual native CAD geometry`, exact: true });
+    await expect.poll(() => cover.evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([768, 480]);
+    await gallery.getByRole("button", { name: `Open ${example.name}`, exact: true }).click();
+    await expect(gallery).toBeHidden();
+    await expect(page.locator(".project-title")).toHaveText(example.name);
+    const { document, rebuild } = await page.evaluate(async () => {
+      const current = await window.plaincadCommands.execute({ command: "runtime.snapshot" });
+      if (!current.ok) throw new Error(current.error.message);
+      const { session } = current.value as { session: number };
+      const receipt = await window.plaincadCommands.execute({ command: "runtime.awaitNative", session, arguments: { timeoutMs: 60_000 } });
+      if (!receipt.ok) throw new Error(receipt.error.message);
+      return receipt.value as unknown as {
+        document: import("../src/cad/document/schema").CadDocument;
+        rebuild: { native: boolean; bodies: Array<{ assertions: { valid: boolean; solidCount: number; volume: number } }> };
+      };
+    });
+    expect(rebuild.native).toBe(true);
+    expect(rebuild.bodies).toHaveLength(example.parts);
+    expect(document.features).toHaveLength(example.features);
+    for (const { assertions } of rebuild.bodies)
+      expect(assertions).toMatchObject({ valid: true, solidCount: 1 });
+    expect(rebuild.bodies.reduce((volume, body) => volume + body.assertions.volume, 0)).toBeCloseTo(example.volume, 2);
+    if (example.name === "Indexing sector with face layout")
+      expect(Object.values(document.sketches)).toContainEqual(expect.objectContaining({ plane: expect.objectContaining({ type: "face" }) }));
+    if (example.name === "Twin-bore gauge plate")
+      expect(document.shopDrawingLayouts).toEqual([expect.objectContaining({ centerlines: true, detail: expect.any(Object) })]);
+    if (example.name === "Coupled trapezoidal drive")
+      expect(document.assemblyJoints).toEqual([expect.objectContaining({ type: "screw", value: 0 })]);
   });
 }

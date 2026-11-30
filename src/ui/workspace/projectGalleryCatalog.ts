@@ -8,6 +8,12 @@ type Difficulty = typeof GALLERY_DIFFICULTIES[number];
 
 export interface GalleryExample { id: string; name: string; description: string; parts: number; features: number; collection: Collection; complexity: Difficulty; parameter: string; projectUrl: string; thumbnail: string }
 const rows = [
+  ["36-cable-routing-sweep", "Cable routing bend", "A circular section follows a quarter-circle path, with editable section and bend radii.", 1, 1, "Hardware", "Intermediate", "changing section_radius from 5 to 6 mm"],
+  ["37-offset-transition-loft", "Offset rectangular transition", "A loft connects rectangular inlet and outlet sketches on separate planes.", 1, 1, "Hardware", "Intermediate", "changing outlet_width from 22 to 26 mm"],
+  ["38-indexing-sector-face", "Indexing sector with face layout", "A circular marking sketch follows the end face of a partial revolve.", 1, 1, "Motion", "Intermediate", "changing turn_angle from 95° to 125°, then opening the marking sketch"],
+  ["39-tolerance-gauge-plate", "Twin-bore gauge plate", "The saved shop sheet includes a toleranced dimension, bore centerlines, and a detail view.", 1, 2, "Fixtures", "Intermediate", "opening Shop drawing to inspect the saved layout"],
+  ["40-coupled-lead-screw", "Coupled trapezoidal drive", "A four-start lead screw drives its matching nut along the shaft.", 2, 2, "Motion", "Advanced", "previewing −90° in Assembly motion for 2 mm of nut travel"],
+  ["41-focused-ai-cooling-manifold", "Cooling manifold for focused edits", "Select a single fin in this 38-part manifold to try the command agent's Focused context.", 38, 41, "Hardware", "Highly complex", "asking the Focused command agent to set only Heat transfer fin 1 to 24 mm high"],
   ["01-cable-guide", "Cable guide mount", "Rounded foot, annular guide and mounting holes.", 2, 4, "Fixtures", "Beginner", "changing foot_thickness from 5 to 6 mm"],
   ["02-spacer-stack", "Precision spacer stack", "Three annular parts with a shared bore.", 3, 3, "Hardware", "Beginner", "changing spacer_height from 20 to 24 mm"],
   ["03-angle-fixture", "Angle bracket fixture", "Joined bracket and horizontal alignment pins.", 3, 7, "Fixtures", "Beginner", "changing web_height from 36 to 40 mm"],

@@ -68,10 +68,10 @@ flange, fillet/chamfer treatments, a recessed chamber, bearing bore, counterbore
 mounting and cover holes, and relief slots. [Open the editable example](docs/examples/orbit-drive-housing.pcaddoc)
 with **File → Open**, or drop the project file onto the workspace.
 
-The gallery includes 36 editable projects with rendered covers and a suggested edit
+The gallery includes 42 editable projects with rendered covers and a suggested edit
 for each. Try a slotted bench stop, a tapered hose reducer, a sample rack, or a
 40-part rotary fixture. Detailed assemblies include a linear stage, a finned cooling
-manifold concept, and a spindle inspection layout. All 36 rebuild with the default PlainSolid kernel. [Example gallery](docs/examples/README.md)
+manifold concept, and a spindle inspection layout. Six guided examples cover Sweep and Loft, revolved face sketches, shop drawings, screw motion, and Focused AI. All 42 rebuild with the default PlainSolid kernel. [Example gallery](docs/examples/README.md)
 The original ten designs have recorded [geometry validation](docs/examples/VALIDATION.json)
 and a [workflow usability audit](docs/examples/WORKFLOW_AUDIT.md).
 

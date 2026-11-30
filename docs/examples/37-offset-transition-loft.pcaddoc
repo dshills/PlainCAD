@@ -1,0 +1,332 @@
+{
+  "components": {
+    "component_c25f53fd": {
+      "appearance": "aluminum",
+      "id": "component_c25f53fd",
+      "name": "Root Component"
+    }
+  },
+  "createdAt": "2026-11-30T18:53:14.599Z",
+  "displayUnits": {
+    "angle": "deg",
+    "length": "mm"
+  },
+  "features": [
+    {
+      "componentId": "component_c25f53fd",
+      "createdAt": "2026-11-30T18:53:16.881Z",
+      "endProfileId": "sketch_df73f730:profile:prjr111",
+      "endSketchId": "sketch_df73f730",
+      "id": "feature_3581f755",
+      "name": "Offset transition",
+      "operation": "newBody",
+      "profileId": "sketch_bbd56805:profile:p1iwwo03",
+      "sketchId": "sketch_bbd56805",
+      "timelineStep": 3,
+      "type": "loft"
+    }
+  ],
+  "id": "02-offset-transition-loft",
+  "name": "Offset rectangular transition",
+  "parameters": {
+    "outlet_width": {
+      "authoredUnit": "mm",
+      "expression": "22mm",
+      "id": "param_c1c3ece4",
+      "name": "outlet_width",
+      "unit": "mm",
+      "value": 0
+    },
+    "transition_height": {
+      "authoredUnit": "mm",
+      "expression": "30mm",
+      "id": "param_ddace27e",
+      "name": "transition_height",
+      "unit": "mm",
+      "value": 0
+    }
+  },
+  "rootComponentId": "component_c25f53fd",
+  "schemaVersion": 29,
+  "sketches": {
+    "sketch_bbd56805": {
+      "componentId": "component_c25f53fd",
+      "constraints": [
+        {
+          "entityIds": [
+            "line_b0b5b793"
+          ],
+          "id": "constraint_769832dd",
+          "pointIds": [],
+          "type": "horizontal"
+        },
+        {
+          "entityIds": [
+            "line_586dc287"
+          ],
+          "id": "constraint_300f4684",
+          "pointIds": [],
+          "type": "vertical"
+        },
+        {
+          "entityIds": [
+            "line_04699414"
+          ],
+          "id": "constraint_e242771f",
+          "pointIds": [],
+          "type": "horizontal"
+        },
+        {
+          "entityIds": [
+            "line_4b249d43"
+          ],
+          "id": "constraint_38568098",
+          "pointIds": [],
+          "type": "vertical"
+        }
+      ],
+      "createdAt": "2026-11-30T18:53:16.129Z",
+      "dimensions": [],
+      "entities": {
+        "line_04699414": {
+          "endPointId": "point_4a2169c9",
+          "id": "line_04699414",
+          "startPointId": "point_35b5c830",
+          "type": "line"
+        },
+        "line_4b249d43": {
+          "endPointId": "point_02ba6350",
+          "id": "line_4b249d43",
+          "startPointId": "point_4a2169c9",
+          "type": "line"
+        },
+        "line_586dc287": {
+          "endPointId": "point_35b5c830",
+          "id": "line_586dc287",
+          "startPointId": "point_d453d5e0",
+          "type": "line"
+        },
+        "line_b0b5b793": {
+          "endPointId": "point_d453d5e0",
+          "id": "line_b0b5b793",
+          "startPointId": "point_02ba6350",
+          "type": "line"
+        },
+        "point_02ba6350": {
+          "id": "point_02ba6350",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "point_35b5c830": {
+          "id": "point_35b5c830",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (50mm)",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (36mm)",
+            "unit": "mm"
+          }
+        },
+        "point_4a2169c9": {
+          "id": "point_4a2169c9",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (36mm)",
+            "unit": "mm"
+          }
+        },
+        "point_d453d5e0": {
+          "id": "point_d453d5e0",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (50mm)",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "id": "sketch_bbd56805",
+      "name": "Inlet section",
+      "plane": {
+        "plane": "XY",
+        "type": "origin"
+      },
+      "solveMode": "driving",
+      "timelineStep": 1
+    },
+    "sketch_df73f730": {
+      "componentId": "component_c25f53fd",
+      "constraints": [
+        {
+          "entityIds": [
+            "line_44aebe80"
+          ],
+          "id": "constraint_dae46b6d",
+          "pointIds": [],
+          "type": "horizontal"
+        },
+        {
+          "entityIds": [
+            "line_9cbc225b"
+          ],
+          "id": "constraint_13b18c5f",
+          "pointIds": [],
+          "type": "vertical"
+        },
+        {
+          "entityIds": [
+            "line_e54ff694"
+          ],
+          "id": "constraint_3f3edfae",
+          "pointIds": [],
+          "type": "horizontal"
+        },
+        {
+          "entityIds": [
+            "line_31df6b39"
+          ],
+          "id": "constraint_716d8b7d",
+          "pointIds": [],
+          "type": "vertical"
+        }
+      ],
+      "createdAt": "2026-11-30T18:53:16.195Z",
+      "dimensions": [],
+      "entities": {
+        "line_31df6b39": {
+          "endPointId": "point_bd13501c",
+          "id": "line_31df6b39",
+          "startPointId": "point_e6967eb1",
+          "type": "line"
+        },
+        "line_44aebe80": {
+          "endPointId": "point_a4537b19",
+          "id": "line_44aebe80",
+          "startPointId": "point_bd13501c",
+          "type": "line"
+        },
+        "line_9cbc225b": {
+          "endPointId": "point_f634697a",
+          "id": "line_9cbc225b",
+          "startPointId": "point_a4537b19",
+          "type": "line"
+        },
+        "line_e54ff694": {
+          "endPointId": "point_e6967eb1",
+          "id": "line_e54ff694",
+          "startPointId": "point_f634697a",
+          "type": "line"
+        },
+        "point_a4537b19": {
+          "id": "point_a4537b19",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "(18mm) + (outlet_width)",
+            "parameterRefs": {
+              "outlet_width": "param_c1c3ece4"
+            },
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "13mm",
+            "unit": "mm"
+          }
+        },
+        "point_bd13501c": {
+          "id": "point_bd13501c",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "18mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "13mm",
+            "unit": "mm"
+          }
+        },
+        "point_e6967eb1": {
+          "id": "point_e6967eb1",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "18mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "(13mm) + (18mm)",
+            "unit": "mm"
+          }
+        },
+        "point_f634697a": {
+          "id": "point_f634697a",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "(18mm) + (outlet_width)",
+            "parameterRefs": {
+              "outlet_width": "param_c1c3ece4"
+            },
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "(13mm) + (18mm)",
+            "unit": "mm"
+          }
+        }
+      },
+      "id": "sketch_df73f730",
+      "name": "Offset outlet section",
+      "plane": {
+        "base": "XY",
+        "offset": {
+          "authoredUnit": "mm",
+          "expression": "transition_height",
+          "parameterRefs": {
+            "transition_height": "param_ddace27e"
+          },
+          "unit": "mm"
+        },
+        "type": "offset"
+      },
+      "solveMode": "driving",
+      "timelineStep": 2
+    }
+  },
+  "timelineCursor": 3,
+  "units": "metric",
+  "unitSettings": {
+    "angle": "deg",
+    "length": "mm"
+  },
+  "updatedAt": "2026-11-30T18:53:17.155Z"
+}

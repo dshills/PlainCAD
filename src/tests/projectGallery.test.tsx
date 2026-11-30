@@ -24,13 +24,13 @@ describe("Project gallery", () => {
     render(<ProjectGalleryPanel/>);
     expect(screen.queryByRole("dialog")).toBeNull();
   });
-  it("shows all 36 editable examples and combines collection, difficulty and search", async () => {
+  it("shows all 42 editable examples and combines collection, difficulty and search", async () => {
     act(() => beginProjectGallery()); render(<ProjectGalleryPanel/>);
     await waitFor(() => expect(screen.getByText("Save a project to add it here.")).toBeTruthy());
-    expect(screen.getAllByRole("img")).toHaveLength(36);
+    expect(screen.getAllByRole("img")).toHaveLength(42);
     expect(GALLERY_EXAMPLES.every(example => example.projectUrl && example.thumbnail)).toBe(true);
     fireEvent.change(screen.getByLabelText("Difficulty"), { target: { value: "Highly complex" } });
-    expect(screen.getAllByRole("img")).toHaveLength(5);
+    expect(screen.getAllByRole("img")).toHaveLength(6);
     expect(screen.queryByRole("button", { name: "Open Cable guide mount" })).toBeNull();
     fireEvent.change(screen.getByLabelText("Collection"), { target: { value: "Enclosures" } });
     expect(screen.getByText("No examples match these filters.")).toBeVisible();

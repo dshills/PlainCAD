@@ -1,0 +1,232 @@
+{
+  "components": {
+    "component_c5e58f89": {
+      "appearance": "steel",
+      "id": "component_c5e58f89",
+      "name": "Root Component"
+    }
+  },
+  "createdAt": "2026-11-30T18:53:22.046Z",
+  "displayUnits": {
+    "angle": "deg",
+    "length": "mm"
+  },
+  "features": [
+    {
+      "angle": {
+        "authoredUnit": "deg",
+        "expression": "turn_angle",
+        "parameterRefs": {
+          "turn_angle": "param_61d22030"
+        },
+        "unit": "deg"
+      },
+      "axis": {
+        "axis": "Y",
+        "type": "origin"
+      },
+      "componentId": "component_c5e58f89",
+      "createdAt": "2026-11-30T18:53:23.027Z",
+      "id": "feature_94c62c86",
+      "name": "Turned sector",
+      "operation": "newBody",
+      "profileId": "sketch_8be784c4:profile:pwsxaf",
+      "sketchId": "sketch_8be784c4",
+      "timelineStep": 2,
+      "type": "revolve"
+    }
+  ],
+  "id": "03-indexing-sector-face",
+  "name": "Indexing sector with face layout",
+  "parameters": {
+    "turn_angle": {
+      "authoredUnit": "mm",
+      "expression": "95deg",
+      "id": "param_61d22030",
+      "name": "turn_angle",
+      "unit": "mm",
+      "value": 0
+    }
+  },
+  "rootComponentId": "component_c5e58f89",
+  "schemaVersion": 29,
+  "sketches": {
+    "sketch_8be784c4": {
+      "componentId": "component_c5e58f89",
+      "constraints": [
+        {
+          "entityIds": [
+            "line_8c830052"
+          ],
+          "id": "constraint_7ecd6e0e",
+          "pointIds": [],
+          "type": "horizontal"
+        },
+        {
+          "entityIds": [
+            "line_6af4f97a"
+          ],
+          "id": "constraint_49e72afc",
+          "pointIds": [],
+          "type": "vertical"
+        },
+        {
+          "entityIds": [
+            "line_b06a5abb"
+          ],
+          "id": "constraint_40ec4a41",
+          "pointIds": [],
+          "type": "horizontal"
+        },
+        {
+          "entityIds": [
+            "line_e134f62c"
+          ],
+          "id": "constraint_d83454f3",
+          "pointIds": [],
+          "type": "vertical"
+        }
+      ],
+      "createdAt": "2026-11-30T18:53:22.657Z",
+      "dimensions": [],
+      "entities": {
+        "line_6af4f97a": {
+          "endPointId": "point_5ecfd0f5",
+          "id": "line_6af4f97a",
+          "startPointId": "point_c18c3085",
+          "type": "line"
+        },
+        "line_8c830052": {
+          "endPointId": "point_c18c3085",
+          "id": "line_8c830052",
+          "startPointId": "point_94d4ef12",
+          "type": "line"
+        },
+        "line_b06a5abb": {
+          "endPointId": "point_cba6e822",
+          "id": "line_b06a5abb",
+          "startPointId": "point_5ecfd0f5",
+          "type": "line"
+        },
+        "line_e134f62c": {
+          "endPointId": "point_94d4ef12",
+          "id": "line_e134f62c",
+          "startPointId": "point_cba6e822",
+          "type": "line"
+        },
+        "point_5ecfd0f5": {
+          "id": "point_5ecfd0f5",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (24mm)",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (36mm)",
+            "unit": "mm"
+          }
+        },
+        "point_94d4ef12": {
+          "id": "point_94d4ef12",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "point_c18c3085": {
+          "id": "point_c18c3085",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (24mm)",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "point_cba6e822": {
+          "id": "point_cba6e822",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "(0mm) + (36mm)",
+            "unit": "mm"
+          }
+        }
+      },
+      "id": "sketch_8be784c4",
+      "name": "Sector meridian",
+      "plane": {
+        "plane": "XY",
+        "type": "origin"
+      },
+      "solveMode": "driving",
+      "timelineStep": 1
+    },
+    "sketch_c1440703": {
+      "componentId": "component_c5e58f89",
+      "constraints": [],
+      "createdAt": "2026-11-30T18:53:24.568Z",
+      "dimensions": [],
+      "entities": {
+        "circle_3c0d01a7": {
+          "centerPointId": "point_4364693b",
+          "id": "circle_3c0d01a7",
+          "radius": {
+            "authoredUnit": "mm",
+            "expression": "4mm",
+            "unit": "mm"
+          },
+          "type": "circle"
+        },
+        "point_4364693b": {
+          "id": "point_4364693b",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "14mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "-18mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "id": "sketch_c1440703",
+      "name": "Marking layout on sweep end",
+      "plane": {
+        "featureId": "feature_94c62c86",
+        "stableFaceId": "revolve:feature_94c62c86:end",
+        "type": "face"
+      },
+      "solveMode": "driving",
+      "timelineStep": 3
+    }
+  },
+  "timelineCursor": 3,
+  "units": "metric",
+  "unitSettings": {
+    "angle": "deg",
+    "length": "mm"
+  },
+  "updatedAt": "2026-11-30T18:53:24.811Z"
+}
