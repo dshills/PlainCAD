@@ -118,7 +118,7 @@ export function faceOwnerModifiedBefore(
         (f.type === "shell" && f.sourceFeatureId === ownerId) ||
         (f.type === "thread" && f.targetBodyId === `body:${ownerId}`) ||
         ((f.type === "fillet" || f.type === "chamfer") &&
-          f.targetEdgeRefs?.some((ref) => ref.featureId === ownerId))),
+          targetBodyIds(f).includes(`body:${ownerId}`))),
   );
 }
 export function resolveDocumentPlanes(

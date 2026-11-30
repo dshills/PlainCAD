@@ -339,7 +339,7 @@ annular joins, and the heat exchanger's opposed blind bore patterns.
 | Revolve cut/join | Native cut on up to 64 explicit saved targets with atomic publication; join merges an ordered explicit scope into one connected solid; boolean validity/volume checks | Creation dialog with explicit native target previews; Inspector with cut/join scope checkboxes and lost-reference removal |
 | Capture intersected targets | Native common-volume checks on current upstream solids and extrude/revolve/hole tools; saved IDs only; preserves an intersected join primary; ignores downstream bodies; empty/failed/stale probes leave the scope intact; face-only joins remain explicit | Shared command and Inspector button; dedicated worker with cancellation/time limit |
 | Hole | Up to 64 explicit saved target IDs and 64 sketch point centers; native aggregate cylindrical tools; every center must cut some target, every target must lose exact volume; atomic output publication; positive blind depths or through-all, with positive/negative sketch-normal direction; empty/duplicate/lost centers/targets and no-op cuts diagnosed | Native preview-and-Apply creation and editing; fresh upstream choices, separate edited-operation/downstream checks, source/center/target repair, stable IDs and one undo; direct repair inspector |
-| Fillet/chamfer | Real native treatments on supported authored extrusion edges, including selected straight cap/axial edges, rectangular cap perimeters and circular rims. Retained edges after a Boolean can be used when the entire original edge is proven; arbitrary curved or transient edges and unsupported full perimeters fail. Validity, solid count and measurable geometry change are required. | Native preview-and-Apply creation dialogs with size/role/source/owner choices; repair inspector |
+| Fillet/chamfer | Real native treatments on supported authored extrusion edges and on the straight rim and floor edges of supported rectangular blind pockets. Retained edges must still match their original native proof. Validity, solid count and measurable geometry change are required. | Native preview and Apply, including the [pocket edge picker and repair](POCKET_EDGE_TREATMENTS.md) |
 | Offset/face sketch planes | Expression-driven origin/face offsets; upstream distance-extrusion caps and straight outer sides; retained native faces after Cut/Join supported at the sketch’s timeline position; removed/split/ambiguous/suppressed/missing faces require repair | Create Sketch with signed expression-driven origin/face offsets; Sketch tools with explicit replacement selection; lost planes fail rebuild |
 | STEP | Supported planar and analytic STEP solids import and export in millimetres. Export reopens the exchange geometry and verifies selected world-positioned solids, counts, volume and bounds. PlainSolid export supports up to 32 bodies and 1 MiB of STEP data. Unsupported entity graphs or topology fail explicitly; no general STEP or assembly/history support. | Export STEP body selection; Generate validated STEP; current proof required before Download |
 
@@ -351,9 +351,9 @@ and frees cached shapes as needed before large operations.
 Native modeling results include runtime-only validity, exact volume/surface area, and solid-count
 assertions; these are never saved in project JSON. Splitting a body by a cut may yield
 multiple valid solids in one stable target-body compound. Empty cuts fail explicitly.
-Only retained authored edges/cap perimeters can survive supported boolean
-modifications. Treatment chains may select remaining cap perimeters or unchanged
-source edges; changed, trimmed or missing boundaries require explicit reselection.
+Retained authored edges, cap perimeters and supported pocket edges survive a
+boolean only when their complete sharp edge still matches the native proof.
+Changed, trimmed or missing boundaries require explicit reselection.
 The operation-token picker uses native proofs of original sharp cap boundaries
 on extrusion or supported Cut/Join results. Whole-cap groups require every
 original edge; arbitrary transient BRep edge picks are unavailable.
@@ -1539,8 +1539,8 @@ position. New picks on modified STEP bodies are unavailable.
 
 Measure also offers the native-proved straight boundary of a retained blind
 pocket floor, including each segment length and endpoints. Trimmed or lost
-floors lose their edge picks. These picks do not extend Fillet or Chamfer
-eligibility, or the existing To Face termination scope.
+floors lose their edge picks. Fillet and Chamfer use separate verified rim and
+floor references for [supported rectangular pockets](POCKET_EDGE_TREATMENTS.md).
 
 ### Native Sweep and Loft
 

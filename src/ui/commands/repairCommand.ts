@@ -1,3 +1,4 @@
+import { targetBodyIds } from "../../cad/document/bodyScopes";
 import { create } from "zustand";
 import { operationDraftBusy } from "./operationDropCommand";
 import type { CadDocument, SelectionRef } from "../../cad/document/schema";
@@ -105,7 +106,7 @@ export function focusRepairIssue(context: RepairContext) {
   const feature = target.kind === "feature" ? context.document.features.find((f) => f.id === target.id) : undefined;
   const bodies = new Set(context.result.bodies.filter((body) => body.featureId === target.id).map((body) => body.id));
   if (feature && "targetBodyIds" in feature) feature.targetBodyIds?.forEach((id) => bodies.add(id));
-  if (feature && "targetEdgeRefs" in feature) feature.targetEdgeRefs?.forEach((ref) => context.result.bodies.filter((body) => body.featureId === ref.featureId).forEach((body) => bodies.add(body.id)));
+  if (feature && "targetEdgeRefs" in feature) targetBodyIds(feature).forEach(id => bodies.add(id));
   showGeometryHighlight({ document: context.document, session: context.session, source: "repair", result: context.result, componentId: useCadStore.getState().activeComponentId, bodyIds: [...bodies] });
   useRepairFocus.setState({ focus: undefined });
   if (repairCanvas) {

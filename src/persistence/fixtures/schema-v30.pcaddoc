@@ -1,0 +1,262 @@
+{
+  "components": {
+    "component_687d1d54": {
+      "id": "component_687d1d54",
+      "name": "Root Component"
+    }
+  },
+  "createdAt": "2026-11-30T22:00:00.000Z",
+  "displayUnits": {
+    "angle": "deg",
+    "length": "mm"
+  },
+  "features": [
+    {
+      "componentId": "component_687d1d54",
+      "createdAt": "2026-11-30T22:00:00.000Z",
+      "direction": "positive",
+      "distance": {
+        "expression": "10mm",
+        "unit": "mm"
+      },
+      "id": "stock",
+      "name": "Stock",
+      "operation": "newBody",
+      "profileId": "stock-outline:profile:p1qpmaq5",
+      "sketchId": "stock-outline",
+      "timelineStep": 2,
+      "type": "extrude"
+    },
+    {
+      "componentId": "component_687d1d54",
+      "createdAt": "2026-11-30T22:00:00.000Z",
+      "direction": "negative",
+      "distance": {
+        "expression": "2mm",
+        "unit": "mm"
+      },
+      "id": "pocket",
+      "name": "Blind pocket",
+      "operation": "cut",
+      "profileId": "pocket-outline:profile:p1y3m3nt",
+      "sketchId": "pocket-outline",
+      "targetBodyIds": [
+        "body:stock"
+      ],
+      "timelineStep": 4,
+      "type": "extrude"
+    },
+    {
+      "componentId": "component_687d1d54",
+      "createdAt": "2026-11-30T22:00:00.000Z",
+      "id": "treatment",
+      "name": "Floor fillet",
+      "radius": {
+        "expression": "0.5mm",
+        "unit": "mm"
+      },
+      "targetEdgeRefs": [
+        {
+          "featureId": "pocket",
+          "kind": "edge",
+          "role": "pocketFloorEdge",
+          "sourceEntityId": "pocket-outline-e0",
+          "stableHint": "pocket-edge:[\"pocket\",\"pocketFloorEdge\",\"pocket-outline-e0\"]",
+          "targetBodyId": "body:stock",
+          "transientId": "pocket-edge:[\"pocket\",\"pocketFloorEdge\",\"pocket-outline-e0\"]"
+        }
+      ],
+      "timelineStep": 5,
+      "type": "fillet"
+    }
+  ],
+  "id": "schema-30-pocket-edge",
+  "name": "Schema 30 pocket edge",
+  "parameters": {},
+  "rootComponentId": "component_687d1d54",
+  "schemaVersion": 30,
+  "sketches": {
+    "pocket-outline": {
+      "componentId": "component_687d1d54",
+      "constraints": [],
+      "createdAt": "2026-11-30T22:00:00.000Z",
+      "dimensions": [],
+      "entities": {
+        "pocket-outline-e0": {
+          "endPointId": "pocket-outline-p1",
+          "id": "pocket-outline-e0",
+          "startPointId": "pocket-outline-p0",
+          "type": "line"
+        },
+        "pocket-outline-e1": {
+          "endPointId": "pocket-outline-p2",
+          "id": "pocket-outline-e1",
+          "startPointId": "pocket-outline-p1",
+          "type": "line"
+        },
+        "pocket-outline-e2": {
+          "endPointId": "pocket-outline-p3",
+          "id": "pocket-outline-e2",
+          "startPointId": "pocket-outline-p2",
+          "type": "line"
+        },
+        "pocket-outline-e3": {
+          "endPointId": "pocket-outline-p0",
+          "id": "pocket-outline-e3",
+          "startPointId": "pocket-outline-p3",
+          "type": "line"
+        },
+        "pocket-outline-p0": {
+          "id": "pocket-outline-p0",
+          "type": "point",
+          "x": {
+            "expression": "15mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "10mm",
+            "unit": "mm"
+          }
+        },
+        "pocket-outline-p1": {
+          "id": "pocket-outline-p1",
+          "type": "point",
+          "x": {
+            "expression": "25mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "10mm",
+            "unit": "mm"
+          }
+        },
+        "pocket-outline-p2": {
+          "id": "pocket-outline-p2",
+          "type": "point",
+          "x": {
+            "expression": "25mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "20mm",
+            "unit": "mm"
+          }
+        },
+        "pocket-outline-p3": {
+          "id": "pocket-outline-p3",
+          "type": "point",
+          "x": {
+            "expression": "15mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "20mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "id": "pocket-outline",
+      "name": "Pocket outline",
+      "plane": {
+        "featureId": "stock",
+        "stableFaceId": "extrude:stock:endCap",
+        "type": "face"
+      },
+      "timelineStep": 3
+    },
+    "stock-outline": {
+      "componentId": "component_687d1d54",
+      "constraints": [],
+      "createdAt": "2026-11-30T22:00:00.000Z",
+      "dimensions": [],
+      "entities": {
+        "stock-outline-e0": {
+          "endPointId": "stock-outline-p1",
+          "id": "stock-outline-e0",
+          "startPointId": "stock-outline-p0",
+          "type": "line"
+        },
+        "stock-outline-e1": {
+          "endPointId": "stock-outline-p2",
+          "id": "stock-outline-e1",
+          "startPointId": "stock-outline-p1",
+          "type": "line"
+        },
+        "stock-outline-e2": {
+          "endPointId": "stock-outline-p3",
+          "id": "stock-outline-e2",
+          "startPointId": "stock-outline-p2",
+          "type": "line"
+        },
+        "stock-outline-e3": {
+          "endPointId": "stock-outline-p0",
+          "id": "stock-outline-e3",
+          "startPointId": "stock-outline-p3",
+          "type": "line"
+        },
+        "stock-outline-p0": {
+          "id": "stock-outline-p0",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "stock-outline-p1": {
+          "id": "stock-outline-p1",
+          "type": "point",
+          "x": {
+            "expression": "40mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "stock-outline-p2": {
+          "id": "stock-outline-p2",
+          "type": "point",
+          "x": {
+            "expression": "40mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "30mm",
+            "unit": "mm"
+          }
+        },
+        "stock-outline-p3": {
+          "id": "stock-outline-p3",
+          "type": "point",
+          "x": {
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "expression": "30mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "id": "stock-outline",
+      "name": "Stock outline",
+      "plane": {
+        "plane": "XY",
+        "type": "origin"
+      },
+      "timelineStep": 1
+    }
+  },
+  "timelineCursor": 5,
+  "units": "metric",
+  "unitSettings": {
+    "angle": "deg",
+    "length": "mm"
+  },
+  "updatedAt": "2026-11-30T22:00:00.000Z"
+}

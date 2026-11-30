@@ -3,6 +3,8 @@ import { useFileJobs } from "../../persistence/fileJobs";
 import { create } from "zustand";
 import { createId } from "../../cad/document/ids";
 import type { CadDocument } from "../../cad/document/schema";
+import { isPocketEdgeRole } from "../../cad/document/bodyScopes";
+import type { Point3 } from "../../cad/sketch/planes";
 import type { RebuildResult } from "../../cad/worker/workerProtocol";
 import {
   featureComponentId,
@@ -51,6 +53,7 @@ export type OperationTarget =
       bodyId: string;
       role: SupportedEdgeRole;
       sourceEntityId?: string;
+      segment?: [Point3, Point3];
     };
 export type OperationDropContext = Pick<
   CadStore,
@@ -146,6 +149,13 @@ export function operationDropTargets(
       state.documentSession,
       view,
     );
+    for (const edge of result.availablePocketTreatmentEdges ?? []) {
+      const owner = document.features.find(feature => feature.id === edge.featureId);
+      if (!owner || hidden.includes(edge.bodyId) || featureComponentId(document, owner) !== state.activeComponentId) continue;
+      const { id, label, bodyId, role, sourceEntityId, start, end } = edge;
+      individualTargets.push({ id, kind: "edge", label, ownerId: owner.id, bodyId, role, sourceEntityId, segment: [start, end] });
+      if (individualTargets.length === 128) break;
+    }
     for (const owner of document.features) {
       if (
         owner.type !== "extrude" ||
@@ -302,7 +312,8 @@ export function chooseOperationDropTarget(
       id: createId("feature"),
       name: `${frame.operation === "fillet" ? "Fillet" : "Chamfer"} ${frame.document.features.length + 1}`,
       componentId: frame.componentId,
-      targetEdgeRefs: [createExtrudeEdgeRef(target.ownerId, target.role, target.sourceEntityId)],
+      targetEdgeRefs: [createExtrudeEdgeRef(target.ownerId, target.role, target.sourceEntityId,
+        isPocketEdgeRole(target.role) ? target.bodyId : undefined)],
       createdAt: new Date().toISOString(),
     };
     beginModelingCreation(

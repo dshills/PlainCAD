@@ -22,7 +22,7 @@ import { currentNativeHoleRims } from "./nativeHoleRims";
 import { resolveThreadDimensions } from "../hardware/threadSettings";
 import { leadScrewDimensions } from "../hardware/leadScrewSettings";
 import { faceReferenceBodyId } from "../document/faceReferences";
-import { absorbedBodyIds, targetBodyIds } from "../document/bodyScopes";
+import { absorbedBodyIds, isPocketEdgeRole, targetBodyIds } from "../document/bodyScopes";
 import { extrusionSweep, throughAllDistance } from "./extrusionSweep";
 import { MODEL_RESOURCE_LIMITS } from "../resourceLimits";
 import { assertProjectJsonShape } from "../../persistence/importSafety";
@@ -60,6 +60,7 @@ import { planFeatureGraph, stableBodyIdForFeature } from "./featureGraph";
 import { resolveRevolveAxis } from "./revolveAxis";
 import { loftRectangles, sweepCircle } from "./profileSolids";
 import { secondarySketchId } from "./featureMetadata";
+import { treatPocketEdge, type trackPocketTreatmentEdges } from "./pocketEdgeTreatment";
 import { resolveSupportedEdgeRefs } from "./topologyRefs";
 import { featurePatternTransforms, patternSource, patternToolBounds, patternBoundsMayOverlap, MAX_FEATURE_PATTERN_COUNT } from "./featurePattern";
 import type { FeaturePatternFeature } from "../document/schema";
@@ -297,8 +298,6 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
       nativePlanes?.beforeFeature(feature.id);
       nativeProjections.beforeFeature(feature.id);
       if (feature.suppressed) continue;
-      // Supported edge roles belong to a new-body extrusion, so this is the
-      // same stable target ID used by rebuildEdgeTreatmentFeature below.
       const affectedIds = "operation" in feature && feature.operation === "newBody"
         ? [stableBodyIdForFeature(feature.id)] : targetBodyIds(feature);
       const capture = options.captureTargetScopeFeatureId === feature.id ? captureTargets : undefined;
@@ -390,7 +389,9 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
           continue;
         }
         if (canReuseNative) {
-          cacheKey = nativeFeatureSignature(feature, document, solvedSketches, profilesBySketch, planes.transforms, evaluated.values, bodyVersions);
+          const pocketRefs = feature.type === "fillet" || feature.type === "chamfer" ? feature.targetEdgeRefs.filter(ref => isPocketEdgeRole(ref.role)) : [];
+          if (pocketRefs.every(ref => nativePlanes?.pocketEdges.find(ref)))
+            cacheKey = nativeFeatureSignature(feature, document, solvedSketches, profilesBySketch, planes.transforms, evaluated.values, bodyVersions);
           if (cacheKey) {
             let cached: ReturnType<typeof nativeFeatureCache.read>;
             try { cached = nativeFeatureCache.read(cacheKey); }
@@ -572,6 +573,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
             runtimeBodies,
             shapesToDispose,
             errors,
+            nativePlanes?.pocketEdges,
           );
           continue;
         }
@@ -860,6 +862,8 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
   const availableFaces = nativeReferences ? currentNativeFaces(placedPlanes.faces, kernel, runtimeBodies, failedBodies, placedPlanes.pocketFloorProfiles, nativePlanes?.retainedFloors) : undefined;
   const availablePocketEdges = availableFaces && placedPlanes.pocketFloorProfiles && !errors.length
     ? currentNativePocketEdges(document, availableFaces, placedPlanes.pocketFloorProfiles) : undefined;
+  const availablePocketTreatmentEdges = !errors.length
+    ? nativePlanes?.pocketEdges.placed(document).filter(edge => runtimeBodies.has(edge.bodyId)) : undefined;
   const availableHoleRims = nativeReferences && !errors.length ? currentNativeHoleRims(document, kernel, runtimeBodies, failedBodies, solvedSketches, placedPlanes.transforms, evaluated.values) : undefined;
   const edgeProofStarted = performance.now();
   const availableEdges = nativeReferences ? currentNativeEdges(document, kernel, runtimeBodies, failedBodies, warnings, edgeProofCache) : undefined;
@@ -926,6 +930,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     ...(availableEdges !== undefined ? { availableEdges } : {}),
     ...(availableHoleRims?.length ? { availableHoleRims } : {}),
     ...(availablePocketEdges?.length ? { availablePocketEdges } : {}),
+    ...(availablePocketTreatmentEdges?.length ? { availablePocketTreatmentEdges } : {}),
     parameterValues: evaluated.values,
     stepExportAvailable: nativeReferences && !stepDiagnostic,
     shellAvailable,
@@ -1336,6 +1341,7 @@ function rebuildEdgeTreatmentFeature(
   runtimeBodies: Map<string, RuntimeBody>,
   shapesToDispose: Set<KernelShape>,
   errors: RebuildError[],
+  pocketEdges?: ReturnType<typeof trackPocketTreatmentEdges>,
 ) {
   const resolved = resolveSupportedEdgeRefs(document, feature.targetEdgeRefs);
   if ("error" in resolved) {
@@ -1347,7 +1353,8 @@ function rebuildEdgeTreatmentFeature(
     });
     return;
   }
-  const targetBodyId = stableBodyIdForFeature(resolved[0].feature.id);
+  const { bodyId: targetBodyId, ref } = resolved[0];
+  const pocket = isPocketEdgeRole(ref.role);
   const target = runtimeBodies.get(targetBodyId);
   if (!target?.mesh) {
     errors.push({
@@ -1380,7 +1387,7 @@ function rebuildEdgeTreatmentFeature(
     feature.type === "fillet"
       ? kernel.fillet?.bind(kernel)
       : kernel.chamfer?.bind(kernel);
-  if (!operation) {
+  if (!pocket && !operation) {
     errors.push({
       id: `kernel:${feature.id}`,
       source: "kernel",
@@ -1390,16 +1397,22 @@ function rebuildEdgeTreatmentFeature(
     return;
   }
   try {
-    const shape = operation(
-      target.shape,
-      feature.targetEdgeRefs,
-      evaluated.quantity.value,
-    );
+    const edge = pocket ? pocketEdges?.find(ref) : undefined;
+    if (pocket && !edge)
+      throw new Error("The pocket edge was lost, changed, or cannot be proved on the active kernel. Reselect a current upstream edge.");
+    const treatment = edge ? treatPocketEdge(kernel, { shape: target.shape, mesh: target.mesh }, edge, feature.type, evaluated.quantity.value) : undefined;
+    const shape = treatment?.shape ?? operation!(target.shape, feature.targetEdgeRefs, evaluated.quantity.value);
     shapesToDispose.add(shape);
-    const mesh = withStableBodyId(
-      kernel.tessellate(shape, TESSELLATION_LOD.default),
-      targetBodyId,
-    );
+    const mesh = withStableBodyId(kernel.tessellate(shape, TESSELLATION_LOD.default), targetBodyId);
+    if (treatment && edge) {
+      const proof = mesh.geometryAssertions;
+      if (!isNativeGeometrySource(mesh.geometrySource) || !proof?.valid || proof.solidCount !== 1 ||
+          !Number.isFinite(proof.volume) || proof.volume <= 0 ||
+          Math.abs(proof.volume - treatment.expectedVolume) > treatment.volumeTolerance ||
+          (kernel as KernelAdapter).hasSharpStraightEdge?.(shape, edge.start, edge.end))
+        throw new Error("The pocket treatment did not make the expected solid change. Reduce its size or choose another edge.");
+      mesh.kernelOperation = feature.type;
+    }
     setRuntimeBody(runtimeBodies, targetBodyId, {
       ...target,
       shape,

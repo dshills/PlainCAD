@@ -6,7 +6,7 @@ import { componentScopeIssues, featureComponentId, sketchComponentId } from "./c
 import { isComponentAppearance } from "./componentAppearance";
 import { validComponentPlacement } from "./componentPlacement";
 
-import { targetBodyIds } from "./bodyScopes";
+import { isPocketEdgeRole, targetBodyIds } from "./bodyScopes";
 import { MAX_NAMED_VIEWS, validCameraPose } from "../inspection/cameraViews";
 import { CadDocument, Sketch, ValidationIssue } from "./schema";
 import { validateParameterBindings } from "../parameters/expressionBindings";
@@ -597,7 +597,7 @@ function validatePersistedFields(document: CadDocument): ValidationIssue[] {
       typeof ref.featureId === "string" &&
       typeof ref.transientId === "string" &&
       ["face", "edge", "vertex"].includes(String(ref.kind)) &&
-      ["stableHint", "sourceEntityId"].every(
+      ["stableHint", "sourceEntityId", "targetBodyId"].every(
         (key) => ref[key] === undefined || typeof ref[key] === "string",
       ) &&
       (ref.role === undefined ||
@@ -606,7 +606,13 @@ function validatePersistedFields(document: CadDocument): ValidationIssue[] {
           "startCapPerimeter",
           "endCapPerimeter",
           "planarFace",
+          "pocketRimEdge",
+          "pocketFloorEdge",
         ].includes(String(ref.role))) &&
+      (isPocketEdgeRole(ref.role)
+        ? ref.kind === "edge" && typeof ref.targetBodyId === "string" && ref.targetBodyId.length > 0 &&
+          typeof ref.sourceEntityId === "string" && ref.sourceEntityId.length > 0
+        : ref.targetBodyId === undefined) &&
       (ref.adjacentRole === undefined ||
         ["sideFace", "startCap", "endCap"].includes(
           String(ref.adjacentRole),

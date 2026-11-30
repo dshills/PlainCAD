@@ -1,4 +1,4 @@
-import type { ComponentPlacement } from "../document/schema";
+import type { ComponentPlacement, PocketEdgeRole } from "../document/schema";
 import type { SketchProfile } from "../sketch/profileDetection";
 import type { ResolvedSketch } from "../sketch/SketchSolver";
 import type { AvailableFace, Point3, SketchPlaneTransform } from "../sketch/planes";
@@ -39,6 +39,12 @@ export interface AvailablePocketEdge {
   end: Point3;
 }
 
+export interface AvailablePocketTreatmentEdge extends AvailablePocketEdge {
+  featureId: string;
+  role: PocketEdgeRole;
+  sourceEntityId: string;
+}
+
 export interface RebuildResult {
   documentId: string;
   success: boolean;
@@ -63,6 +69,7 @@ export interface RebuildResult {
   availableEdges?: AvailableEdge[];
   availableHoleRims?: AvailableHoleRim[];
   availablePocketEdges?: AvailablePocketEdge[];
+  availablePocketTreatmentEdges?: AvailablePocketTreatmentEdge[];
   /** Actual loaded native STEP bindings; not inferred from optional adapter types. */
   stepExportAvailable?: boolean;
   stepExportDiagnostic?: string;

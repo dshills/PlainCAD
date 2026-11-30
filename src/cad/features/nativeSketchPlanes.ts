@@ -5,6 +5,7 @@ import { faceReferenceBodyId } from "../document/faceReferences";
 import { PocketFloorMismatchError, type KernelAdapter, type KernelShape, type RenderMesh } from "../kernel/KernelAdapter";
 import type { RebuildError } from "../worker/workerProtocol";
 import { importedPlanePrefix } from "../sketch/importedPlanes";
+import { trackPocketTreatmentEdges } from "./pocketEdgeTreatment";
 import type { AvailableFace, resolveDocumentPlanes } from "../sketch/planes";
 
 type PlaneResolution = ReturnType<typeof resolveDocumentPlanes>;
@@ -53,6 +54,7 @@ export function nativeSketchPlaneValidator(
           typeof sketch.plane.base !== "string"),
     );
   const invalidSketchIds = new Set<string>();
+  const pocketEdges = trackPocketTreatmentEdges(document, planes, kernel);
   const retainedFloors = new Map<string, KernelShape>(), lostFloorErrors = new Map<string, string>();
   const floors = planes.faces.filter(face => face.role === "pocketFloor");
   const floorsByOwner = new Map(floors.map(face => [face.featureId, face]));
@@ -111,7 +113,9 @@ export function nativeSketchPlaneValidator(
   return {
     invalidSketchIds,
     retainedFloors,
+    pocketEdges,
     afterFeature: (id: string, affectedBodyIds: readonly string[]) => {
+      pocketEdges.retained(affectedBodyIds, bodies);
       // Once a successful modifier destroys a floor, a later lookalike cannot
       // revive its identity. Earlier sketches have already been validated.
       for (const [floorId, previous] of retainedFloors) {
@@ -142,8 +146,10 @@ export function nativeSketchPlaneValidator(
       } catch (error) {
         // A definite mismatch establishes creation. Ambiguity, resource limits
         // and incomplete native inspection cannot authorize a new identity.
-        if (error instanceof PocketFloorMismatchError) retainedFloors.set(face.id, body.shape);
-        else lostFloorErrors.set(face.id, "Could not verify that this cut created the pocket floor. Reselect a supported upstream face.");
+        if (error instanceof PocketFloorMismatchError) {
+          retainedFloors.set(face.id, body.shape);
+          pocketEdges.created(face, previous, body.shape);
+        } else lostFloorErrors.set(face.id, "Could not verify that this cut created the pocket floor. Reselect a supported upstream face.");
       }
     },
     beforeFeature: (id: string) => {

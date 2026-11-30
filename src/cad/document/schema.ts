@@ -1,7 +1,7 @@
 import type { ShopDrawingLayout } from "./shopDrawingLayouts";
 import type { HolePreset } from "../hardware/fastenerCatalog";
 
-export const CURRENT_SCHEMA_VERSION = 29;
+export const CURRENT_SCHEMA_VERSION = 30;
 
 export type UnitSystem = "metric" | "imperial";
 
@@ -350,13 +350,17 @@ export interface StepImportFeature extends FeatureBase {
   stepSource: string;
 }
 
+export type PocketEdgeRole = "pocketRimEdge" | "pocketFloorEdge";
+
 export interface TopologyRef {
   featureId: string;
   kind: "face" | "edge" | "vertex";
   transientId: string;
   stableHint?: string;
-  role?: "profileEdge" | "startCapPerimeter" | "endCapPerimeter" | "planarFace";
+  role?: "profileEdge" | "startCapPerimeter" | "endCapPerimeter" | "planarFace" | PocketEdgeRole;
   sourceEntityId?: string;
+  /** A pocket cuts this existing body and does not own a new body ID. */
+  targetBodyId?: string;
   adjacentRole?: "sideFace" | "startCap" | "endCap";
   repairRequired?: boolean;
 }

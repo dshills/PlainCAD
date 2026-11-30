@@ -20,6 +20,8 @@ import { solveSketch } from "../cad/sketch/SketchSolver";
 import { faceOwnerModifiedBefore, resolveDocumentPlanes } from "../cad/sketch/planes";
 import { facePocketFeature } from "../cad/features/facePocket";
 import { detectProfiles } from "../cad/sketch/profileDetection";
+import { isPocketEdgeRole } from "../cad/document/bodyScopes";
+import { pocketFloorTarget } from "../cad/document/faceReferences";
 import { createExtrudeEdgeRef, resolveSupportedEdgeRefs, type SupportedEdgeRole } from "../cad/features/topologyRefs";
 import { stableBodyIdForFeature } from "../cad/features/featureGraph";
 import { addSizedCanvasGeometry, type CanvasSizeInput } from "../cad/sketch/sizedCanvasGeometry";
@@ -384,7 +386,12 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
     next = upsertFeature(componentDocument, feature);
     result = { id: feature.id, bodyId: stableBodyIdForFeature(feature.id) };
   } else if (call.command === "cad.feature.fillet" || call.command === "cad.feature.chamfer") {
-    const edges = (args.edges as Array<{ featureId: string; role: SupportedEdgeRole; sourceEntityId?: string }>).map(edge => createExtrudeEdgeRef(reference(edge.featureId, "edge.featureId"), edge.role, edge.sourceEntityId === undefined ? undefined : reference(edge.sourceEntityId, "edge.sourceEntityId")));
+    const edges = (args.edges as Array<{ featureId: string; role: SupportedEdgeRole; sourceEntityId?: string }>).map(edge => {
+      const featureId = reference(edge.featureId, "edge.featureId");
+      const owner = isPocketEdgeRole(edge.role) ? document.features.find(item => item.id === featureId) : undefined;
+      return createExtrudeEdgeRef(featureId, edge.role, edge.sourceEntityId === undefined ? undefined :
+        reference(edge.sourceEntityId, "edge.sourceEntityId"), owner && pocketFloorTarget(owner));
+    });
     const resolved = resolveSupportedEdgeRefs(document, edges);
     if ("error" in resolved) throw new Error(resolved.error);
     const base = { id: createId("feature"), createdAt: nowIso(), name: string("name", call.command.endsWith("fillet") ? "Fillet" : "Chamfer")!, componentId: featureComponentId(document, resolved[0].feature), targetEdgeRefs: edges };

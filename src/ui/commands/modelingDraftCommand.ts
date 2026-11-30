@@ -1,4 +1,5 @@
 import { isNativeGeometrySource } from "../../cad/kernel/geometrySource";
+import { targetBodyIds } from "../../cad/document/bodyScopes";
 import { createId } from "../../cad/document/ids";
 import { interactionDraftBusy } from "./interactionDraftState";
 import { featureComponentId } from "../../cad/document/components";
@@ -138,13 +139,7 @@ export function assertNativeModelingPreview(
   assertNativeSolidPreview(result, documentId);
   const ids =
     feature.type !== "revolve"
-      ? [
-          ...new Set(
-            feature.targetEdgeRefs.map((ref) =>
-              stableBodyIdForFeature(ref.featureId),
-            ),
-          ),
-        ]
+      ? targetBodyIds(feature)
       : feature.operation === "newBody"
         ? [stableBodyIdForFeature(feature.id)]
         : feature.operation === "join"

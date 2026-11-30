@@ -1,6 +1,6 @@
 import { sanitizeShopDrawingLayouts } from "./shopDrawingLayouts";
 import { featureComponentId } from "./components";
-import { targetBodyIds } from "./bodyScopes";
+import { isPocketEdgeRole, targetBodyIds } from "./bodyScopes";
 import { CURRENT_SCHEMA_VERSION, CadDocument, Feature, Sketch } from "./schema";
 import { stableBodyIdForFeature } from "../features/featureGraph";
 import { isHolePreset } from "../hardware/fastenerCatalog";
@@ -59,6 +59,13 @@ const migrations = new Map<number, Migration>([
     if (Array.isArray(document.assemblyJoints) && document.assemblyJoints.some(joint => joint?.type === "screw"))
       throw new Error("Screw drive joints require project schema 29 or later.");
     return { ...document, schemaVersion: 29 };
+  }],
+  [29, document => {
+    if (Array.isArray(document.features) && document.features.some(feature =>
+      (feature?.type === "fillet" || feature?.type === "chamfer") &&
+      Array.isArray(feature.targetEdgeRefs) && feature.targetEdgeRefs.some(ref => isPocketEdgeRole(ref?.role))))
+      throw new Error("Pocket edge treatments require project schema 30 or later.");
+    return { ...document, schemaVersion: 30 };
   }],
 ]);
 
@@ -546,7 +553,7 @@ function sanitizeRevolveAxis(value: unknown): Extract<Feature, { type: "revolve"
 
 function sanitizeTopologyRef(value: unknown): any {
   if(!isRecord(value))return value;
-  return Object.fromEntries(["featureId","kind","transientId","stableHint","role","sourceEntityId","adjacentRole","repairRequired"].filter((key)=>value[key]!==undefined).map((key)=>[key,value[key]]));
+  return Object.fromEntries(["featureId","kind","transientId","stableHint","role","sourceEntityId","targetBodyId","adjacentRole","repairRequired"].filter((key)=>value[key]!==undefined).map((key)=>[key,value[key]]));
 }
 
 function sanitizeExtrudeTermination(termination: Record<string, any>, fallbackDistance: unknown): NonNullable<Extract<Feature, { type: "extrude" }>["termination"]> {

@@ -6,7 +6,8 @@ import type {
   ExtrudeFeature,
   FilletFeature,
 } from "../../cad/document/schema";
-import { featureComponentId } from "../../cad/document/components";
+import { bodyComponentId, featureComponentId } from "../../cad/document/components";
+import { isPocketEdgeRole } from "../../cad/document/bodyScopes";
 import { stableBodyIdForFeature } from "../../cad/features/featureGraph";
 import {
   createExtrudeEdgeRef,
@@ -58,6 +59,11 @@ export function EdgeDraftControls({
   );
   const ref = feature.targetEdgeRefs[selectedIndex],
     owner = owners.find((item) => item.id === ref?.featureId);
+  const pocketRef = isPocketEdgeRole(ref?.role) ? ref : undefined;
+  const pocketOptions = feature.targetEdgeRefs.length <= 1
+    ? baseResult?.availablePocketTreatmentEdges?.filter(edge => bodyComponentId(baseDocument, edge.bodyId) === draft.componentId) ?? []
+    : [];
+  const pocketId = pocketRef?.stableHint ?? pocketRef?.transientId ?? "";
   const entities = Object.values(
     baseDocument.sketches[owner?.sketchId ?? ""]?.entities ?? {},
   ).filter(
@@ -68,16 +74,17 @@ export function EdgeDraftControls({
     ownerId: string,
     role: SupportedEdgeRole,
     sourceEntityId?: string,
+    targetBodyId?: string,
   ) =>
     onChange({
       ...feature,
       targetEdgeRefs: feature.targetEdgeRefs.length
         ? feature.targetEdgeRefs.map((existing, index) =>
             index === selectedIndex
-              ? createExtrudeEdgeRef(ownerId, role, sourceEntityId)
+              ? createExtrudeEdgeRef(ownerId, role, sourceEntityId, targetBodyId)
               : existing,
           )
-        : [createExtrudeEdgeRef(ownerId, role, sourceEntityId)],
+        : [createExtrudeEdgeRef(ownerId, role, sourceEntityId, targetBodyId)],
     });
   const expression =
     feature.type === "fillet" ? feature.radius : feature.distance;
@@ -104,14 +111,14 @@ export function EdgeDraftControls({
         Body from extrusion
         <select
           aria-label="Body from extrusion"
-          value={ref?.featureId ?? ""}
+          value={pocketRef ? "" : ref?.featureId ?? ""}
           onChange={(event) => {
             if (owners.some((item) => item.id === event.target.value))
               replace(event.target.value, "endCapPerimeter");
           }}
         >
           <option value="">Choose a native distance extrusion</option>
-          {ref && !owner ? (
+          {ref && !owner && !pocketRef ? (
             <option value={ref.featureId}>Lost owner — reselect</option>
           ) : null}
           {owners.map((item) => (
@@ -121,7 +128,25 @@ export function EdgeDraftControls({
           ))}
         </select>
       </label>
-      <label>
+      {pocketOptions.length || pocketRef ? (
+        <label>
+          Pocket edge
+          <select
+            aria-label="Pocket edge"
+            value={pocketId}
+            onChange={(event) => {
+              const edge = pocketOptions.find(item => item.id === event.target.value);
+              if (edge) replace(edge.featureId, edge.role, edge.sourceEntityId, edge.bodyId);
+            }}
+          >
+            <option value="" disabled>Choose a verified rim or floor edge</option>
+            {pocketRef && !pocketOptions.some(edge => edge.id === pocketId)
+              ? <option value={pocketId}>Lost pocket edge — reselect</option> : null}
+            {pocketOptions.map(edge => <option key={edge.id} value={edge.id}>{edge.label}</option>)}
+          </select>
+        </label>
+      ) : null}
+      {!pocketRef ? <label>
         Edges to change
         <select
           aria-label="Edges to change"
@@ -150,9 +175,11 @@ export function EdgeDraftControls({
             Side corners of source line
           </option>
         </select>
-      </label>
+      </label> : null}
       <p className="modeling-task-selection">
-        {!ref
+        {pocketRef
+          ? "Pocket treatments change one complete straight edge. Choose a current edge to repair a lost reference."
+          : !ref
           ? "Choose a body to select edges."
           : !owner
             ? "The extrusion owner is lost or unavailable. Choose a current body."
@@ -192,7 +219,7 @@ export function EdgeDraftControls({
           }
         />
       </label>
-      <ModelingAdvancedOptions
+      {!pocketRef ? <ModelingAdvancedOptions
         initiallyOpen={!workbench}
         required={
           ref?.role === "profileEdge" ||
@@ -239,7 +266,7 @@ export function EdgeDraftControls({
           changed edges and invalid sizes block Apply. Grouped perimeters require
           every original edge.
         </p>
-      </ModelingAdvancedOptions>
+      </ModelingAdvancedOptions> : null}
     </>
   );
 }

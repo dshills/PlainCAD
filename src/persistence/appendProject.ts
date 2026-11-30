@@ -1,3 +1,5 @@
+import { isPocketEdgeRole } from "../cad/document/bodyScopes";
+import { createExtrudeEdgeRef, stableExtrudeEdgeId } from "../cad/features/topologyRefs";
 import type { CadDocument, FacePlaneReference, Feature, Sketch, SketchEntity, SketchPlaneReference, TopologyRef } from "../cad/document/schema";
 import { importedPlaneFromId, importedPlanePrefix } from "../cad/sketch/importedPlanes";
 import { stableFaceId } from "../cad/sketch/planes";
@@ -108,7 +110,17 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
     return { ...ref, featureId, stableFaceId: stable(ref.stableFaceId, ref.featureId) };
   };
   const plane = (ref: SketchPlaneReference): SketchPlaneReference => ref.type === "face" ? face(ref) : ref.type === "offset" && typeof ref.base !== "string" ? { ...ref, base: face(ref.base) } : ref;
-  const topology = (ref: TopologyRef): TopologyRef => ({ ...ref, featureId: remap(ref.featureId), transientId: stable(ref.transientId, ref.featureId, ref.sourceEntityId), ...(ref.stableHint ? { stableHint: stable(ref.stableHint, ref.featureId, ref.sourceEntityId) } : {}), ...(ref.sourceEntityId ? { sourceEntityId: remap(ref.sourceEntityId) } : {}) });
+  const topology = (ref: TopologyRef): TopologyRef => {
+    if (isPocketEdgeRole(ref.role)) {
+      const id = stableExtrudeEdgeId(ref.featureId, ref.role, ref.sourceEntityId);
+      if (ref.transientId !== id || (ref.stableHint !== undefined && ref.stableHint !== id) || !ref.sourceEntityId || !ref.targetBodyId)
+        throw new Error("Source pocket edge identity changed. Repair the reference before insertion.");
+      return { ...ref, ...createExtrudeEdgeRef(remap(ref.featureId), ref.role, remap(ref.sourceEntityId), body(ref.targetBodyId)) };
+    }
+    return { ...ref, featureId: remap(ref.featureId), transientId: stable(ref.transientId, ref.featureId, ref.sourceEntityId),
+      ...(ref.stableHint ? { stableHint: stable(ref.stableHint, ref.featureId, ref.sourceEntityId) } : {}),
+      ...(ref.sourceEntityId ? { sourceEntityId: remap(ref.sourceEntityId) } : {}) };
+  };
   const entity = (e: SketchEntity): SketchEntity => {
     const id = remap(e.id);
     switch (e.type) {

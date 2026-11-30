@@ -161,6 +161,9 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
         to,
         "Termination face",
       );
+    if (f.type === "fillet" || f.type === "chamfer")
+      for (const ref of f.targetEdgeRefs)
+        if (ref.targetBodyId) connect(reference("feature", ref.featureId), to, "Pocket edge owner");
     for (const bodyId of new Set(targetBodyIds(f))) {
       const owner = owners.get(bodyId);
       const activeWriter = bodyWriters.get(bodyId);

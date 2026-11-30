@@ -1164,6 +1164,9 @@ function edgeTreatmentOwner(state = useCadStore.getState()) {
     const ownerId = feature.targetEdgeRefs[0]?.featureId;
     feature = document.features.find((f) => f.id === ownerId);
   }
+  if (feature?.type === "extrude" && feature.operation === "cut" &&
+      state.rebuild.result?.availablePocketTreatmentEdges?.some(edge => edge.featureId === feature!.id))
+    return feature;
   if (
     feature?.type !== "extrude" ||
     feature.suppressed ||
@@ -1183,15 +1186,13 @@ function createEdgeTreatment(type: "fillet" | "chamfer") {
   const state = useCadStore.getState(),
     owner = edgeTreatmentOwner(state);
   if (!owner) return;
+  const pocket = state.rebuild.result?.availablePocketTreatmentEdges?.find(edge => edge.featureId === owner.id);
   const common = {
     id: createId("feature"),
     name: `${type === "fillet" ? "Fillet" : "Chamfer"} ${state.history.present.features.length + 1}`,
-    targetEdgeRefs: [
-      createExtrudeEdgeRef(
-        owner.id,
-        preferredCapRole(state.history.present, owner.id),
-      ),
-    ],
+    targetEdgeRefs: [pocket
+      ? createExtrudeEdgeRef(owner.id, pocket.role, pocket.sourceEntityId, pocket.bodyId)
+      : createExtrudeEdgeRef(owner.id, preferredCapRole(state.history.present, owner.id))],
     createdAt: new Date().toISOString(),
   };
   const feature =

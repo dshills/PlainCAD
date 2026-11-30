@@ -1,3 +1,4 @@
+import { isPocketEdgeRole } from "../../cad/document/bodyScopes";
 import { useMemo } from "react";
 import { Feature, ExtrudeFeature } from "../../cad/document/schema";
 import { upsertFeature } from "../../cad/document/CadDocument";
@@ -258,6 +259,12 @@ export function ModelingFeatureControls({ feature }: { feature: Feature }) {
           }
         />
       </label>
+      {isPocketEdgeRole(ref?.role) ? (
+        <p className="muted">
+          {owner?.name ?? "Lost pocket"} · {ref?.role === "pocketRimEdge" ? "rim edge" : "floor edge"}.
+          Use Edit feature with preview to reselect the edge.
+        </p>
+      ) : <>
       <label>
         Extrusion owner
         <select
@@ -335,6 +342,7 @@ export function ModelingFeatureControls({ feature }: { feature: Feature }) {
         References belong to {owner?.name ?? "a lost extrusion"}. Missing or
         modified edges require reselection. Invalid sizes block export.
       </p>
+      </>}
     </div>
   );
 }

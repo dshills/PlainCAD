@@ -1,5 +1,13 @@
-import type { Feature } from "./schema";
+import type { Feature, PocketEdgeRole, TopologyRef } from "./schema";
 import { stableBodyIdForFeature } from "./ids";
+
+export function isPocketEdgeRole(role: unknown): role is PocketEdgeRole {
+  return role === "pocketRimEdge" || role === "pocketFloorEdge";
+}
+
+export function edgeTargetBodyId(ref: TopologyRef): string | undefined {
+  return isPocketEdgeRole(ref.role) ? ref.targetBodyId : stableBodyIdForFeature(ref.featureId);
+}
 
 export function targetBodyIds(feature: Feature): string[] {
   if (feature.type === "thread") return [feature.targetBodyId];
@@ -17,9 +25,7 @@ export function targetBodyIds(feature: Feature): string[] {
   if (feature.type === "fillet" || feature.type === "chamfer")
     return [
       ...new Set(
-        feature.targetEdgeRefs.map((ref) =>
-          stableBodyIdForFeature(ref.featureId),
-        ),
+        feature.targetEdgeRefs.flatMap((ref) => edgeTargetBodyId(ref) ?? []),
       ),
     ];
   return feature.operation === "newBody" ? [] : (feature.targetBodyIds ?? []);

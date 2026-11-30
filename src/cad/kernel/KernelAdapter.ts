@@ -106,6 +106,7 @@ export interface KernelAdapter {
   /** Require one finite native planar face matching an authored plane role. */
   validatePlanarFace?(shape: KernelShape, plane: SketchPlaneTransform): void;
   validatePocketFloor?(shape: KernelShape, plane: SketchPlaneTransform, profile: SketchProfile): void;
+  hasSharpStraightEdge?(shape: KernelShape, start: Point3, end: Point3): boolean;
   measureHoleRim?(shape: KernelShape, center: Point3, outward: Point3, radius: number): { center: Point3; radius: number } | undefined;
   /** Only complete, unique, sharp original cap edges are returned. */
   availableExtrudeCapEdges?(shape: KernelShape): AvailableCapEdge[];

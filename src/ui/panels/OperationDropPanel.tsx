@@ -173,8 +173,8 @@ export function OperationDropPanel() {
           </p>
           {frame.operation !== "extrude" ? (
             <p className="muted">
-              Click an individual highlighted cap edge, or choose an entire
-              perimeter below. Original sharp edges retained after Cut or Join are offered; split, changed, smooth, and ambiguous edges are unavailable.
+              Click a highlighted cap or pocket edge, or choose a cap perimeter
+              below. Only complete native sharp edges are offered.
             </p>
           ) : null}
           <p

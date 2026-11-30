@@ -1,18 +1,22 @@
-import { CadDocument, ExtrudeFeature, TopologyRef } from "../document/schema";
+import { CadDocument, ExtrudeFeature, type PocketEdgeRole, TopologyRef } from "../document/schema";
+import { edgeTargetBodyId, isPocketEdgeRole } from "../document/bodyScopes";
+import { pocketFloorTarget } from "../document/faceReferences";
 
 export type SupportedEdgeRole =
-  "profileEdge" | "startCapPerimeter" | "endCapPerimeter";
+  "profileEdge" | "startCapPerimeter" | "endCapPerimeter" | PocketEdgeRole;
 
 export interface ResolvedTopologyRef {
   ref: TopologyRef;
   feature: ExtrudeFeature;
   stableId: string;
+  bodyId: string;
 }
 
 export function createExtrudeEdgeRef(
   featureId: string,
   role: SupportedEdgeRole,
   sourceEntityId?: string,
+  targetBodyId?: string,
 ): TopologyRef {
   return {
     featureId,
@@ -21,6 +25,7 @@ export function createExtrudeEdgeRef(
     stableHint: stableExtrudeEdgeId(featureId, role, sourceEntityId),
     role,
     ...(sourceEntityId ? { sourceEntityId } : {}),
+    ...(isPocketEdgeRole(role) && targetBodyId ? { targetBodyId } : {}),
   };
 }
 
@@ -44,26 +49,21 @@ export function resolveSupportedEdgeRef(
     return {
       error: "Edge reference owner feature was not found or is not an extrude.",
     };
-  // Only new-body distance extrusions own these durable roles. Boolean-created
-  // features do not acquire an independent body or reusable edge identity.
-  if (
-    feature.suppressed ||
-    feature.operation !== "newBody" ||
-    (feature.termination && feature.termination.type !== "distance")
-  )
-    return {
-      error:
-        "Edge reference owner must be an active distance new-body extrusion. Reselect a supported owner.",
-    };
+  const bodyId = edgeTargetBodyId(ref), pocket = isPocketEdgeRole(ref.role);
+  if (!bodyId || (pocket && pocketFloorTarget(feature) !== bodyId))
+    return { error: "Pocket cut or its target body changed. Reselect a current pocket edge." };
+  if (!pocket && (feature.suppressed || feature.operation !== "newBody" ||
+      (feature.termination && feature.termination.type !== "distance")))
+    return { error: "Edge reference owner must be an active distance new-body extrusion. Reselect a supported owner." };
   const sketch = document.sketches[feature.sketchId];
   if (!sketch) return { error: "Edge reference owner sketch was not found." };
-  if (ref.role === "profileEdge") {
+  if (pocket || ref.role === "profileEdge") {
     if (!ref.sourceEntityId)
       return {
         error: "Profile edge references require a source sketch entity.",
       };
     const entity = sketch.entities[ref.sourceEntityId];
-    if (!entity || entity.type !== "line")
+    if (!entity || entity.type !== "line" || (pocket && entity.construction))
       return {
         error: "Profile edge source entity was not found or is not a line.",
       };
@@ -73,12 +73,12 @@ export function resolveSupportedEdgeRef(
     ref.role,
     ref.sourceEntityId,
   );
-  if (ref.stableHint && ref.stableHint !== stableId)
+  if ((ref.stableHint && ref.stableHint !== stableId) || (pocket && ref.transientId !== stableId))
     return {
       error:
         "Edge reference stable identity no longer matches its feature role.",
     };
-  return { ref, feature, stableId };
+  return { ref, feature, stableId, bodyId };
 }
 
 export function resolveSupportedEdgeRefs(
@@ -93,6 +93,8 @@ export function resolveSupportedEdgeRefs(
     if ("error" in item) return item;
     resolved.push(item);
   }
+  if (resolved.length > 1 && resolved.some(item => isPocketEdgeRole(item.ref.role)))
+    return { error: "Pocket edge treatments accept one straight pocket edge per feature." };
   const owner = resolved[0].feature.id;
   if (resolved.some((item) => item.feature.id !== owner))
     return {
@@ -101,18 +103,20 @@ export function resolveSupportedEdgeRefs(
   return resolved;
 }
 
-function stableExtrudeEdgeId(
+export function stableExtrudeEdgeId(
   featureId: string,
   role: SupportedEdgeRole,
   sourceEntityId?: string,
 ): string {
-  return `extrude:${featureId}:${role}:${sourceEntityId ?? "all"}`;
+  return isPocketEdgeRole(role)
+    ? `pocket-edge:${JSON.stringify([featureId, role, sourceEntityId])}`
+    : `extrude:${featureId}:${role}:${sourceEntityId ?? "all"}`;
 }
 
 function isSupportedEdgeRole(value: unknown): value is SupportedEdgeRole {
   return (
     value === "profileEdge" ||
     value === "startCapPerimeter" ||
-    value === "endCapPerimeter"
+    value === "endCapPerimeter" || isPocketEdgeRole(value)
   );
 }

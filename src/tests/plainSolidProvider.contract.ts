@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { beforeAll, describe, expect, it } from "vitest";
+import { treatPocketEdge } from "../cad/features/pocketEdgeTreatment";
 import type { KernelShape } from "../cad/kernel/KernelAdapter";
 import { initializePlainSolidRuntime } from "./fixtures/plainSolidRuntime";
 
@@ -74,6 +75,38 @@ describe("PlainSolid real WASM provider contracts", () => {
       expect(proof(remote).volume).toBeCloseTo(32, 8);
     } finally {
       [stock, tool, remote].forEach(shape => kernel.disposeShape(shape));
+    }
+  });
+
+  it("proves the signed exact volume change for both treatments at a blind pocket rim and floor", () => {
+    const stock = kernel.createBox(40, 30, 10);
+    const blank = kernel.createBox(10, 10, 2);
+    const tool = kernel.placeShape(blank, { translation: [0, 0, 8], rotation: [0, 0, 0] });
+    const pocket = kernel.cut(stock, tool);
+    const outputs: KernelShape[] = [];
+    try {
+      const before = kernel.tessellate(pocket, meshOptions);
+      expect(before.geometryAssertions!.volume).toBeCloseTo(11800, 8);
+      for (const role of ["pocketRimEdge", "pocketFloorEdge"] as const) {
+        const z = role === "pocketRimEdge" ? 10 : 8;
+        const edge = { id: role, label: role, role, featureId: "pocket", bodyId: "stock", sourceEntityId: "line",
+          start: { x: -5, y: -5, z }, end: { x: 5, y: -5, z },
+          inward: { x: 0, y: 1, z: 0 }, outwardNormal: { x: 0, y: 0, z: 1 }, maxSize: 2 };
+        for (const operation of ["fillet", "chamfer"] as const) {
+          const result = treatPocketEdge(kernel, { shape: pocket, mesh: before }, edge, operation, 0.5);
+          outputs.push(result.shape);
+          const changed = 10 * 0.5 ** 2 * (operation === "fillet" ? 1 - Math.PI / 4 : 0.5);
+          expect(proof(result.shape).volume).toBeCloseTo(11800 + (role === "pocketRimEdge" ? -changed : changed), 8);
+          const expectedBounds = kernel.nativeBounds(pocket), actualBounds = kernel.nativeBounds(result.shape);
+          for (const side of ["min", "max"] as const)
+            expectedBounds[side].forEach((value, axis) => expect(actualBounds[side][axis]).toBeCloseTo(value, 8));
+          expect(kernel.hasSharpStraightEdge(result.shape, edge.start, edge.end)).toBe(false);
+          expect(kernel.hasSharpStraightEdge(pocket, edge.start, edge.end)).toBe(true);
+        }
+      }
+      expect(proof(pocket).volume).toBeCloseTo(11800, 8);
+    } finally {
+      [...outputs, pocket, tool, blank, stock].forEach(shape => kernel.disposeShape(shape));
     }
   });
 

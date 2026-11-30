@@ -406,6 +406,10 @@ export class PlainSolidKernel implements KernelAdapter {
       throw error;
     }
   }
+  hasSharpStraightEdge(shape: KernelShape, start: SketchPlaneTransform["origin"], end: SketchPlaneTransform["origin"]): boolean {
+    return request<{ available: boolean }>({ op: "edgeAvailable", handle: handle(shape).proof.handle,
+      edgeStart: xyz(start), edgeEnd: xyz(end) }).available;
+  }
   measureHoleRim(shape: KernelShape, center: { x: number; y: number; z: number }, outward: { x: number; y: number; z: number }, radius: number) {
     const rim = request<{ center: [number, number, number]; radius: number } | null | undefined>({
       op: "holeRim", handle: handle(shape).proof.handle, center: xyz(center), normal: xyz(outward), radius,

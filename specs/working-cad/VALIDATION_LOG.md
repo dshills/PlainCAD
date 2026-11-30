@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Expanded native picking, focused AI, Sweep/Loft, shop drawings, and assembly motion.
 - Result: `npm run release:check` passed: type checks, 1708 unit/component tests, 4 native WASM contracts, production build and bundle budget (72 bundles, largest 492.50 kB), 358 development and 78 production browser tests.
-- Completed items since that full gate: **2**.
-- Next full gate: after 3 more completed items.
+- Completed items since that full gate: **3**.
+- Next full gate: after 2 more completed items.
 
 ## Completed batch
 
@@ -2114,3 +2114,17 @@ Opening the same connected file while saving retains the current editing session
   tests, and sixteen production smoke tests.
 - One focused built-app browser case passed with simulated picker selection,
   native file reads/writes, Undo/Redo, conflict rejection, and Save As.
+
+## Native pocket edge treatments (priority 2 of 5, 2026-11-30)
+
+Fillet and Chamfer support a verified straight rim or floor edge on an eligible
+rectangular blind pocket. Each treatment must match its signed analytic volume
+change. Edge ownership uses a durable tuple and current upstream native proof.
+
+- Independent internal review and re-review passed after the identity collision
+  fix and loss/reselection regression.
+- Reduced gate passed: type checks, 1711 unit/component tests, five native WASM
+  contracts, 72 production bundles (largest 499.12 kB), six development smoke
+  tests, and sixteen production smoke tests.
+- Two focused Chromium cases passed after applying, resizing, saving and
+  reopening, exporting STL, and repairing the native pocket reference.

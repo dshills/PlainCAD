@@ -135,6 +135,8 @@ export function installOperationDropPicking(
         let placement: OperationTargetGeometry;
         if (target.kind === "profile") {
           placement = profileOperationGeometry(target.sketchId, target.profileId, frame.result, remaining);
+        } else if (target.segment) {
+          placement = { loops: [target.segment], filled: false, closed: false };
         } else if (target.sourceEntityId !== undefined) {
           placement = individualCapOperationGeometry(target.ownerId, target.role === "endCapPerimeter", target.sourceEntityId, frame.document, frame.result, remaining);
         } else {
