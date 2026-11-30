@@ -1,3 +1,4 @@
+import { sanitizeShopDrawingLayouts } from "./shopDrawingLayouts";
 import { featureComponentId } from "./components";
 import { targetBodyIds } from "./bodyScopes";
 import { CURRENT_SCHEMA_VERSION, CadDocument, Feature, Sketch } from "./schema";
@@ -49,6 +50,10 @@ const migrations = new Map<number, Migration>([
     if (Array.isArray(document.features) && document.features.some(feature => feature?.type === "sweep" || feature?.type === "loft"))
       throw new Error("Sweep and Loft features require project schema 27 or later.");
     return { ...document, schemaVersion: 27 };
+  }],
+  [27, document => {
+    const { shopDrawingLayouts: _layouts, ...legacy } = document;
+    return { ...legacy, schemaVersion: 28 };
   }],
 ]);
 
@@ -273,6 +278,9 @@ function sanitizeCurrentDocument(input: CadDocument): CadDocument {
       if (!isRecord(configuration)) return configuration;
       return { id: configuration.id, name: configuration.name, parameters: Array.isArray(configuration.parameters) ? configuration.parameters.map((entry: unknown) => isRecord(entry) ? { parameterId: entry.parameterId, expression: sanitizeExpressionRef(entry.expression) } : entry) : configuration.parameters };
     }) as CadDocument["configurations"] : input.configurations } : {}),
+    ...(input.shopDrawingLayouts !== undefined ? {
+      shopDrawingLayouts: sanitizeShopDrawingLayouts(input.shopDrawingLayouts) as CadDocument["shopDrawingLayouts"],
+    } : {}),
     ...(input.viewState
       ? {
           viewState: {

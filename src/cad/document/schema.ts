@@ -1,6 +1,7 @@
+import type { ShopDrawingLayout } from "./shopDrawingLayouts";
 import type { HolePreset } from "../hardware/fastenerCatalog";
 
-export const CURRENT_SCHEMA_VERSION = 27;
+export const CURRENT_SCHEMA_VERSION = 28;
 
 export type UnitSystem = "metric" | "imperial";
 
@@ -28,6 +29,7 @@ export interface CadDocument {
   features: Feature[];
   assemblyJoints?: AssemblyJoint[];
   configurations?: ProductConfiguration[];
+  shopDrawingLayouts?: ShopDrawingLayout[];
   viewState?: ViewState;
   metadata?: Record<string, unknown>;
 }

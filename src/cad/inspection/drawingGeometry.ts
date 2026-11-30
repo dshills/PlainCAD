@@ -1,6 +1,7 @@
 import type { BoundingBox, RenderMesh } from "../kernel/KernelAdapter";
 export type Point = [number, number, number];
-type Point2 = [number, number];
+export type Point2 = [number, number];
+export type DrawingLine = [Point2, Point2];
 export interface DrawingRect { x: number; y: number; width: number; height: number }
 export interface DrawingView { xAxis: 0 | 1 | 2; yAxis: 0 | 1 | 2; depthAxis: 0 | 1 | 2; direction: 1 | -1 }
 export const DRAWING_VIEWS = {
@@ -40,9 +41,9 @@ function normal(a: Point, b: Point, c: Point): Point {
   const n: Point = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], length = Math.hypot(...n);
   return length ? n.map(value => value / length) as Point : [0, 0, 0];
 }
-const xy = (point: Point) => `${point[0].toFixed(2)},${point[1].toFixed(2)}`;
+const xy = (point: Point2) => `${point[0].toFixed(2)},${point[1].toFixed(2)}`;
 /** Bounded depth raster determines visible crease/silhouette edge fragments. */
-export function orthographicSvg(mesh: RenderMesh, bounds: BoundingBox, view: DrawingView, rect: DrawingRect) {
+export function orthographicLines(mesh: RenderMesh, bounds: BoundingBox, view: DrawingView, rect: DrawingRect): DrawingLine[] {
   assertDrawingMesh(mesh);
   const factor = 512 / Math.max(rect.width, rect.height), gridWidth = Math.ceil(rect.width * factor), gridHeight = Math.ceil(rect.height * factor), depths = new Float64Array(gridWidth * gridHeight).fill(-Infinity);
   const depthSlopeX = new Float64Array(depths.length), depthSlopeY = new Float64Array(depths.length);
@@ -73,13 +74,13 @@ export function orthographicSvg(mesh: RenderMesh, bounds: BoundingBox, view: Dra
     }
   }
   const depthTolerance = (bounds.max[view.depthAxis] - bounds.min[view.depthAxis]) / 512 * 1.5 + tolerance;
-  const lines: string[] = []; let samples = 0;
+  const lines: DrawingLine[] = []; let samples = 0;
   for (const edge of edges.values()) {
     const front = edge.faces.filter(face => face.front); if (!front.length) continue;
     if (edge.faces.length === 2 && front.length === 2 && edge.faces[0].normal.reduce((sum, value, axis) => sum + value * edge.faces[1].normal[axis], 0) > 0.95) continue;
     const a = projectDrawingPoint(edge.a, bounds, view, rect), b = projectDrawingPoint(edge.b, bounds, view, rect), steps = Math.max(1, Math.ceil(Math.hypot(a[0] - b[0], a[1] - b[1]) * factor)); samples += steps; if (samples > 1000000) throw new Error("Drawing exceeds its edge-sampling resource limit.");
     let start: Point | undefined, last: Point | undefined;
-    const flush = () => { if (start && last && Math.hypot(start[0] - last[0], start[1] - last[1]) > 0.2) lines.push(`M${xy(start)}L${xy(last)}`); start = undefined; last = undefined; };
+    const flush = () => { if (start && last && Math.hypot(start[0] - last[0], start[1] - last[1]) > 0.2) lines.push([[start[0], start[1]], [last[0], last[1]]]); start = undefined; last = undefined; };
     for (let step = 0; step <= steps; step++) {
       const t = step / steps, p = a.map((value, axis) => value + (b[axis] - value) * t) as Point, x = Math.min(gridWidth - 1, Math.max(0, Math.floor((p[0] - rect.x) * factor))), y = Math.min(gridHeight - 1, Math.max(0, Math.floor((p[1] - rect.y) * factor)));
       // Evaluate the rasterized face plane at the edge sample, not the pixel
@@ -89,7 +90,11 @@ export function orthographicSvg(mesh: RenderMesh, bounds: BoundingBox, view: Dra
     }
     flush();
   }
-  return `<path d="${lines.join("")}" fill="none" stroke="#172f39" stroke-width="1.1" stroke-linecap="round"/>`;
+  return lines;
+}
+export function orthographicSvg(mesh: RenderMesh, bounds: BoundingBox, view: DrawingView, rect: DrawingRect) {
+  const lines = orthographicLines(mesh, bounds, view, rect);
+  return `<path d="${lines.map(([start, end]) => `M${xy(start)}L${xy(end)}`).join("")}" fill="none" stroke="#172f39" stroke-width="1.1" stroke-linecap="round"/>`;
 }
 
 export interface DrawingSection { loops: Point2[][]; area: number }

@@ -6,7 +6,7 @@ import type { CadDocument } from "../cad/document/schema";
 import type { ShopDrawing } from "../cad/inspection/shopDrawing";
 import { generateDrawing } from "../fabrication/drawingClient";
 import { useCadStore } from "../state/useCadStore";
-import { beginDrawing, cancelDrawing, captureDrawingFrame, currentDrawingFrame, downloadShopDrawing, previewShopDrawing, useShopDrawing } from "../ui/commands/shopDrawingCommand";
+import { beginDrawing, cancelDrawing, captureDrawingFrame, currentDrawingFrame, downloadShopDrawing, invalidateDrawingDraft, previewShopDrawing, saveShopDrawingLayout, useShopDrawing } from "../ui/commands/shopDrawingCommand";
 vi.mock("../fabrication/drawingClient", () => ({ generateDrawing: vi.fn() }));
 const worker = vi.mocked(generateDrawing);
 function native(document: CadDocument) { const result = rebuildDocument(document); return { ...result, success: true, errors: [], meshes: result.meshes.map(mesh => ({ ...mesh, geometrySource: "opencascade" as const, geometryAssertions: { valid: true as const, volume: 1000, surfaceArea: 700, solidCount: 1 } })) }; }
@@ -31,4 +31,14 @@ it("discards a late drawing after cancellation or a changed accepted native resu
 it("requires current native source identities and finite section heights", () => {
   const { frame } = setup(); expect(() => captureDrawingFrame(frame.owner, "lost-body")).toThrow(/reselect/); expect(() => captureDrawingFrame(frame.owner, frame.bodyId, NaN)).toThrow(/finite/);
   useCadStore.setState({ rebuild: { ...useCadStore.getState().rebuild, result: { ...frame.result, meshes: frame.result.meshes.map(mesh => ({ ...mesh, geometrySource: "fallback" })) } } }); expect(currentDrawingFrame(frame)).toBe(false);
+});
+
+it("invalidates issued exports and layout saves immediately on a drawing settings edit", async () => {
+  const { frame } = setup();
+  const preview = await previewShopDrawing(frame, new AbortController().signal, () => {});
+  invalidateDrawingDraft(frame.owner);
+  expect(currentDrawingFrame(frame)).toBe(false);
+  expect(() => downloadShopDrawing(preview, "svg")).toThrow(/current native/);
+  expect(() => saveShopDrawingLayout(preview)).toThrow(/current native/);
+  expect(useCadStore.getState().history.past).toEqual([]);
 });

@@ -1,4 +1,7 @@
 import { expect, it } from "vitest";
+import { defaultDrawingLayout } from "../cad/document/shopDrawingLayouts";
+import { exportDrawingPdf, exportDrawingDxf } from "../fabrication/drawingFormats";
+import { importProjectText } from "../persistence/projectCodec";
 import { createEmptyDocument } from "../cad/document/CadDocument";
 import { createBoxMesh, computeNormals } from "../cad/kernel/meshConversion";
 import { assertDrawingMesh, drawingSection, drawingTolerance, DRAWING_VIEWS, orthographicSvg, projectDrawingPoint } from "../cad/inspection/drawingGeometry";
@@ -55,4 +58,48 @@ it("closes sections when coincident triangle endpoints straddle a welding cell b
     const nearShared = { ...mesh, positions, indices, normals: computeNormals(positions, indices) };
     expect(drawingSection(nearShared, mesh.bounds, 2.5).area).toBeCloseTo(200, 5);
   }
+});
+
+it("sanitizes durable drawing layout data and rejects duplicate, invalid or oversized annotations", () => {
+  const { document, mesh } = source();
+  const layout = defaultDrawingLayout(mesh.bodyId);
+  const detail = { view: "top" as const, x: 0.25, y: 0.5, zoom: 3 as const };
+  const preserved = { ...layout, detail, sectionHeight: 3 };
+  const parsed = importProjectText(JSON.stringify({
+    ...document, shopDrawingLayouts: [{ ...preserved, svg: "<script>", detail: { ...detail, foreign: "bad" } }],
+  }));
+  expect(parsed.shopDrawingLayouts).toEqual([preserved]);
+  for (const invalid of [
+    [{ ...layout, dimensions: [...layout.dimensions, layout.dimensions[0]] }],
+    [{ ...layout, detail: { ...detail, zoom: 11 } }],
+    [{ ...layout, centerlines: "yes" }],
+    [layout, layout],
+  ]) {
+    expect(() => importProjectText(JSON.stringify({ ...document, shopDrawingLayouts: invalid })))
+      .toThrow(/Invalid saved shop drawing layout/);
+  }
+});
+
+it("uses one annotated vector sheet for PDF and DXF with explicit millimeter paper units", () => {
+  const { document, mesh, result } = source();
+  const layout = defaultDrawingLayout(mesh.bodyId);
+  layout.dimensions[0].tolerance = { upper: 0.1, lower: 0.1 };
+  layout.detail = { view: "top", x: 0, y: 0.5, zoom: 2 };
+  const drawing = buildShopDrawing(document, result, mesh.bodyId, undefined, layout);
+  expect(drawing.svg).toContain("X 20.000 ±0.1 mm");
+  const decoded = (bytes: ArrayBuffer) => new TextDecoder().decode(bytes);
+  const pdf = decoded(exportDrawingPdf(drawing.sheet!));
+  const dxf = decoded(exportDrawingDxf(drawing.sheet!));
+  const xref = Number(/startxref\n(\d+)/.exec(pdf)?.[1]);
+  expect(pdf.slice(xref, xref + 4)).toBe("xref");
+  const offsets = [...pdf.matchAll(/^(\d{10}) 00000 n /gm)].map(match => Number(match[1]));
+  expect(offsets.map((offset, index) => pdf.slice(offset, offset + 7) === (index + 1) + " 0 obj")).toEqual(Array(5).fill(true));
+  expect(pdf).toContain("W* n");
+  expect(pdf).toContain("X 20.000 \\2610.1 mm");
+  expect(dxf).toContain("$INSUNITS\r\n70\r\n4");
+  expect(dxf).toContain("X 20.000 \\U+00B10.1 mm");
+  const detail = drawing.sheet!.groups.find(group => group.label?.startsWith("DETAIL B"));
+  const mark = detail?.marks.find(mark => mark.type === "path" && mark.layer === "OUTLINE");
+  expect(mark?.type === "path" && mark.subpaths.length).toBeGreaterThan(0);
+  expect(dxf.trimEnd().endsWith("EOF")).toBe(true);
 });

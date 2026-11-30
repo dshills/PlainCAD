@@ -1,5 +1,6 @@
 import { STEP_IMPORT_PROJECT_MAX_BYTES, stepSourceDiagnostic } from "./stepImportSource";
 import { assemblyJointIssues } from "./assemblyJoints";
+import { shopDrawingLayoutIssues } from "./shopDrawingLayouts";
 import { configurationIssues } from "./configurationValidation";
 import { componentScopeIssues, featureComponentId, sketchComponentId } from "./components";
 import { isComponentAppearance } from "./componentAppearance";
@@ -73,6 +74,7 @@ export function validateDocument(document: CadDocument, mode: "modeling" | "stor
   if (issues.length) return issues;
   issues.push(...assemblyJointIssues(document));
   issues.push(...configurationIssues(document));
+  issues.push(...shopDrawingLayoutIssues(document.shopDrawingLayouts));
   issues.push(...validatePersistedFields(document));
   if (issues.length > 0) return issues;
 

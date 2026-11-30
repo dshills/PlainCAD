@@ -1452,7 +1452,8 @@ section height or leave it blank for the middle. **Download drawing SVG** saves
 an editable vector sheet; **Download parts list CSV** includes complete part
 names, stable body IDs, quantities and exact native volumes. Geometry edits
 regenerate the sheet. Closing or replacing the project cancels pending work and
-invalidates exports; drawings do not add document data or Undo steps.
+invalidates exports. Choose **Save drawing layout** to persist dimension
+placement, tolerances, detail and section settings as one undoable edit.
 
 Views use world coordinates and fit independently. Outlines, hidden-edge
 visibility and sections use the native tessellation; they are illustrations, not
@@ -1460,7 +1461,11 @@ exact BRep curves. Dimensions describe the native bounding box, and bore lengths
 describe complete cylindrical walls rather than drilling depths. Trimmed
 cylinders require manual dimensions. The BOM has one row per current body with
 quantity one; it does not infer repeated part identities or materials. Add
-machining details, tolerances and GD&T separately. PDF/DXF export is not included.
+machining details and GD&T separately. Placed overall dimensions accept
+bilateral tolerances. Use bore centerlines and a cropped detail view, then
+download a vector SVG, A3 PDF or layered DXF sheet. DXF coordinates describe
+the sheet in millimeters. Up to sixteen layouts are saved per project in
+schema 28. See [shop drawing layouts](SHOP_DRAWING.md).
 Limits are 20,000 triangles per selected part, 4,096 inspected native faces,
 64 bore callouts, an 8 MiB SVG and a 128 KiB CSV. Ambiguous/coplanar sections and
 resource limits produce diagnostics rather than an incomplete downloadable sheet.

@@ -55,3 +55,54 @@ test("drawing workers terminate on cancel and same-ID replacement invalidates pe
   await expect(dialog.getByRole("button", { name: "Download drawing SVG" })).toBeDisabled();
   await expect(dialog.getByRole("button", { name: "Download parts list CSV" })).toBeDisabled(); expect(downloads).toEqual([]);
 });
+
+test("places a toleranced native dimension, exports the detailed sheet and restores layout on reopen", async ({ page }, info) => {
+  await page.goto("/");
+  await page.locator('input[type="file"]').first().setInputFiles("src/persistence/fixtures/schema-v13.pcaddoc");
+  await expect.poll(async () => (await aiSnapshot(page)).status).toBe("succeeded");
+  const before = await aiSnapshot(page);
+  let dialog = await openDrawing(page);
+  await expect(dialog.getByRole("status")).toHaveText("Native drawing ready", { timeout: 60_000 });
+  await dialog.getByText("Drawing layout", { exact: true }).click();
+  const sheet = () => dialog.locator(".drawing-preview svg");
+  const top = () => sheet().locator('g[aria-label^="TOP"]');
+  const horizontalLine = () => top().locator('[data-layer="DIMENSION"]').first();
+  const original = await horizontalLine().getAttribute("d");
+  await dialog.getByLabel("Horizontal placement").fill("75");
+  await dialog.getByLabel("Horizontal lower tolerance (mm)").fill("0.05");
+  await dialog.getByLabel("Horizontal upper tolerance (mm)").fill("0.1");
+  await dialog.getByLabel("Show detail view").check();
+  await expect(top()).toContainText("X 20.000 +0.1/−0.05 mm");
+  await expect(horizontalLine()).not.toHaveAttribute("d", original!);
+  await expect(top().locator('[data-layer="CENTER"]')).toHaveAttribute("d", /M.+L/);
+  await expect(sheet().locator('g[aria-label^="DETAIL B"] [data-layer="OUTLINE"]')).toHaveAttribute("d", /M.+L/);
+  expect((await aiSnapshot(page)).document).toEqual(before.document);
+  for (const format of ["pdf", "dxf"]) {
+    const download = page.waitForEvent("download");
+    await dialog.getByRole("button", { name: `Download drawing ${format.toUpperCase()}` }).click();
+    const path = info.outputPath(`annotated.${format}`);
+    await (await download).saveAs(path);
+    const content = await readFile(path, "utf8");
+    expect(content).toContain("DETAIL B");
+    expect(content).toContain("X 20.000 +0.1/");
+    if (format === "pdf") expect(content).toMatch(/^%PDF-1\.4/);
+    else expect(content).toContain("0\r\nLINE\r\n100\r\nAcDbEntity\r\n8\r\nOUTLINE");
+  }
+
+  await dialog.getByRole("button", { name: "Save drawing layout" }).click();
+  await expect.poll(async () => (await aiSnapshot(page)).past).toBe(before.past + 1);
+  await expect(dialog.getByRole("button", { name: "Save drawing layout" })).toBeDisabled();
+  await dialog.getByRole("button", { name: "Close shop drawing" }).click();
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Save project", exact: true }).click();
+  const path = info.outputPath("finished-drawing.pcaddoc");
+  await (await downloading).saveAs(path);
+  await page.locator('input[type="file"]').first().setInputFiles(path);
+  await expect.poll(async () => (await aiSnapshot(page)).session).toBeGreaterThan(before.session);
+  await expect.poll(async () => (await aiSnapshot(page)).status).toBe("succeeded");
+  dialog = await openDrawing(page);
+  await expect(top()).toContainText("X 20.000 +0.1/−0.05 mm", { timeout: 60_000 });
+  await expect(sheet().locator('g[aria-label^="DETAIL B"]')).toBeVisible();
+  expect((await aiSnapshot(page)).result?.meshes[0].geometryAssertions?.volume)
+    .toBe(before.result?.meshes[0].geometryAssertions?.volume);
+});

@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Saved finishes and current-format files for the older gallery examples.
 - Result: Type checks, 1698 unit/component tests, four real WASM contracts and build/bundle budget (69 bundles, largest 497.49 kB) passed. All 349 development cases were verified across the full run and corrected rendering checks; all 78 production cases passed. Three outdated material/detail-warmup expectations were updated; see the checkpoint record below.
-- Completed items since that full gate: **3**.
-- Next full gate: after 2 more completed items.
+- Completed items since that full gate: **4**.
+- Next full gate: after 1 more completed items.
 
 ## Completed batch
 
@@ -2049,3 +2049,18 @@ and eligibility after the input/preview fixes and explicit Loft kernel guard.
   loft edits, rejection of excessive sweep radius, save/open and signed STL.
   All three comparison cases passed under OpenCascade, including Loft's explicit
   unsupported-provider diagnostic.
+
+## Item 4: saved shop drawing layouts (2026-11-30)
+
+Native shop drawings now save per-body placed overall dimensions, bilateral
+tolerances, bore centerlines, section settings, and a cropped detail view.
+The vector SVG, A3 PDF, and layered DXF derive from one sheet. Independent
+review approved durable validation, staleness guards, and export scope.
+
+- Reduced gate passed: 1703 unit/component tests, four native WASM contracts,
+  type checks, build (72 bundles, largest 491.74 kB), six development and sixteen
+  production smoke cases.
+- Four focused development native drawing cases and the production CSP drawing
+  case passed. Verified save/open and Undo, unchanged native volume, and real
+  SVG/PDF/DXF downloads. Poppler opened the exported single-page A3 PDF and
+  rasterized the dimensions, centerlines, detail and section hatch.

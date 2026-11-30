@@ -1,7 +1,12 @@
-.drawing-dialog { width: min(95vw, 1320px); max-width: 1320px; max-height: 94vh; }
+.file-dialog.drawing-dialog { top: 3vh; width: min(95vw, 1320px); max-height: 94vh; }
 .drawing-dialog > section { display: flex; flex-direction: column; gap: 0.6rem; }
 .drawing-dialog h2, .drawing-dialog p { margin: 0; }
 .drawing-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 0.65rem; }
 .drawing-controls label { display: flex; flex-direction: column; gap: 0.3rem; }
-.drawing-preview { background: white; border: 1px solid var(--border); max-height: 65vh; overflow: auto; }
+.drawing-preview { background: white; border: 1px solid var(--border); max-height: 58vh; overflow: auto; }
 .drawing-preview svg { display: block; width: 100%; min-width: 900px; height: auto; }
+.drawing-layout fieldset { display: flex; flex-wrap: wrap; align-items: end; gap: 0.65rem; margin-top: 0.5rem; border: 1px solid var(--border); }
+.drawing-annotation { display: flex; flex-wrap: wrap; align-items: end; gap: 0.55rem; width: 100%; }
+.drawing-annotation label:has(input:not([type="checkbox"]), select) { display: flex; flex-direction: column; gap: 0.3rem; }
+.drawing-annotation input[type="number"] { width: 8em; }
+.drawing-layout label { margin: 0.3rem 0; }
