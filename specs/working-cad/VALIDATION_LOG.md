@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Saved finishes and current-format files for the older gallery examples.
 - Result: Type checks, 1698 unit/component tests, four real WASM contracts and build/bundle budget (69 bundles, largest 497.49 kB) passed. All 349 development cases were verified across the full run and corrected rendering checks; all 78 production cases passed. Three outdated material/detail-warmup expectations were updated; see the checkpoint record below.
-- Completed items since that full gate: **1**.
-- Next full gate: after 4 more completed items.
+- Completed items since that full gate: **2**.
+- Next full gate: after 3 more completed items.
 
 ## Completed batch
 
@@ -2017,3 +2017,19 @@ scope mismatch. The updated selection and worker guards passed re-review.
   lost references, STEP face save/open, and exact pocket-floor edge lengths.
 - PlainSolid qualification occupied the standard port. Checks used dedicated
   local ports, with test-only storage origins matched to the preview server.
+
+## Item 2: focused command agent context (2026-11-30)
+
+Focused context shares only selected modeling inputs or the active component
+and its dependencies. The command agent still stages its proposal on the full
+native document before Apply. Independent review found a missing local warning
+for shared parameter changes. The warning and a focused-payload allowlist
+passed re-review.
+
+- Reduced gate passed: 1700 unit/component tests, four native WASM contracts,
+  type checks, build (69 bundles, largest 497.97 kB), six development and sixteen
+  production smoke cases.
+- Focused and existing native command-agent browser cases passed. The 38-body
+  Cooling manifold example shared one fin, preserved adjacent geometry, and
+  restored its original native volumes with AI Undo. Built command agent passed
+  its production CSP workflow.

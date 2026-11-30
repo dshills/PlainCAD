@@ -37,10 +37,13 @@ Anthropic/OpenAI/Google can inspect a consented bounded project snapshot and ret
 clarification or up to 12 schema-validated semantic CAD commands. Proposals use the
 shared transactional main-viewport preview; either Apply control records guarded
 AI Undo/Redo provenance. Credentials remain in the local gateway. Conversation
-context clears on project/target changes even while unshared or hidden. Complete
-project context is capped at 20 kB and is rejected, rather than silently truncated,
-when oversized. This mode accepts CAD intent only; exports and general automation
-remain explicit shared commands. See [command agent scope](../../docs/COMMAND_AGENT.md).
+context clears on project/target changes even while unshared or hidden. Focused
+context can share a selected part, face, feature, sketch or parameter and its
+inputs, falling back to the active component. Whole-project sharing is explicit.
+The 20 kB limit applies to the chosen payload. The app warns when a proposed
+parameter edit affects features outside the focus. Preview still validates the
+whole model. Exports and automation remain explicit shared commands. See
+[command agent scope](../../docs/COMMAND_AGENT.md).
 
 ## Shared face-to-pocket workflow
 

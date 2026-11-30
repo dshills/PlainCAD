@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { importProjectText } from "../persistence/projectCodec";
 import { createEmptyDocument } from "../cad/document/CadDocument";
 import { generateCommandAgentProposal, validateCommandAgentRequest } from "../../server/commandAgentProvider";
-import { validateCommandAgentContext, validateCommandAgentProposal } from "../ai/commandAgentPlan";
+import { sharedCommandWarnings, validateCommandAgentContext, validateCommandAgentProposal } from "../ai/commandAgentPlan";
 import { prepareCommandAgentRequest, captureCommandAgentContext } from "../ai/commandAgentClient";
 const document = createEmptyDocument("Agent project");
 const context = { session: 1, document, activeComponentId: document.rootComponentId, selection: [], native: false, bodies: [], diagnostics: [] };
@@ -87,5 +87,47 @@ it("diagnoses malformed registry snapshots instead of throwing opaque property e
     }
     snapshot = { session: 1, document, activeComponentId: document.rootComponentId, selection: { selectedIds: [] }, rebuild: { native: false, errors: [], bodies: [] } };
     expect((await captureCommandAgentContext()).document.id).toBe(document.id);
+  } finally { remove(); }
+});
+
+it("sends only selected model context, including dependencies and outside-use counts, from a large project", async () => {
+  const large = importProjectText(readFileSync("docs/examples/34-cooling-manifold.pcaddoc", "utf8"));
+  const feature = large.features.find(feature => feature.name === "Heat transfer fin 1")!;
+  const focusedId = feature.componentId!;
+  const second = large.features.find(feature => feature.name === "Heat transfer fin 2")!;
+  const body = (id: string) => ({ id: `body:${id}`, assertions: { valid: true, volume: 300, solidCount: 1, surfaceArea: 40 }, bounds: { min: [0, 0, 0], max: [10, 10, 3] } });
+  let selectedIds: JsonValue[] = [feature, second].map(selected => ({ kind: "body", id: `body:${selected.id}`, documentId: large.id }));
+  const remove = bindCommand({ id: "runtime.snapshot", label: "Snapshot", kind: "system", input: {} }, {
+    id: "domain", label: () => "Snapshot", available: () => undefined,
+    invoke: () => ({ session: 12, document: { ...large, metadata: { notes: "PRIVATE" } }, activeComponentId: focusedId,
+      selection: { selectedIds }, rebuild: { native: true, errors: [], bodies: large.features.map(feature => body(feature.id)) } }),
+  });
+  try {
+    const focused = await captureCommandAgentContext("focused");
+    expect(focused.focus).toMatchObject({ componentIds: [focusedId, second.componentId], sharedParameterUses: [
+      { parameterId: large.parameters.fin_height.id, outsideScope: 38 },
+    ] });
+    expect(Object.keys(focused.document.parameters)).toContain("fin_height");
+    expect(focused.document.features.map(item => item.id)).toEqual([feature.id, second.id]);
+    expect(focused.bodies.map(item => item.id)).toEqual([`body:${feature.id}`, `body:${second.id}`]);
+    expect(focused.bodies[0].bounds).toEqual(body(feature.id).bounds);
+    const request = prepareCommandAgentRequest("anthropic", "test-model", "Make the selected fins 24 mm tall", [], focused);
+    const checked = validateCommandAgentRequest(request);
+    expect(checked.commandContext).toEqual(focused);
+    expect(JSON.stringify(checked)).not.toMatch(/PRIVATE|Cold plate foundation|Heat transfer fin 12/);
+    expect(sharedCommandWarnings(checked.commandContext, validateCommandAgentProposal({ ...proposal, steps: [{
+      command: "cad.parameter.update", arguments: { parameterId: large.parameters.fin_height.id, expression: "24mm" },
+    }] }))).toEqual(["Changing fin_height can affect 38 sketches or features outside the shared context."]);
+    expect(sharedCommandWarnings(checked.commandContext, validateCommandAgentProposal({ ...proposal, steps: [{
+      command: "cad.feature.update", arguments: { featureId: feature.id, distance: "24mm" },
+    }] }))).toEqual([]);
+    expect(() => validateCommandAgentRequest({ ...request, commandContext: { ...focused, bodies: [...focused.bodies, {
+      ...focused.bodies[0], id: `body:${large.features[0].id}`,
+    }] } })).toThrow(/outside the focus/);
+    await expect(captureCommandAgentContext("project")).rejects.toThrow(/body context exceeds|20 kB/);
+    selectedIds = [];
+    const active = await captureCommandAgentContext("focused");
+    expect(active.document.features.map(item => item.id)).toEqual([feature.id]);
+    expect(active.focus?.componentIds).toEqual([focusedId]);
   } finally { remove(); }
 });

@@ -102,6 +102,32 @@ it("preserves a same-project conversation when the command mode is hidden and sh
   expect(mocks.request.mock.calls[1][3]).toEqual([{ role: "user", content: "Create a part" }, { role: "assistant", content: JSON.stringify(clarification) }]);
 });
 
+it("requires separate consent and a fresh conversation when the sharing scope changes", async () => {
+  useCadStore.getState().setDocument(createEmptyDocument("Different scopes"));
+  mocks.capture.mockResolvedValue({ session: useCadStore.getState().documentSession });
+  mocks.request.mockResolvedValueOnce({ kind: "clarification", label: "Whole project", summary: "Private whole project details", warnings: [], steps: [] })
+    .mockResolvedValueOnce({ kind: "clarification", label: "Focused", summary: "Which dimension?", warnings: [], steps: [] });
+  render(<CommandAgentPanel active />);
+  await waitFor(() => expect(screen.getByLabelText("Command agent model")).toHaveValue("test-model"));
+  const scope = screen.getByLabelText("Project context");
+  const consent = screen.getByRole("checkbox");
+  const generate = screen.getByRole("button", { name: "Generate command preview" });
+  fireEvent.change(scope, { target: { value: "project" } });
+  fireEvent.change(screen.getByLabelText("Describe command agent changes"), { target: { value: "Inspect assembly" } });
+  fireEvent.click(consent);
+  fireEvent.click(generate);
+  await screen.findByText("Private whole project details");
+  fireEvent.change(scope, { target: { value: "focused" } });
+  expect(generate).toBeDisabled();
+  expect(screen.queryByText("Private whole project details")).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Describe command agent changes"), { target: { value: "Edit selected part" } });
+  fireEvent.click(consent);
+  fireEvent.click(generate);
+  await screen.findByText("Which dimension?");
+  expect(mocks.capture.mock.calls).toEqual([["project"], ["focused"]]);
+  expect(mocks.request.mock.calls[1][3]).toEqual([]);
+});
+
 it("marks AI provenance only after a successful registry preview matches the owned frame", async () => {
   const document = createEmptyDocument("AI provenance");
   useCadStore.getState().setDocument(document);

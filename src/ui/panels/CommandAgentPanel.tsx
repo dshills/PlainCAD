@@ -5,7 +5,7 @@ import { cancelCommandPlan, markAiCommandPlan } from "../../commands/commandPlan
 import { executeCommand } from "../../commands/registry";
 import { fetchAiProviders } from "../../ai/client";
 import { captureCommandAgentContext, requestCommandAgentProposal } from "../../ai/commandAgentClient";
-import type { CommandAgentProposal } from "../../ai/commandAgentPlan";
+import { sharedCommandWarnings, type CommandAgentProposal, type CommandContextScope } from "../../ai/commandAgentPlan";
 import { AI_LIMITS, type AiProvider, type AiProviderStatus } from "../../ai/plan";
 import type { AiMessage } from "../../ai/conversation";
 import type { CadDocument } from "../../cad/document/schema";
@@ -24,8 +24,10 @@ export function CommandAgentPanel({ active }: { active: boolean }) {
   const component = useCadStore(state => state.activeComponentId), selection = useCadStore(state => state.selection), fileBusy = useCadStore(state => state.fileBusy);
   const plan = useCommandPlan();
   const [providers, setProviders] = useState<AiProviderStatus[]>([]), [provider, setProvider] = useState<AiProvider>("anthropic"), [model, setModel] = useState("");
+  const [scope, setScope] = useState<CommandContextScope>("focused");
   const [prompt, setPrompt] = useState(""), [consent, setConsent] = useState(false), [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<AiMessage[]>([]), [proposal, setProposal] = useState<CommandAgentProposal>();
+  const [scopeWarnings, setScopeWarnings] = useState<string[]>([]);
   const [error, setError] = useState(""), [status, setStatus] = useState("Describe a creation or edit. The agent inspects this project and proposes a native preview.");
   const [ownedPlanId, setOwnedPlanId] = useState<string>();
   const providerInitialized = useRef(false);
@@ -53,23 +55,32 @@ export function CommandAgentPanel({ active }: { active: boolean }) {
       setStatus("The project or selection changed. Review the current project and allow sharing again.");
     }
   }, [document, session, component, selection, fileBusy, release]);
+  const resetSharing = () => {
+    sharedSource.current = undefined;
+    conversationSource.current = undefined;
+    setConsent(false);
+    setMessages([]);
+    setProposal(undefined);
+    setError("");
+  };
   const generate = async () => {
     const frame = sharedSource.current;
     if (!active || busy || !consent || !frame || !current(frame) || !providers.find(item => item.id === provider)?.available || !prompt.trim()) return;
     const history = conversationSource.current && current(conversationSource.current) ? messages : [];
     if (!history.length) setMessages([]);
     conversationSource.current = frame;
-    release(); setError(""); setProposal(undefined); setBusy(true);
+    release(); setError(""); setProposal(undefined); setScopeWarnings([]); setBusy(true);
     const controller = new AbortController(); abort.current = controller;
     const timeout = setTimeout(() => { if (abort.current === controller) { release(); setError("Command request timed out. The accepted project is unchanged."); } }, 120000);
     const ensureCurrent = () => {
       if (controller.signal.aborted || abort.current !== controller || !current(frame)) throw new Error("The request became stale or was canceled. The accepted project is unchanged.");
     };
     try {
-      const context = await captureCommandAgentContext(); ensureCurrent();
+      const context = await captureCommandAgentContext(scope); ensureCurrent();
       setStatus("Inspecting project context and asking for a bounded command plan…");
       const answer = await requestCommandAgentProposal(provider, model, prompt, history, context, controller.signal); ensureCurrent();
       setProposal(answer);
+      setScopeWarnings(sharedCommandWarnings(context, answer));
       setMessages([...history, { role: "user", content: prompt.trim() }, { role: "assistant", content: JSON.stringify(answer) }].slice(-AI_LIMITS.transcriptMessages) as AiMessage[]);
       if (answer.kind === "clarification") { setStatus("Answer the clarification below. No geometry was changed."); return; }
       setStatus("Checking each operation with the native kernel…");
@@ -113,21 +124,27 @@ export function CommandAgentPanel({ active }: { active: boolean }) {
     <p>Inspect, clarify, preview, apply. Command plans create and modify editable geometry in the main viewport.</p>
     <div className="ai-actions">
       <label>Command agent provider<select value={provider} disabled={busy || Boolean(owned)} onChange={event => {
-        const next = event.target.value as AiProvider; setProvider(next); setModel(providers.find(item => item.id === next)?.model ?? ""); setConsent(false); sharedSource.current = undefined; conversationSource.current = undefined; setMessages([]);
+        const next = event.target.value as AiProvider; setProvider(next); setModel(providers.find(item => item.id === next)?.model ?? ""); resetSharing();
       }}>{providers.map(item => <option key={item.id} value={item.id} disabled={!item.available}>{item.label}{!item.available ? " (not configured)" : ""}</option>)}</select></label>
-      <label>Command agent model<input value={model} disabled={busy || Boolean(owned)} maxLength={100} onChange={event => { setModel(event.target.value); setConsent(false); sharedSource.current = undefined; }} /></label>
+      <label>Command agent model<input value={model} disabled={busy || Boolean(owned)} maxLength={100} onChange={event => { setModel(event.target.value); resetSharing(); }} /></label>
+      <label>Project context<select value={scope} disabled={busy || Boolean(owned)} onChange={event => {
+        setScope(event.target.value === "project" ? "project" : "focused"); resetSharing();
+      }}>
+        <option value="focused">Focused</option>
+        <option value="project">Whole project</option>
+      </select></label>
     </div>
     <label><input type="checkbox" checked={consent} disabled={busy || Boolean(owned)} onChange={event => {
       sharedSource.current = event.target.checked ? source() : undefined; setConsent(event.target.checked);
-    }} />Allow sending this project's editable JSON, selection, diagnostics and conversation to {providers.find(item => item.id === provider)?.label ?? "the selected provider"}. Meshes and API keys stay local.</label>
+    }} />Allow sending {scope === "project" ? "the whole project's editable JSON" : selection.selectedIds.length ? "the selected items and their required modeling inputs" : `modeling data for ${document.components[component]?.name ?? "the active component"} and its required inputs`}, with relevant diagnostics, native body summaries, and conversation, to {providers.find(item => item.id === provider)?.label ?? "the selected provider"}. Meshes and API keys stay local.</label>
     <label>Describe command agent changes<textarea value={prompt} maxLength={AI_LIMITS.promptCharacters} disabled={busy || Boolean(owned)} onChange={event => setPrompt(event.target.value)} /></label>
     <div className="ai-actions">
       <button type="button" disabled={!active || busy || Boolean(owned) || fileBusy || !consent || !prompt.trim() || !/^[A-Za-z0-9._-]{1,100}$/.test(model) || !providers.find(item => item.id === provider)?.available} onClick={() => void generate()}>Generate command preview</button>
       {busy || owned ? <button type="button" onClick={cancel}>Cancel command proposal</button> : null}
       {owned && plan.status === "ready" ? <button type="button" onClick={() => void apply()}>Apply command plan</button> : null}
-      <button type="button" disabled={busy || Boolean(owned)} onClick={() => { setMessages([]); setProposal(undefined); setConsent(false); sharedSource.current = undefined; conversationSource.current = undefined; setError(""); }}>New command conversation</button>
+      <button type="button" disabled={busy || Boolean(owned)} onClick={resetSharing}>New command conversation</button>
     </div>
-    {proposal ? <div><h3>{proposal.label}</h3><p>{proposal.summary}</p>{proposal.warnings.map((warning, index) => <p key={index}>{warning}</p>)}{proposal.steps.length ? <ol>{proposal.steps.map((step, index) => <li key={index}><strong>{step.command}</strong><pre>{JSON.stringify(step.arguments, null, 2)}</pre></li>)}</ol> : null}</div> : null}
+    {proposal ? <div><h3>{proposal.label}</h3><p>{proposal.summary}</p>{[...scopeWarnings, ...proposal.warnings].map((warning, index) => <p key={index}>{warning}</p>)}{proposal.steps.length ? <ol>{proposal.steps.map((step, index) => <li key={index}><strong>{step.command}</strong><pre>{JSON.stringify(step.arguments, null, 2)}</pre></li>)}</ol> : null}</div> : null}
     <p role="status" aria-label="Command agent status">{owned && plan.progress ? plan.progress : status}</p>
     {error || (owned && plan.error) ? <p role="alert">{error || plan.error}</p> : null}
   </div>;
