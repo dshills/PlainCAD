@@ -1983,3 +1983,22 @@ the existing spindle project recovered underneath.
 
 Cadence resets to 0 after this completed full checkpoint. The next full gate is
 due after five more requested changes.
+
+
+## CI fixup: settled theme resource baselines (2026-11-30)
+
+GitHub run 46466610254 for `f1990ea` completed with eight successful jobs and
+one failed Chromium shard: the Saturn theme resource assertion sampled 13 GPU
+geometries before asynchronous fitted-model refinement, then 15 afterward.
+The theme test now waits for successful fine detail, ready lighting and an idle
+viewer before both measurements. Exact resource, mesh, camera, document and
+rebuild comparisons remain in place; geometry or resource failures are not ignored.
+
+- Independent internal review: approved; no actionable findings.
+- Focused native browser validation: all three themes passed three consecutive
+  executions each (9 passes, no retries).
+- `npm run check:item`: passed type checks, 1698 unit/component tests, four real
+  WASM contracts, build/bundle budget (69 bundles, largest 497.49 kB), six
+  development native smoke tests and sixteen production browser smoke tests.
+- This test-only correction belongs to the gallery checkpoint above and does
+  not advance the completed-item count. Runtime sources and gallery files are unchanged.

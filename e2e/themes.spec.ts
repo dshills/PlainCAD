@@ -21,6 +21,17 @@ async function viewer(page: Page): Promise<ViewerSnapshot> {
     return (await import(path)).inspectViewer()!;
   });
 }
+async function settledViewer(page: Page) {
+  // Fine display buffers and environment lighting load independently of the
+  // accepted rebuild. Compare theme resources only after both have rendered.
+  await expect(async () => {
+    const view = await viewer(page);
+    expect(view.displayDetail?.status).toBe("ready");
+    expect(view.studioLighting?.ready).toBe(true);
+    expect(view.performance).toMatchObject({ moving: false, scheduled: false });
+  }).toPass({ timeout: 25_000 });
+  return viewer(page);
+}
 async function ready(page: Page, volume?: number) {
   await expect(async () => {
     const state = await snapshot(page);
@@ -68,23 +79,15 @@ for (const theme of ["light", "dark", "saturn"] as const) {
     await ready(page, 80000);
     await expect.poll(async () => (await viewer(page)).meshes.length).toBe(1);
     await page.getByRole("button", { name: "Fit view", exact: true }).click();
-    // Allow OrbitControls damping to settle before comparing poses.
-    await expect(async () => {
-      const a = await viewer(page),
-        b = await viewer(page);
-      a.cameraPosition.forEach((value, axis) =>
-        expect(value).toBeCloseTo(b.cameraPosition[axis], 8),
-      );
-    }).toPass();
-    const before = await snapshot(page),
-      view = await viewer(page);
+    const view = await settledViewer(page);
+    const before = await snapshot(page);
     await page.getByLabel("UI theme", { exact: true }).selectOption(theme);
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     await expect
       .poll(async () => (await viewer(page)).background)
       .toBe(viewerThemeColors[theme].background.slice(1));
     expect(await snapshot(page)).toEqual(before);
-    const themedView = await viewer(page);
+    const themedView = await settledViewer(page);
     themedView.cameraPosition.forEach((value, axis) =>
       expect(value).toBeCloseTo(view.cameraPosition[axis], 8),
     );
