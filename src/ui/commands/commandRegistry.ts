@@ -20,7 +20,8 @@ import { useHardwarePreset } from "../../state/hardwarePresetState";
 import { openShell, shellTaskBusy } from "./shellAvailability";
 import { canNavigateLinkedSketchSource, type LinkedSketchContext } from "./linkedSketchCommand";
 import { beginProjectGallery } from "../workspace/projectGalleryState";
-import { unplacePlane, positionedDocument, withComponentPlacement } from "../../cad/document/componentPlacement";
+import { unplacePlane, positionedDocument } from "../../cad/document/componentPlacement";
+import { withoutAssemblyJoint } from "../../cad/document/assemblyJoints";
 import { beginComponentPlacement, canBeginComponentPlacement, beginAssemblyMotion, canBeginAssemblyMotion } from "./componentPlacementCommand";
 import { beginPartLibrary, canOpenPartLibrary } from "./partLibraryCommand";
 import { useInspectionState } from "../../state/inspectionState";
@@ -428,16 +429,15 @@ export const commands: CadCommand[] = [
   { id: "assembly.removeJoint", label: "Remove active component joint", description: "Detach an active component, including a broken mating reference. Keeps its accepted pose when current native geometry is available; otherwise restores its authored pose.", enablementKey: "removeJoint", run: () => {
     const state = useCadStore.getState(), document = state.history.present;
     const joint = document.assemblyJoints?.find(item => item.childComponentId === state.activeComponentId); if (!joint) return;
-    const placement = state.rebuild.status === "succeeded" && state.rebuild.result?.success && state.rebuild.result.documentId === document.id ? state.rebuild.result.componentPlacements?.[joint.childComponentId] : undefined;
-    const posed = placement ? withComponentPlacement(document, joint.childComponentId, placement) : document;
-    state.updateDocument(current => current !== document ? current : { ...posed, assemblyJoints: document.assemblyJoints!.filter(item => item.id !== joint.id) });
+    const placements = state.rebuild.status === "succeeded" && state.rebuild.result?.success && state.rebuild.result.documentId === document.id ? state.rebuild.result.componentPlacements : undefined;
+    state.updateDocument(current => current === document ? withoutAssemblyJoint(document, joint, placements) : current);
   } },
   { id: "manufacturing.coach", label: "Manufacturing coach", description: "Screen printing, CNC or laser concerns; highlight bodies and preview supported corrections.", enablementKey: "manufacturingCoach", run: () => beginCoach() },
   { id: "family.manage", label: "Product configurations", description: "Save named parameter sets, compare native variants and export STL archives or a fabrication package.", enablementKey: "productFamily", run: () => beginFamily() },
   { id: "drawing.open", label: "Shop drawing", description: "Place dimensions and tolerances on a native shop sheet, then export SVG, PDF, DXF or a parts list.", enablementKey: "shopDrawing", run: () => beginDrawing() },
   { id: "fit.create", label: "Build a fitted part", description: "Create a linked enclosure, L bracket or open adapter sleeve around a native part.", enablementKey: "createFit", run: () => beginFit() },
   { id: "fit.edit", label: "Edit fitted part", description: "Repair the reference or edit clearance, wall thickness and fitted style.", enablementKey: "editFit", run: () => beginFit(true) },
-  { id: "assembly.motion", label: "Assembly motion", description: "Move hinge and slider joints, inspect native collisions, or detach a joint.", enablementKey: "assemblyMotion", run: () => beginAssemblyMotion() },
+  { id: "assembly.motion", label: "Assembly motion", description: "Move hinges, sliders and screw drives, check sampled interference, or detach a joint.", enablementKey: "assemblyMotion", run: () => beginAssemblyMotion() },
   { id: "component.move", label: "Move component", description: "Move or rotate the active component with mouse handles or precise numeric coordinates, then apply a validated native preview.", enablementKey: "moveComponent", run: ({ componentId }) => beginComponentPlacement(componentId) },
   { id: "component.create", label: "New Component", enablementKey: "newComponent", run: () => beginProjectWorkflow("component") },
   {

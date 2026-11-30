@@ -1,7 +1,7 @@
 import type { ShopDrawingLayout } from "./shopDrawingLayouts";
 import type { HolePreset } from "../hardware/fastenerCatalog";
 
-export const CURRENT_SCHEMA_VERSION = 28;
+export const CURRENT_SCHEMA_VERSION = 29;
 
 export type UnitSystem = "metric" | "imperial";
 
@@ -398,23 +398,35 @@ export interface SelectionRef {
   documentId: string;
 }
 
-/** Acyclic, one-parent assembly; degrees for hinges, millimeters for sliders. */
-export interface AssemblyJoint {
+interface AssemblyJointBase {
   id: string;
   name: string;
-  type: "rigid" | "hinge" | "slider";
   parentComponentId: string;
   childComponentId: string;
+  value: number;
+  minimum: number;
+  maximum: number;
+}
+
+/** Acyclic, one-parent assembly; degrees for hinges, millimeters for sliders. */
+export interface PlanarAssemblyJoint extends AssemblyJointBase {
+  type: "rigid" | "hinge" | "slider";
   sourceFaceId: string;
   targetFaceId: string;
   parentRest: ComponentPlacement;
   childRest: ComponentPlacement;
   opposite: boolean;
   gap: number;
-  value: number;
-  minimum: number;
-  maximum: number;
 }
+
+/** A rooted screw drives its matching nut along the screw's authored axis. Value is degrees. */
+export interface LeadScrewAssemblyJoint extends AssemblyJointBase {
+  type: "screw";
+  screwFeatureId: string;
+  nutFeatureId: string;
+}
+
+export type AssemblyJoint = PlanarAssemblyJoint | LeadScrewAssemblyJoint;
 
 export interface FittedPartFeature extends FeatureBase {
   type: "fit";

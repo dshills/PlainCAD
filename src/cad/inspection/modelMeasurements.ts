@@ -19,6 +19,7 @@ export interface ModelMeasurementTarget {
   point?: Point3;
   direction?: Point3;
   curve?: EntityMeasurement;
+  circleAxis?: { origin: Point3; direction: Point3 };
   plane?: { origin: Point3; normal: Point3; role?: "pocketFloor" };
 }
 export const MEASUREMENT_TARGET_LIMIT = 1024;
@@ -56,6 +57,7 @@ export function modelMeasurementTargets(document: CadDocument, result: RebuildRe
       return transformPoint(rim.plane, rim.radius * Math.cos(angle), rim.radius * Math.sin(angle));
     });
     add({ id: `edge:${rim.id}`, label: rim.label, kind: "curve", bodyId: rim.bodyId, paths: [path], closed: true,
+      circleAxis: { origin: rim.plane.origin, direction: rim.plane.normal },
       curve: { radius: rim.radius, diameter: 2 * rim.radius, length: 2 * Math.PI * rim.radius } });
   }
   for (const edge of result.availablePocketEdges ?? []) {
@@ -79,7 +81,7 @@ export function modelMeasurementTargets(document: CadDocument, result: RebuildRe
       const label = `${feature.name} · ${edge.role === "endCapPerimeter" ? "End cap" : "Start cap"} · ${labels.get(`${feature.sketchId}:${edge.sourceEntityId}`) ?? "authored edge"}`;
       const linear = document.sketches[feature.sketchId]?.entities[edge.sourceEntityId]?.type === "line";
       add({ id, label, kind: "curve", bodyId: edge.bodyId,
-        paths: placement.loops, closed: placement.closed, curve, ...(linear ? { direction: pointDistance(path[0], path[1]).delta } : {}) });
+        paths: placement.loops, closed: placement.closed, curve, circleAxis: placement.circleAxis, ...(linear ? { direction: pointDistance(path[0], path[1]).delta } : {}) });
       if (placement.closed === false) for (const [index, point] of [path[0], path[path.length - 1]].entries())
         add({ id: `${id}:point:${index}`, label: `${label} · endpoint ${index + 1}`, kind: "point", bodyId: edge.bodyId, paths: [[point]], point });
     } catch (error) {

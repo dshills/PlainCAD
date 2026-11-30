@@ -1,6 +1,6 @@
 import { isNativeGeometrySource } from "../kernel/geometrySource";
 import { createFittedPartShape, followFittedPlacements } from "./fittedPart";
-import { resolveAssemblyPlacements } from "../document/assemblyJoints";
+import { matchingLeadJointFeatures, resolveAssemblyPlacements } from "../document/assemblyJoints";
 import { assemblyCollisions } from "./assemblyCollisions";
 import { NativeFeatureCache } from "./nativeFeatureCache";
 import { refineNativeDisplayMeshes, type DisplayMeshRequest } from "../kernel/displayMesh";
@@ -731,7 +731,16 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
   if (!errors.length && document.assemblyJoints?.length) {
     try {
       if (!nativeReferences) throw new Error("Assembly joints require native solid geometry.");
-      document = resolveAssemblyPlacements(document, currentNativeFaces(planes.faces.filter(face => face.id.startsWith(`extrude:${face.featureId}:`) && face.role !== "pocketFloor"), kernel, runtimeBodies, failedBodies));
+      document = resolveAssemblyPlacements(document, currentNativeFaces(planes.faces.filter(face => face.id.startsWith(`extrude:${face.featureId}:`) && face.role !== "pocketFloor"), kernel, runtimeBodies, failedBodies), joint => {
+        const { screw, nut } = matchingLeadJointFeatures(document, joint);
+        const shaft = runtimeBodies.get(stableBodyIdForFeature(screw.id));
+        const follower = runtimeBodies.get(stableBodyIdForFeature(nut.id));
+        if (!shaft || !follower || !kernel.assertLeadPair)
+          throw new Error(`${joint.name}: both original native lead parts must survive the feature timeline.`);
+        const dimensions = leadScrewDimensions(screw, nut, evaluated.values);
+        kernel.assertLeadPair(shaft.shape, follower.shape, dimensions, options.onNativeProgress);
+        return dimensions;
+      });
     } catch (error) { errors.push({ id: "assembly:joints", source: "kernel", message: error instanceof Error ? error.message : String(error) }); }
   }
   if (!errors.length) {
@@ -766,7 +775,9 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
       const report = assemblyCollisions(document, kernel, runtimeBodies);
       collisions = report.pairs;
       assemblyCollisionStatus = report.complete ? "complete" : "incomplete";
-      if (!report.complete) { assemblyCollisionStatus = "incomplete"; warnings.push({ id: "assembly:collision-limit", source: "kernel", message: "Collision analysis incomplete: exceeded 256 overlapping body-pair probes. Simplify the assembly; clearance is not verified." }); }
+      if (!report.complete) warnings.push({ id: "assembly:collision-limit", source: "kernel", message: report.incompletePair
+        ? `Collision analysis incomplete: no native intersection result for ${report.incompletePair.join(" and ")}. Review confirmed pairs and inspect unchecked geometry.`
+        : "Collision analysis incomplete: exceeded 256 overlapping body-pair probes. Simplify the assembly; clearance is not verified." });
       const affected = new Set(collisions.flat());
       for (const [id, body] of runtimeBodies) if (affected.has(id) && body.mesh) body.mesh = { ...body.mesh, color: "#e96848", assemblyCollision: true };
       for (const [a, b] of collisions) warnings.push({ id: `assembly:collision:${a}:${b}`, source: "kernel", sourceId: a, message: `Native collision between ${a} and ${b}. Move the joint or adjust its clearance.` });

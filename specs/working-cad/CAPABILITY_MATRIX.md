@@ -1349,17 +1349,24 @@ unchanged or restore it. Schema 21 stores the original STEP source, never runtim
 proofs or meshes. Source dimensions and placement survive save/open. Supported planar faces
 can anchor sketches before modifiers, as described below. See [STEP import](STEP_IMPORT.md).
 
-## Assembly joints (schema 18)
+## Assembly joints (schemas 18 and 29)
 
 Working: face-picked rigid, hinge and slider joints; native posed BReps with unchanged exact volumes/solid counts; parent pose propagation; current supported mating-plane resolution; bounded numeric/range motion preview, cancel, one-step Apply/Undo, detach preserving pose, save/open and positioned STL/STEP. At most 32 joints, one incoming joint per component, acyclic graph. Native common-volume collision checks reject broad-phase false positives, highlight colliders orange and report body IDs. At most 256 overlapping pair probes.
 
-Limits: hinge pivot is the parent face origin; axis is its normal. Only native-validated authored extrusion flat face roles are supported. Lost/modified/absorbed face roles fail with a repair diagnostic. Joints cannot coexist with world-space sketch projections. Collision checks examine a position, not a swept motion path or physical dynamics. No arbitrary cylindrical/concentric mates, gear coupling, external assembly links or STEP joint metadata. Older schema files migrate without acquiring joints.
+Limits: hinge pivot is the parent face origin; axis is its normal. Only native-validated authored extrusion flat face roles are supported. Lost/modified/absorbed face roles fail with a repair diagnostic. Joints cannot coexist with world-space sketch projections. Collision checks examine a position, not a swept motion path or physical dynamics. Static concentric placement aligns native-proved complete rims. Screw drives
+couple one rooted lead screw and its matching nut. Arbitrary cylindrical
+joints, gear coupling, external assembly links and STEP joint metadata remain unavailable. Older schema files migrate without acquiring joints.
 
 Remove joint in component settings also repairs a broken mating reference: a current native pose is retained; after a failed rebuild the component returns to its authored pose. Undo restores the removed joint.
 
 Collision analysis exceeding its probe budget or failing native intersection is explicitly incomplete, with a warning. Modeling and export remain available; the UI does not report verified clearance for an incomplete analysis.
 
 Complete assembly insertion copies both joint endpoints and remaps joint/component/feature/face IDs independently. Selecting a single component whose joint partner is outside the set is rejected; detach the joint first or insert all source components. A part-library entry remains one self-contained component.
+
+A schema-29 screw drive rotates its shaft and moves its nut by the signed lead.
+**Check travel** reports native interference at five discrete positions using
+native bounds for candidate screening. Pairs the kernel cannot evaluate are
+reported as incomplete. See [concentric placement and screw motion](ASSEMBLY_MOTION.md).
 
 ## Linked fitted parts (schema 19)
 

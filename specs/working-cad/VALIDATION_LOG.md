@@ -9,10 +9,10 @@ missing or the count cannot be determined, establish a baseline with the full ga
 ## Last successful full gate
 
 - Date: 2026-11-30.
-- Change: Saved finishes and current-format files for the older gallery examples.
-- Result: Type checks, 1698 unit/component tests, four real WASM contracts and build/bundle budget (69 bundles, largest 497.49 kB) passed. All 349 development cases were verified across the full run and corrected rendering checks; all 78 production cases passed. Three outdated material/detail-warmup expectations were updated; see the checkpoint record below.
-- Completed items since that full gate: **4**.
-- Next full gate: after 1 more completed items.
+- Change: Expanded native picking, focused AI, Sweep/Loft, shop drawings, and assembly motion.
+- Result: `npm run release:check` passed: type checks, 1708 unit/component tests, 4 native WASM contracts, production build and bundle budget (72 bundles, largest 492.50 kB), 358 development and 78 production browser tests.
+- Completed items since that full gate: **0**.
+- Next full gate: after 5 more completed items.
 
 ## Completed batch
 
@@ -2064,3 +2064,22 @@ review approved durable validation, staleness guards, and export scope.
   case passed. Verified save/open and Undo, unchanged native volume, and real
   SVG/PDF/DXF downloads. Poppler opened the exported single-page A3 PDF and
   rasterized the dimensions, centerlines, detail and section hatch.
+
+## Item 5 and full checkpoint: concentric placement and screw motion (2026-11-30)
+
+Complete circular rims can align components concentrically. The schema-29 screw
+drive uses the real native shaft and matching nut, with signed lead travel and
+one-step Apply/Undo. Check travel samples five poses. Independent review found
+a possible false negative with tessellated broad-phase bounds. Native bounds
+and conservative fallback passed re-review and the new overlap regression.
+Seven focused native cases and 34 focused units passed, covering the screw
+pair's signed travel, concentric placement, pose changes, reopen, and sampled
+interference.
+
+The frozen integration passed `npm run release:check`: type checks, 1708
+unit/component tests, 4 real WASM contracts, build and bundle budget
+(72 bundles, largest 492.50 kB), 358 development browser cases, and 78
+production browser cases. The Playwright configuration and focused storage
+origins used dedicated ports while another project held the default port.
+The comparison Sweep fixture explicitly tolerates the OpenCascade display
+tessellation's extrema; the native exact-volume assertion remains strict.

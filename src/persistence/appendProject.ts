@@ -201,7 +201,12 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
     if (owners.length !== 1) throw new Error("Assembly mating face is missing, ambiguous or outside its component. Repair it before insertion.");
     return stable(id, owners[0].id);
   };
-  const mappedJoints = joints.map(joint => ({ ...joint, id: remap(joint.id), parentComponentId: remap(joint.parentComponentId), childComponentId: remap(joint.childComponentId), sourceFaceId: jointFace(joint.sourceFaceId, joint.childComponentId), targetFaceId: jointFace(joint.targetFaceId, joint.parentComponentId) }));
+  const mappedJoints = joints.map(joint => {
+    const identity = { id: remap(joint.id), parentComponentId: remap(joint.parentComponentId), childComponentId: remap(joint.childComponentId) };
+    return joint.type === "screw"
+      ? { ...joint, ...identity, screwFeatureId: remap(joint.screwFeatureId), nutFeatureId: remap(joint.nutFeatureId) }
+      : { ...joint, ...identity, sourceFaceId: jointFace(joint.sourceFaceId, joint.childComponentId), targetFaceId: jointFace(joint.targetFaceId, joint.parentComponentId) };
+  });
   let imported: CadDocument = { ...selected, components: mappedComponents, assemblyJoints: mappedJoints, parameters, sketches: Object.fromEntries(mappedSketches.map((s) => [s.id, s])), features: mappedFeatures };
   const forbiddenNames = new Set(Object.keys(target.parameters));
   // Avoid capturing unresolved target symbols when a new parameter is introduced.

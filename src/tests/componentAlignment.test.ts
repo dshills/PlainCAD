@@ -33,6 +33,14 @@ describe("component native-reference alignment", () => {
     expect(after.point.x).toBeCloseTo(10, 12); expect(after.point.y).toBeCloseTo(20, 12); expect(after.point.z).toBeCloseTo(30, 12);
     expect(after.direction!.z).toBeCloseTo(1, 12); expect(after.direction!.x).toBeCloseTo(0, 12);
   });
+  it("centers circular axes on different planes with a signed rim offset", () => {
+    const source = { ...face("shaft", [2, 3, 4], [0, 0, 1]), kind: "axis" as const };
+    const target = { ...face("bore", [20, 30, 40], [1, 0, 0]), kind: "axis" as const };
+    const pose = alignComponentGeometry(source, target, IDENTITY_PLACEMENT, IDENTITY_PLACEMENT, 6, false);
+    const moved = placedAlignmentTarget(source, IDENTITY_PLACEMENT, pose);
+    expect(Object.values(moved.point)).toEqual([26, 30, 40]);
+    expect(moved.direction).toEqual({ x: 1, y: 0, z: 0 });
+  });
   it("recomputes the source from the current transient pose rather than the captured origin", () => {
     const current = { translation: [50, 60, 70] as [number, number, number], rotation: [0, 0, Math.PI / 2] as [number, number, number] };
     const result = alignComponentGeometry(point("source", 2, 3, 4), point("target", 10, 20, 30), IDENTITY_PLACEMENT, current);
@@ -42,7 +50,7 @@ describe("component native-reference alignment", () => {
     const source = point("source", 1, 2, 3), target = point("target", 4, 5, 6);
     expect(() => alignComponentGeometry(source, { ...target, componentId: "source" }, IDENTITY_PLACEMENT, IDENTITY_PLACEMENT)).toThrow("different components");
     expect(() => alignComponentGeometry(source, face("target", [0, 0, 0], [0, 0, 1]), IDENTITY_PLACEMENT, IDENTITY_PLACEMENT)).toThrow("matching");
-    expect(() => alignComponentGeometry(source, target, IDENTITY_PLACEMENT, IDENTITY_PLACEMENT, 1)).toThrow("faces only");
+    expect(() => alignComponentGeometry(source, target, IDENTITY_PLACEMENT, IDENTITY_PLACEMENT, 1)).toThrow("gap or axial offset");
     expect(() => alignComponentGeometry(face("source", [0, 0, 0], [0, 0, 0]), face("target", [0, 0, 0], [0, 0, 1]), IDENTITY_PLACEMENT, IDENTITY_PLACEMENT)).toThrow("degenerate");
     expect(() => alignComponentGeometry(source, point("target", Infinity, 0, 0), IDENTITY_PLACEMENT, IDENTITY_PLACEMENT)).toThrow("limits");
     const pose = { translation: [50, 60, 70] as [number, number, number], rotation: [0.1, 0.2, 0.3] as [number, number, number] }, snapshot = structuredClone(pose);

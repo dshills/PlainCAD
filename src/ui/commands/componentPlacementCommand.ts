@@ -1,5 +1,5 @@
 import { isNativeGeometrySource } from "../../cad/kernel/geometrySource";
-import { withAssemblyJoint } from "../../cad/document/assemblyJoints";
+import { withAssemblyJoint, withJointMotion } from "../../cad/document/assemblyJoints";
 import type { AssemblyJoint, CadDocument, ComponentPlacement } from "../../cad/document/schema";
 import type { RebuildResult } from "../../cad/worker/workerProtocol";
 import { placedProjectionConsumerBodies } from "../../cad/features/placedProjectionDependencies";
@@ -36,7 +36,7 @@ function idle(state: CadStore, own = false) {
 }
 export function canBeginComponentPlacement(state = useCadStore.getState()) {
   const document = state.history.present, result = state.rebuild.result;
-  if (document.features.some(feature => feature.type === "fit" && !feature.suppressed && feature.followSourcePlacement && feature.componentId === state.activeComponentId) || document.assemblyJoints?.some(joint => joint.childComponentId === state.activeComponentId) || !idle(state) || !document.components[state.activeComponentId] || state.rebuild.status !== "succeeded" || !result?.success || result.documentId !== document.id) return false;
+  if (document.features.some(feature => feature.type === "fit" && !feature.suppressed && feature.followSourcePlacement && feature.componentId === state.activeComponentId) || document.assemblyJoints?.some(joint => joint.childComponentId === state.activeComponentId || (joint.type === "screw" && joint.parentComponentId === state.activeComponentId)) || !idle(state) || !document.components[state.activeComponentId] || state.rebuild.status !== "succeeded" || !result?.success || result.documentId !== document.id) return false;
   return result.meshes.some((mesh) => bodyComponentId(document, mesh.bodyId) === state.activeComponentId && isNativeGeometrySource(mesh.geometrySource) && mesh.geometryAssertions?.valid);
 }
 export function beginComponentPlacement(componentId = useCadStore.getState().activeComponentId) {
@@ -110,6 +110,24 @@ export async function previewAssemblyDocument(frame: ComponentPlacementFrame, do
   assertPlacementGeometry(frame, result);
   const preview = { frame, document, result, placement: frame.placement }; proven.add(preview); return preview;
 }
+
+export interface AssemblyPoseSample { value: number; pairs: [string, string][]; complete: boolean }
+
+export async function sampleAssemblyTravel(preview: ComponentPlacementPreview, jointId: string, signal: AbortSignal): Promise<AssemblyPoseSample[]> {
+  const { frame } = preview;
+  const start = frame.document.assemblyJoints?.find(joint => joint.id === jointId), finish = preview.document.assemblyJoints?.find(joint => joint.id === jointId);
+  if (signal.aborted || !proven.has(preview) || !isCurrentComponentPlacement(frame) || !start || !finish || start.type === "rigid" || start.value === finish.value)
+    throw new Error("Preview a different joint position before checking travel.");
+  const samples: AssemblyPoseSample[] = [];
+  for (let index = 0; index <= 4; index++) {
+    if (signal.aborted || !isCurrentComponentPlacement(frame)) throw new Error("Assembly travel check was canceled or became stale.");
+    const value = index === 4 ? finish.value : start.value + (finish.value - start.value) * (index / 4);
+    const result = index === 0 ? frame.result : index === 4 ? preview.result : (await previewAssemblyDocument(frame, withJointMotion(frame.document, jointId, value), signal)).result;
+    samples.push({ value, pairs: result.assemblyCollisions ?? [], complete: result.assemblyCollisionStatus === "complete" });
+  }
+  return samples;
+}
+
 export function applyAssemblyPreview(preview: ComponentPlacementPreview) {
   if (!proven.has(preview) || !isCurrentComponentPlacement(preview.frame)) throw new Error("Wait for a current native assembly preview.");
   assertPlacementGeometry(preview.frame, preview.result);

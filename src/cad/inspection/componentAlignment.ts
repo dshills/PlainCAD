@@ -12,7 +12,7 @@ export interface ComponentAlignmentTarget {
   label: string;
   componentId: string;
   bodyId: string;
-  kind: "point" | "edge" | "face";
+  kind: "point" | "edge" | "face" | "axis";
   point: Point3;
   /** Display-only tessellated centroid; exact plane origin still governs alignment. */
   displayPoint?: Point3;
@@ -59,6 +59,8 @@ export function componentAlignmentTargets(document: CadDocument, result: Rebuild
       const direction = unit(target.plane.normal);
       return [{ ...base, kind: "face", point: target.plane.origin, direction, displayPoint: faceMarker(target.bodyId, target.plane.origin, direction) }];
     }
+    if (target.circleAxis && finite(target.circleAxis.origin) && finite(target.circleAxis.direction))
+      return [{ ...base, kind: "axis", point: target.circleAxis.origin, direction: unit(target.circleAxis.direction), displayPoint: target.paths[0]?.[0] }];
     const path = target.paths[0];
     if (target.kind === "curve" && target.direction && finite(target.direction) && Math.hypot(target.direction.x, target.direction.y, target.direction.z) >= 1e-12 && !target.closed && path?.length === 2 && path.every(finite))
       return [{ ...base, kind: "edge", point: scale(add(path[0], path[1]), 0.5), direction: unit(target.direction) }];
@@ -91,12 +93,13 @@ export function placementEuler(u: Point3, v: Point3, normal: Point3): ComponentP
 }
 
 /** Face alignment preserves tangential translation; edges match midpoints, points coincide.
+ * Circular axes match directions and align their rim centers with an axial offset.
  * This produces a placement snapshot, never a persistent mate or a geometry edit. */
 export function alignComponentGeometry(source: ComponentAlignmentTarget, target: ComponentAlignmentTarget, captured: ComponentPlacement, current: ComponentPlacement, clearance = 0, opposite = true): ComponentPlacement {
   if (source.componentId === target.componentId || source.kind !== target.kind)
-    throw new Error("Choose matching points, straight edges or planar faces on two different components.");
-  if (!Number.isFinite(clearance) || Math.abs(clearance) > 1e8 || (source.kind !== "face" && clearance !== 0))
-    throw new Error("Clearance accepts finite millimeters for planar faces only, within ±100,000,000 mm.");
+    throw new Error("Choose matching points, straight edges, planar faces or circular axes on two different components.");
+  if (!Number.isFinite(clearance) || Math.abs(clearance) > 1e8 || (source.kind !== "face" && source.kind !== "axis" && clearance !== 0))
+    throw new Error("Enter a finite gap or axial offset within ±100,000,000 mm.");
   const moved = placedAlignmentTarget(source, captured, current);
   let rotation = current.rotation;
   if (source.kind !== "point") {
@@ -107,7 +110,11 @@ export function alignComponentGeometry(source: ComponentAlignmentTarget, target:
   const rotated: ComponentPlacement = { translation: [...current.translation], rotation: [...rotation] };
   const point = placedAlignmentTarget(source, captured, rotated).point;
   const delta = subtract(target.point, point);
-  const shift = source.kind === "face" ? scale(unit(target.direction!), dot(delta, unit(target.direction!)) + clearance) : delta;
+  let shift = delta;
+  if (source.kind === "face" || source.kind === "axis") {
+    const axis = unit(target.direction!);
+    shift = source.kind === "face" ? scale(axis, dot(delta, axis) + clearance) : add(delta, scale(axis, clearance));
+  }
   const origin = add({ x: current.translation[0], y: current.translation[1], z: current.translation[2] }, shift);
   const next: ComponentPlacement = { translation: [origin.x, origin.y, origin.z], rotation: [...rotation] };
   if (!validComponentPlacement(next)) throw new Error("Aligned placement exceeds the supported position or rotation limits.");

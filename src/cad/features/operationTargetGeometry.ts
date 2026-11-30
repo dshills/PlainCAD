@@ -17,6 +17,7 @@ export interface OperationTargetGeometry {
   /** Individual line/arc overlays are open paths, unlike complete perimeters. */
   closed?: boolean;
   indices?: number[];
+  circleAxis?: { origin: Point3; direction: Point3 };
 }
 function localProfileLoops(
   sketchId: string,
@@ -167,5 +168,8 @@ export function individualCapOperationGeometry(ownerId: string, end: boolean, so
   const distance = evaluateExpressionRef(owner.distance, { parameters: evaluateParameters(document.parameters).values });
   if (!transform || distance.error || distance.quantity?.dimension !== "length") throw new Error("The native edge placement is unavailable.");
   const sweep = extrusionSweep(transform, distance.quantity.value, owner.direction);
-  return { filled: false, closed: loop.type === "circle", loops: [local.map((point) => transformPoint(sweep, point.x, point.y, end ? distance.quantity!.value : 0))] };
+  const height = end ? distance.quantity.value : 0;
+  const circle = loop.type === "circle" ? result.solvedSketches?.[owner.sketchId]?.circles.find(item => item.id === sourceEntityId) : undefined;
+  const circleAxis = circle ? { origin: transformPoint(sweep, circle.center.x, circle.center.y, height), direction: sweep.normal } : undefined;
+  return { filled: false, closed: loop.type === "circle", loops: [local.map(point => transformPoint(sweep, point.x, point.y, height))], circleAxis };
 }

@@ -2,6 +2,10 @@ import { createId } from "../../cad/document/ids";
 import { AssemblyMotionPanel } from "./AssemblyMotionPanel";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { AssemblyJoint, ComponentPlacement } from "../../cad/document/schema";
+import { featureComponentId } from "../../cad/document/components";
+import { leadJointMotion } from "../../cad/document/assemblyJoints";
+import { stableBodyIdForFeature } from "../../cad/document/ids";
+import { leadScrewDimensions } from "../../cad/hardware/leadScrewSettings";
 import { validComponentPlacement, positionedDocument, IDENTITY_PLACEMENT } from "../../cad/document/componentPlacement";
 import { alignComponentGeometry, componentAlignmentTargets, placedAlignmentTarget, type ComponentAlignmentTarget } from "../../cad/inspection/componentAlignment";
 import { useCadStore } from "../../state/useCadStore";
@@ -43,17 +47,35 @@ function PlacementDraft({ frame }: { frame: NonNullable<ReturnType<typeof useCom
   const selectedTargets = useMemo(() => [sources.find(target => target.id === sourceId), destinations.find(target => target.id === targetId)].flatMap(target => target ? [target.componentId === frame.componentId ? placedAlignmentTarget(target, frame.placement, placement) : target] : []), [sources, destinations, sourceId, targetId, frame.componentId, frame.placement, placement]);
   const [jointType, setJointType] = useState<"none" | AssemblyJoint["type"]>("none");
   const [jointId] = useState(() => createId("joint"));
+  const screwDrive = useMemo(() => {
+    const nuts = frame.document.features.filter(feature => feature.type === "leadNut" && !feature.suppressed && featureComponentId(frame.document, feature) === frame.componentId);
+    if (nuts.length !== 1) return;
+    const [nut] = nuts;
+    if (nut.type !== "leadNut") return;
+    const screw = frame.document.features.find(feature => feature.type === "leadScrew" && !feature.suppressed && feature.id === nut.screwFeatureId);
+    if (screw?.type !== "leadScrew" || !frame.result.parameterValues || ![screw.id, nut.id].every(id => frame.result.meshes.some(mesh => mesh.bodyId === stableBodyIdForFeature(id)))) return;
+    const parentComponentId = featureComponentId(frame.document, screw);
+    if (frame.document.assemblyJoints?.some(joint => joint.childComponentId === parentComponentId || (joint.type === "screw" && joint.parentComponentId === parentComponentId))) return;
+    const dimensions = leadScrewDimensions(screw, nut, frame.result.parameterValues);
+    const { minimum, maximum } = leadJointMotion(dimensions, 0);
+    return { id: jointId, type: "screw" as const, name: `${frame.document.components[frame.componentId].name.slice(0, 108)} screw drive`, parentComponentId, childComponentId: frame.componentId,
+      screwFeatureId: screw.id, nutFeatureId: nut.id, value: 0, minimum, maximum };
+  }, [frame, jointId]);
+  const screwMode = jointType === "screw";
   const joint = useMemo((): AssemblyJoint | undefined => {
+    if (jointType === "screw") return screwDrive;
     if (jointType === "none" || alignmentKind !== "face" || !sourceId || !targetId) return;
     const target = destinations.find(item => item.id === targetId); if (!target) return;
     return { id: jointId, name: `${frame.document.components[frame.componentId].name.slice(0, 110)} ${jointType}`, type: jointType,
       parentComponentId: target.componentId, childComponentId: frame.componentId, sourceFaceId: sourceId.slice(5), targetFaceId: targetId.slice(5),
       parentRest: positioned.components[target.componentId].placement ?? IDENTITY_PLACEMENT,
       childRest: placement, gap: clearance, opposite, value: 0, minimum: jointType === "hinge" ? -180 : jointType === "slider" ? -100 : 0, maximum: jointType === "hinge" ? 180 : jointType === "slider" ? 100 : 0 };
-  }, [jointType, alignmentKind, sourceId, targetId, destinations, frame, placement, clearance, opposite, positioned]);
+  }, [jointType, jointId, alignmentKind, sourceId, targetId, destinations, frame, placement, clearance, opposite, positioned, screwDrive]);
   const controller = useRef<AbortController | undefined>(undefined);
   const current = isCurrentComponentPlacement(frame), changed = !same(placement, frame.placement) || Boolean(joint);
   const shown = current && preview && same(preview.placement, placement) && JSON.stringify(preview.document.assemblyJoints?.find(item => item.id === jointId)) === JSON.stringify(joint) ? preview : undefined;
+  const screwPreviewPose = shown?.result.componentPlacements?.[frame.componentId] ?? frame.placement;
+  const offsetLabel = alignmentKind === "axis" ? "Axial offset" : "Gap";
   const close = () => { controller.current?.abort(); controller.current = undefined; cancelComponentPlacement(); };
   useEffect(() => { if (!isCurrentComponentPlacement(frame)) close(); }, [frame, document, session, active, fileBusy, rebuild]);
   useEffect(() => {
@@ -81,28 +103,36 @@ function PlacementDraft({ frame }: { frame: NonNullable<ReturnType<typeof useCom
     <p>Pick where this component should meet another component, then Apply. Drag the handles to move it freely.</p>
     <div className="extrude-dialog-layout"><div>
     <fieldset disabled={!current || dragging}><legend>Align to another component</legend>
-      <label>Keep connected<select value={jointType} onChange={event => setJointType(event.target.value as typeof jointType)} disabled={alignmentKind !== "face"}><option value="none">Placement only</option><option value="rigid">Rigid joint</option><option value="hinge">Hinge joint</option><option value="slider">Slider joint</option></select></label>
-      {jointType !== "none" ? <p>Choose two flat faces. Their normal sets the motion axis; the destination face origin sets the hinge pivot. Use Assembly motion after applying.</p> : null}
-      <p>1. Pick a face, edge or point on this component. 2. Pick its destination. The preview updates automatically.</p>
-      <label>Alignment geometry<select value={alignmentKind} onChange={event => { const kind = event.target.value as ComponentAlignmentTarget["kind"]; setAlignmentKind(kind); setSourceId(""); setTargetId(""); setClearance(0); setOpposite(kind === "face"); setAlignmentPending(false); setPicking(targets.some(target => target.componentId === frame.componentId && target.kind === kind) && targets.some(target => target.componentId !== frame.componentId && target.kind === kind) ? "source" : undefined); setError(""); }}><option value="face">Flat faces</option><option value="edge">Straight edges</option><option value="point">Points</option></select></label>
+      <label>Keep connected<select value={jointType} onChange={event => {
+        const next = event.target.value as typeof jointType;
+        if (next === "screw" || screwMode) {
+          setSourceId(""); setTargetId(""); setPicking(undefined); setAlignmentPending(false); setError("");
+          setPlacement(frame.placement);
+        }
+        setJointType(next);
+      }}><option value="none">Placement only</option><option value="rigid" disabled={alignmentKind !== "face"}>Rigid joint</option><option value="hinge" disabled={alignmentKind !== "face"}>Hinge joint</option><option value="slider" disabled={alignmentKind !== "face"}>Slider joint</option>{screwDrive ? <option value="screw">Screw drive</option> : null}</select></label>
+      {screwMode && screwDrive ? <p>Align this nut with {frame.document.components[screwDrive.parentComponentId].name}. Use Assembly motion after applying to see the screw turn and the nut travel.</p> : <>
+      {jointType !== "none" ? <p>Choose two flat faces to set the motion axis. Use Assembly motion after applying.</p> : null}
+      <label>Alignment geometry<select value={alignmentKind} onChange={event => { const kind = event.target.value as ComponentAlignmentTarget["kind"]; setAlignmentKind(kind); if (kind !== "face") setJointType("none"); setSourceId(""); setTargetId(""); setClearance(0); setOpposite(kind === "face"); setAlignmentPending(false); setPicking(targets.some(target => target.componentId === frame.componentId && target.kind === kind) && targets.some(target => target.componentId !== frame.componentId && target.kind === kind) ? "source" : undefined); setError(""); }}><option value="face">Flat faces</option><option value="axis">Circular axes (concentric)</option><option value="edge">Straight edges</option><option value="point">Points</option></select></label>
       <label>Source geometry<select value={sourceId} onChange={event => choose("source", event.target.value)}><option value="">Choose geometry on this component</option>{sources.map(target => <option key={target.id} value={target.id}>{target.label}</option>)}</select></label>
       <button type="button" disabled={dirty || !sources.length} aria-pressed={picking === "source"} onClick={() => setPicking("source")}>Pick source in preview</button>
       <label>Target geometry<select value={targetId} onChange={event => choose("target", event.target.value)}><option value="">Choose geometry on another component</option>{destinations.map(target => <option key={target.id} value={target.id}>{target.label}</option>)}</select></label>
       <button type="button" disabled={dirty || !sourceId || !destinations.length} aria-pressed={picking === "target"} onClick={() => setPicking("target")}>Pick target in preview</button>
-      {alignmentKind === "face" ? <label>Gap (mm)<CommitInput value={display(clearance)} onCommit={text => { const value = text.trim() ? Number(text) : NaN; setAlignmentPending(true); if (!Number.isFinite(value) || Math.abs(value) > 1e8) { setError("Enter a finite gap within ±100,000,000 mm."); return; } setClearance(value); setError(""); setAlignmentPending(Boolean(sourceId || targetId)); if (sourceId && targetId) align(sourceId, targetId, value); }} /></label> : null}
+      {alignmentKind === "face" || alignmentKind === "axis" ? <label>{offsetLabel} (mm)<CommitInput value={display(clearance)} onCommit={text => { const value = text.trim() ? Number(text) : NaN; setAlignmentPending(true); if (!Number.isFinite(value) || Math.abs(value) > 1e8) { setError(`Enter a finite ${offsetLabel.toLowerCase()} within ±100,000,000 mm.`); return; } setClearance(value); setError(""); setAlignmentPending(Boolean(sourceId || targetId)); if (sourceId && targetId) align(sourceId, targetId, value); }} /></label> : null}
       {alignmentKind !== "point" ? <label><input type="checkbox" checked={opposite} onChange={event => { setOpposite(event.target.checked); setAlignmentPending(Boolean(sourceId || targetId)); setError(""); if (sourceId && targetId) align(sourceId, targetId, clearance, event.target.checked); }} />Flip direction</label> : null}
       <button type="button" onClick={() => { setSourceId(""); setTargetId(""); setAlignmentPending(false); setPicking(undefined); setError(""); }}>Clear alignment choices</button>
       {!destinations.length ? <p role="status">Add another native component to align matching geometry.</p> : null}
       {picking ? <p role="status">Pick a highlighted {picking} reference in the preview, or choose it from the list.</p> : null}
+      </>}
     </fieldset>
-    <details><summary>Details · exact placement</summary><fieldset disabled={!current || dragging}><legend>Exact placement</legend>
+    {!screwMode ? <details><summary>Details · exact placement</summary><fieldset disabled={!current || dragging}><legend>Exact placement</legend>
       {(["translation", "rotation"] as const).map((mode) => <div key={mode}>{([0, 1, 2] as const).map((axis) => <label key={axis}>{mode === "translation" ? "Position" : "Rotation"} {["X", "Y", "Z"][axis]} ({mode === "translation" ? "mm" : "deg"})<CommitInput value={display(placement[mode][axis] * (mode === "rotation" ? 180 / Math.PI : 1))} onCommit={(text) => commit(mode, axis, text)} /></label>)}</div>)}
-    </fieldset><p className="muted">Placement only saves a fixed pose. Keep connected creates an editable joint. Gap follows the destination face direction and does not slide the component along that face.</p></details>
+    </fieldset><p className="muted">Placement only saves a fixed pose. Keep connected creates an editable joint.</p></details> : null}
     </div><div>
-    <ComponentPlacementControls meshes={(preview ?? { result: frame.result }).result.meshes} meshPlacement={preview?.placement ?? frame.placement} placement={placement} bodyIds={frame.bodyIds} disabled={!current || dirty} onChange={(next) => { setError(""); setAlignmentPending(false); setPicking(undefined); setPlacement(next); }} onDragging={setDragging}
-      alignmentTargets={pickTargets} selectedAlignmentTargets={selectedTargets} alignmentPicking={picking} onAlignmentPick={id => { if (picking) choose(picking, id); }} />
+    <ComponentPlacementControls meshes={((screwMode ? shown : preview)?.result ?? frame.result).meshes} meshPlacement={screwMode ? screwPreviewPose : preview?.placement ?? frame.placement} placement={screwMode ? screwPreviewPose : placement} bodyIds={frame.bodyIds} disabled={!current || dirty || screwMode} onChange={(next) => { setError(""); setAlignmentPending(false); setPicking(undefined); setPlacement(next); }} onDragging={setDragging}
+      alignmentTargets={screwMode ? [] : pickTargets} selectedAlignmentTargets={screwMode ? [] : selectedTargets} alignmentPicking={picking} onAlignmentPick={id => { if (picking) choose(picking, id); }} />
     </div></div>
-    <button type="button" disabled={!current || dragging || dirty} onClick={() => { setPlacement({ translation: [0, 0, 0], rotation: [0, 0, 0] }); setAlignmentPending(false); setPicking(undefined); setError(""); }}>Reset placement</button>
+    {!screwMode ? <button type="button" disabled={!current || dragging || dirty} onClick={() => { setPlacement({ translation: [0, 0, 0], rotation: [0, 0, 0] }); setAlignmentPending(false); setPicking(undefined); setError(""); }}>Reset placement</button> : null}
     <button type="button" disabled={!current || dragging || dirty || busy || alignmentPending || picking !== undefined || !shown || !changed || Boolean(error) || (jointType !== "none" && !joint)} onClick={() => { if (!shown) return; try { applyComponentPlacement(shown, placement); } catch (failure) { setError(failure instanceof Error ? failure.message : String(failure)); } }}>Apply component placement</button>
     <button type="button" onClick={close}>Cancel placement</button>
     <p role="status" aria-label="Placement status">{dragging ? "Moving live. Native validation runs when you release the handle." : dirty ? "Finish the field with Enter or leave it before Apply." : picking ? (picking === "source" ? "Step 1 of 2: choose geometry on this component." : "Step 2 of 2: choose its destination on another component.") : alignmentPending ? "Choose matching geometry to update the preview, or Clear alignment choices to move freely." : busy ? "Validating placed native solids…" : shown ? "Native placement is valid. Apply saves one undo step." : changed ? "Waiting for a current native placement preview…" : "Drag a handle or enter exact values. The project is unchanged until Apply."}</p>

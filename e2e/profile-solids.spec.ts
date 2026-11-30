@@ -33,7 +33,9 @@ function assertBody(snapshot: NativeSnapshot, volume: number, min: number[], max
   const body = snapshot.rebuild.bodies[0];
   expect(body.assertions).toMatchObject({ valid: true, solidCount: 1 });
   expect(body.assertions.volume).toBeCloseTo(volume, 6);
-  const tolerance = expectedGeometrySource === "opencascade" ? 0.002 : 0.00001;
+  // These bounds come from display vertices. OpenCascade's curved mesh does
+  // not always have a vertex at each analytic extremum.
+  const tolerance = expectedGeometrySource === "opencascade" ? 0.005 : 0.00001;
   min.forEach((value, index) => expect(Math.abs(body.bounds.min[index] - value)).toBeLessThan(tolerance));
   max.forEach((value, index) => expect(Math.abs(body.bounds.max[index] - value)).toBeLessThan(tolerance));
   return body.id;

@@ -55,6 +55,11 @@ const migrations = new Map<number, Migration>([
     const { shopDrawingLayouts: _layouts, ...legacy } = document;
     return { ...legacy, schemaVersion: 28 };
   }],
+  [28, document => {
+    if (Array.isArray(document.assemblyJoints) && document.assemblyJoints.some(joint => joint?.type === "screw"))
+      throw new Error("Screw drive joints require project schema 29 or later.");
+    return { ...document, schemaVersion: 29 };
+  }],
 ]);
 
 function migrateV16ToV17(document: CadDocument): CadDocument {
@@ -695,7 +700,9 @@ function normalizePlaneReference(value: unknown): Sketch["plane"] {
 
 function sanitizeAssemblyJoint(value: unknown): NonNullable<CadDocument["assemblyJoints"]>[number] {
   if (!isRecord(value)) return value as NonNullable<CadDocument["assemblyJoints"]>[number];
-  return Object.fromEntries(["id", "name", "type", "parentComponentId", "childComponentId", "sourceFaceId", "targetFaceId", "parentRest", "childRest", "opposite", "gap", "value", "minimum", "maximum"].map(key => {
+  const common = ["id", "name", "type", "parentComponentId", "childComponentId", "value", "minimum", "maximum"];
+  const fields = value.type === "screw" ? ["screwFeatureId", "nutFeatureId"] : ["sourceFaceId", "targetFaceId", "parentRest", "childRest", "opposite", "gap"];
+  return Object.fromEntries([...common, ...fields].map(key => {
     const field = value[key];
     return [key, ["parentRest", "childRest"].includes(key) && isRecord(field) ? { translation: field.translation, rotation: field.rotation } : field];
   })) as unknown as NonNullable<CadDocument["assemblyJoints"]>[number];

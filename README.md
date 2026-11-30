@@ -108,6 +108,7 @@ their existing constraints; free Corner rectangles retain their positional freed
 - Points, lines, circles, arcs, construction geometry, supported constraints, and driving dimensions.
 - XY/XZ/YZ, offset, and supported feature-owned face sketch planes.
 - Native Extrude, Revolve, Cut/Join, Hole, Fillet, and Chamfer with preview, Apply, and Cancel.
+- [Sweep and Loft](specs/working-cad/SWEEP_LOFT.md) build a solid from a circular profile and a line or arc path, or between two parallel rectangular profiles.
 - [Native Shell](specs/working-cad/SHELL.md) opens one cap of a rectangular extrusion and keeps the original body and outside size.
 - Sketch Trim/Extend, Mirror, linear patterns, and bounded outline Offset.
 - Linked projection of complete supported cap boundaries into parallel sketches.
@@ -116,11 +117,13 @@ their existing constraints; free Corner rectangles retain their positional freed
 - Unit-aware parameter expressions, stable bindings, undo/redo, timeline ordering, and explicit reference repair.
 - Docked Workbench, Minimal and Full layouts, and Light, Dark, and Saturn Command themes.
 - Body visibility, named camera views, section previews, sketch measurements, and linked diagnostics.
-- Click-to-measure supported model edges, endpoints and planar faces, with analytic values.
+- Click to measure supported edges, endpoints, revolved and STEP planar faces, and retained pocket floor outlines.
+- [Shop drawings](specs/working-cad/SHOP_DRAWING.md) save placed dimensions, tolerances, centerlines, and detail views, with SVG, A3 PDF, and DXF downloads.
+- [Assembly motion](specs/working-cad/ASSEMBLY_MOTION.md) aligns circular rims and couples a modeled lead screw with its matching nut. Sample travel to check for interference.
 - Editable `.pcaddoc`/JSON files, autosave/recovery, validated STL, and native STEP import/export.
 - Reusable-part insertion with independent parameters and safe reference remapping.
 - PNG downloads of the current 3D view, an isolated selected body, or a sketch with its visible dimensions.
-- AI part creation, bounded existing-part edits/additions, and conversational sketch refinement.
+- AI part creation, focused command plans on selected parts of large projects, and conversational sketch refinement.
 
 Supported geometry is bounded. The [capability matrix](specs/working-cad/CAPABILITY_MATRIX.md)
 records working behavior and limits; the [roadmap](specs/working-cad/PLAN.md) records
