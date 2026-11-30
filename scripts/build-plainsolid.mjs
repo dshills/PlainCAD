@@ -38,6 +38,13 @@ try {
   await mkdir(tree);
   git(["archive", "--format=tar", "--output=" + archive, revision]);
   execFileSync("tar", ["-xf", archive, "-C", tree]);
+  const [sweepOverlay, sweepBridgePatch] = await Promise.all([
+    readFile(new URL("plainsolid-overlays/sweep.go", import.meta.url)),
+    readFile(new URL("plainsolid-overlays/sweep-bridge.patch", import.meta.url)),
+  ]);
+  execFileSync("git", ["apply", "-"], { cwd: tree, input: sweepBridgePatch, stdio: ["pipe", "inherit", "inherit"] });
+  await writeFile(join(tree, "internal", "plaincadbridge", "plaincad_sweep.go"), sweepOverlay);
+  const sweepOverlaySha256 = createHash("sha256").update(sweepBridgePatch).update(sweepOverlay).digest("hex");
   const wasm = join(temporary, "plainsolid-kernel.wasm");
   execFileSync("go", ["build", "-trimpath", "-buildvcs=false", "-o", wasm, "./cmd/plaincadwasm"], { cwd: tree, env, stdio: "inherit" });
   const goroot = execFileSync("go", ["env", "GOROOT"], { cwd: tree, env, encoding: "utf8" }).trim();
@@ -58,6 +65,7 @@ try {
     const manifest = {
       revision,
       go: goVersion,
+      sweepOverlaySha256,
       wasmSha256: await sha256(wasm),
       runtimeSha256: await sha256(glue),
       noticeSha256: await sha256(join(staged, noticeName)),

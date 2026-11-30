@@ -4,7 +4,7 @@ import type { CadCommandArguments } from "../../commands/cadCommandTypes";
 import { sketchComponentId } from "../../cad/document/components";
 import type { Sketch } from "../../cad/document/schema";
 import type { SketchProfile } from "../../cad/sketch/profileDetection";
-import { rectangularSection } from "../../cad/features/profileSolids";
+import { connectedSweepPath, rectangularSection } from "../../cad/features/profileSolids";
 import { useCadStore } from "../../state/useCadStore";
 import { useCommandPlan } from "../../state/commandPlanState";
 import { useCommandEnablement } from "../commands/useCommandEnablement";
@@ -23,6 +23,7 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
   const [sourceId, setSourceId] = useState("");
   const [secondId, setSecondId] = useState("");
   const [selected, setSelected] = useState("");
+  const [followPath, setFollowPath] = useState(false);
   const [error, setError] = useState("");
   const result = rebuild.status === "succeeded" && rebuild.result?.success && rebuild.result.documentId === document.id ? rebuild.result : undefined;
   const profiles = (result?.profiles?.[sketch.id] ?? []).filter(profile => eligibleProfile(profile, mode));
@@ -38,8 +39,10 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
       .map((profile, index) => ({ id: profile.id, title: `Rectangle ${index + 1}` }));
   const profileId = profiles.find(option => option.id === sourceId)?.id ?? (profiles.length === 1 ? profiles[0].id : undefined);
   const reference = sources.find(option => option.id === selected)?.id ?? (sources.length === 1 ? sources[0].id : undefined);
+  const canFollowPath = sources.length > 1 && result?.sweepChainAvailable === true;
   const canPreview = Boolean(result && rebuild.kernelReady && (mode === "sweep" || result.loftAvailable) && enabled.editProject && !planning &&
-    profileId && second && reference && isRegisteredCommandAvailable("plan.preview", "domain"));
+    profileId && second && reference && (!followPath || mode !== "sweep" || canFollowPath) &&
+    isRegisteredCommandAvailable("plan.preview", "domain"));
   const preview = async () => {
     if (!canPreview || !profileId || !second || !reference) return;
     const state = useCadStore.getState();
@@ -47,7 +50,15 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
     setError("");
     const label = mode === "sweep" ? "Sweep" : "Loft";
     const base = { sketchId: sketch.id, profileId };
-    const step = mode === "sweep" ? { command: "cad.feature.sweep", arguments: { ...base, pathSketchId: second.id, pathEntityId: reference } satisfies CadCommandArguments["cad.feature.sweep"] } :
+    let pathEntityIds = [reference];
+    if (mode === "sweep" && followPath) {
+      const path = result?.solvedSketches?.[second.id], pathPlane = result?.sketchPlanes?.[second.id];
+      const sectionPlane = result?.sketchPlanes?.[sketch.id], section = profiles.find(profile => profile.id === profileId);
+      if (!path || !pathPlane || !sectionPlane || !section) return;
+      try { pathEntityIds = connectedSweepPath(path, pathPlane, reference, section, sectionPlane); }
+      catch (error) { setError(error instanceof Error ? error.message : "Choose a connected path."); return; }
+    }
+    const step = mode === "sweep" ? { command: "cad.feature.sweep", arguments: { ...base, pathSketchId: second.id, pathEntityIds } satisfies CadCommandArguments["cad.feature.sweep"] } :
       { command: "cad.feature.loft", arguments: { ...base, endSketchId: second.id, endProfileId: reference } satisfies CadCommandArguments["cad.feature.loft"] };
     const response = await executeCommand({ command: "plan.preview", session: state.documentSession, arguments: { label, steps: [step] } });
     if (!response.ok) setError(response.error.message);
@@ -58,7 +69,7 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
     <summary>Sweep and loft</summary>
     <fieldset disabled={planning || !enabled.editProject}>
     <legend>Profile and path</legend>
-    <label>Solid operation<select value={mode} onChange={event => { setMode(event.target.value === "loft" ? "loft" : "sweep"); setSourceId(""); setSecondId(""); setSelected(""); setError(""); }}>
+    <label>Solid operation<select value={mode} onChange={event => { setMode(event.target.value === "loft" ? "loft" : "sweep"); setSourceId(""); setSecondId(""); setSelected(""); setFollowPath(false); setError(""); }}>
       <option value="sweep">Sweep circle along a path</option>
       <option value="loft">Loft between rectangles</option>
     </select></label>
@@ -67,7 +78,7 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
       {profiles.length !== 1 && <option value="">{profiles.length ? "Choose a profile" : "No supported profile"}</option>}
       {profiles.map((profile, index) => <option key={profile.id} value={profile.id}>{mode === "sweep" ? "Circle" : "Rectangle"} {index + 1}</option>)}
     </select></label>
-    <label>{mode === "sweep" ? "Path sketch" : "Ending sketch"}<select value={second?.id ?? ""} onChange={event => { setSecondId(event.target.value); setSelected(""); setError(""); }}>
+    <label>{mode === "sweep" ? "Path sketch" : "Ending sketch"}<select value={second?.id ?? ""} onChange={event => { setSecondId(event.target.value); setSelected(""); setFollowPath(false); setError(""); }}>
       {secondSketches.length !== 1 && <option value="">{secondSketches.length ? "Choose a sketch" : "No supported sketch"}</option>}
       {secondSketches.map(candidate => <option key={candidate.id} value={candidate.id}>{candidate.name}</option>)}
     </select></label>
@@ -75,6 +86,11 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
       {sources.length !== 1 && <option value="">{sources.length ? "Choose a reference" : "No supported reference"}</option>}
       {sources.map(choice => <option key={choice.id} value={choice.id}>{choice.title}</option>)}
     </select></label>
+    {mode === "sweep" && (canFollowPath || followPath) && <label>
+      <input type="checkbox" checked={followPath} onChange={event => { setFollowPath(event.target.checked); setError(""); }} />
+      Follow connected path
+    </label>}
+    {mode === "sweep" && followPath && result && !canFollowPath && <p className="muted">Clear Follow connected path to sweep a single segment.</p>}
     <button type="button" disabled={!canPreview} onClick={preview}>Preview {mode === "sweep" ? "Sweep" : "Loft"}</button>
     </fieldset>
     {mode === "loft" && result && !result.loftAvailable && <p className="muted">Loft requires PlainSolid.</p>}

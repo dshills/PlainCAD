@@ -1,0 +1,2 @@
+# Unified diff context includes a leading space before Go indentation.
+scripts/plainsolid-overlays/*.patch text eol=lf whitespace=-space-before-tab

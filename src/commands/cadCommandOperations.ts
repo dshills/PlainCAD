@@ -1,3 +1,4 @@
+import { validSweepPathIds } from "../cad/document/sweepPath";
 import { withComponentAppearance, type ComponentAppearance } from "../cad/document/componentAppearance";
 import type { CadDocument, ExpressionRef, ExtrudeTermination, FacePlaneReference, Feature, LeadNutFeature, LeadScrewFeature, OriginPlane, Sketch, SketchDimension, ThreadFeature } from "../cad/document/schema";
 import { isShellSource, requireShellOpening } from "../cad/features/shellFeature";
@@ -322,10 +323,13 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
     const base = { id: createId("feature"), createdAt: nowIso(), name: string("name", sweep ? "Sweep" : "Loft")!, componentId,
       sketchId: start.id, profileId: profile(start, args.profileId), operation: "newBody" as const };
     if (sweep) {
-      const pathEntityId = reference(args.pathEntityId, "pathEntityId");
-      const path = Object.hasOwn(second.entities, pathEntityId) ? second.entities[pathEntityId] : undefined;
-      if (path?.type !== "line" && path?.type !== "arc") throw new Error("Choose a line or arc from the path sketch.");
-      putFeature({ ...base, type: "sweep", pathSketchId: secondId, pathEntityId });
+      const pathEntityIds = args.pathEntityIds === undefined
+        ? [reference(args.pathEntityId, "pathEntityId")] : references(args.pathEntityIds, "pathEntityIds");
+      if (!validSweepPathIds(pathEntityIds) || pathEntityIds.some(id => {
+        const entity = Object.hasOwn(second.entities, id) ? second.entities[id] : undefined;
+        return entity?.type !== "line" && entity?.type !== "arc";
+      })) throw new Error("Choose 1–16 distinct lines or arcs from the path sketch in route order.");
+      putFeature({ ...base, type: "sweep", pathSketchId: secondId, pathEntityIds });
     } else putFeature({ ...base, type: "loft", endSketchId: secondId, endProfileId: profile(second, args.endProfileId) });
   } else if (call.command === "cad.feature.pocket") {
     const sketch = getSketch();

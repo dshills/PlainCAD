@@ -243,6 +243,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
   }
   const nativeReferences = NativeKernel.isInitialized() && typeof kernel.validatePlanarFace === "function";
   const loftAvailable = nativeReferences && String(NativeKernel.source) === "plainsolid";
+  const sweepChainAvailable = nativeReferences && "sweepChainAvailable" in kernel && kernel.sweepChainAvailable === true;
   const planes = resolveDocumentPlanes(
     document,
     evaluated.values,
@@ -449,7 +450,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
             if (!nativeReferences) throw new Error("Sweep requires a native geometry worker.");
             const start = requireOriginSketch(sourceId), second = requireOriginSketch(secondId);
             const section = profile(sourceId, feature.profileId);
-            const { shape, volume } = feature.type === "sweep" ? sweepCircle(kernel, section, start.plane, second.solved, second.plane, feature.pathEntityId) :
+            const { shape, volume } = feature.type === "sweep" ? sweepCircle(kernel, section, start.plane, second.solved, second.plane, feature.pathEntityIds) :
               loftRectangles(kernel, section, start.plane, profile(secondId, feature.endProfileId), second.plane);
             shapesToDispose.add(shape);
             const bodyId = stableBodyIdForFeature(feature.id);
@@ -936,6 +937,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     shellAvailable,
     threadsAvailable: nativeReferences && NativeKernel.threadsAvailable(),
     loftAvailable,
+    sweepChainAvailable,
     ...(stepDiagnostic ? { stepExportDiagnostic: stepDiagnostic } : {}),
     stepImportAvailable: nativeReferences && !stepImportDiagnostic,
     ...(stepImportDiagnostic ? { stepImportDiagnostic } : {}),

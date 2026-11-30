@@ -1,3 +1,4 @@
+import { validSweepPathIds } from "./sweepPath";
 import { STEP_IMPORT_PROJECT_MAX_BYTES, stepSourceDiagnostic } from "./stepImportSource";
 import { assemblyJointIssues } from "./assemblyJoints";
 import { shopDrawingLayoutIssues } from "./shopDrawingLayouts";
@@ -742,8 +743,8 @@ function validatePersistedFields(document: CadDocument): ValidationIssue[] {
     if (feature.type === "sweep" || feature.type === "loft") {
       const id = (value: unknown) => typeof value === "string" && value.trim().length > 0 && value.length <= 300;
       const second = feature.type === "sweep" ? feature.pathSketchId : feature.endSketchId;
-      const entry = feature.type === "sweep" ? feature.pathEntityId : feature.endProfileId;
-      checkFeature(feature.operation === "newBody" && id(feature.sketchId) && id(feature.profileId) && id(second) && id(entry) &&
+      const validReference = feature.type === "sweep" ? validSweepPathIds(feature.pathEntityIds) : id(feature.endProfileId);
+      checkFeature(feature.operation === "newBody" && id(feature.sketchId) && id(feature.profileId) && id(second) && validReference &&
         second !== feature.sketchId, "Sweep and Loft require two distinct sketches and valid profile or path references.");
     }
     if (feature.type === "fit") {

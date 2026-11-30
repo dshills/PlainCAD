@@ -1,7 +1,7 @@
 import type { ShopDrawingLayout } from "./shopDrawingLayouts";
 import type { HolePreset } from "../hardware/fastenerCatalog";
 
-export const CURRENT_SCHEMA_VERSION = 31;
+export const CURRENT_SCHEMA_VERSION = 32;
 
 export type UnitSystem = "metric" | "imperial";
 
@@ -303,7 +303,7 @@ export interface SweepFeature extends FeatureBase {
   sketchId: string;
   profileId: string;
   pathSketchId: string;
-  pathEntityId: string;
+  pathEntityIds: string[];
 }
 
 export interface LoftFeature extends FeatureBase {

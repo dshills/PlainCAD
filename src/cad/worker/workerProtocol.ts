@@ -81,6 +81,8 @@ export interface RebuildResult {
   threadsAvailable?: boolean;
   /** Exact planar Loft reader support in the current native provider. */
   loftAvailable?: boolean;
+  /** Native operation available in the current kernel. */
+  sweepChainAvailable?: boolean;
   /** Explicit STEP export rebuilds only; native handles never cross the worker. */
   nativeStepExport?: NativeStepExport;
   /** Explicit disposable drawing rebuild only; native handles never cross workers. */

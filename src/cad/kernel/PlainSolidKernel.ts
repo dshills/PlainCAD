@@ -6,7 +6,7 @@ import type { ThreadDimensions } from "../hardware/threadSettings";
 import type { ComponentPlacement, TopologyRef, RevolveAxisReference, ThreadFeature } from "../document/schema";
 import { placementTransform } from "../document/componentPlacement";
 import { createId } from "../document/ids";
-import type { KernelAdapter, KernelShape, RenderMesh, GeometryAssertions, BoundingBox, TessellationOptions, ResolvedRevolveAxis } from "./KernelAdapter";
+import type { KernelAdapter, KernelShape, RenderMesh, GeometryAssertions, BoundingBox, TessellationOptions, ResolvedRevolveAxis, SweepPathPiece } from "./KernelAdapter";
 import { HoleScopeError, PocketFloorMismatchError } from "./KernelAdapter";
 import { withDisposableScope } from "./disposableScope";
 import { assertMeshBudget } from "../resourceLimits";
@@ -28,6 +28,7 @@ type Runtime = typeof globalThis & {
 const runtime = globalThis as Runtime;
 let initialization: Promise<void> | undefined;
 let wasmMemory: WebAssembly.Memory | undefined;
+let sweepChainSupported = false;
 
 function request<T>(args: Record<string, unknown>): T {
   if (!runtime.plainSolidCall) throw new Error("PlainSolid WebAssembly is not initialized.");
@@ -231,7 +232,8 @@ export class PlainSolidKernel implements KernelAdapter {
       if (memory instanceof WebAssembly.Memory) wasmMemory = memory;
       void go.run(compiled.instance);
       if (!runtime.plainSolidCall) throw new Error("PlainSolid WASM did not install its dispatcher.");
-      request({ op: "capabilities" });
+      const capabilities = request<{ operations: string[] }>({ op: "capabilities" });
+      sweepChainSupported = capabilities.operations?.includes("sweepChain") ?? false;
     })();
     return initialization;
   }
@@ -240,6 +242,16 @@ export class PlainSolidKernel implements KernelAdapter {
   static stepImportDiagnostic(): string | undefined { return this.isInitialized() ? undefined : "PlainSolid WebAssembly is not initialized."; }
   static shellAvailable() { return this.isInitialized(); }
   static threadsAvailable() { return Boolean(runtime.plainSolidCall); }
+
+  get sweepChainAvailable() { return sweepChainSupported; }
+  sweepChain(normal: SweepPathPiece["start"], radius: number, path: readonly SweepPathPiece[]): KernelShape {
+    if (!this.sweepChainAvailable) throw new Error("Connected Sweep requires the current PlainSolid kernel. Rebuild the kernel.");
+    const sweepPath = path.map(piece => ({
+      start: xyz(piece.start), end: xyz(piece.end),
+      ...(piece.arc ? { center: xyz(piece.arc.center), angle: piece.arc.angle } : {}),
+    }));
+    return owned(request({ op: "sweepChain", normal: xyz(normal), radius, sweepPath }), "sweep");
+  }
 
   createBox(width: number, height: number, depth: number): KernelShape {
     return owned(request({ op: "box", min: [-width / 2, -height / 2, 0], max: [width / 2, height / 2, depth] }), "box");

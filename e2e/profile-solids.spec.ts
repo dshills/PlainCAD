@@ -109,3 +109,53 @@ test("selection details previews a native rectangular loft and preserves it thro
   await (await download).saveAs(path);
   expect(stlSignedVolume(await readFile(path))).toBeCloseTo(1320, 3);
 });
+
+test("follows a tangent line–arc–line path in the Inspector and preserves the solid through edits, reopen and STL", async ({ page }, info) => {
+  test.skip(expectedGeometrySource !== "plainsolid", "Connected Sweep requires PlainSolid");
+  const { run, cad } = commands(page);
+  const fixture = JSON.parse(await readFile("src/persistence/fixtures/schema-v32.pcaddoc", "utf8"));
+  const modeled = fixture.features[0];
+  await page.goto("/");
+  await page.waitForFunction(() => Boolean(window.plaincadCommands));
+  await run("document.import", { text: JSON.stringify({ ...fixture, features: [], timelineCursor: 2 }) });
+  await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
+  await run("selection.set", { kind: "sketch", id: modeled.sketchId });
+  await page.getByText("Sweep and loft", { exact: true }).click();
+  const segment = page.getByRole("combobox", { name: "Path line or arc", exact: true });
+  const followPath = page.getByRole("checkbox", { name: "Follow connected path", exact: true });
+  const preview = page.getByRole("button", { name: "Preview Sweep", exact: true });
+  await segment.selectOption("route-inlet");
+  await followPath.check();
+  await cad("cad.sketch.deleteEntities", { sketchId: modeled.pathSketchId, entityIds: modeled.pathEntityIds.slice(1) });
+  await expect(page.getByText("Clear Follow connected path to sweep a single segment.")).toBeVisible();
+  await expect(followPath).toBeChecked();
+  await expect(preview).toBeDisabled();
+  await followPath.click();
+  await expect(followPath).toHaveCount(0);
+  await expect(preview).toBeEnabled();
+  await run("history.undo");
+  await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
+  await segment.selectOption("route-inlet");
+  await followPath.check();
+  await preview.click();
+  await page.getByRole("button", { name: "Apply command plan", exact: true }).click();
+  const volume = (bend: number, section: number) => Math.PI * section ** 2 * (40 + bend * Math.PI / 2);
+  const first = await run<NativeSnapshot>("runtime.awaitNative");
+  const bodyId = assertBody(first, volume(20, 3), [-20, -20, -3], [23, 23, 3]);
+  const savedRoute = JSON.parse((await run<{ text: string }>("document.serialize")).text).features[0];
+  expect(savedRoute.pathEntityIds).toEqual(modeled.pathEntityIds);
+
+  await cad("cad.parameter.update", { parameterId: fixture.parameters.bend_radius.id, expression: "24mm" });
+  await cad("cad.parameter.update", { parameterId: fixture.parameters.section_radius.id, expression: "4mm" });
+  const edited = await run<NativeSnapshot>("runtime.awaitNative");
+  expect(assertBody(edited, volume(24, 4), [-20, -20, -4], [28, 28, 4])).toBe(bodyId);
+  const saved = await run<{ text: string }>("document.serialize");
+  await run("document.import", { text: saved.text });
+  expect((await run<NativeSnapshot>("runtime.awaitNative")).rebuild.bodies).toEqual(edited.rebuild.bodies);
+
+  const exporting = page.waitForEvent("download");
+  await run("file.exportStl");
+  const path = info.outputPath("connected-sweep.stl");
+  await (await exporting).saveAs(path);
+  expect(Math.abs(stlSignedVolume(await readFile(path)) / volume(24, 4) - 1)).toBeLessThan(0.01);
+});

@@ -175,7 +175,7 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
       case "leadScrew": return { ...f, id: base.id, componentId: base.componentId };
       case "leadNut": return { ...f, id: base.id, componentId: base.componentId, screwFeatureId: remap(f.screwFeatureId) };
       case "sweep": return { ...f, id: base.id, componentId: base.componentId, sketchId: remap(f.sketchId), profileId: profile(f.sketchId, f.profileId),
-        pathSketchId: remap(f.pathSketchId), pathEntityId: remap(f.pathEntityId) };
+        pathSketchId: remap(f.pathSketchId), pathEntityIds: f.pathEntityIds.map(remap) };
       case "loft": return { ...f, id: base.id, componentId: base.componentId, sketchId: remap(f.sketchId), profileId: profile(f.sketchId, f.profileId),
         endSketchId: remap(f.endSketchId), endProfileId: profile(f.endSketchId, f.endProfileId) };
       case "fit": return { ...f, id: base.id, componentId: base.componentId, sourceBodyId: body(f.sourceBodyId) };
@@ -291,7 +291,7 @@ function occupiedDocumentIds(document: CadDocument): Set<string> {
       case "stepImport": break;
       case "leadScrew": break;
       case "leadNut": ids.add(feature.screwFeatureId); break;
-      case "sweep": ids.add(feature.pathSketchId); ids.add(feature.pathEntityId); break;
+      case "sweep": ids.add(feature.pathSketchId); feature.pathEntityIds.forEach(id => ids.add(id)); break;
       case "loft": ids.add(feature.endSketchId); break;
       case "fit": addBody(feature.sourceBodyId); break;
       case "shell": ids.add(feature.sourceFeatureId); break;

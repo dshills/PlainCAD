@@ -74,7 +74,15 @@ export interface AvailableCapEdge {
   sourceEntityId?: string;
 }
 
+export interface SweepPathPiece {
+  start: Point3;
+  end: Point3;
+  arc?: { center: Point3; angle: number };
+}
+
 export interface KernelAdapter {
+  readonly sweepChainAvailable?: boolean;
+  sweepChain?(normal: Point3, radius: number, path: readonly SweepPathPiece[]): KernelShape;
   /** Independent native shape ownership; copied history contains no retained handles. */
   cloneShape?(shape: KernelShape): KernelShape;
   /** Rigidly position a complete component with independent native ownership. */

@@ -1,0 +1,233 @@
+{
+  "components": {
+    "component_363b8072": {
+      "appearance": "brass",
+      "id": "component_363b8072",
+      "name": "Root Component"
+    }
+  },
+  "createdAt": "2026-11-30T18:52:53.820Z",
+  "displayUnits": {
+    "angle": "deg",
+    "length": "mm"
+  },
+  "features": [
+    {
+      "componentId": "component_363b8072",
+      "createdAt": "2026-11-30T18:52:58.961Z",
+      "id": "feature_8df728c1",
+      "name": "Tangent route",
+      "operation": "newBody",
+      "pathEntityIds": [
+        "route-inlet",
+        "arc_255c0a91",
+        "route-outlet"
+      ],
+      "pathSketchId": "sketch_97775e76",
+      "profileId": "sketch_b8895f7f:profile:p1529hib",
+      "sketchId": "sketch_b8895f7f",
+      "timelineStep": 3,
+      "type": "sweep"
+    }
+  ],
+  "id": "schema-v32-tangent-sweep",
+  "name": "Tangent routing sweep",
+  "parameters": {
+    "bend_radius": {
+      "authoredUnit": "mm",
+      "expression": "20mm",
+      "id": "param_bc45771a",
+      "name": "bend_radius",
+      "unit": "mm",
+      "value": 0
+    },
+    "section_radius": {
+      "authoredUnit": "mm",
+      "expression": "3mm",
+      "id": "param_f4717d21",
+      "name": "section_radius",
+      "unit": "mm",
+      "value": 0
+    }
+  },
+  "rootComponentId": "component_363b8072",
+  "schemaVersion": 32,
+  "sketches": {
+    "sketch_97775e76": {
+      "componentId": "component_363b8072",
+      "constraints": [],
+      "createdAt": "2026-11-30T18:52:58.525Z",
+      "dimensions": [],
+      "entities": {
+        "arc_255c0a91": {
+          "centerPointId": "point_60ce3d11",
+          "clockwise": false,
+          "endPointId": "point_f488856f",
+          "id": "arc_255c0a91",
+          "startPointId": "point_2f9dbabc",
+          "type": "arc"
+        },
+        "inlet-start": {
+          "id": "inlet-start",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "bend_radius",
+            "parameterRefs": {
+              "bend_radius": "param_bc45771a"
+            },
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "-20mm",
+            "unit": "mm"
+          }
+        },
+        "outlet-end": {
+          "id": "outlet-end",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "-20mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "bend_radius",
+            "parameterRefs": {
+              "bend_radius": "param_bc45771a"
+            },
+            "unit": "mm"
+          }
+        },
+        "point_2f9dbabc": {
+          "id": "point_2f9dbabc",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "bend_radius",
+            "parameterRefs": {
+              "bend_radius": "param_bc45771a"
+            },
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "point_60ce3d11": {
+          "id": "point_60ce3d11",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        },
+        "point_f488856f": {
+          "id": "point_f488856f",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "bend_radius",
+            "parameterRefs": {
+              "bend_radius": "param_bc45771a"
+            },
+            "unit": "mm"
+          }
+        },
+        "route-inlet": {
+          "endPointId": "inlet-start",
+          "id": "route-inlet",
+          "startPointId": "point_2f9dbabc",
+          "type": "line"
+        },
+        "route-outlet": {
+          "endPointId": "outlet-end",
+          "id": "route-outlet",
+          "startPointId": "point_f488856f",
+          "type": "line"
+        }
+      },
+      "id": "sketch_97775e76",
+      "name": "Straight–bend–straight",
+      "plane": {
+        "plane": "XY",
+        "type": "origin"
+      },
+      "solveMode": "driving",
+      "timelineStep": 2
+    },
+    "sketch_b8895f7f": {
+      "componentId": "component_363b8072",
+      "constraints": [],
+      "createdAt": "2026-11-30T18:52:55.178Z",
+      "dimensions": [],
+      "entities": {
+        "circle_905f4270": {
+          "centerPointId": "point_ace971dd",
+          "id": "circle_905f4270",
+          "radius": {
+            "authoredUnit": "mm",
+            "expression": "section_radius",
+            "parameterRefs": {
+              "section_radius": "param_f4717d21"
+            },
+            "unit": "mm"
+          },
+          "type": "circle"
+        },
+        "point_ace971dd": {
+          "id": "point_ace971dd",
+          "type": "point",
+          "x": {
+            "authoredUnit": "mm",
+            "expression": "bend_radius",
+            "parameterRefs": {
+              "bend_radius": "param_bc45771a"
+            },
+            "unit": "mm"
+          },
+          "y": {
+            "authoredUnit": "mm",
+            "expression": "0mm",
+            "unit": "mm"
+          }
+        }
+      },
+      "id": "sketch_b8895f7f",
+      "name": "Circular section",
+      "plane": {
+        "base": "XZ",
+        "offset": {
+          "authoredUnit": "mm",
+          "expression": "20mm",
+          "unit": "mm"
+        },
+        "type": "offset"
+      },
+      "solveMode": "driving",
+      "timelineStep": 1
+    }
+  },
+  "timelineCursor": 3,
+  "unitSettings": {
+    "angle": "deg",
+    "length": "mm"
+  },
+  "units": "metric",
+  "updatedAt": "2026-11-30T18:53:00.262Z"
+}

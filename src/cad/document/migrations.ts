@@ -78,6 +78,16 @@ const migrations = new Map<number, Migration>([
       }),
     } : {}),
   })],
+  [31, document => ({
+    ...document, schemaVersion: 32, features: document.features.map(feature => {
+      if (feature?.type !== "sweep") return feature;
+      const legacy = feature as unknown as Omit<typeof feature, "pathEntityIds"> & { pathEntityId?: string };
+      const { pathEntityId, ...base } = legacy;
+      if (typeof pathEntityId !== "string")
+        throw new Error("Ordered Sweep paths require project schema 32 or later.");
+      return { ...base, pathEntityIds: [pathEntityId] };
+    }),
+  })],
 ]);
 
 function migrateV16ToV17(document: CadDocument): CadDocument {
@@ -456,7 +466,7 @@ function sanitizeFeature(feature: Feature): Feature | undefined {
   };
   if (feature.type === "stepImport") return { ...base, type: "stepImport", operation: feature.operation, stepSource: feature.stepSource };
   if (feature.type === "sweep") return { ...base, type: "sweep", operation: feature.operation, sketchId: feature.sketchId,
-    profileId: feature.profileId, pathSketchId: feature.pathSketchId, pathEntityId: feature.pathEntityId };
+    profileId: feature.profileId, pathSketchId: feature.pathSketchId, pathEntityIds: feature.pathEntityIds };
   if (feature.type === "loft") return { ...base, type: "loft", operation: feature.operation, sketchId: feature.sketchId,
     profileId: feature.profileId, endSketchId: feature.endSketchId, endProfileId: feature.endProfileId };
   if (feature.type === "fit") return { ...base, type: "fit", operation: feature.operation, sourceBodyId: feature.sourceBodyId, style: feature.style, clearance: sanitizeExpressionRef(feature.clearance), wallThickness: sanitizeExpressionRef(feature.wallThickness), followSourcePlacement: feature.followSourcePlacement };

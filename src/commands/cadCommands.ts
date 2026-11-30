@@ -1,3 +1,4 @@
+import { MAX_SWEEP_SEGMENTS } from "../cad/document/sweepPath";
 import { COMPONENT_APPEARANCES } from "../cad/document/componentAppearance";
 import type { CommandDescriptor } from "./registry";
 import type { CadCommandArguments } from "./cadCommandTypes";
@@ -20,6 +21,9 @@ const leadNutFields = { nutLength: expressionSchema, clearance: expressionSchema
 const vector = arraySchema({ type: "number", minimum: -1e8, maximum: 1e8 }, 3, 3);
 const rotation = arraySchema({ type: "number", minimum: -2 * Math.PI, maximum: 2 * Math.PI }, 3, 3);
 const refs = arraySchema(referenceSchema);
+const sweepFields = { name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema, pathSketchId: referenceSchema, as: aliasSchema };
+const sweepRequired = ["sketchId", "pathSketchId"];
+const sweepPath = arraySchema(referenceSchema, MAX_SWEEP_SEGMENTS);
 const edges = arraySchema(objectSchema({ featureId: referenceSchema, role: enumSchema(["profileEdge", "startCapPerimeter", "endCapPerimeter", "pocketRimEdge", "pocketFloorEdge"]), sourceEntityId: referenceSchema }, ["featureId", "role"]));
 const featureProperties = { name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema, operation, targetBodyIds: refs, as: aliasSchema };
 const endFace = { featureId: referenceSchema, stableFaceId: referenceSchema };
@@ -67,8 +71,13 @@ export const CAD_COMMAND_SCHEMAS = {
       objectSchema({ ...pocketFields, throughAll }, [...pocketRequired, "throughAll"])],
   },
   "cad.feature.revolve": objectSchema({ ...featureProperties, angle: expressionSchema, axis: enumSchema(["X", "Y", "Z"]), axisLineId: referenceSchema }, ["sketchId", "angle"]),
-  "cad.feature.sweep": objectSchema({ name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema,
-    pathSketchId: referenceSchema, pathEntityId: referenceSchema, as: aliasSchema }, ["sketchId", "pathSketchId", "pathEntityId"]),
+  "cad.feature.sweep": {
+    ...objectSchema({ ...sweepFields, pathEntityId: referenceSchema, pathEntityIds: sweepPath }, sweepRequired),
+    oneOf: [
+      objectSchema({ ...sweepFields, pathEntityId: referenceSchema }, [...sweepRequired, "pathEntityId"]),
+      objectSchema({ ...sweepFields, pathEntityIds: sweepPath }, [...sweepRequired, "pathEntityIds"]),
+    ],
+  },
   "cad.feature.loft": objectSchema({ name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema,
     endSketchId: referenceSchema, endProfileId: referenceSchema, as: aliasSchema }, ["sketchId", "endSketchId"]),
   "cad.feature.hole": {
@@ -98,7 +107,7 @@ export const CAD_COMMANDS: CommandDescriptor[] = (Object.keys(CAD_COMMAND_SCHEMA
     id === "cad.hardware.leadScrew" ? "Plan-only lead screw component. Select nominal trapezoidal or Acme, hand, 1–4 starts and length expressions. Returns the feature ID for a matching nut." :
     id === "cad.hardware.leadNut" ? "Plan-only matching nut component. Links to a lead screw feature, with a nut length and radial clearance. Native preview verifies coaxial fit." :
     id === "cad.feature.shell" ? "Plan-only native Shell. Choose one supported rectangular extrusion cap and inward wall thickness; Apply requires a valid cavity proof." :
-    id === "cad.feature.sweep" ? "Plan-only native Sweep. Choose a circle centered on one line or arc's start, with its plane perpendicular to the initial tangent." :
+    id === "cad.feature.sweep" ? "Plan-only native Sweep. Choose a perpendicular circular section and one line or arc, or give ordered IDs for a tangent-connected path in PlainSolid." :
     id === "cad.feature.loft" ? "Plan-only native Loft. Two axis-aligned rectangles in this component on distinct parallel planes with matching axes." :
     "Immutable semantic CAD edit. Geometry requires a successful current native rebuild; use command plans for preview and one-step Undo.",
   input: commandSchemaJson(CAD_COMMAND_SCHEMAS[id]),

@@ -1547,10 +1547,11 @@ floor references for [supported rectangular pockets](POCKET_EDGE_TREATMENTS.md).
 ### Native Sweep and Loft
 
 Use the Inspector's Sweep and loft tools or a shared command plan. Sweep takes
-one circular profile centered at the start of a straight line or circular arc,
-with a perpendicular initial section. The arc route must have clearance for the
-profile radius and an exactly represented meridian supported by the kernel.
+one circular profile centered perpendicular to the path at its start. PlainSolid
+supports open, tangent-connected planar routes with up to 16 lines or arcs and
+bends under 180°. Native validation checks continuity, clearance, and solid
+volume. Single-segment sweeps retain their existing scope.
 Loft interpolates two axis-aligned rectangles on distinct parallel planes with
 matching axes. The enclosed planar faces form a real native solid. Both create
-one new body and preserve authored profile and path references in schema 27.
+one new body. Schema 32 keeps the ordered authored Sweep path references.
 Invalid or lost references reject the preview. See [Sweep and Loft](SWEEP_LOFT.md).

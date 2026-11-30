@@ -1,8 +1,9 @@
-import type { KernelAdapter, KernelShape } from "../kernel/KernelAdapter";
+import { MAX_SWEEP_SEGMENTS, validSweepPathIds } from "../document/sweepPath";
+import type { KernelAdapter, KernelShape, SweepPathPiece } from "../kernel/KernelAdapter";
 import { dot, subtract } from "../kernel/occtGeometry";
 import { cross, scale, transformPoint, type Point3, type SketchPlaneTransform } from "../sketch/planes";
 import type { SketchProfile } from "../sketch/profileDetection";
-import type { ResolvedSketch } from "../sketch/SketchSolver";
+import type { ResolvedArc, ResolvedLine, ResolvedPoint, ResolvedSketch } from "../sketch/SketchSolver";
 import { ANGULAR_TOLERANCE, KERNEL_LINEAR_TOLERANCE } from "../sketch/tolerances";
 
 const magnitude = ({ x, y, z }: Point3) => Math.hypot(x, y, z);
@@ -13,13 +14,17 @@ function unit(vector: Point3) {
 }
 
 export function sweepCircle(kernel: KernelAdapter, section: SketchProfile, plane: SketchPlaneTransform,
-  path: ResolvedSketch, pathPlane: SketchPlaneTransform, pathEntityId: string): { shape: KernelShape; volume: number } {
+  path: ResolvedSketch, pathPlane: SketchPlaneTransform, pathEntityIds: readonly string[]): { shape: KernelShape; volume: number } {
   if (section.outerLoop.type !== "circle" || section.innerLoops.length || section.holes.length)
     throw new Error("Sweep needs one complete circular profile without holes.");
-  const { minX, minY, maxX, maxY } = section.bounds;
-  const center = transformPoint(plane, (minX + maxX) / 2, (minY + maxY) / 2);
+  const { minX, maxX } = section.bounds;
+  const center = sectionCenter(section, plane);
   const radius = (maxX - minX) / 2;
   if (!(radius > KERNEL_LINEAR_TOLERANCE)) throw new Error("Sweep profile radius must be positive.");
+  if (!validSweepPathIds(pathEntityIds)) throw new Error("Sweep needs 1–16 distinct path segments.");
+  if (pathEntityIds.length > 1)
+    return sweepAlongChain(kernel, path, pathPlane, pathEntityIds, center, plane.normal, radius);
+  const [pathEntityId] = pathEntityIds;
   const arc = path.arcs.find(arc => arc.id === pathEntityId);
   const segment = arc ?? path.lines.find(line => line.id === pathEntityId);
   if (!segment) throw new Error("Sweep path was lost. Choose one sketch line or arc.");
@@ -50,6 +55,98 @@ export function sweepCircle(kernel: KernelAdapter, section: SketchProfile, plane
   const angle = Math.abs(arc.sweep);
   return { shape: kernel.revolveProfile(section, { type: "origin", axis: "Z" }, angle, plane, { origin: arcCenter, direction: axis }),
     volume: area * arc.radius * angle };
+}
+
+type ResolvedSweepSegment = ResolvedLine | ResolvedArc;
+
+function sectionCenter(profile: SketchProfile, plane: SketchPlaneTransform) {
+  const { minX, minY, maxX, maxY } = profile.bounds;
+  return transformPoint(plane, (minX + maxX) / 2, (minY + maxY) / 2);
+}
+
+function pathPoint(plane: SketchPlaneTransform, point: ResolvedPoint) {
+  return transformPoint(plane, point.x, point.y);
+}
+
+function near(a: Point3, b: Point3) {
+  return magnitude(subtract(a, b)) <= KERNEL_LINEAR_TOLERANCE;
+}
+
+function traversesInReverse(
+  segment: ResolvedSweepSegment, plane: SketchPlaneTransform, start: Point3,
+): boolean {
+  const atStart = near(pathPoint(plane, segment.start), start);
+  const atEnd = near(pathPoint(plane, segment.end), start);
+  if (atStart === atEnd)
+    throw new Error("Sweep path has a gap or coincident endpoints. Center the section on its start and connect consecutive path segments.");
+  return atEnd;
+}
+
+function sweepAlongChain(
+  kernel: KernelAdapter, path: ResolvedSketch, pathPlane: SketchPlaneTransform, ids: string[],
+  center: Point3, sectionNormal: Point3, radius: number,
+): { shape: KernelShape; volume: number } {
+  if (!kernel.sweepChain) throw new Error("Connected Sweep requires the current PlainSolid kernel.");
+  const segments = new Map<string, ResolvedSweepSegment>([...path.lines, ...path.arcs].map(segment => [segment.id, segment]));
+  const pieces: SweepPathPiece[] = [];
+  let length = 0;
+  let cursor = center;
+  for (const id of ids) {
+    const segment = segments.get(id);
+    if (!segment) throw new Error("A sweep path segment was lost. Restore it in the path sketch.");
+    const reversed = traversesInReverse(segment, pathPlane, cursor);
+    const start = pathPoint(pathPlane, reversed ? segment.end : segment.start);
+    const end = pathPoint(pathPlane, reversed ? segment.start : segment.end);
+    let tangent: Point3;
+    if ("sweep" in segment) {
+      const arc = { center: pathPoint(pathPlane, segment.center), angle: reversed ? -segment.sweep : segment.sweep };
+      tangent = unit(cross(scale(pathPlane.normal, Math.sign(arc.angle)), subtract(start, arc.center)));
+      pieces.push({ start, end, arc });
+      length += segment.radius * Math.abs(arc.angle);
+    } else {
+      const delta = subtract(end, start);
+      tangent = unit(delta);
+      pieces.push({ start, end });
+      length += magnitude(delta);
+    }
+    if (pieces.length === 1 && magnitude(cross(sectionNormal, tangent)) > ANGULAR_TOLERANCE)
+      throw new Error("The sweep circle plane must be perpendicular to the path at its start.");
+    cursor = end;
+  }
+  return { shape: kernel.sweepChain(pathPlane.normal, radius, pieces), volume: Math.PI * radius ** 2 * length };
+}
+
+/** Choose a single continuation at each open endpoint. The native preview
+ * checks tangency and clearance, and stores the selected entity IDs in order. */
+export function connectedSweepPath(
+  path: ResolvedSketch, pathPlane: SketchPlaneTransform, firstId: string,
+  section: SketchProfile, sectionPlane: SketchPlaneTransform,
+): string[] {
+  const segments: ResolvedSweepSegment[] = [...path.lines, ...path.arcs].filter(segment => !segment.construction);
+  const first = segments.find(segment => segment.id === firstId);
+  if (!first) throw new Error("Choose a path line or arc outside construction geometry.");
+  const start = sectionCenter(section, sectionPlane);
+  let current = start;
+  let next: ResolvedSweepSegment | undefined = first;
+  const ids: string[] = [];
+  const used = new Set<string>();
+  const sharesEnd = (segment: ResolvedSweepSegment, point: Point3) => near(pathPoint(pathPlane, segment.start), point) ||
+    near(pathPoint(pathPlane, segment.end), point);
+  while (next) {
+    if (ids.length >= MAX_SWEEP_SEGMENTS)
+      throw new Error("Connected Sweep supports up to 16 path segments.");
+    ids.push(next.id);
+    used.add(next.id);
+    const reversed = traversesInReverse(next, pathPlane, current);
+    current = pathPoint(pathPlane, reversed ? next.start : next.end);
+    if (near(start, current)) throw new Error("Connected Sweep needs an open path.");
+    const following = segments.filter(segment => !used.has(segment.id) && sharesEnd(segment, current));
+    if (following.length > 1)
+      throw new Error("Sweep path branches. Remove the branch or convert extra segments to construction geometry.");
+    [next] = following;
+  }
+  if (ids.length < 2) throw new Error("Connect at least two segments or choose a single path line or arc.");
+  return ids;
 }
 
 export function rectangularSection(section: SketchProfile) {

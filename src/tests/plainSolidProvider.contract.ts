@@ -136,4 +136,43 @@ describe("PlainSolid real WASM provider contracts", () => {
       kernel.disposeShape(placed);
     }
   });
+
+  it("builds one analytic cylinder–torus–cylinder sweep and rejects gaps, corners and crossing paths", () => {
+    const normal = { x: 0, y: 0, z: 1 };
+    const point = (x: number, y: number) => ({ x, y, z: 0 });
+    const route = [
+      { start: point(-20, 0), end: point(0, 0) },
+      { start: point(0, 0), end: point(20, 20), arc: { center: point(0, 20), angle: Math.PI / 2 } },
+      { start: point(20, 20), end: point(20, 40) },
+    ];
+    const length = 40 + 10 * Math.PI;
+    const shape = kernel.sweepChain(normal, 3, route);
+    let clockwise: KernelShape | undefined;
+    try {
+      const result = proof(shape);
+      expect(result.volume).toBeCloseTo(9 * Math.PI * length, 8);
+      expect(result.surfaceArea).toBeCloseTo(6 * Math.PI * length + 18 * Math.PI, 8);
+      const bounds = kernel.nativeBounds(shape);
+      expect(bounds.min.map(Math.round)).toEqual([-20, -3, -3]);
+      expect(bounds.max.map(Math.round)).toEqual([23, 40, 3]);
+      const reflect = ({ x, y }: { x: number; y: number }) => point(x, -y);
+      clockwise = kernel.sweepChain(normal, 3, route.map(piece => ({
+        start: reflect(piece.start), end: reflect(piece.end), ...(piece.arc ? {
+          arc: { center: reflect(piece.arc.center), angle: -piece.arc.angle },
+        } : {}),
+      })));
+      expect(proof(clockwise).volume).toBeCloseTo(result.volume, 8);
+      expect(kernel.nativeBounds(clockwise).min.map(Math.round)).toEqual([-20, -40, -3]);
+      expect(() => kernel.sweepChain(normal, 3, [route[0], { ...route[1], start: point(0, 1) }])).toThrow();
+      expect(() => kernel.sweepChain(normal, 3, [route[0], { start: point(0, 0), end: point(1, 5) }])).toThrow(/not tangent/);
+      expect(() => kernel.sweepChain(normal, 20, route)).toThrow(/smaller than each path bend radius/);
+      const corners = [point(20, 0), point(0, 20), point(-20, 0), point(0, -20)];
+      const loop = corners.map((start, index) => ({ start, end: corners[(index + 1) % corners.length],
+        arc: { center: point(0, 0), angle: Math.PI / 2 } }));
+      expect(() => kernel.sweepChain(normal, 3, loop)).toThrow(/self-intersect/);
+    } finally {
+      kernel.disposeShape(shape);
+      if (clockwise) kernel.disposeShape(clockwise);
+    }
+  });
 });

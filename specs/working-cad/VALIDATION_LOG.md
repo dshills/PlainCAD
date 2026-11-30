@@ -9,10 +9,10 @@ missing or the count cannot be determined, establish a baseline with the full ga
 ## Last successful full gate
 
 - Date: 2026-11-30.
-- Change: Expanded native picking, focused AI, Sweep/Loft, shop drawings, and assembly motion.
-- Result: `npm run release:check` passed: type checks, 1708 unit/component tests, 4 native WASM contracts, production build and bundle budget (72 bundles, largest 492.50 kB), 358 development and 78 production browser tests.
-- Completed items since that full gate: **5**.
-- Next full gate: after the final priority in the current five-item batch, as requested.
+- Change: Connected file saves, pocket edge treatments, native shop drawing dimensions, multi-solid STEP import, and connected-path Sweep.
+- Result: `npm run release:check` passed: type checks, 1720 unit/component tests, 6 native WASM contracts, production build and bundle budget (72 bundles, largest 499.51 kB), 363 development and 88 production browser tests.
+- Completed items since that full gate: **0**.
+- Next full gate: after 5 more completed items.
 
 ## Completed batch
 
@@ -2158,3 +2158,21 @@ before Apply. Malformed or unsupported geometry blocks the whole operation.
   checked invalid-root rejection, exact native volumes and world bounds,
   one-step Undo, save/open, and re-export.
 - The full gate follows the final priority, per the requested batch cadence.
+
+## Native connected-path Sweep (priority 5 of 5, 2026-11-30)
+
+Sweep accepts a circular section and a tangent-connected planar line/arc route.
+Schema 32 stores ordered authored references and migrates single-segment
+sweeps. PlainSolid constructs one analytic BRep with shared seams and checks
+volume, area, and clearance. The pinned kernel build verifies the compiled
+bridge extension's source hash.
+
+- Independent internal review and integrated re-review passed.
+- Reduced gate passed: type checks, 1720 unit/component tests, six native WASM
+  contracts, 72 production bundles (largest 499.51 kB), six development smoke
+  tests, and sixteen production smoke tests.
+- Four focused development cases and one built-app Sweep case passed. Coverage
+  includes clockwise and counterclockwise bends, gap and interference rejection,
+  parametric edits, save/open, and STL export.
+- The full release gate passed after all five priorities were implemented.
+  All 363 development and 88 production browser tests passed.

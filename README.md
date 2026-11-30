@@ -108,7 +108,7 @@ their existing constraints; free Corner rectangles retain their positional freed
 - Points, lines, circles, arcs, construction geometry, supported constraints, and driving dimensions.
 - XY/XZ/YZ, offset, and supported feature-owned face sketch planes.
 - Native Extrude, Revolve, Cut/Join, Hole, Fillet, and Chamfer with preview, Apply, and Cancel.
-- [Sweep and Loft](specs/working-cad/SWEEP_LOFT.md) build a solid from a circular profile and a line or arc path, or between two parallel rectangular profiles.
+- [Sweep and Loft](specs/working-cad/SWEEP_LOFT.md) build a solid from a circular section and a tangent-connected line or arc path, or between two parallel rectangular profiles.
 - [Native Shell](specs/working-cad/SHELL.md) opens one cap of a rectangular extrusion and keeps the original body and outside size.
 - Sketch Trim/Extend, Mirror, linear patterns, and bounded outline Offset.
 - Linked projection of complete supported cap boundaries into parallel sketches.
@@ -543,7 +543,7 @@ Edited projects autosave to IndexedDB after 500 ms idle. Recovery retains up to
 five projects with latest, previous, and last manually saved snapshots; startup
 recovery is explicit. Storage/quota errors leave the in-memory project intact.
 Download project files regularly: termination can lose edits before a completed
-storage transaction. Current schema is 19, with checked-in schema 1–19 regression
+storage transaction. Current schema is 32, with checked-in schema 1–32 regression
 fixtures and migrations.
 
 **File → Save or export…** brings editable projects, printing STL, other-CAD

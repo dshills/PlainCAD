@@ -1,0 +1,21 @@
+--- a/internal/plaincadbridge/bridge.go
++++ b/internal/plaincadbridge/bridge.go
+@@ -104,6 +104,7 @@
+ 	Nut               bool                 `json:"nut,omitempty"`
+ 	Thread            *threadRequest       `json:"thread,omitempty"`
+ 	Profile           *mixedProfileRequest `json:"profile,omitempty"`
++	SweepPath         []sweepPieceRequest  `json:"sweepPath,omitempty"`
+ 	Angle             number               `json:"angle,omitempty"`
+ 	Height            number               `json:"height,omitempty"`
+ 	LinearDeflection  optionalNumber       `json:"linearDeflection,omitempty"`
+@@ -254,7 +255,9 @@
+ 	}
+ 	switch q.Op {
+ 	case "capabilities":
+-		return map[string]any{"schema": 1, "kernel": "plainsolid", "domain": "planar_and_circular_brep", "operations": []string{"box", "prism", "prismToFace", "circleToFace", "circle", "mixedExtrude", "revolvePolygon", "revolveCircle", "edgeAvailable", "fillet", "filletCylinderRims", "chamferCylinderRims", "chamfer", "capChamfer", "capFillet", "cut", "cutMany", "overlapVolume", "fuse", "joinAll", "common", "shell", "planarFace", "pocketFloor", "holeRim", "drawingGeometry", "displayEdges", "thread", "leadPart", "assertLeadPair", "importStep", "exportStep", "clone", "transform", "inspect", "mesh", "stl", "dispose"}, "maxHandles": MaxHandles, "maxProfileVertices": MaxProfileVertices, "cancellation": "terminate-worker"}, nil
++		return map[string]any{"schema": 1, "kernel": "plainsolid", "domain": "planar_and_circular_brep", "operations": []string{"box", "prism", "prismToFace", "circleToFace", "circle", "mixedExtrude", "revolvePolygon", "revolveCircle", "sweepChain", "edgeAvailable", "fillet", "filletCylinderRims", "chamferCylinderRims", "chamfer", "capChamfer", "capFillet", "cut", "cutMany", "overlapVolume", "fuse", "joinAll", "common", "shell", "planarFace", "pocketFloor", "holeRim", "drawingGeometry", "displayEdges", "thread", "leadPart", "assertLeadPair", "importStep", "exportStep", "clone", "transform", "inspect", "mesh", "stl", "dispose"}, "maxHandles": MaxHandles, "maxProfileVertices": MaxProfileVertices, "cancellation": "terminate-worker"}, nil
++	case "sweepChain":
++		return b.sweepChain(ctx, q)
+ 	case "leadPart", "assertLeadPair":
+ 		if q.Lead == nil {
+ 			return nil, errors.New("lead screw operation requires dimensions")
