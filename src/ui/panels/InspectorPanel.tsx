@@ -1,6 +1,6 @@
 import { runCommand } from "../commands/commandRegistry";
 import { useCommandEnablement } from "../commands/useCommandEnablement";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { useCadStore } from "../../state/useCadStore";
 import { bodyDisplayNames } from "../../cad/document/bodyDisplayNames";
 import { SketchCircle, SketchPoint } from "../../cad/document/schema";
@@ -29,6 +29,7 @@ const EXTRUDE_DIRECTIONS = ["positive", "negative", "symmetric"] as const;
 const EXTRUDE_TERMINATIONS = ["distance", "throughAll", "toFace"] as const;
 const DEFAULT_SKETCH_NAME = "Untitled Sketch";
 const DEFAULT_FEATURE_NAME = "Untitled Feature";
+const ProfileSolidsPanel = lazy(() => import("./ProfileSolidsPanel").then(module => ({ default: module.ProfileSolidsPanel })));
 
 export function InspectorPanel() {
   const enablement = useCommandEnablement();
@@ -175,6 +176,7 @@ export function InspectorPanel() {
               />
             </label>
           </div>
+          <Suspense fallback={null}><ProfileSolidsPanel key={sketch.id} sketch={sketch} /></Suspense>
         </div>
       ) : null}
       {feature ? (
@@ -193,7 +195,7 @@ export function InspectorPanel() {
             feature.type === "fillet" ? [["Radius", feature.radius]] : feature.type === "chamfer" ? [["Distance", feature.distance]] : []
           } />
           {feature.type === "hole" ? <HoleFeatureControls feature={feature} /> : null}
-          {"sketchId" in feature ? (
+          {feature.type === "extrude" || feature.type === "revolve" || feature.type === "hole" ? (
             <FeatureReferenceControls feature={feature} />
           ) : null}
           {feature.type === "extrude" ? (

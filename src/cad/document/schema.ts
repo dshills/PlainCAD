@@ -1,6 +1,6 @@
 import type { HolePreset } from "../hardware/fastenerCatalog";
 
-export const CURRENT_SCHEMA_VERSION = 26;
+export const CURRENT_SCHEMA_VERSION = 27;
 
 export type UnitSystem = "metric" | "imperial";
 
@@ -295,6 +295,24 @@ export interface LeadNutFeature extends FeatureBase {
   clearance: ExpressionRef;
 }
 
+export interface SweepFeature extends FeatureBase {
+  type: "sweep";
+  operation: "newBody";
+  sketchId: string;
+  profileId: string;
+  pathSketchId: string;
+  pathEntityId: string;
+}
+
+export interface LoftFeature extends FeatureBase {
+  type: "loft";
+  operation: "newBody";
+  sketchId: string;
+  profileId: string;
+  endSketchId: string;
+  endProfileId: string;
+}
+
 /** Count includes the source. Coordinates and axes belong to the source sketch plane. */
 export type FeaturePatternSettings =
   | { type: "linear"; count: ExpressionRef; spacing: ExpressionRef; direction: "X" | "Y" }
@@ -310,6 +328,8 @@ export interface FeaturePatternFeature extends FeatureBase {
 export type Feature =
   | ExtrudeFeature
   | RevolveFeature
+  | SweepFeature
+  | LoftFeature
   | HoleFeature
   | FilletFeature
   | ChamferFeature

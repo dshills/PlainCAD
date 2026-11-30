@@ -150,7 +150,7 @@ export function TargetBodyControl({ feature }: { feature: SketchFeature }) {
             if (
               d.id !== document.id ||
               !stored ||
-              !("sketchId" in stored) ||
+              (stored.type !== "extrude" && stored.type !== "revolve" && stored.type !== "hole") ||
               (bodyId &&
                 !upstreamBodyOwners(d, stored, true).some(
                   (o) => stableBodyIdForFeature(o.id) === bodyId,

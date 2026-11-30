@@ -45,6 +45,8 @@ export interface RenderMesh {
     | "box"
     | "extrusion"
     | "revolve"
+    | "sweep"
+    | "loft"
     | "cut"
     | "fuse"
     | "fillet"

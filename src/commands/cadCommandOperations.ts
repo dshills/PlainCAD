@@ -112,11 +112,11 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
     }
     return ids;
   };
-  const profile = (sketch: Sketch) => {
+  const profile = (sketch: Sketch, input: JsonValue | undefined) => {
     const current = context.native?.profiles?.[sketch.id];
     if (sketch.projections?.length && !current) throw new Error("Wait for a current native rebuild of the linked sketch before choosing its profile.");
     const detection = current ? { profiles: current, errors: [] } : detectProfiles(solveSketch(sketch, evaluateParameters(document.parameters).values));
-    const requested = args.profileId === undefined ? undefined : reference(args.profileId, "profileId");
+    const requested = input === undefined ? undefined : reference(input, "profileId");
     const selected = requested ? detection.profiles.find(item => item.id === requested || item.alternateIds?.includes(requested)) : detection.profiles.length === 1 ? detection.profiles[0] : undefined;
     if (!selected) throw new Error(`Select one current closed profile. ${detection.errors[0] ?? (detection.profiles.length > 1 ? "Multiple profiles require an explicit profileId." : "Sketch has no usable closed profile.")}`);
     return selected.id;
@@ -126,7 +126,7 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
   });
   const putFeature = (feature: Feature) => {
     next = upsertFeature(document, feature);
-    result = { id: feature.id, ...((feature.type === "extrude" || feature.type === "revolve") && feature.operation === "newBody" ? { bodyId: stableBodyIdForFeature(feature.id) } : {}) };
+    result = { id: feature.id, ...((feature.type === "extrude" || feature.type === "revolve" || feature.type === "sweep" || feature.type === "loft") && feature.operation === "newBody" ? { bodyId: stableBodyIdForFeature(feature.id) } : {}) };
   };
 
   if (call.command === "cad.parameter.add") {
@@ -283,7 +283,7 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
     const sketch = getSketch(), componentId = sketch.componentId ?? document.rootComponentId;
     const operation = (string("operation", "newBody")) as "newBody" | "join" | "cut";
     if (operation === "newBody" && args.targetBodyIds !== undefined) throw new Error("New-body features cannot specify boolean targets.");
-    const base = { id: createId("feature"), createdAt: nowIso(), name: string("name", call.command.endsWith("extrude") ? "Extrude" : "Revolve")!, componentId, sketchId: sketch.id, profileId: profile(sketch), operation, ...(operation !== "newBody" ? { targetBodyIds: targets(componentId) } : {}) };
+    const base = { id: createId("feature"), createdAt: nowIso(), name: string("name", call.command.endsWith("extrude") ? "Extrude" : "Revolve")!, componentId, sketchId: sketch.id, profileId: profile(sketch, args.profileId), operation, ...(operation !== "newBody" ? { targetBodyIds: targets(componentId) } : {}) };
     if (call.command === "cad.feature.extrude") {
       if ((args.distance === undefined) === (args.termination === undefined)) throw new Error("Provide distance or termination, exclusively.");
       const direction = string("direction", "positive") as "positive" | "negative" | "symmetric";
@@ -310,6 +310,21 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
       if (lineId && sketch.entities[lineId]?.type !== "line") throw new Error("Revolve axis must be a current sketch line.");
       putFeature({ ...base, type: "revolve", angle: positive(string("angle")!, "Angle", true), axis: lineId ? { type: "sketchLine", sketchId: sketch.id, lineId } : { type: "origin", axis: string("axis", "Y") as "X" | "Y" | "Z" } });
     }
+  } else if (call.command === "cad.feature.sweep" || call.command === "cad.feature.loft") {
+    const sweep = call.command === "cad.feature.sweep";
+    const start = getSketch(), secondId = reference(sweep ? args.pathSketchId : args.endSketchId, sweep ? "pathSketchId" : "endSketchId");
+    const second = Object.hasOwn(document.sketches, secondId) ? document.sketches[secondId] : undefined;
+    const componentId = start.componentId ?? document.rootComponentId;
+    if (!second || secondId === start.id || (second.componentId ?? document.rootComponentId) !== componentId)
+      throw new Error("Choose two distinct sketches in the same component.");
+    const base = { id: createId("feature"), createdAt: nowIso(), name: string("name", sweep ? "Sweep" : "Loft")!, componentId,
+      sketchId: start.id, profileId: profile(start, args.profileId), operation: "newBody" as const };
+    if (sweep) {
+      const pathEntityId = reference(args.pathEntityId, "pathEntityId");
+      const path = Object.hasOwn(second.entities, pathEntityId) ? second.entities[pathEntityId] : undefined;
+      if (path?.type !== "line" && path?.type !== "arc") throw new Error("Choose a line or arc from the path sketch.");
+      putFeature({ ...base, type: "sweep", pathSketchId: secondId, pathEntityId });
+    } else putFeature({ ...base, type: "loft", endSketchId: secondId, endProfileId: profile(second, args.endProfileId) });
   } else if (call.command === "cad.feature.pocket") {
     const sketch = getSketch();
     const targetBodyId = reference(args.targetBodyId, "targetBodyId");
@@ -320,7 +335,7 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
     if (document.features.some(feature => feature.id === id)) throw new Error("Pocket draft identity is already in use.");
     putFeature(facePocketFeature(document, { id, type: "extrude", createdAt: nowIso(),
       name: string("name", "Pocket")!, componentId: sketch.componentId ?? document.rootComponentId, sketchId: sketch.id,
-      profileId: profile(sketch), operation: "cut", direction: "negative", distance,
+      profileId: profile(sketch, args.profileId), operation: "cut", direction: "negative", distance,
       termination: throughAll ? { type: "throughAll" } : { type: "distance", distance },
     }, targetBodyId));
     result.bodyId = targetBodyId;

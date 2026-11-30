@@ -67,6 +67,10 @@ export const CAD_COMMAND_SCHEMAS = {
       objectSchema({ ...pocketFields, throughAll }, [...pocketRequired, "throughAll"])],
   },
   "cad.feature.revolve": objectSchema({ ...featureProperties, angle: expressionSchema, axis: enumSchema(["X", "Y", "Z"]), axisLineId: referenceSchema }, ["sketchId", "angle"]),
+  "cad.feature.sweep": objectSchema({ name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema,
+    pathSketchId: referenceSchema, pathEntityId: referenceSchema, as: aliasSchema }, ["sketchId", "pathSketchId", "pathEntityId"]),
+  "cad.feature.loft": objectSchema({ name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema,
+    endSketchId: referenceSchema, endProfileId: referenceSchema, as: aliasSchema }, ["sketchId", "endSketchId"]),
   "cad.feature.hole": {
     ...objectSchema({ ...holeFields, diameter: expressionSchema, preset: holePreset }, holeRequired),
     oneOf: [
@@ -94,6 +98,8 @@ export const CAD_COMMANDS: CommandDescriptor[] = (Object.keys(CAD_COMMAND_SCHEMA
     id === "cad.hardware.leadScrew" ? "Plan-only lead screw component. Select nominal trapezoidal or Acme, hand, 1–4 starts and length expressions. Returns the feature ID for a matching nut." :
     id === "cad.hardware.leadNut" ? "Plan-only matching nut component. Links to a lead screw feature, with a nut length and radial clearance. Native preview verifies coaxial fit." :
     id === "cad.feature.shell" ? "Plan-only native Shell. Choose one supported rectangular extrusion cap and inward wall thickness; Apply requires a valid cavity proof." :
+    id === "cad.feature.sweep" ? "Plan-only native Sweep. Choose a circle centered on one line or arc's start, with its plane perpendicular to the initial tangent." :
+    id === "cad.feature.loft" ? "Plan-only native Loft. Two axis-aligned rectangles in this component on distinct parallel planes with matching axes." :
     "Immutable semantic CAD edit. Geometry requires a successful current native rebuild; use command plans for preview and one-step Undo.",
   input: commandSchemaJson(CAD_COMMAND_SCHEMAS[id]),
 }));

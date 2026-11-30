@@ -1,4 +1,5 @@
-import { featureComponentId } from "../document/components";
+import { featureComponentId, sketchComponentId } from "../document/components";
+import { secondarySketchId } from "./featureMetadata";
 import { stableBodyIdForFeature } from "../document/ids";
 export { stableBodyIdForFeature } from "../document/ids";
 import { targetBodyIds } from "../document/bodyScopes";
@@ -77,7 +78,8 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
     if (
       feature.type === "extrude" ||
       feature.type === "revolve" ||
-      feature.type === "hole"
+      feature.type === "hole" ||
+      feature.type === "sweep" || feature.type === "loft"
     ) {
       const sketch = document.sketches[feature.sketchId];
       if (!sketch) {
@@ -112,6 +114,14 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
           message: `Feature "${feature.name}" is suppressed and will not generate a body.`,
         });
       }
+    }
+    const secondary = secondarySketchId(feature);
+    if (secondary) {
+      const sketch = document.sketches[secondary];
+      if (!sketch || sketchComponentId(document, secondary) !== featureComponentId(document, feature) ||
+          (sketch.timelineStep !== undefined && feature.timelineStep !== undefined && sketch.timelineStep >= feature.timelineStep))
+        errors.push({ id: `feature:${feature.id}:second-sketch`, source: "feature", featureId: feature.id, sourceId: feature.id,
+          message: `${feature.name} needs both of its references in upstream sketches in the same component.` });
     }
   }
 

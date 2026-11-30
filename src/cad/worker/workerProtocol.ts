@@ -72,6 +72,8 @@ export interface RebuildResult {
   /** Actual loaded native thick-solid bindings. */
   shellAvailable?: boolean;
   threadsAvailable?: boolean;
+  /** Exact planar Loft reader support in the current native provider. */
+  loftAvailable?: boolean;
   /** Explicit STEP export rebuilds only; native handles never cross the worker. */
   nativeStepExport?: NativeStepExport;
   /** Explicit disposable drawing rebuild only; native handles never cross workers. */

@@ -42,6 +42,8 @@ export type CadCommandArguments = {
   "cad.feature.extrude": FeatureInput & ExtrudeEnd & { direction?: Direction };
   "cad.feature.pocket": Named & { sketchId: string; profileId?: string; targetBodyId: string } & ({ distance: string; throughAll?: never } | { throughAll: true; distance?: never });
   "cad.feature.revolve": FeatureInput & { angle: string; axis?: "X" | "Y" | "Z"; axisLineId?: string };
+  "cad.feature.sweep": Named & { sketchId: string; profileId?: string; pathSketchId: string; pathEntityId: string };
+  "cad.feature.loft": Named & { sketchId: string; profileId?: string; endSketchId: string; endProfileId?: string };
   "cad.feature.hole": Named & { sketchId: string; centerPointIds: string[]; targetBodyIds: string[]; direction?: "positive" | "negative" } & ({ diameter: string; preset?: never } | { preset: HolePreset; diameter?: never }) & ({ depth: string; throughAll?: false } | { throughAll: true });
   "cad.hardware.fastener": Named & { size: string; length: string };
   "cad.feature.thread": Named & ThreadInput & { targetBodyId: string };

@@ -45,6 +45,11 @@ const migrations = new Map<number, Migration>([
     const { appearance: _appearance, ...legacy } = component;
     return [id, legacy];
   })) })],
+  [26, document => {
+    if (Array.isArray(document.features) && document.features.some(feature => feature?.type === "sweep" || feature?.type === "loft"))
+      throw new Error("Sweep and Loft features require project schema 27 or later.");
+    return { ...document, schemaVersion: 27 };
+  }],
 ]);
 
 function migrateV16ToV17(document: CadDocument): CadDocument {
@@ -419,6 +424,10 @@ function sanitizeFeature(feature: Feature): Feature | undefined {
     createdAt: feature.createdAt,
   };
   if (feature.type === "stepImport") return { ...base, type: "stepImport", operation: feature.operation, stepSource: feature.stepSource };
+  if (feature.type === "sweep") return { ...base, type: "sweep", operation: feature.operation, sketchId: feature.sketchId,
+    profileId: feature.profileId, pathSketchId: feature.pathSketchId, pathEntityId: feature.pathEntityId };
+  if (feature.type === "loft") return { ...base, type: "loft", operation: feature.operation, sketchId: feature.sketchId,
+    profileId: feature.profileId, endSketchId: feature.endSketchId, endProfileId: feature.endProfileId };
   if (feature.type === "fit") return { ...base, type: "fit", operation: feature.operation, sourceBodyId: feature.sourceBodyId, style: feature.style, clearance: sanitizeExpressionRef(feature.clearance), wallThickness: sanitizeExpressionRef(feature.wallThickness), followSourcePlacement: feature.followSourcePlacement };
   if (feature.type === "shell") return { ...base, type: "shell", sourceFeatureId: feature.sourceFeatureId, opening: feature.opening, wallThickness: sanitizeExpressionRef(feature.wallThickness) };
   if (feature.type === "thread") return { ...base, type: "thread", targetBodyId: feature.targetBodyId,

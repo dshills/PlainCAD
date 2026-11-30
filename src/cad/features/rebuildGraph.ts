@@ -58,6 +58,8 @@ import { getDisposableScopeMetrics } from "../kernel/disposableScope";
 import { placeDocumentPlanes, resolveDocumentPlanes, SketchPlaneTransform } from "../sketch/planes";
 import { planFeatureGraph, stableBodyIdForFeature } from "./featureGraph";
 import { resolveRevolveAxis } from "./revolveAxis";
+import { loftRectangles, sweepCircle } from "./profileSolids";
+import { secondarySketchId } from "./featureMetadata";
 import { resolveSupportedEdgeRefs } from "./topologyRefs";
 import { featurePatternTransforms, patternSource, patternToolBounds, patternBoundsMayOverlap, MAX_FEATURE_PATTERN_COUNT } from "./featurePattern";
 import type { FeaturePatternFeature } from "../document/schema";
@@ -239,6 +241,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     }
   }
   const nativeReferences = NativeKernel.isInitialized() && typeof kernel.validatePlanarFace === "function";
+  const loftAvailable = nativeReferences && String(NativeKernel.source) === "plainsolid";
   const planes = resolveDocumentPlanes(
     document,
     evaluated.values,
@@ -423,6 +426,41 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
           } catch (error) {
             errors.push({ id: `feature:${feature.id}:step-import`, source: "feature", sourceId: feature.id,
               message: error instanceof Error ? error.message : "The geometry kernel rejected the STEP geometry. Re-export the source solid." });
+          }
+          continue;
+        }
+        if (feature.type === "sweep" || feature.type === "loft") {
+          try {
+            const sourceId = feature.sketchId, secondId = secondarySketchId(feature)!;
+            const requireOriginSketch = (id: string) => {
+              const sketch = document.sketches[id], solved = solvedSketches.get(id), plane = planes.transforms.get(id);
+              if (!sketch || !solved || solved.errors.length || !plane || sketch.projections?.length || sketch.plane.type === "face" ||
+                  (sketch.plane.type === "offset" && typeof sketch.plane.base !== "string"))
+                throw new Error("Choose solved origin or origin-offset sketches without linked projections.");
+              return { solved, plane };
+            };
+            const profile = (id: string, profileId: string) => {
+              const selected = profilesBySketch.get(id)?.profiles.find(item => item.id === profileId || item.alternateIds?.includes(profileId));
+              if (!selected) throw new Error("A source profile was lost. Restore its closed sketch or choose another profile.");
+              return selected;
+            };
+            if (feature.type === "loft" && !loftAvailable) throw new Error("Rectangular Loft requires the PlainSolid geometry worker.");
+            if (!nativeReferences) throw new Error("Sweep requires a native geometry worker.");
+            const start = requireOriginSketch(sourceId), second = requireOriginSketch(secondId);
+            const section = profile(sourceId, feature.profileId);
+            const { shape, volume } = feature.type === "sweep" ? sweepCircle(kernel, section, start.plane, second.solved, second.plane, feature.pathEntityId) :
+              loftRectangles(kernel, section, start.plane, profile(secondId, feature.endProfileId), second.plane);
+            shapesToDispose.add(shape);
+            const bodyId = stableBodyIdForFeature(feature.id);
+            const mesh = withStableBodyId(kernel.tessellate(shape, TESSELLATION_LOD.default), bodyId);
+            const proof = mesh.geometryAssertions;
+            if (!isNativeGeometrySource(mesh.geometrySource) || !proof?.valid || proof.solidCount !== 1 || !(proof.volume > 0) ||
+                Math.abs(proof.volume - volume) > Math.max(1e-7, volume * 1e-8))
+              throw new Error("Native result does not match the expected solid volume. Check the profile and path geometry.");
+            setRuntimeBody(runtimeBodies, bodyId, { shape, mesh: { ...mesh, kernelOperation: feature.type }, featureId: feature.id, name: feature.name, planeKey: "" });
+          } catch (error) {
+            errors.push({ id: `feature:${feature.id}:${feature.type}`, source: "feature", sourceId: feature.id,
+              message: kernelErrorMessage(feature.type, error) });
           }
           continue;
         }
@@ -881,6 +919,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     stepExportAvailable: nativeReferences && !stepDiagnostic,
     shellAvailable,
     threadsAvailable: nativeReferences && NativeKernel.threadsAvailable(),
+    loftAvailable,
     ...(stepDiagnostic ? { stepExportDiagnostic: stepDiagnostic } : {}),
     stepImportAvailable: nativeReferences && !stepImportDiagnostic,
     ...(stepImportDiagnostic ? { stepImportDiagnostic } : {}),

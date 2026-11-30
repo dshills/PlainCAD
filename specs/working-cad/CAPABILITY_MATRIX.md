@@ -1529,3 +1529,14 @@ Measure also offers the native-proved straight boundary of a retained blind
 pocket floor, including each segment length and endpoints. Trimmed or lost
 floors lose their edge picks. These picks do not extend Fillet or Chamfer
 eligibility, or the existing To Face termination scope.
+
+### Native Sweep and Loft
+
+Use the Inspector's Sweep and loft tools or a shared command plan. Sweep takes
+one circular profile centered at the start of a straight line or circular arc,
+with a perpendicular initial section. The arc route must have clearance for the
+profile radius and an exactly represented meridian supported by the kernel.
+Loft interpolates two axis-aligned rectangles on distinct parallel planes with
+matching axes. The enclosed planar faces form a real native solid. Both create
+one new body and preserve authored profile and path references in schema 27.
+Invalid or lost references reject the preview. See [Sweep and Loft](SWEEP_LOFT.md).

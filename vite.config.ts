@@ -98,6 +98,7 @@ export default defineConfig({
           if (/\/node_modules\/(react|react-dom|scheduler|zustand|use-sync-external-store)\//.test(path)) return "react-runtime";
           if (path.includes("/node_modules/opencascade.js/")) return "opencascade-loader";
           if (path.includes("/node_modules/@phosphor-icons/react/")) return "icons";
+          if (/\/src\/viewer\/(ExtrudePreview|cameraFit|extrudeDistanceHandle)\.tsx?$/.test(path) || path.endsWith("/src/viewer/viewerControls.css")) return "model-preview";
           // The core adapters are leaves; app command registration depends on
           // stores and file actions and must stay with the application entry.
           if (/\/src\/commands\/(registry|protocol|CommandHost|interactionEvents|inputDriver|nativeEvents|artifacts)\.tsx?$/.test(path)) return "command-runtime";

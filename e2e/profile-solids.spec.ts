@@ -1,0 +1,109 @@
+import { expect, test, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import type { CadCommandArguments } from "../src/commands/cadCommandTypes";
+import type { JsonValue } from "../src/commands/registry";
+import { stlSignedVolume } from "./aiAcceptanceHelpers";
+import { expectedGeometrySource } from "./expectedGeometrySource";
+
+function commands(page: Page) {
+  const run = async <T,>(command: string, args: JsonValue = {}): Promise<T> => {
+    const response = await page.evaluate(async input => {
+      const { command, args } = JSON.parse(input) as { command: string; args: JsonValue };
+      const found = await window.plaincadCommands.list();
+      if (!found.ok) throw new Error(found.error.message);
+      return window.plaincadCommands.execute({ command, session: (found.value as { session: number }).session, arguments: args });
+    }, JSON.stringify({ command, args }));
+    if (!response.ok) throw new Error(response.error.message);
+    return response.value as T;
+  };
+  const cad = <C extends keyof CadCommandArguments>(command: C, args: CadCommandArguments[C]) => run<{ id: string; entityIds: string[] }>(command, args as JsonValue);
+  const plan = (command: "cad.feature.sweep" | "cad.feature.loft", args: JsonValue) =>
+    run<{ planId: string; results: { bodyId: string }[] }>("plan.preview", { steps: [{ command, arguments: args }] });
+  return { run, cad, plan };
+}
+
+interface NativeSnapshot {
+  history: { undo: number };
+  rebuild: { native: boolean; bodies: Array<{ id: string; bounds: { min: number[]; max: number[] }; assertions: { valid: boolean; solidCount: number; volume: number } }> };
+}
+
+function assertBody(snapshot: NativeSnapshot, volume: number, min: number[], max: number[]) {
+  expect(snapshot.rebuild.native).toBe(true);
+  expect(snapshot.rebuild.bodies).toHaveLength(1);
+  const body = snapshot.rebuild.bodies[0];
+  expect(body.assertions).toMatchObject({ valid: true, solidCount: 1 });
+  expect(body.assertions.volume).toBeCloseTo(volume, 6);
+  const tolerance = expectedGeometrySource === "opencascade" ? 0.002 : 0.00001;
+  min.forEach((value, index) => expect(Math.abs(body.bounds.min[index] - value)).toBeLessThan(tolerance));
+  max.forEach((value, index) => expect(Math.abs(body.bounds.max[index] - value)).toBeLessThan(tolerance));
+  return body.id;
+}
+
+for (const arc of [false, true]) {
+  test(`${arc ? "Circular arc" : "Line"} sweep creates a native, editable solid on its authored path`, async ({ page }) => {
+    const { run, cad, plan } = commands(page);
+    await page.goto("/");
+    await page.waitForFunction(() => Boolean(window.plaincadCommands));
+    const radius = await cad("cad.parameter.add", { name: "section_radius", expression: "2mm" });
+    const start = await cad("cad.sketch.create", { name: "Circular section", plane: arc ? "XZ" : "XY" });
+    await cad("cad.sketch.circle", { sketchId: start.id, center: { x: arc ? "10mm" : "0mm", y: "0mm" }, radius: "section_radius" });
+    const path = await cad("cad.sketch.create", { name: "Path", plane: arc ? "XY" : "XZ" });
+    const edge = arc ? await cad("cad.sketch.arc", { sketchId: path.id, center: { x: "0mm", y: "0mm" },
+      start: { x: "10mm", y: "0mm" }, end: { x: "0mm", y: "10mm" } }) :
+      await cad("cad.sketch.line", { sketchId: path.id, start: { x: "0mm", y: "0mm" }, end: { x: "0mm", y: "-20mm" } });
+    const args = { sketchId: start.id, pathSketchId: path.id, pathEntityId: edge.entityIds[0] };
+    await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
+    const preview = await plan("cad.feature.sweep", args);
+    await run("plan.apply", { planId: preview.planId });
+    const initialVolume = arc ? 20 * Math.PI ** 2 : 80 * Math.PI;
+    const initial = await run<NativeSnapshot>("runtime.awaitNative");
+    const id = assertBody(initial, initialVolume, arc ? [0, 0, -2] : [-2, -2, -20], arc ? [12, 12, 2] : [2, 2, 0]);
+    expect(id).toBe(preview.results[0].bodyId);
+    if (arc) {
+      await expect(run("plan.preview", { steps: [{ command: "cad.parameter.update", arguments: { parameterId: radius.id, expression: "12mm" } }] }))
+        .rejects.toThrow(/sweep circle radius must be smaller than the path bend radius/i);
+      expect((await run<NativeSnapshot>("runtime.awaitNative")).rebuild.bodies).toEqual(initial.rebuild.bodies);
+      await run("plan.cancel");
+    }
+    await cad("cad.parameter.update", { parameterId: radius.id, expression: "3mm" });
+    const changed = await run<NativeSnapshot>("runtime.awaitNative");
+    expect(assertBody(changed, initialVolume * 9 / 4, arc ? [0, 0, -3] : [-3, -3, -20], arc ? [13, 13, 3] : [3, 3, 0])).toBe(id);
+    await run("history.undo");
+    expect((await run<NativeSnapshot>("runtime.awaitNative")).rebuild.bodies).toEqual(initial.rebuild.bodies);
+  });
+}
+
+test("selection details previews a native rectangular loft and preserves it through save, reopen and STL", async ({ page }, info) => {
+  const { run, cad, plan } = commands(page);
+  await page.goto("/");
+  await page.waitForFunction(() => Boolean(window.plaincadCommands));
+  const width = await cad("cad.parameter.add", { name: "upper_width", expression: "8mm" });
+  const base = await cad("cad.sketch.create", { name: "Base rectangle", plane: "XY" });
+  await cad("cad.sketch.rectangle", { sketchId: base.id, width: "20mm", height: "10mm" });
+  const upper = await cad("cad.sketch.create", { name: "Upper rectangle", plane: "XY", offset: "12mm" });
+  await cad("cad.sketch.rectangle", { sketchId: upper.id, origin: { x: "2mm", y: "3mm" }, width: "upper_width", height: "4mm" });
+  await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
+  await run("selection.set", { kind: "sketch", id: base.id });
+  const details = page.getByText("Sweep and loft", { exact: true });
+  await details.click();
+  await page.getByLabel("Solid operation").selectOption("loft");
+  if (expectedGeometrySource === "opencascade") {
+    await expect(page.getByRole("button", { name: "Preview Loft", exact: true })).toBeDisabled();
+    await expect(plan("cad.feature.loft", { sketchId: base.id, endSketchId: upper.id })).rejects.toThrow(/Loft requires the PlainSolid geometry worker/);
+    return;
+  }
+  await page.getByRole("button", { name: "Preview Loft", exact: true }).click();
+  await page.getByRole("button", { name: "Apply command plan", exact: true }).click();
+  const initial = await run<NativeSnapshot>("runtime.awaitNative");
+  const id = assertBody(initial, 1248, [0, 0, 0], [20, 10, 12]);
+  await cad("cad.parameter.update", { parameterId: width.id, expression: "10mm" });
+  expect(assertBody(await run<NativeSnapshot>("runtime.awaitNative"), 1320, [0, 0, 0], [20, 10, 12])).toBe(id);
+  const saved = await run<{ text: string }>("document.serialize");
+  await run("document.import", { text: saved.text });
+  expect(assertBody(await run<NativeSnapshot>("runtime.awaitNative"), 1320, [0, 0, 0], [20, 10, 12])).toBe(id);
+  const download = page.waitForEvent("download");
+  await run("file.exportStl");
+  const path = info.outputPath("loft.stl");
+  await (await download).saveAs(path);
+  expect(stlSignedVolume(await readFile(path))).toBeCloseTo(1320, 3);
+});

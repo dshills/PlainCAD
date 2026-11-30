@@ -731,6 +731,13 @@ function validatePersistedFields(document: CadDocument): ValidationIssue[] {
       checkFeature(feature.operation === "newBody", "A STEP import must create a new body.");
       checkFeature(typeof feature.componentId === "string" && feature.componentId !== document.rootComponentId, "A STEP import needs its own component.");
     }
+    if (feature.type === "sweep" || feature.type === "loft") {
+      const id = (value: unknown) => typeof value === "string" && value.trim().length > 0 && value.length <= 300;
+      const second = feature.type === "sweep" ? feature.pathSketchId : feature.endSketchId;
+      const entry = feature.type === "sweep" ? feature.pathEntityId : feature.endProfileId;
+      checkFeature(feature.operation === "newBody" && id(feature.sketchId) && id(feature.profileId) && id(second) && id(entry) &&
+        second !== feature.sketchId, "Sweep and Loft require two distinct sketches and valid profile or path references.");
+    }
     if (feature.type === "fit") {
       checkFeature(typeof feature.componentId === "string" && feature.componentId !== document.rootComponentId, "A fitted part requires its own explicit non-root component.");
       checkFeature(typeof feature.sourceBodyId === "string" && feature.sourceBodyId.startsWith("body:") && feature.sourceBodyId.length <= 320 && ["enclosure", "bracket", "adapter"].includes(feature.style) && feature.operation === "newBody" && expression(feature.clearance) && expression(feature.wallThickness) && typeof feature.followSourcePlacement === "boolean", "Malformed fitted part. Choose a source body, supported style, clearance and wall expressions.");

@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Saved finishes and current-format files for the older gallery examples.
 - Result: Type checks, 1698 unit/component tests, four real WASM contracts and build/bundle budget (69 bundles, largest 497.49 kB) passed. All 349 development cases were verified across the full run and corrected rendering checks; all 78 production cases passed. Three outdated material/detail-warmup expectations were updated; see the checkpoint record below.
-- Completed items since that full gate: **2**.
-- Next full gate: after 3 more completed items.
+- Completed items since that full gate: **3**.
+- Next full gate: after 2 more completed items.
 
 ## Completed batch
 
@@ -2033,3 +2033,19 @@ passed re-review.
   Cooling manifold example shared one fin, preserved adjacent geometry, and
   restored its original native volumes with AI Undo. Built command agent passed
   its production CSP workflow.
+
+## Item 3: native profile solids (2026-11-30)
+
+Sweep one circular section along a straight line or an arc, and loft two
+parallel rectangles with PlainSolid. Both use the shared native plan preview
+and preserve the source profile/path references. Review verified proof currency
+and eligibility after the input/preview fixes and explicit Loft kernel guard.
+
+- Reduced gate passed: 1700 unit/component tests, four native WASM contracts,
+  type checks, build (71 bundles, largest 490.15 kB), six development and sixteen
+  production smoke cases. The shared preview chunk is below budget without a
+  circular chunk warning.
+- Three focused PlainSolid browser cases proved exact volumes, parameter-driven
+  loft edits, rejection of excessive sweep radius, save/open and signed STL.
+  All three comparison cases passed under OpenCascade, including Loft's explicit
+  unsupported-provider diagnostic.
