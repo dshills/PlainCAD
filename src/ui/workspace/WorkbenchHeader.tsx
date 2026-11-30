@@ -100,7 +100,7 @@ export function WorkbenchHeader({ context }: { context: CommandContext }) {
               />
               <CommandButton command="file.saveProjectAs" label="Save As…" context={context} />
               <CommandButton command="file.downloadProject" label="Download editable copy" context={context} />
-              <CommandButton command="file.importStep" label="Import STEP solid" context={context} />
+              <CommandButton command="file.importStep" label="Import STEP" context={context} />
               <CommandButton command="file.projectGallery" label="Project gallery" context={context} />
               <CommandButton
                 command="file.saveOrExport"

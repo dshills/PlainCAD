@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Expanded native picking, focused AI, Sweep/Loft, shop drawings, and assembly motion.
 - Result: `npm run release:check` passed: type checks, 1708 unit/component tests, 4 native WASM contracts, production build and bundle budget (72 bundles, largest 492.50 kB), 358 development and 78 production browser tests.
-- Completed items since that full gate: **4**.
-- Next full gate: after 1 more completed items.
+- Completed items since that full gate: **5**.
+- Next full gate: after the final priority in the current five-item batch, as requested.
 
 ## Completed batch
 
@@ -2142,3 +2142,19 @@ tolerances. Lost dimensions require repair or removal before saving or export.
   tests, and sixteen production smoke tests.
 - Five native development and two built-app drawing cases passed with mouse and
   keyboard picks, rebuild, repair, save/open, and SVG/PDF/DXF export.
+
+## Multi-solid STEP round trip (priority 4 of 5, 2026-11-30)
+
+Supported independent PlainSolid export roots within the 512 KiB import limit
+become individually positioned components in a single undoable operation.
+The importer retains each original entity graph and checks all parts natively
+before Apply. Malformed or unsupported geometry blocks the whole operation.
+
+- Independent internal review passed within the documented import budget.
+- Reduced gate passed: type checks, 1718 unit/component tests, five native WASM
+  contracts, 72 production bundles (largest 499.49 kB), six development smoke
+  tests, and sixteen production smoke tests.
+- Three development and two built-app STEP cases passed. The new round trip
+  checked invalid-root rejection, exact native volumes and world bounds,
+  one-step Undo, save/open, and re-export.
+- The full gate follows the final priority, per the requested batch cadence.

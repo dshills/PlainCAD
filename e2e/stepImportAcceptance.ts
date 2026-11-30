@@ -3,6 +3,7 @@ import { expect, type Page, type TestInfo } from "@playwright/test";
 import type { CadDocument } from "../src/cad/document/schema";
 import type { CommandRequest, CommandResponse } from "../src/commands/registry";
 import { stlSignedVolume } from "./aiAcceptanceHelpers";
+import { assertStepProofs, expectedStepProofs, generatePublicStep, loadStepFixture, observeStepProofs, stepTranscripts } from "./stepExportHelpers";
 
 export async function stepFixture() {
   const project = JSON.parse(await readFile("src/persistence/fixtures/schema-v21.pcaddoc", "utf8")) as CadDocument;
@@ -38,7 +39,7 @@ export async function openStepImport(page: Page) {
   await page.keyboard.press("Control+k");
   await page.getByRole("textbox", { name: "Filter commands" }).fill("file.importStep");
   await page.locator('button[data-command="file.importStep"]').click();
-  return page.getByRole("dialog", { name: "Import STEP solid", exact: true });
+  return page.getByRole("dialog", { name: "Import STEP", exact: true });
 }
 export async function assertStepImportWorkflow(page: Page, info: TestInfo, production = false) {
   const response = await page.goto("/");
@@ -105,4 +106,71 @@ export async function assertStepImportWorkflow(page: Page, info: TestInfo, produ
   const stl = info.outputPath("imported-step.stl");
   await (await stlDownload).saveAs(stl);
   expect(Math.abs(stlSignedVolume(await readFile(stl)) - volume)).toBeLessThan(0.5);
+}
+
+export async function assertIndependentStepRoundTrip(page: Page, info: TestInfo, checkFailure = false) {
+  await observeStepProofs(page);
+  await loadStepFixture(page);
+  const exportDialog = await generatePublicStep(page);
+  const originalProof = (await stepTranscripts(page)).at(-1)!;
+  assertStepProofs(originalProof);
+  const download = page.waitForEvent("download");
+  await exportDialog.getByRole("button", { name: "Download STEP file", exact: true }).click();
+  const exchange = info.outputPath("independent-solids.step");
+  await (await download).saveAs(exchange);
+  await expect(exportDialog).toBeHidden();
+
+  expect(await stepCommand(page, { command: "file.newProject" })).toMatchObject({ ok: true });
+  const dialog = await openStepImport(page);
+  const before = snapshot(await stepCommand(page, { command: "runtime.snapshot" }));
+  const file = dialog.getByLabel("STEP file", { exact: true });
+  if (checkFailure) {
+    const original = await readFile(exchange, "utf8");
+    let solids = 0;
+    const damaged = original.replace(/MANIFOLD_SOLID_BREP\(/g, type => ++solids === 2 ? "UNSUPPORTED_SOLID(" : type);
+    expect(solids).toBe(2);
+    await file.setInputFiles({ name: "broken-pair.step", mimeType: "application/step", buffer: Buffer.from(damaged) });
+    await expect(dialog.getByRole("alert")).toBeVisible();
+    expect(await stepCommand(page, { command: "file.applyStepImport" })).toMatchObject({ ok: false });
+    const rejected = snapshot(await stepCommand(page, { command: "runtime.snapshot" }));
+    expect(rejected.document).toEqual(before.document);
+    expect(rejected.history.undo).toBe(before.history.undo);
+  }
+
+  await file.setInputFiles(exchange);
+  await expect(dialog.getByRole("status")).toHaveText("2 native solids ready.");
+  await expect(dialog.getByRole("list", { name: "Imported solids" }).getByRole("listitem")).toHaveText(expectedStepProofs().map((proof, index) => `independent-solids · solid ${index + 1} · ${proof.volume.toFixed(3)} mm³`));
+  expect(snapshot(await stepCommand(page, { command: "runtime.snapshot" })).document).toEqual(before.document);
+  await dialog.getByRole("button", { name: "Add 2 STEP solids" }).click();
+  await expect(dialog).toBeHidden();
+  const accepted = snapshot(await stepCommand(page, { command: "runtime.awaitNative" }));
+  const componentIds = accepted.document.features.map(feature => feature.componentId!);
+  expect(new Set(componentIds).size).toBe(2);
+  expect(componentIds.map(id => accepted.document.components[id].name)).toEqual([
+    "independent-solids · solid 1", "independent-solids · solid 2",
+  ]);
+  expect(accepted.history.undo).toBe(before.history.undo + 1);
+  expect(accepted.rebuild.native).toBe(true);
+  expect(accepted.rebuild.bodies).toHaveLength(2);
+  expect(await stepCommand(page, { command: "history.undo" })).toMatchObject({ ok: true });
+  expect(snapshot(await stepCommand(page, { command: "runtime.snapshot" })).document).toEqual(before.document);
+  expect(await stepCommand(page, { command: "history.redo" })).toMatchObject({ ok: true });
+  expect(snapshot(await stepCommand(page, { command: "runtime.awaitNative" })).rebuild.bodies).toEqual(accepted.rebuild.bodies);
+
+  const save = page.waitForEvent("download");
+  expect(await stepCommand(page, { command: "file.saveProject" })).toMatchObject({ ok: true });
+  const projectPath = info.outputPath("round-trip.pcaddoc");
+  await (await save).saveAs(projectPath);
+  expect(await stepCommand(page, { command: "file.openProject", arguments: {
+    file: { name: "round-trip.pcaddoc", text: await readFile(projectPath, "utf8") },
+  } })).toMatchObject({ ok: true });
+  const reopened = snapshot(await stepCommand(page, { command: "runtime.awaitNative" }));
+  expect(reopened.document.features.map(feature => feature.componentId)).toEqual(componentIds);
+  expect(reopened.rebuild.bodies).toEqual(accepted.rebuild.bodies);
+
+  const secondExport = await generatePublicStep(page);
+  const importedProof = (await stepTranscripts(page)).at(-1)!;
+  assertStepProofs(importedProof);
+  expect(importedProof.bodyIds).toEqual(reopened.rebuild.bodies.map(body => body.id));
+  await secondExport.getByRole("button", { name: "Cancel STEP export" }).click();
 }

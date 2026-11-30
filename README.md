@@ -576,11 +576,11 @@ contains geometric solids; editable history and component hierarchy stay in the
 project file. PlainSolid exports support up to 32 bodies, 1 MiB and 60 seconds. See
 [STEP export](specs/working-cad/STEP_EXPORT.md) for binding and geometry limits.
 
-Use **File → Import STEP solid** (or the command palette) to preview a local
-`.step`/`.stp` file and add its single closed solid as a separate component.
-The native solid keeps its original dimensions and position. Save the editable
-project to reopen it without the original file. Imported geometry has no source
-sketch or feature history. See [STEP import limits](specs/working-cad/STEP_IMPORT.md).
+Use **File → Import STEP** (or the command palette) to preview a local `.step`
+or `.stp` file. PlainCAD imports supported single-solid files and reopens its own
+independent multi-solid exports within the 512 KiB import limit. Apply adds one
+positioned component per solid as a single Undo step. Save the editable project
+to reopen it without the source file. See [STEP import limits](specs/working-cad/STEP_IMPORT.md).
 
 The viewport and native previews expose **Fit model** / **Fit preview** at compact
 widths. Fitted views keep the complete model visible when docks or the canvas

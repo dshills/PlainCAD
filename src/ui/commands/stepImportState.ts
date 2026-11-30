@@ -7,8 +7,7 @@ import type { RebuildResult } from "../../cad/worker/workerProtocol";
 export interface StepImportPreview {
   document: CadDocument;
   result: RebuildResult;
-  componentId: string;
-  featureId: string;
+  parts: Array<{ name: string; componentId: string; bodyId: string }>;
 }
 
 export interface StepImportFrame {
@@ -16,7 +15,6 @@ export interface StepImportFrame {
   sourceResult?: RebuildResult;
   session: number;
   busy: boolean;
-  name?: string;
   preview?: StepImportPreview;
   error?: string;
 }

@@ -1342,12 +1342,12 @@ The local part library saves one self-contained editable component with a bounde
 
 Native STEP export uses a disposable geometry worker to rebuild selected bodies at saved world poses, write real STEP solids and reimport the actual file. Download requires current matching native BRep validity, solid/root counts, exact volumes, bounds and millimetre units. Separate bodies remain separate; editable history, labels and assembly structure are retained in project files. Cancellation, changed documents and native failures produce diagnostics without authorizing stale downloads. See [STEP export](STEP_EXPORT.md).
 
-Native STEP import previews a bounded local exchange file containing one root
-and one closed solid. Apply adds an independent component with stable body
-identity and exact native geometry; Cancel and Undo leave the accepted project
-unchanged or restore it. Schema 21 stores the original STEP source, never runtime
-proofs or meshes. Source dimensions and placement survive save/open. Supported planar faces
-can anchor sketches before modifiers, as described below. See [STEP import](STEP_IMPORT.md).
+Native STEP import previews a supported single closed solid or up to 32
+independent solids from PlainCAD’s own PlainSolid export within the 512 KiB
+import limit. Apply adds one component per solid as one Undo step. Schema 21
+stores the bounded STEP source for each component. Native dimensions and world
+placement survive save/open. Supported planar faces can anchor sketches before
+modifiers. See [STEP import](STEP_IMPORT.md).
 
 ## Assembly joints (schemas 18 and 29)
 

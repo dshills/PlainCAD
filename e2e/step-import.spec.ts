@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { assertStepImportWorkflow, openStepImport, stepFixture, stepCommand } from "./stepImportAcceptance";
+import { assertIndependentStepRoundTrip, assertStepImportWorkflow, openStepImport, stepFixture, stepCommand } from "./stepImportAcceptance";
 
 test("STEP UI and JSON import preserve placed native geometry, cancel, undo, save/open and STL", async ({ page }, info) => {
   await assertStepImportWorkflow(page, info);
@@ -16,7 +16,7 @@ test("same-ID project replacement aborts the pending native STEP preview and for
   try {
     await dialog.getByLabel("STEP file", { exact: true }).setInputFiles(await stepFixture());
     await requested;
-    await expect(dialog.getByRole("status")).toContainText("Validating STEP solid");
+    await expect(dialog.getByRole("status")).toContainText("Validating STEP geometry");
     await page.evaluate(async () => {
       const storePath = "/src/state/useCadStore.ts";
       const store = (await import(storePath)).useCadStore;
@@ -26,4 +26,8 @@ test("same-ID project replacement aborts the pending native STEP preview and for
     expect(await stepCommand(page, { command: "file.applyStepImport" })).toMatchObject({ ok: false, error: { code: "unavailable" } });
     expect(await stepCommand(page, { command: "runtime.snapshot" })).toMatchObject({ ok: true, value: { document: { features: [] }, history: { undo: 0 } } });
   } finally { release(); }
+});
+
+test("a multi-root STEP export adds positioned components in one step, rejects an invalid solid atomically and reopens losslessly", async ({ page }, info) => {
+  await assertIndependentStepRoundTrip(page, info, true);
 });
