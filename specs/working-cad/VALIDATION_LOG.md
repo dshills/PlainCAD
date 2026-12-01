@@ -9,7 +9,7 @@ missing or the count cannot be determined, establish a baseline with the full ga
 ## Last successful full gate
 
 - Date: 2026-12-01.
-- Change: Dimensioned sketch slots and fillets, solid Combine, associative construction planes, hollow Sweep, and linked part instances.
+- Change: PlainSolid kernel pin at `c8a6a456`.
 - Result: `npm run release:check` passed: type checks, 1732 unit/component tests, seven native WASM contracts, production build and bundle budget (74 bundles, largest 470.21 kB), 374 development and 91 production browser tests.
 - Completed items since that full gate: **0**.
 - Next full gate: after 5 more completed items.
@@ -2271,3 +2271,25 @@ cursor, and the shop drawing BOM groups quantities by source.
   detach, STEP, save/open, positioned STL export, and grouped quantities.
 - The full release gate passed after all five priorities were implemented.
   All 374 development and 91 production browser tests passed.
+
+## PlainSolid kernel pin at c8a6a456 (2026-12-01)
+
+Item 1 after the linked-instances full gate, run with the full gate on request.
+Moved the kernel pin from `463c79ea` to PlainSolid's published `main` at
+`c8a6a456`, which adds cones and tori to the general Boolean and meshes those
+results with the chart mesher. The capability matrix links the readiness record
+at that revision. The hollow Sweep bridge patch had one hunk whose context
+changed upstream in `analytic.go`; its context lines now match, and its changes
+are unchanged. No application code changes. `npm run kernel:plainsolid` fetched
+and built the committed source with Go 1.27.4; the WASM hash is
+`e4c1dbf3c30fd856bb1ae02356ac26414c9ef3e3b3aeee841a1d6d1480bc4919`.
+
+- Full gate passed: type checks, 1732 unit/component tests, seven native WASM
+  contracts, 74 production bundles (largest 470.21 kB), 374 development and 91
+  production browser tests.
+- On the earlier base `e0ae99c`, all 42 gallery projects rebuilt in Node
+  through the pinned WASM; the slowest, the ORBIT drive housing, took about
+  12 s. That pass was not repeated on this base.
+- PlainSolid's nine-gate qualification passed the same kernel source at
+  `0d18db04` (`c8a6a456` adds only records) against the application at
+  `66a61ba`, not at this revision.

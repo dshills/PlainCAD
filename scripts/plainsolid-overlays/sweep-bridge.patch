@@ -30,16 +30,16 @@
  }
 
  func (b *Bridge) putAnalytic(s trimmed.Solid, volume, area float64) (Shape, error) {
-@@ -86,6 +87,9 @@
+@@ -88,6 +89,9 @@
  }
 
  func (a *analyticBody) tessellate(o parametric.TessellationOptions) (mesh.Mesh, error) {
 +	if a.sweepTube != nil {
 +		return a.sweepTube.tessellate(o)
 +	}
- 	if a.stepRevolution != nil && a.stepRevolution.conical != nil {
- 		return a.stepRevolution.tessellateConical(context.Background(), o)
- 	}
+ 	if a.general && revolvedFaces(a.solid) {
+ 		// A result of the general Boolean with a cone or a torus is
+ 		// meshed in the charts of its faces.
 @@ -137,6 +141,11 @@
  		return nil, err
  	}
