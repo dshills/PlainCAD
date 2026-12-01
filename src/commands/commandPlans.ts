@@ -10,6 +10,7 @@ import { useCadStore } from "../state/useCadStore";
 import { useCommandPlan, type CommandPlanFrame } from "../state/commandPlanState";
 import { clearAiCanvasPreview, currentAiCanvasPreview, publishCommandCanvasPreview, useAiCanvasPreview } from "../state/aiCanvasPreview";
 import { applyCadCommand, type CadCommandCall } from "./cadCommandOperations";
+import type { SplitBodyInput } from "./cadCommandTypes";
 import { isCadCommandId } from "./cadCommands";
 import { objectArguments, stringArgument } from "./protocol";
 import { bindCommand, reportAppliedCommand, type JsonValue } from "./registry";
@@ -158,6 +159,14 @@ export async function previewCommandPlan(value: CommandPlanInput) {
     useCommandPlan.setState({ progress: "Checking final native geometry" });
     if (!result) result = await previewModeling(document, abort.signal);
     ensureCurrent(); nativeProof(result, document);
+    if (calls.length === 1 && calls[0].command === "cad.feature.split") {
+      frame.split = calls[0].arguments as unknown as SplitBodyInput;
+      if (frame.split.keep === "both") {
+        const [negative, positive] = (frame.results[0] as { bodyIds: string[] }).bodyIds;
+        result = { ...result, meshes: result.meshes.map(mesh => mesh.bodyId === negative
+          ? { ...mesh, color: "#64adbf" } : mesh.bodyId === positive ? { ...mesh, color: "#d79b55" } : mesh) };
+      }
+    }
     frame.document = document; frame.result = result;
     const before = frame.beforeResult?.meshes ?? [];
     const changed = (a: RebuildResult["meshes"][number], b: RebuildResult["meshes"][number]) => {

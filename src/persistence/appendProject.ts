@@ -1,4 +1,5 @@
 import { planeFaceReferences } from "../cad/document/constructionPlaneReferences";
+import { createsBody } from "../cad/document/bodyScopes";
 import { isPocketEdgeRole } from "../cad/document/bodyScopes";
 import { createExtrudeEdgeRef, stableExtrudeEdgeId } from "../cad/features/topologyRefs";
 import type { CadDocument, FacePlaneReference, Feature, Sketch, SketchEntity, SketchPlaneReference, TopologyRef } from "../cad/document/schema";
@@ -71,7 +72,7 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
     return newId(prefix, id);
   };
   const body = (id: string) => {
-    const owner = features.find((f) => stableBodyIdForFeature(f.id) === id && "operation" in f && f.operation === "newBody");
+    const owner = features.find((f) => stableBodyIdForFeature(f.id) === id && createsBody(f));
     if (!owner)
       throw new Error(`Source body ${id} is missing or outside the selected component. Choose all components or repair the source project.`);
     return stableBodyIdForFeature(remap(owner.id));
@@ -188,6 +189,8 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
       case "loft": return { ...f, id: base.id, componentId: base.componentId, sketchId: remap(f.sketchId), profileId: profile(f.sketchId, f.profileId),
         endSketchId: remap(f.endSketchId), endProfileId: profile(f.endSketchId, f.endProfileId) };
       case "fit": return { ...f, id: base.id, componentId: base.componentId, sourceBodyId: body(f.sourceBodyId) };
+      case "split": return { ...f, id: base.id, componentId: base.componentId, targetBodyId: body(f.targetBodyId),
+        plane: f.plane.type === "origin" ? f.plane : { ...f.plane, sketchId: remap(f.plane.sketchId) } };
       case "combine": return { ...f, id: base.id, componentId: base.componentId, targetBodyId: body(f.targetBodyId), toolBodyId: body(f.toolBodyId) };
       case "shell": return { ...f, id: base.id, componentId: base.componentId, sourceFeatureId: remap(f.sourceFeatureId) };
       case "thread": return { ...f, id: base.id, componentId: base.componentId, targetBodyId: body(f.targetBodyId) };
@@ -307,6 +310,7 @@ function occupiedDocumentIds(document: CadDocument): Set<string> {
       case "sweep": ids.add(feature.pathSketchId); feature.pathEntityIds.forEach(id => ids.add(id)); break;
       case "loft": ids.add(feature.endSketchId); break;
       case "fit": addBody(feature.sourceBodyId); break;
+      case "split": addBody(feature.targetBodyId); if (feature.plane.type === "sketch") ids.add(feature.plane.sketchId); break;
       case "combine": addBody(feature.targetBodyId); addBody(feature.toolBodyId); break;
       case "shell": ids.add(feature.sourceFeatureId); break;
       case "thread": addBody(feature.targetBodyId); break;

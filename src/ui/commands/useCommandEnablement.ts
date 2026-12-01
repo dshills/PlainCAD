@@ -16,7 +16,7 @@ import { useInspectionState } from "../../state/inspectionState";
 import { useSketchProjection } from "./sketchProjectionState";
 import { useReusablePart } from "./reusablePartState";
 import { useFacePocket } from "./facePocketCommand";
-import { useCombine, useFeaturePattern } from "./interactionDraftState";
+import { useCombine, useFeaturePattern, useSplitBody } from "./interactionDraftState";
 import { useSketchReplication } from "./sketchReplicationState";
 import { useSketchOffset } from "./sketchOffsetState";
 import { useAiFeatureAddition } from "./aiFeatureAdditionState";
@@ -44,6 +44,7 @@ import { useAiDrawer } from "./aiCommand";
 
 export function useCommandEnablement() {
   useCommandPlan(state => state.frame);
+  useSplitBody(state => state.frame);
   useCombine(state => state.frame);
   useReferenceRepair(state => state.frame);
   useAiHistory(state => state.transaction);

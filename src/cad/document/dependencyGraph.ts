@@ -1,7 +1,7 @@
 import { planeFeatureIds } from "./constructionPlaneReferences";
 import type { CadDocument, SelectionRef } from "./schema";
 import { documentTimeline } from "./timelineOrdering";
-import { absorbedBodyIds, featureBodyInputs, targetBodyIds } from "./bodyScopes";
+import { absorbedBodyIds, createsBody, featureBodyInputs, targetBodyIds } from "./bodyScopes";
 import { stableBodyIdForFeature } from "../features/featureGraph";
 import { secondarySketchId } from "../features/featureMetadata";
 import {
@@ -117,11 +117,7 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
   });
   const owners = new Map(
     document.features
-      .filter(
-        (f) =>
-          "operation" in f &&
-          f.operation === "newBody",
-      )
+      .filter(createsBody)
       .map((f) => [stableBodyIdForFeature(f.id), f]),
   );
   const bodyWriters = new Map<string, string>();
@@ -141,6 +137,8 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
       to = dependencyKey("feature", f.id);
     if ("sketchId" in f)
       connect(reference("sketch", f.sketchId), to, "Source sketch");
+    if (f.type === "split" && f.plane.type === "sketch")
+      connect(reference("sketch", f.plane.sketchId), to, "Split plane sketch");
     const secondary = secondarySketchId(f);
     if (secondary) connect(reference("sketch", secondary), to, f.type === "sweep" ? "Sweep path" : "Loft end profile");
     if (f.type === "fit") { const owner = owners.get(f.sourceBodyId); connect(reference("feature", bodyWriters.get(f.sourceBodyId) ?? owner?.id ?? f.sourceBodyId), to, "Fitted reference envelope"); }
@@ -188,14 +186,9 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
     }
     // Suppressed operations retain authored edges but never become an active writer.
     if (!f.suppressed) {
-      if (
-        "operation" in f &&
-        f.operation === "newBody"
-      )
-        bodyWriters.set(stableBodyIdForFeature(f.id), f.id);
-      else
-        for (const bodyId of targetBodyIds(f))
-          if (!absorbed.has(bodyId)) bodyWriters.set(bodyId, f.id);
+      if (createsBody(f)) bodyWriters.set(stableBodyIdForFeature(f.id), f.id);
+      for (const bodyId of targetBodyIds(f))
+        if (!absorbed.has(bodyId)) bodyWriters.set(bodyId, f.id);
       for (const id of absorbedBodyIds(f)) {
         absorbed.set(id, f);
         bodyWriters.delete(id);

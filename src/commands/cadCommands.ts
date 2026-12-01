@@ -42,6 +42,13 @@ const constructionPlane: CommandSchema = {
   objectSchema({ type: enumSchema(["midplane"]), firstFace: faceReference, secondFace: faceReference }, ["type", "firstFace", "secondFace"]),
   objectSchema({ type: enumSchema(["pathNormal"]), pathSketchId: referenceSchema, pathEntityId: referenceSchema }, ["type", "pathSketchId", "pathEntityId"]),
 ] };
+const splitPlane: CommandSchema = {
+  ...objectSchema({ type: enumSchema(["origin", "sketch"]), plane: enumSchema(["XY", "XZ", "YZ"]), offset: expressionSchema, sketchId: referenceSchema }, ["type"]),
+  oneOf: [
+    objectSchema({ type: enumSchema(["origin"]), plane: enumSchema(["XY", "XZ", "YZ"]), offset: expressionSchema }, ["type", "plane", "offset"]),
+    objectSchema({ type: enumSchema(["sketch"]), sketchId: referenceSchema }, ["type", "sketchId"]),
+  ],
+};
 const extrusionFields = { ...featureProperties, direction };
 const pocketFields = { name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema, targetBodyId: referenceSchema, as: aliasSchema };
 const throughAll: CommandSchema = { type: "boolean", enum: [true], description: "Use true instead of distance to cut through the explicit body." };
@@ -94,6 +101,8 @@ export const CAD_COMMAND_SCHEMAS = {
   },
   "cad.feature.loft": objectSchema({ name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema,
     endSketchId: referenceSchema, endProfileId: referenceSchema, as: aliasSchema }, ["sketchId", "endSketchId"]),
+  "cad.feature.split": objectSchema({ name: nameSchema, targetBodyId: referenceSchema, plane: splitPlane,
+    keep: enumSchema(["both", "negative", "positive"]), as: aliasSchema }, ["targetBodyId", "plane", "keep"]),
   "cad.feature.combine": objectSchema({ name: nameSchema, targetBodyId: referenceSchema, toolBodyId: referenceSchema,
     operation: enumSchema(["cut", "join"]), keepTool: bool, as: aliasSchema }, ["targetBodyId", "toolBodyId", "operation", "keepTool"]),
   "cad.feature.hole": {
@@ -125,6 +134,7 @@ export const CAD_COMMANDS: CommandDescriptor[] = (Object.keys(CAD_COMMAND_SCHEMA
     id === "cad.hardware.leadScrew" ? "Plan-only lead screw component. Select nominal trapezoidal or Acme, hand, 1–4 starts and length expressions. Returns the feature ID for a matching nut." :
     id === "cad.hardware.leadNut" ? "Plan-only matching nut component. Links to a lead screw feature, with a nut length and radial clearance. Native preview verifies coaxial fit." :
     id === "cad.feature.shell" ? "Plan-only native Shell. Choose one supported rectangular extrusion cap and inward wall thickness; Apply requires a valid cavity proof." :
+    id === "cad.feature.split" ? "Plan-only native planar Split Body. Use an origin offset or an upstream same-component sketch plane. Keep both sides, or one side relative to the plane normal." :
     id === "cad.feature.combine" ? "Plan-only native Cut or Join of two existing solids. Choose a target and tool body, and whether to keep the tool." :
     id === "cad.component.instantiate" ? "Plan-only native linked instance of a simple same-project component. Its pose is independent of the source." :
     id === "cad.component.makeIndependent" ? "Plan-only detach of a linked instance. Preserve body identity and pose while copying the source's editable inputs." :

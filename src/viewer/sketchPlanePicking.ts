@@ -1,3 +1,5 @@
+import { currentSplitBody, pickSplitPlane, splitPlaneChoices, type SplitPlaneChoice } from "../ui/commands/splitBodyCommand";
+import { useSplitBody } from "../ui/commands/interactionDraftState";
 import { facePocketFaces, facePocketCurrent, chooseFacePocketFace, useFacePocket } from "../ui/commands/facePocketCommand";
 import {
   guidedHoleFaces,
@@ -47,12 +49,15 @@ export function installSketchPlanePicking(
   scene.add(planes, highlight);
   const raycaster = new THREE.Raycaster(),
     pointer = new THREE.Vector2();
-  let choices: SketchPlaneChoice[] = [],
+  let choices: Array<SketchPlaneChoice | SplitPlaneChoice> = [],
+    splitHoverId: string | undefined,
     previousDocument: unknown,
     previousRebuild: unknown,
     previousActive: unknown,
     pointerDown: { x: number; y: number } | undefined;
   const active = () => {
+    const split = useSplitBody.getState().frame;
+    if (split?.pick === "plane" && split.targetBodyId && currentSplitBody(split)) return split;
     const pocket = useFacePocket.getState().frame;
     if (pocket && facePocketCurrent(pocket)) return pocket;
     const guided = useGuidedHole.getState().draft;
@@ -67,9 +72,9 @@ export function installSketchPlanePicking(
     invalidate();
     const workflow = active();
     const fallbackId = workflow?.kind === "facePocket" ? workflow.choiceId : undefined;
-    const storedHover = workflow
-      ? useSketchPlanePicker.getState().hover ?? choices.find((item) => item.id === fallbackId)
-      : undefined;
+    const storedHover = workflow?.kind === "splitBody"
+      ? choices.find(item => item.id === (splitHoverId ?? workflow.planeChoice))
+      : workflow ? useSketchPlanePicker.getState().hover ?? choices.find(item => item.id === fallbackId) : undefined;
     const choice = storedHover
       ? choices.find((item) => item.id === storedHover.id)
       : undefined;
@@ -168,7 +173,7 @@ export function installSketchPlanePicking(
         ? facePocketFaces(state)
         : workflow.kind === "guidedHole"
         ? guidedHoleFaces(state)
-        : currentPlaneChoices(state)
+        : workflow.kind === "splitBody" ? splitPlaneChoices(workflow) : currentPlaneChoices(state)
       : [];
     if (!workflow) return;
     let span = 80;
@@ -233,7 +238,7 @@ export function installSketchPlanePicking(
     const plane = raycaster
       .intersectObjects(planes.children)
       .find((item) => item.object instanceof THREE.Mesh);
-    if (plane && (!body || plane.distance + 1e-5 < body.distance))
+    if (plane && (active()?.kind === "splitBody" || !body || plane.distance + 1e-5 < body.distance))
       return {
         body: false,
         choice: choices.find(
@@ -273,13 +278,18 @@ export function installSketchPlanePicking(
       hoverFrame = 0;
       if (!active() || !pendingPointer) return;
       const choice = hit(pendingPointer).choice;
-      if (useSketchPlanePicker.getState().hover?.id !== choice?.id)
-        useSketchPlanePicker.setState({ hover: choice });
+      if (active()?.kind === "splitBody") {
+        splitHoverId = choice?.id;
+        hovered();
+      } else if (useSketchPlanePicker.getState().hover?.id !== choice?.id) {
+        useSketchPlanePicker.setState({ hover: choice && "reference" in choice ? choice : undefined });
+      }
     });
   };
   const leave = () => {
     pendingPointer = undefined;
-    if (active()) useSketchPlanePicker.setState({ hover: undefined });
+    if (active()?.kind === "splitBody") { splitHoverId = undefined; hovered(); }
+    else if (active()) useSketchPlanePicker.setState({ hover: undefined });
   };
   const down = (event: PointerEvent) => {
     pendingPointer = undefined;
@@ -303,6 +313,10 @@ export function installSketchPlanePicking(
     )
       return;
     const selected = hit(event);
+    if (workflow.kind === "splitBody") {
+      if (selected.choice) pickSplitPlane(selected.choice.id);
+      return;
+    }
     if (!selected.choice) {
       useSketchPlanePicker.setState({
         error:
@@ -319,7 +333,7 @@ export function installSketchPlanePicking(
         chooseFacePocketFace(selected.choice.id);
       else if (workflow.kind === "guidedHole")
         chooseGuidedHoleFace(selected.choice.id);
-      else finishProjectWorkflow(workflow, selected.choice.reference);
+      else if ("reference" in selected.choice) finishProjectWorkflow(workflow, selected.choice.reference);
     } catch (error) {
       useSketchPlanePicker.setState({
         error: error instanceof Error ? error.message : String(error),
@@ -330,6 +344,7 @@ export function installSketchPlanePicking(
     useCadStore.subscribe(refresh),
     useProjectWorkflow.subscribe(refresh),
     useGuidedHole.subscribe(refresh),
+    useSplitBody.subscribe(refresh),
     useFacePocket.subscribe(refresh),
     useSketchPlanePicker.subscribe(() => { refresh(); hovered(); }),
   ];

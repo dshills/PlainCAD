@@ -18,6 +18,7 @@ import type { SolidDimensionEditFrame } from "./solidDimensionCommand";
 import type { SketchRefinementFrame } from "./sketchRefinementCommand";
 import type { ContextualConstraintFrame } from "./contextualConstraintCommand";
 import type { SketchTrimExtendFrame } from "./sketchTrimExtendCommand";
+import type { SplitBodyFrame } from "./splitBodyCommand";
 import type { CombineFrame } from "./combineCommand";
 import type { FacePocketFrame } from "./facePocketCommand";
 import type { FeaturePatternFrame } from "./featurePatternCommand";
@@ -32,15 +33,17 @@ export const useSolidDimensionEdit = create<{ frame?: SolidDimensionEditFrame }>
 export const useSketchRefinement = create<{ frame?: SketchRefinementFrame }>(() => ({}));
 export const useContextualConstraintDraft = create<{ frame?: ContextualConstraintFrame }>(() => ({}));
 export const useSketchTrimExtend = create<{ frame?: SketchTrimExtendFrame; mode: TrimExtendMode; pick?: CanvasPoint }>(() => ({ mode: "trim" }));
+export const useSplitBody = create<{ frame?: SplitBodyFrame }>(() => ({}));
 export const useCombine = create<{ frame?: CombineFrame }>(() => ({}));
 export const useFacePocket = create<{ frame?: FacePocketFrame }>(() => ({}));
 export const useFeaturePattern = create<{ frame?: FeaturePatternFrame }>(() => ({}));
 
-export type InteractionDraftOwner = "referenceRepair" | "combine" | "commandPlan" | "inspection" | "drawing" | "family" | "coach" | "fit" | "shell" | "solidDimension" | "sketchRefinement" | "constraint" | "trimExtend" | "facePocket" | "replication" | "featureAddition" | "offset" | "reusablePart" | "pattern" | "projection" | "partLibrary" | "componentPlacement" | "stepExport" | "stepImport";
+export type InteractionDraftOwner = "referenceRepair" | "splitBody" | "combine" | "commandPlan" | "inspection" | "drawing" | "family" | "coach" | "fit" | "shell" | "solidDimension" | "sketchRefinement" | "constraint" | "trimExtend" | "facePocket" | "replication" | "featureAddition" | "offset" | "reusablePart" | "pattern" | "projection" | "partLibrary" | "componentPlacement" | "stepExport" | "stepImport";
 /** Each draft can inspect competing owners without counting its own frame. */
 export function interactionDraftBusy(owner?: InteractionDraftOwner) {
   return Boolean(
     (owner !== "referenceRepair" && useReferenceRepair.getState().frame) ||
+    (owner !== "splitBody" && useSplitBody.getState().frame) ||
     (owner !== "combine" && useCombine.getState().frame) ||
     (owner !== "commandPlan" && useCommandPlan.getState().frame) ||
     (owner !== "drawing" && useShopDrawing.getState().frame) ||

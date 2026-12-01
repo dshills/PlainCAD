@@ -1,7 +1,7 @@
 import type { ShopDrawingLayout } from "./shopDrawingLayouts";
 import type { HolePreset } from "../hardware/fastenerCatalog";
 
-export const CURRENT_SCHEMA_VERSION = 36;
+export const CURRENT_SCHEMA_VERSION = 37;
 
 export type UnitSystem = "metric" | "imperial";
 
@@ -354,6 +354,7 @@ export type Feature =
   | LeadNutFeature
   | FeaturePatternFeature
   | CombineFeature
+  | SplitFeature
   | FittedPartFeature
   | LinkedPartFeature
   | StepImportFeature;
@@ -365,6 +366,20 @@ export interface CombineFeature extends FeatureBase {
   targetBodyId: string;
   toolBodyId: string;
   keepTool: boolean;
+}
+
+export type SplitKeep = "both" | "negative" | "positive";
+
+export type SplitPlane =
+  | { type: "origin"; plane: OriginPlane; offset: ExpressionRef }
+  | { type: "sketch"; sketchId: string };
+
+/** The original body retains its ID. Both sides add one positive-side body. */
+export interface SplitFeature extends FeatureBase {
+  type: "split";
+  targetBodyId: string;
+  plane: SplitPlane;
+  keep: SplitKeep;
 }
 
 /** A separate component pose with one native body rebuilt from its source feature. */

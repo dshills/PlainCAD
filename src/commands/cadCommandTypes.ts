@@ -1,7 +1,7 @@
 import type { ComponentAppearance } from "../cad/document/componentAppearance";
 import type { CanvasPoint, CanvasTool } from "../cad/sketch/canvasGeometry";
 import type { CanvasSizeInput } from "../cad/sketch/sizedCanvasGeometry";
-import type { StraightPlaneEdgeReference, LeadScrewFeature, OriginPlane, ShellFeature, SketchDimension, ThreadFeature, UnitSettings } from "../cad/document/schema";
+import type { StraightPlaneEdgeReference, LeadScrewFeature, OriginPlane, ShellFeature, SketchDimension, SplitKeep, ThreadFeature, UnitSettings } from "../cad/document/schema";
 import type { SupportedEdgeRole } from "../cad/features/topologyRefs";
 import type { HolePreset } from "../cad/hardware/fastenerCatalog";
 
@@ -18,6 +18,10 @@ export type ConstructionPlaneInput =
   | { type: "angle"; edge: StraightPlaneEdgeReference; angle: string }
   | { type: "midplane"; firstFace: Face; secondFace: Face }
   | { type: "pathNormal"; pathSketchId: string; pathEntityId: string };
+export type SplitPlaneInput =
+  | { type: "origin"; plane: OriginPlane; offset: string }
+  | { type: "sketch"; sketchId: string };
+export type SplitBodyInput = Named & { targetBodyId: string; plane: SplitPlaneInput; keep: SplitKeep };
 type ExtrudeEnd = { distance: string; termination?: never } | { termination: { type: "throughAll" } | ({ type: "toFace" } & Face); distance?: never };
 type AuthoredUnit = "" | UnitSettings["length"] | UnitSettings["angle"];
 type ThreadInput = { size: string; side: ThreadFeature["side"]; hand: ThreadFeature["hand"]; threadLength: string; threadOffset?: string };
@@ -51,6 +55,7 @@ export type CadCommandArguments = {
   "cad.feature.extrude": FeatureInput & ExtrudeEnd & { direction?: Direction };
   "cad.feature.pocket": Named & { sketchId: string; profileId?: string; targetBodyId: string } & ({ distance: string; throughAll?: never } | { throughAll: true; distance?: never });
   "cad.feature.revolve": FeatureInput & { angle: string; axis?: "X" | "Y" | "Z"; axisLineId?: string };
+  "cad.feature.split": SplitBodyInput;
   "cad.feature.combine": Named & { targetBodyId: string; toolBodyId: string; operation: "cut" | "join"; keepTool: boolean };
   "cad.feature.sweep": Named & { sketchId: string; profileId?: string; pathSketchId: string; wallThickness?: string } &
     ({ pathEntityId: string; pathEntityIds?: never } | { pathEntityIds: string[]; pathEntityId?: never });

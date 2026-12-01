@@ -84,12 +84,12 @@ export function sketchPlaneChoices(
   cache.set(document, { result, choices });
   return choices;
 }
-export function faceChoiceAt(
-  choices: SketchPlaneChoice[],
+export function faceChoiceAt<T extends Pick<SketchPlaneChoice, "bodyId" | "transform">>(
+  choices: T[],
   bodyId: string,
   point: Point3,
   normal: Point3,
-): SketchPlaneChoice | undefined {
+): T | undefined {
   const matches = choices.filter((choice) => {
     if (choice.bodyId !== bodyId) return false;
     const plane = choice.transform;

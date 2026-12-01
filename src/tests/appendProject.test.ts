@@ -78,6 +78,35 @@ describe("editable project insertion", () => {
       componentId: inserted.features[0].componentId });
     expect(() => appendProject(createEmptyDocument(), combined, { componentId: model.rootComponentId })).toThrow(/outside|lost/);
   });
+  it("round-trips Split Body, remapping the target, plane, and extra body independently", () => {
+    const source = createBoxTemplate(), owner = source.features[0];
+    const plane = createSketchOnPlane("Split plane", { type: "offset", base: "XY", offset: { expression: "5mm", unit: "mm" } });
+    const split = { id: "split", name: "Split", type: "split" as const, targetBodyId: `body:${owner.id}`,
+      plane: { type: "sketch" as const, sketchId: plane.id }, keep: "both" as const, componentId: source.rootComponentId };
+    if (owner.type !== "extrude") throw new Error("Expected a fixture extrusion.");
+    const model = upsertFeature(upsertFeature(upsertSketch(source, plane), split), {
+      ...owner, id: "second-side-operation", operation: "cut", targetBodyIds: ["body:split"], timelineStep: undefined,
+    });
+    const sealed = serializeProject(model), roundtrip = importProjectText(sealed);
+    expect(roundtrip.features[1]).toMatchObject(split);
+    expect(() => importProjectText(JSON.stringify({ ...JSON.parse(sealed), schemaVersion: 36 }))).toThrow(/schema 37/);
+    const inserted = appendProject(createEmptyDocument(), model).document;
+    expect(inserted.features[1]).toMatchObject({ type: "split", keep: "both",
+      targetBodyId: `body:${inserted.features[0].id}`,
+      plane: { type: "sketch", sketchId: Object.values(inserted.sketches).find(item => item.name === plane.name)!.id } });
+    expect(inserted.features[2]).toMatchObject({ targetBodyIds: [`body:${inserted.features[1].id}`] });
+    const moved = { ...roundtrip, features: roundtrip.features.map(feature =>
+      feature.type === "split" ? { ...feature, timelineStep: 0 } : feature) };
+    expect(rebuildDocument(moved).errors).toContainEqual(expect.objectContaining({
+      sourceId: split.id, message: "Split Body must follow its target body in History.",
+    }));
+    const wrongOwner = { ...roundtrip, features: roundtrip.features.map(feature =>
+      feature.type === "split" ? { ...feature, componentId: "other" } : feature),
+    components: { ...roundtrip.components, other: { id: "other", name: "Other" } } };
+    expect(validateDocument(wrongOwner, "modeling")).toContainEqual(expect.objectContaining({
+      sourceId: split.id, message: expect.stringContaining("same component"),
+    }));
+  });
   it("remaps an explicit entity named all while preserving the whole-perimeter sentinel", () => {
     const source = createBoxTemplate(), owner = source.features[0], sketch = Object.values(source.sketches)[0];
     const line = Object.values(sketch.entities).find((e) => e.type === "line")!;

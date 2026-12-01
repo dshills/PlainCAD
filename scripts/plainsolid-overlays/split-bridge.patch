@@ -1,0 +1,13 @@
+--- a/internal/plaincadbridge/bridge.go
++++ b/internal/plaincadbridge/bridge.go
+@@ -256,7 +256,9 @@
+ 	}
+ 	switch q.Op {
+ 	case "capabilities":
+-		return map[string]any{"schema": 1, "kernel": "plainsolid", "domain": "planar_and_circular_brep", "operations": []string{"box", "prism", "prismToFace", "circleToFace", "circle", "mixedExtrude", "revolvePolygon", "revolveCircle", "sweepChain", "hollowSweep", "edgeAvailable", "fillet", "filletCylinderRims", "chamferCylinderRims", "chamfer", "capChamfer", "capFillet", "cut", "cutMany", "overlapVolume", "fuse", "joinAll", "common", "shell", "planarFace", "pocketFloor", "holeRim", "drawingGeometry", "displayEdges", "thread", "leadPart", "assertLeadPair", "importStep", "exportStep", "clone", "transform", "inspect", "mesh", "stl", "dispose"}, "maxHandles": MaxHandles, "maxProfileVertices": MaxProfileVertices, "cancellation": "terminate-worker"}, nil
++		return map[string]any{"schema": 1, "kernel": "plainsolid", "domain": "planar_and_circular_brep", "operations": []string{"box", "prism", "prismToFace", "circleToFace", "circle", "mixedExtrude", "revolvePolygon", "revolveCircle", "sweepChain", "hollowSweep", "splitBody", "edgeAvailable", "fillet", "filletCylinderRims", "chamferCylinderRims", "chamfer", "capChamfer", "capFillet", "cut", "cutMany", "overlapVolume", "fuse", "joinAll", "common", "shell", "planarFace", "pocketFloor", "holeRim", "drawingGeometry", "displayEdges", "thread", "leadPart", "assertLeadPair", "importStep", "exportStep", "clone", "transform", "inspect", "mesh", "stl", "dispose"}, "maxHandles": MaxHandles, "maxProfileVertices": MaxProfileVertices, "cancellation": "terminate-worker"}, nil
++	case "splitBody":
++		return b.splitBody(ctx, q)
+ 	case "sweepChain", "hollowSweep":
+ 		return b.sweepChain(ctx, q)
+ 	case "leadPart", "assertLeadPair":

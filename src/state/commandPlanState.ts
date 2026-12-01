@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { CadDocument, SelectionRef } from "../cad/document/schema";
 import type { RebuildResult } from "../cad/worker/workerProtocol";
+import type { SplitBodyInput } from "../commands/cadCommandTypes";
 import type { JsonValue } from "../commands/registry";
 
 export interface CommandPlanFrame {
@@ -11,6 +12,7 @@ export interface CommandPlanFrame {
   session: number;
   componentId: string;
   selection: readonly SelectionRef[];
+  split?: SplitBodyInput;
   beforeResult?: RebuildResult;
   document?: CadDocument;
   result?: RebuildResult;

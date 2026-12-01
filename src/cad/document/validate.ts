@@ -8,7 +8,7 @@ import { componentScopeIssues, featureComponentId, sketchComponentId } from "./c
 import { isComponentAppearance } from "./componentAppearance";
 import { validComponentPlacement } from "./componentPlacement";
 
-import { isPocketEdgeRole, targetBodyIds } from "./bodyScopes";
+import { createsBody, isPocketEdgeRole, targetBodyIds } from "./bodyScopes";
 import { MAX_NAMED_VIEWS, validCameraPose } from "../inspection/cameraViews";
 import { CadDocument, Sketch, ValidationIssue } from "./schema";
 import { validateParameterBindings } from "../parameters/expressionBindings";
@@ -465,14 +465,19 @@ export function validateDocument(document: CadDocument, mode: "modeling" | "stor
         !isShellSource(document.features.find(item => item.id === feature.sourceFeatureId))) {
       issues.push({ source: "feature", sourceId: feature.id, message: "Shell opening owner was lost, suppressed or changed. Restore its positive distance extrusion or suppress the Shell feature." });
     }
+    if (feature.type === "split" && !feature.suppressed) {
+      const owner = document.features.find(item => createsBody(item) && `body:${item.id}` === feature.targetBodyId);
+      if (!owner || owner.suppressed || featureComponentId(document, owner) !== featureComponentId(document, feature))
+        issues.push({ source: "feature", sourceId: feature.id, message: "Split Body requires its upstream target in the same component. Restore the source body or suppress the split." });
+    }
     if (feature.type === "combine" && !feature.suppressed) {
       const owners = [feature.targetBodyId, feature.toolBodyId].map(id => document.features.find(item =>
-        "operation" in item && item.operation === "newBody" && `body:${item.id}` === id));
+        createsBody(item) && `body:${item.id}` === id));
       if (owners.some(owner => !owner || owner.suppressed))
         issues.push({ source: "feature", sourceId: feature.id, message: "Combine target or tool was lost or suppressed. Restore both source bodies or suppress Combine." });
     }
     if (feature.type === "thread" && !feature.suppressed &&
-        !document.features.some(item => !item.suppressed && "operation" in item && item.operation === "newBody" && `body:${item.id}` === feature.targetBodyId)) {
+        !document.features.some(item => !item.suppressed && createsBody(item) && `body:${item.id}` === feature.targetBodyId)) {
       issues.push({ source: "feature", sourceId: feature.id, message: "Thread target was lost or suppressed. Restore the source body or suppress Thread." });
     }
     if (feature.type === "leadNut" && !feature.suppressed) {
@@ -490,7 +495,7 @@ export function validateDocument(document: CadDocument, mode: "modeling" | "stor
       }));
       if (feature.followSourcePlacement && placedProjection) issues.push({ source: "feature", sourceId: feature.id, message: "Turn off Follow source position before projecting to or from this fitted component in world coordinates." });
       const owner = document.features.find(item => `body:${item.id}` === feature.sourceBodyId);
-      if (!owner || owner.suppressed || !("operation" in owner && owner.operation === "newBody")) issues.push({ source: "feature", sourceId: feature.id, message: "Fitted reference body was lost, suppressed or changed. Select a surviving source body." });
+      if (!owner || owner.suppressed || !createsBody(owner)) issues.push({ source: "feature", sourceId: feature.id, message: "Fitted reference body was lost, suppressed or changed. Select a surviving source body." });
     }
     if (feature.type === "pattern") {
       const source = document.features.find(item => item.id === feature.sourceFeatureId);
@@ -763,6 +768,17 @@ function validatePersistedFields(document: CadDocument): ValidationIssue[] {
         typeof feature.sketchId === "string",
         "Sketch reference must be an ID.",
       );
+    if (feature.type === "split") {
+      const plane = feature.plane;
+      checkFeature(typeof feature.targetBodyId === "string" && feature.targetBodyId.startsWith("body:") &&
+        feature.targetBodyId.length > 5 && feature.targetBodyId.length <= 320 && feature.targetBodyId !== `body:${feature.id}` &&
+        ["both", "negative", "positive"].includes(feature.keep),
+      "Split Body needs an upstream body and an explicit side setting.");
+      checkFeature(Boolean(plane && (
+        plane.type === "origin" && ["XY", "XZ", "YZ"].includes(plane.plane) && expression(plane.offset) ||
+        plane.type === "sketch" && typeof plane.sketchId === "string" && plane.sketchId.length > 0 && plane.sketchId.length <= 300)),
+      "Split Body needs a supported origin offset or a sketch plane reference.");
+    }
     if (feature.type === "combine") {
       const bodyId = (id: unknown) => typeof id === "string" && id.startsWith("body:") && id.length > 5 && id.length <= 320;
       checkFeature((feature.operation === "cut" || feature.operation === "join") && bodyId(feature.targetBodyId) &&

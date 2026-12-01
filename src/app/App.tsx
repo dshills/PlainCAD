@@ -1,6 +1,7 @@
 import { useReferenceRepair } from "../ui/commands/referenceRepairState";
+import { cancelSplitBody } from "../ui/commands/splitBodyCommand";
 import { cancelCombine } from "../ui/commands/combineCommand";
-import { useCombine } from "../ui/commands/interactionDraftState";
+import { useCombine, useSplitBody } from "../ui/commands/interactionDraftState";
 import { ReusablePartPanel } from "../ui/panels/ReusablePartPanel";
 import { FacePocketPanel } from "../ui/panels/FacePocketPanel";
 import { cancelFacePocket, useFacePocket } from "../ui/commands/facePocketCommand";
@@ -57,6 +58,7 @@ const ManufacturingCoachPanel = lazy(() => import("../ui/panels/ManufacturingCoa
 const ProductFamilyPanel = lazy(() => import("../ui/panels/ProductFamilyPanel").then(module => ({ default: module.ProductFamilyPanel })));
 const ShopDrawingPanel = lazy(() => import("../ui/panels/ShopDrawingPanel").then(module => ({ default: module.ShopDrawingPanel })));
 const ReferenceRepairPanel = lazy(() => import("../ui/panels/ReferenceRepairPanel").then(module => ({ default: module.ReferenceRepairPanel })));
+const SplitBodyPanel = lazy(() => import("../ui/panels/SplitBodyPanel").then(module => ({ default: module.SplitBodyPanel })));
 const CombinePanel = lazy(() => import("../ui/panels/CombinePanel").then(module => ({ default: module.CombinePanel })));
 const FittedPartPanel = lazy(() => import("../ui/panels/FittedPartPanel").then(module => ({ default: module.FittedPartPanel })));
 const ShellPanel = lazy(() => import("../ui/panels/ShellPanel").then(module => ({ default: module.ShellPanel })));
@@ -202,6 +204,7 @@ const toolbarGroups: ToolbarGroup[] = [
   {
     label: "Create",
     buttons: [
+      { command: "feature.splitBody", label: "Split", icon: "÷", title: "Divide a solid with a plane", ariaLabel: "Split Body" },
       { command: "feature.combine", label: "Combine", icon: "±", title: "Cut or join two existing solids", ariaLabel: "Combine solids" },
       {
         command: "feature.extrude",
@@ -458,6 +461,7 @@ export function App() {
         void runCommand("view.fit", commandContext);
       }
       if (!isTyping && event.key === "Escape") {
+        if (useSplitBody.getState().frame) { cancelSplitBody(); return; }
         if (useCombine.getState().frame) { cancelCombine(); return; }
         if (useFacePocket.getState().frame) { cancelFacePocket(); return; }
         select(undefined);
@@ -646,6 +650,7 @@ export function App() {
             {stepImportOpen ? <Suspense fallback={<p role="status">Loading STEP import…</p>}><StepImportPanel /></Suspense> : null}
             {stepExportOpen ? <Suspense fallback={<p role="status">Loading STEP export…</p>}><StepExportPanel /></Suspense> : null}
             {!sketchActive ? <><SketchSolidHandoffPanel /><OperationDropPanel /></> : null}
+            <Suspense fallback={null}><SplitBodyPanel /></Suspense>
             <Suspense fallback={null}><CombinePanel /></Suspense>
             <Suspense fallback={null}><ModelUpdateFeedback /></Suspense>
             <div className="model-view" hidden={Boolean(sketchActive)}>

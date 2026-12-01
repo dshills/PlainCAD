@@ -69,6 +69,8 @@ export function mapDocumentExpressions(
     const read = (v: ExpressionRef, field: string) =>
       visit(v, "feature", f.id, field) as ExpressionRef;
     if (f.type === "stepImport" || f.type === "linkedPart" || f.type === "combine" || f.type === "loft") return f;
+    if (f.type === "split") return f.plane.type === "origin"
+      ? { ...f, plane: { ...f.plane, offset: read(f.plane.offset, "offset") } } : f;
     if (f.type === "sweep") return f.wallThickness ? { ...f, wallThickness: read(f.wallThickness, "wallThickness") } : f;
     if (f.type === "fit") return { ...f, clearance: read(f.clearance, "clearance"), wallThickness: read(f.wallThickness, "wallThickness") };
     if (f.type === "shell") return { ...f, wallThickness: read(f.wallThickness, "wallThickness") };

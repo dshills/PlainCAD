@@ -10,6 +10,7 @@ function nativePlanReason(id: string) {
   if (id === "cad.component.instantiate" || id === "cad.component.makeIndependent")
     return "Use plan.preview to validate the linked part edit before applying it.";
   if (id === "cad.feature.pocket") return "Use plan.preview to validate an inward pocket before applying it.";
+  if (id === "cad.feature.split") return "Use plan.preview to verify both native split halves before applying Split Body.";
   if (id === "cad.feature.combine") return "Use plan.preview to validate native Combine geometry before applying it.";
   if (id === "cad.feature.shell") return "Use plan.preview to validate Shell before applying it.";
   if (id === "cad.feature.sweep" || id === "cad.feature.loft") return "Use plan.preview to validate Sweep or Loft before applying it.";
@@ -35,6 +36,9 @@ export function registerCadCommands(canEdit: (id: string) => boolean): () => voi
       if (descriptor.id === "cad.feature.update" && input && typeof input === "object" && !Array.isArray(input) &&
           before.features.some(feature => feature.type === "linkedPart" && feature.id === input.featureId) && input.suppressed === false)
         throw new Error("Use plan.preview to validate the linked source before reactivating its instance.");
+      if (descriptor.id === "cad.feature.update" && input && typeof input === "object" && !Array.isArray(input) &&
+          before.features.some(feature => feature.type === "split" && feature.id === input.featureId) && input.suppressed === false)
+        throw new Error("Use plan.preview to validate both native halves before unsuppressing Split Body.");
       if (descriptor.id === "cad.feature.update" && input && typeof input === "object" && !Array.isArray(input) &&
           before.features.some(feature => feature.type === "combine" && feature.id === input.featureId) && input.suppressed === false)
         throw new Error("Use plan.preview to validate Combine before unsuppressing it.");

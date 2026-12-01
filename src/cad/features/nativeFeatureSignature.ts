@@ -20,7 +20,7 @@ export function nativeFeatureSignature(
   bodyVersions: Map<string, number>,
 ): string | undefined {
   // Multi-sketch inputs need a joint signature before native reuse is allowed.
-  if (feature.type === "sweep" || feature.type === "loft") return undefined;
+  if (feature.type === "sweep" || feature.type === "loft" || feature.type === "split") return undefined;
   const source = feature.type === "pattern" ? document.features.find(item => item.id === feature.sourceFeatureId) :
     feature.type === "leadNut" ? document.features.find(item => item.id === feature.screwFeatureId) : feature;
   const sketchId = source && "sketchId" in source ? source.sketchId : undefined;

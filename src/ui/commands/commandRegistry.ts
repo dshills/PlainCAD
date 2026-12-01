@@ -32,6 +32,7 @@ import { useWorkspaceState } from "../../state/useWorkspaceState";
 import { canOpenSketchProjection, openSketchProjection } from "./sketchProjectionCommand";
 import { beginInsertProject, canInsertProject } from "./reusablePartCommand";
 import { beginFacePocket, canBeginFacePocket, cancelFacePocket, useFacePocket } from "./facePocketCommand";
+import { beginSplitBody, splitBodies } from "./splitBodyCommand";
 import { beginCombine, combineBodies } from "./combineCommand";
 import { interactionDraftBusy } from "./interactionDraftState";
 import { openSketchReplication, canOpenSketchReplication } from "./sketchReplicationCommand";
@@ -242,6 +243,7 @@ export interface CommandEnablement {
   moveLater: boolean;
   createHole: boolean;
   createFeaturePattern: boolean;
+  createSplitBody: boolean;
   createCombine: boolean;
   createGuidedHole: boolean;
   guidedHoleActive: boolean;
@@ -274,7 +276,7 @@ export function selectCommandEnablement(state: CadStore, scopeCaptureBusy = useT
   const selectedFeature = getSelectedFeature(state);
   const threadReady = Boolean(state.rebuild.result?.threadsAvailable && isRegisteredCommandAvailable("plan.preview", "domain"));
   const helicalSelected = selectedFeature?.type === "thread" || selectedFeature?.type === "leadScrew" || selectedFeature?.type === "leadNut";
-  const reactivationNeedsPlan = selectedFeature?.type === "combine" || selectedFeature?.type === "linkedPart" || (selectedFeature?.type === "sweep" && selectedFeature.wallThickness !== undefined);
+  const reactivationNeedsPlan = selectedFeature?.type === "split" || selectedFeature?.type === "combine" || selectedFeature?.type === "linkedPart" || (selectedFeature?.type === "sweep" && selectedFeature.wallThickness !== undefined);
   const spaceForHardware = Object.keys(state.history.present.components).length < MODEL_RESOURCE_LIMITS.maxComponents;
   return {
     aiAssistant: useAiDrawer.getState().open || (!transientPickerActive && !guidedHoleStartBlocked && !scopeCaptureBusy && !state.fileBusy),
@@ -358,6 +360,7 @@ export function selectCommandEnablement(state: CadStore, scopeCaptureBusy = useT
     moveEarlier: !targetPickerActive && !canvasActive && !planTimelineMove(state.history.present, state.selection.selectedIds[0], "earlier").reason,
     moveLater: !targetPickerActive && !canvasActive && !planTimelineMove(state.history.present, state.selection.selectedIds[0], "later").reason,
     createHole: !targetPickerActive && !canvasActive && Boolean(holeCreationContext(state)),
+    createSplitBody: !targetPickerActive && !canvasActive && !guidedHoleStartBlocked && !scopeCaptureBusy && splitBodies(state).length > 0,
     createCombine: !targetPickerActive && !canvasActive && !guidedHoleStartBlocked && !scopeCaptureBusy && combineBodies(state).length >= 2,
     createFeaturePattern: !targetPickerActive && !canvasActive && Boolean(selectedPatternSource(state)),
     captureTargetScope: !targetPickerActive && !canvasActive && canCaptureTargetScope(state,scopeCaptureBusy),
@@ -430,6 +433,7 @@ export const commands: CadCommand[] = [
     const state = useCadStore.getState();
     useHardwarePreset.setState({ frame: { document: state.history.present, session: state.documentSession, componentId: state.activeComponentId } });
   } },
+  { id: "feature.splitBody", label: "Split Body", description: "Divide a native planar body with an origin offset or sketch plane.", enablementKey: "createSplitBody", run: beginSplitBody },
   { id: "feature.combine", label: "Combine solids", description: "Cut or join two existing solids with a validated native preview.", enablementKey: "createCombine", run: beginCombine },
   { id: "feature.pattern", label: "Repeat Hole or Pocket", description: "Select a single-center Hole or distance Cut Extrude, then create a linked linear or circular native feature pattern.", enablementKey: "createFeaturePattern", run: beginFeaturePattern },
   {
@@ -812,7 +816,7 @@ export const commands: CadCommand[] = [
       const state = useCadStore.getState();
       const feature = getSelectedFeature();
       if (!feature) return;
-      if (feature.suppressed && (feature.type === "combine" || feature.type === "linkedPart" || (feature.type === "sweep" && feature.wallThickness))) {
+      if (feature.suppressed && (feature.type === "split" || feature.type === "combine" || feature.type === "linkedPart" || (feature.type === "sweep" && feature.wallThickness))) {
         return executeCommand({ command: "plan.preview", session: state.documentSession, arguments: {
           label: `Restore ${feature.name}`,
           steps: [{ command: "cad.feature.update", arguments: { featureId: feature.id, suppressed: false } }],

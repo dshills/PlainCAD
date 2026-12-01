@@ -1,9 +1,9 @@
 import { planeFeatureIds } from "../document/constructionPlaneReferences";
 import { featureComponentId, sketchComponentId } from "../document/components";
-import { secondarySketchId } from "./featureMetadata";
+import { secondarySketchId, sketchIdForFeature } from "./featureMetadata";
 import { stableBodyIdForFeature } from "../document/ids";
 export { stableBodyIdForFeature } from "../document/ids";
-import { absorbedBodyIds, featureBodyInputs, targetBodyIds } from "../document/bodyScopes";
+import { absorbedBodyIds, createsBody, featureBodyInputs, targetBodyIds } from "../document/bodyScopes";
 import { MODEL_RESOURCE_LIMITS } from "../resourceLimits";
 import { CadDocument, Feature, ValidationIssue } from "../document/schema";
 
@@ -26,6 +26,8 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
   const warnings: FeatureGraphIssue[] = [];
   const orderedFeatures = [...document.features].sort(compareFeatures);
   const featureRanks = new Map(orderedFeatures.map((feature, index) => [feature.id, index]));
+  const bodyOwnerRanks = new Map(orderedFeatures.flatMap((feature, index) =>
+    createsBody(feature) ? [[stableBodyIdForFeature(feature.id), index] as const] : []));
   const stepOwner = new Map<number, string>();
   for (const sketch of Object.values(document.sketches).sort((a, b) =>
     compareStrings(a.id, b.id),
@@ -120,6 +122,17 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
         });
       }
     }
+    if (feature.type === "split" && !feature.suppressed &&
+        (bodyOwnerRanks.get(feature.targetBodyId) ?? Infinity) >= featureRanks.get(feature.id)!)
+      errors.push({ id: `feature:${feature.id}:split-target-order`, source: "feature", featureId: feature.id, sourceId: feature.id,
+        message: "Split Body must follow its target body in History." });
+    if (feature.type === "split" && !feature.suppressed && feature.plane.type === "sketch") {
+      const sketch = document.sketches[feature.plane.sketchId];
+      if (!sketch || sketchComponentId(document, sketch.id) !== featureComponentId(document, feature) ||
+          (sketch.timelineStep !== undefined && feature.timelineStep !== undefined && sketch.timelineStep >= feature.timelineStep))
+        errors.push({ id: `feature:${feature.id}:split-plane`, source: "feature", featureId: feature.id, sourceId: feature.id,
+          message: "Split Body requires a plane from an upstream sketch in the same component." });
+    }
     const secondary = secondarySketchId(feature);
     if (secondary) {
       const sketch = document.sketches[secondary];
@@ -142,10 +155,11 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
     if (feature.type === "leadNut") depth = Math.max(depth, 1 + (featureDepths.get(feature.screwFeatureId) ?? 0));
     for (const id of featureBodyInputs(feature))
       depth = Math.max(depth, 1 + (bodyDepths.get(id) ?? 0));
-    if ("sketchId" in feature) {
-      for (const projection of document.sketches[feature.sketchId]?.projections ?? [])
+    const sketchId = sketchIdForFeature(feature);
+    if (sketchId) {
+      for (const projection of document.sketches[sketchId]?.projections ?? [])
         depth = Math.max(depth, 1 + (featureDepths.get(projection.sourceFeatureId) ?? 0));
-      const plane = document.sketches[feature.sketchId]?.plane;
+      const plane = document.sketches[sketchId]?.plane;
       for (const id of planeFeatureIds(plane))
         depth = Math.max(depth, 1 + (featureDepths.get(id) ?? 0));
     }
@@ -155,12 +169,8 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
         1 + (featureDepths.get(feature.termination.faceRef.featureId) ?? 0),
       );
     featureDepths.set(feature.id, depth);
-    if (
-      "operation" in feature &&
-      feature.operation === "newBody"
-    )
-      bodyDepths.set(stableBodyIdForFeature(feature.id), depth);
-    else for (const id of [...targets, ...absorbedBodyIds(feature)]) bodyDepths.set(id, depth);
+    if (createsBody(feature)) bodyDepths.set(stableBodyIdForFeature(feature.id), depth);
+    for (const id of [...targets, ...absorbedBodyIds(feature)]) bodyDepths.set(id, depth);
     if (depth > MODEL_RESOURCE_LIMITS.maxFeatureDependencyDepth)
       errors.push({
         id: `feature:${feature.id}:depth`,

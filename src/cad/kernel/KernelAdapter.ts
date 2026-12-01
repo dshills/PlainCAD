@@ -47,6 +47,7 @@ export interface RenderMesh {
     | "revolve"
     | "sweep"
     | "loft"
+    | "split"
     | "cut"
     | "fuse"
     | "fillet"
@@ -81,6 +82,8 @@ export interface SweepPathPiece {
 }
 
 export interface KernelAdapter {
+  readonly splitAvailable?: boolean;
+  splitBody?(shape: KernelShape, plane: SketchPlaneTransform): { negative: KernelShape; positive: KernelShape };
   readonly sweepChainAvailable?: boolean;
   sweepChain?(normal: Point3, radius: number, path: readonly SweepPathPiece[], wallThickness?: number): KernelShape;
   readonly hollowSweepAvailable?: boolean;

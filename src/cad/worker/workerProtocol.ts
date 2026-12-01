@@ -87,6 +87,8 @@ export interface RebuildResult {
   shellAvailable?: boolean;
   threadsAvailable?: boolean;
   /** Exact planar Loft reader support in the current native provider. */
+  /** Native planar Split Body is available in the current kernel. */
+  splitAvailable?: boolean;
   loftAvailable?: boolean;
   /** Native operation available in the current kernel. */
   sweepChainAvailable?: boolean;

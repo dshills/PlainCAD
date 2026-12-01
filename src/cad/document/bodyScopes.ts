@@ -10,7 +10,7 @@ export function edgeTargetBodyId(ref: TopologyRef): string | undefined {
 }
 
 export function targetBodyIds(feature: Feature): string[] {
-  if (feature.type === "combine") return [feature.targetBodyId];
+  if (feature.type === "combine" || feature.type === "split") return [feature.targetBodyId];
   if (feature.type === "thread") return [feature.targetBodyId];
   if (feature.type === "shell") return [stableBodyIdForFeature(feature.sourceFeatureId)];
   if (feature.type === "pattern") return feature.targetBodyIds;
@@ -30,6 +30,11 @@ export function targetBodyIds(feature: Feature): string[] {
       ),
     ];
   return feature.operation === "newBody" ? [] : (feature.targetBodyIds ?? []);
+}
+
+/** Authored identity of a feature that adds a body alongside its inputs. */
+export function createsBody(feature: Feature): boolean {
+  return feature.type === "split" ? feature.keep === "both" : "operation" in feature && feature.operation === "newBody";
 }
 
 /** A kept Combine tool is read here without becoming a downstream writer. */

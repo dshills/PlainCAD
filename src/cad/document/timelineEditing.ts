@@ -1,6 +1,6 @@
 import { planeFeatureIds } from "./constructionPlaneReferences";
 import { featureComponentId, sketchComponentId } from "./components";
-import { absorbedBodyIds, featureBodyInputs } from "./bodyScopes";
+import { absorbedBodyIds, createsBody, featureBodyInputs } from "./bodyScopes";
 export { absorbedBodyIds, targetBodyIds } from "./bodyScopes";
 import { CadDocument, Feature, SelectionRef } from "./schema";
 import { touchDocument } from "./CadDocument";
@@ -122,11 +122,7 @@ export function timelineDependencyErrors(document: CadDocument): string[] {
   );
   const bodyOwners = new Map(
     document.features
-      .filter(
-        (f) =>
-          "operation" in f &&
-          f.operation === "newBody",
-      )
+      .filter(createsBody)
       .map((f) => [stableBodyIdForFeature(f.id), f]),
   );
   const requireOwner = (
@@ -179,6 +175,12 @@ export function timelineDependencyErrors(document: CadDocument): string[] {
       else requireOwner(owner.id, feature, "target body");
     }
     for (const id of absorbedBodyIds(feature)) absorbed.set(id, feature);
+    if (feature.type === "split" && feature.plane.type === "sketch") {
+      const sketch = document.sketches[feature.plane.sketchId];
+      if (!sketch || sketchComponentId(document, sketch.id) !== featureComponentId(document, feature) ||
+          (sketch.timelineStep ?? Infinity) >= (feature.timelineStep ?? Infinity))
+        errors.push(`${feature.name} must appear after its plane sketch in the same component.`);
+    }
     if (feature.type === "linkedPart" && !feature.suppressed)
       requireOwner(feature.sourceFeatureId, feature, "linked part source");
     if (feature.type === "extrude" && feature.termination?.type === "toFace")
@@ -244,8 +246,8 @@ export function upstreamBodyOwners(
     featureComponentId(document, item.feature) === consumerComponent &&
     !absorbed.has(stableBodyIdForFeature(item.feature.id)) &&
     (includeSuppressed || !item.feature.suppressed) &&
-    (item.feature.type === "extrude" || item.feature.type === "revolve" || item.feature.type === "stepImport") &&
-    item.feature.operation === "newBody"
+    (item.feature.type === "extrude" || item.feature.type === "revolve" || item.feature.type === "stepImport" || item.feature.type === "split") &&
+    createsBody(item.feature)
       ? [item.feature]
       : [],
   );

@@ -25,6 +25,7 @@ export function timelineFeatureIntent(feature: Feature): string {
   if (feature.type === "hole") return "Remove material for a hole";
   if (feature.type === "fillet") return "Round selected edges";
   if (feature.type === "chamfer") return "Bevel selected edges";
+  if (feature.type === "split") return "Divide a solid by a plane";
   if (feature.type === "shell") return "Hollow the solid through a cap";
   if (feature.type === "thread") return "Cut a modeled helical thread";
   if (feature.type === "leadScrew") return "Build the modeled lead screw";

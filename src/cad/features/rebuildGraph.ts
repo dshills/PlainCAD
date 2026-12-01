@@ -1,4 +1,5 @@
 import { isConstructionPlane } from "../document/constructionPlaneReferences";
+import { buildSplitBody, splitOriginPlane } from "./splitBody";
 import { buildCombine, combineScope } from "./combineBodies";
 import { isNativeGeometrySource } from "../kernel/geometrySource";
 import { createFittedPartShape, followFittedPlacements } from "./fittedPart";
@@ -24,7 +25,7 @@ import { currentNativeHoleRims } from "./nativeHoleRims";
 import { resolveThreadDimensions } from "../hardware/threadSettings";
 import { leadScrewDimensions } from "../hardware/leadScrewSettings";
 import { faceReferenceBodyId } from "../document/faceReferences";
-import { absorbedBodyIds, isPocketEdgeRole, targetBodyIds } from "../document/bodyScopes";
+import { absorbedBodyIds, createsBody, isPocketEdgeRole, targetBodyIds } from "../document/bodyScopes";
 import { extrusionSweep, throughAllDistance } from "./extrusionSweep";
 import { MODEL_RESOURCE_LIMITS } from "../resourceLimits";
 import { assertProjectJsonShape } from "../../persistence/importSafety";
@@ -244,6 +245,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     }
   }
   const nativeReferences = NativeKernel.isInitialized() && typeof kernel.validatePlanarFace === "function";
+  const splitAvailable = nativeReferences && (kernel as KernelAdapter).splitAvailable === true;
   const loftAvailable = nativeReferences && String(NativeKernel.source) === "plainsolid";
   const sweepChainAvailable = nativeReferences && "sweepChainAvailable" in kernel && kernel.sweepChainAvailable === true;
   const hollowSweepAvailable = nativeReferences && "hollowSweepAvailable" in kernel && kernel.hollowSweepAvailable === true;
@@ -304,8 +306,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
       nativePlanes?.beforeFeature(feature.id);
       nativeProjections.beforeFeature(feature.id);
       if (feature.suppressed) continue;
-      const affectedIds = "operation" in feature && feature.operation === "newBody"
-        ? [stableBodyIdForFeature(feature.id)] : targetBodyIds(feature);
+      const affectedIds = [...targetBodyIds(feature), ...(createsBody(feature) ? [stableBodyIdForFeature(feature.id)] : [])];
       const capture = options.captureTargetScopeFeatureId === feature.id ? captureTargets : undefined;
       const errorsBefore: number = errors.length;
       let cacheKey: string | undefined;
@@ -316,7 +317,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
           // Reserve room for all simultaneous tools and results before an
           // atomic operation starts. Keep additional room for transient proofs.
           const tools = feature.type === "hole" ? feature.centerPointIds.length :
-            feature.type === "pattern" ? MAX_FEATURE_PATTERN_COUNT : 1;
+            feature.type === "pattern" ? MAX_FEATURE_PATTERN_COUNT : feature.type === "split" ? 2 : 1;
           const reserve = tools + Math.max(1, affectedIds.length) + 8;
           nativeFeatureCache.trimShapes(liveHandleLimit - shapesToDispose.size - reserve);
         }
@@ -375,16 +376,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
             continue;
           }
         }
-        if (
-          feature.type !== "hole" &&
-          feature.type !== "fillet" &&
-          feature.type !== "chamfer" &&
-          feature.type !== "shell" &&
-          feature.type !== "thread" &&
-          feature.type !== "pattern" &&
-          feature.operation === "newBody" &&
-          runtimeBodies.size >= MODEL_RESOURCE_LIMITS.maxBodies
-        ) {
+        if (createsBody(feature) && runtimeBodies.size >= MODEL_RESOURCE_LIMITS.maxBodies) {
           errors.push({
             id: `feature:${feature.id}:body-limit`,
             source: "kernel",
@@ -425,6 +417,25 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
         }
         operationCount += 1;
         options.onNativeProgress?.("native_feature");
+        if (feature.type === "split") {
+          const id = feature.targetBodyId, target = runtimeBodies.get(id);
+          if (!splitAvailable) throw new Error("Split Body requires the current PlainSolid kernel.");
+          if (!target) throw new Error("Split target is unavailable at this step. Restore its upstream body.");
+          const plane = feature.plane.type === "origin"
+            ? splitOriginPlane(feature.plane, evaluated.values)
+            : !nativePlanes?.invalidSketchIds.has(feature.plane.sketchId) && planes.transforms.get(feature.plane.sketchId);
+          if (!plane) throw new Error("The split plane sketch could not be resolved. Repair the upstream sketch plane.");
+          const halves = buildSplitBody(kernel, target, plane, shapesToDispose);
+          const retained = feature.keep === "positive" ? halves.positive : halves.negative;
+          const prepared = [{ ...target, bodyId: id, ...retained, mesh: withStableBodyId(retained.mesh, id) }];
+          if (feature.keep === "both") {
+            const bodyId = stableBodyIdForFeature(feature.id);
+            prepared.push({ bodyId, featureId: feature.id, name: feature.name, planeKey: "", ...halves.positive,
+              mesh: withStableBodyId(halves.positive.mesh, bodyId) });
+          }
+          publishPreparedBodies(runtimeBodies, prepared, []);
+          continue;
+        }
         if (feature.type === "combine") {
           const id = feature.targetBodyId, target = runtimeBodies.get(id), tool = runtimeBodies.get(feature.toolBodyId);
           if (!target || !tool) throw new Error("Combine target or tool is unavailable at this step. Restore both upstream bodies or move Combine after them.");
@@ -980,6 +991,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     stepExportAvailable: nativeReferences && !stepDiagnostic,
     shellAvailable,
     threadsAvailable: nativeReferences && NativeKernel.threadsAvailable(),
+    splitAvailable,
     loftAvailable,
     sweepChainAvailable,
     hollowSweepAvailable,

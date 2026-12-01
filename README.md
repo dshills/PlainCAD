@@ -452,6 +452,11 @@ Use source-linked Issues and the Inspector to repair references. Timeline moves
 preserve IDs and reject dependency violations. Failed operations retain upstream
 previews while blocking dependent modeling and STL until repaired or suppressed.
 
+**Split Body** picks a planar solid and an origin offset or construction sketch
+plane. Preview the two native volumes, then keep either side or both. Export
+touching halves as separate STL files for fabrication.
+[Split Body workflow](specs/working-cad/SPLIT_BODY.md)
+
 ### Stable modeling commands
 
 UI drawing and parameter edits share typed `cad.*` commands with scripts and

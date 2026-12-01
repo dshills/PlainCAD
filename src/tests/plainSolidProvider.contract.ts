@@ -44,6 +44,31 @@ describe("PlainSolid real WASM provider contracts", () => {
     }
   });
 
+  it("splits one native planar body into two watertight owned B-reps and rejects tangent cuts", () => {
+    const stock = kernel.createBox(20, 10, 8);
+    const diagonal = {
+      origin: { x: 0, y: 0, z: 4 }, normal: { x: 1, y: 0, z: 1 },
+      u: { x: 0, y: 1, z: 0 }, v: { x: -1, y: 0, z: 1 },
+    };
+    try {
+      expect(kernel.splitAvailable).toBe(true);
+      expect(() => kernel.splitBody(stock, { ...diagonal, origin: { x: 100, y: 0, z: 4 } })).toThrow(/plane|split/i);
+      expect(proof(stock).volume).toBeCloseTo(1600, 8);
+      const halves = kernel.splitBody(stock, diagonal);
+      try {
+        expect(proof(halves.negative).volume).toBeCloseTo(800, 8);
+        expect(proof(halves.positive).volume).toBeCloseTo(800, 8);
+        expect(validateMesh(kernel.tessellate(halves.negative, meshOptions), false).shells).toBe(1);
+        expect(validateMesh(kernel.tessellate(halves.positive, meshOptions), false).shells).toBe(1);
+        kernel.disposeShape(stock);
+        expect(proof(halves.positive).volume).toBeCloseTo(800, 8);
+      } finally {
+        kernel.disposeShape(halves.negative);
+        kernel.disposeShape(halves.positive);
+      }
+    } finally { kernel.disposeShape(stock); }
+  });
+
   it("rejects missed centers and late targets atomically while keeping the inputs usable", () => {
     const stock = kernel.createBox(20, 10, 8);
     const tool = kernel.createBox(2, 2, 8);

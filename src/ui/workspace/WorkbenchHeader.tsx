@@ -49,6 +49,7 @@ const groups = {
     ["feature.fillet", "Fillet", "Fillet extrusion edges", CylinderIcon],
     ["feature.chamfer", "Chamfer", "Chamfer extrusion edges", CubeIcon],
     ["feature.shell", "Shell", "Hollow a rectangular extrusion", CubeIcon],
+    ["feature.splitBody", "Split", "Split Body", CubeIcon],
     ["feature.combine", "Combine", "Combine solids", CubeIcon],
     ["feature.pattern", "Pattern", "Repeat selected hole or pocket", SquareIcon],
   ],

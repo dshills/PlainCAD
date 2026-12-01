@@ -28,6 +28,7 @@ type Runtime = typeof globalThis & {
 const runtime = globalThis as Runtime;
 let initialization: Promise<void> | undefined;
 let wasmMemory: WebAssembly.Memory | undefined;
+let splitSupported = false;
 let sweepChainSupported = false;
 let hollowSweepSupported = false;
 
@@ -265,6 +266,7 @@ export class PlainSolidKernel implements KernelAdapter {
       void go.run(compiled.instance);
       if (!runtime.plainSolidCall) throw new Error("PlainSolid WASM did not install its dispatcher.");
       const capabilities = request<{ operations: string[] }>({ op: "capabilities" });
+      splitSupported = capabilities.operations?.includes("splitBody") ?? false;
       sweepChainSupported = capabilities.operations?.includes("sweepChain") ?? false;
       hollowSweepSupported = capabilities.operations?.includes("hollowSweep") ?? false;
     })();
@@ -275,6 +277,15 @@ export class PlainSolidKernel implements KernelAdapter {
   static stepImportDiagnostic(): string | undefined { return this.isInitialized() ? undefined : "PlainSolid WebAssembly is not initialized."; }
   static shellAvailable() { return this.isInitialized(); }
   static threadsAvailable() { return Boolean(runtime.plainSolidCall); }
+
+  get splitAvailable() { return splitSupported; }
+  splitBody(shape: KernelShape, plane: SketchPlaneTransform): { negative: KernelShape; positive: KernelShape } {
+    if (!this.splitAvailable) throw new Error("Split Body requires the current PlainSolid kernel. Rebuild the kernel.");
+    const split = request<{ negative: Proof; positive: Proof }>({
+      op: "splitBody", handle: handle(shape).proof.handle, origin: xyz(plane.origin), normal: xyz(plane.normal),
+    });
+    return { negative: owned(split.negative, "split"), positive: owned(split.positive, "split") };
+  }
 
   get sweepChainAvailable() { return sweepChainSupported; }
   get hollowSweepAvailable() { return hollowSweepSupported; }

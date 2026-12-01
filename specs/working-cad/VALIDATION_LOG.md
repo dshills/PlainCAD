@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-12-01.
 - Change: PlainSolid kernel pin at `c8a6a456`.
 - Result: `npm run release:check` passed: type checks, 1732 unit/component tests, seven native WASM contracts, production build and bundle budget (74 bundles, largest 470.21 kB), 374 development and 91 production browser tests.
-- Completed items since that full gate: **2**.
-- Next full gate: after 3 more completed items.
+- Completed items since that full gate: **3**.
+- Next full gate: after 2 more completed items.
 
 ## Completed batch
 
@@ -2332,3 +2332,18 @@ active downstream features and changes only the selected references.
 - Two focused Chromium workflows passed. They verify actual downstream
   movement, rejected invalid and stale previews, edge material removal,
   Undo/Redo and save/reopen.
+
+## Native planar Split Body (2026-12-01)
+
+Schema 37 records the target and a supported plane. PlainSolid produces two
+closed BReps and verifies volume conservation. The preview shows both halves.
+Apply retains the chosen side or sides, with stable IDs for downstream work.
+
+- Independent internal review and re-review passed after enforcing component
+  and timeline ownership, placement dependencies, and positive-side picks.
+- Reduced gate passed with 1735 unit/component tests, eight WASM contracts,
+  76 production bundles (largest 482.18 kB), six development and sixteen
+  production smoke cases.
+- Four focused Chromium workflows passed for Split and reference repair.
+  Split coverage includes actual viewport picks, exact complementary volumes,
+  Keep Side, a cut on the new half, Undo/Redo, reopen, and separate STL files.

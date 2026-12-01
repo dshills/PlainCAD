@@ -1,16 +1,17 @@
 import { instantiatePart, makePartIndependent } from "./linkedPartEdits";
 import { readConstructionPlane, requireConstructionPlaneProof } from "./constructionPlaneCommands";
+import { splitAtTimelineEnd, splitOriginPlane } from "../cad/features/splitBody";
 import { combineScope } from "../cad/features/combineBodies";
 import { validSweepPathIds } from "../cad/document/sweepPath";
 import { withComponentAppearance, type ComponentAppearance } from "../cad/document/componentAppearance";
-import type { CadDocument, ExpressionRef, ExtrudeTermination, FacePlaneReference, Feature, LeadNutFeature, LeadScrewFeature, OriginPlane, Sketch, SketchDimension, ThreadFeature } from "../cad/document/schema";
+import type { CadDocument, ExpressionRef, ExtrudeTermination, FacePlaneReference, Feature, LeadNutFeature, LeadScrewFeature, OriginPlane, Sketch, SketchDimension, SplitFeature, ThreadFeature } from "../cad/document/schema";
 import { isShellSource, requireShellOpening } from "../cad/features/shellFeature";
 import { holePresetDiameter, isHolePreset } from "../cad/hardware/fastenerCatalog";
 import { addFastenerBlank } from "../cad/hardware/fastenerBlank";
 import { resolveThreadDimensions } from "../cad/hardware/threadSettings";
 import { leadScrewDimensions, validateLeadScrewEdit } from "../cad/hardware/leadScrewSettings";
 import { deleteFeature, nowIso, touchDocument, upsertFeature, upsertParameter, upsertSketch } from "../cad/document/CadDocument";
-import { addComponent, featureComponentId, renameComponent } from "../cad/document/components";
+import { addComponent, featureComponentId, renameComponent, sketchComponentId } from "../cad/document/components";
 import { IDENTITY_PLACEMENT, placedPoint, placementTransform, withComponentPlacement } from "../cad/document/componentPlacement";
 import { createId } from "../cad/document/ids";
 import { validateDocument } from "../cad/document/validate";
@@ -24,7 +25,7 @@ import { solveSketch } from "../cad/sketch/SketchSolver";
 import { faceOwnerModifiedBefore, resolveDocumentPlanes } from "../cad/sketch/planes";
 import { facePocketFeature } from "../cad/features/facePocket";
 import { detectProfiles } from "../cad/sketch/profileDetection";
-import { isPocketEdgeRole } from "../cad/document/bodyScopes";
+import { createsBody, isPocketEdgeRole } from "../cad/document/bodyScopes";
 import { pocketFloorTarget } from "../cad/document/faceReferences";
 import { createExtrudeEdgeRef, resolveSupportedEdgeRefs, type SupportedEdgeRole } from "../cad/features/topologyRefs";
 import { stableBodyIdForFeature } from "../cad/features/featureGraph";
@@ -35,7 +36,7 @@ import { CAD_COMMAND_SCHEMAS, isCadCommandId } from "./cadCommands";
 import { validateCommandArguments } from "./commandSchemas";
 import type { JsonValue } from "./registry";
 import type { RebuildResult } from "../cad/worker/workerProtocol";
-import type { ConstructionPlaneInput, TypedCadCommandCall } from "./cadCommandTypes";
+import type { ConstructionPlaneInput, SplitPlaneInput, TypedCadCommandCall } from "./cadCommandTypes";
 
 export interface CadCommandCall { command: string; arguments?: JsonValue }
 export interface CadCommandContext {
@@ -52,6 +53,7 @@ export interface CadCommandResult {
   pointIds?: string[];
   profileIds?: string[];
   bodyId?: string;
+  bodyIds?: string[];
   endpoint?: CanvasPoint;
   diagnostics?: Array<{
     source: "parameter";
@@ -114,7 +116,7 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
     const ids = references(args.targetBodyIds, "targetBodyIds");
     for (const id of ids) {
       const feature = document.features.find(item => stableBodyIdForFeature(item.id) === id);
-      if (!feature || feature.suppressed || !("operation" in feature && feature.operation === "newBody") || featureComponentId(document, feature) !== owner)
+      if (!feature || feature.suppressed || !createsBody(feature) || featureComponentId(document, feature) !== owner)
         throw new Error(`Target body ${id} must be an active new-body owner in this component. Native rebuild verifies that it remains available.`);
     }
     return ids;
@@ -344,6 +346,28 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
       if (lineId && sketch.entities[lineId]?.type !== "line") throw new Error("Revolve axis must be a current sketch line.");
       putFeature({ ...base, type: "revolve", angle: positive(string("angle")!, "Angle", true), axis: lineId ? { type: "sketchLine", sketchId: sketch.id, lineId } : { type: "origin", axis: string("axis", "Y") as "X" | "Y" | "Z" } });
     }
+  } else if (call.command === "cad.feature.split") {
+    if (!splitAtTimelineEnd(document)) throw new Error("Move History to the end before creating Split Body.");
+    const targetBodyId = reference(args.targetBodyId, "targetBodyId");
+    const owner = document.features.find(feature => stableBodyIdForFeature(feature.id) === targetBodyId && createsBody(feature));
+    if (!owner || owner.suppressed) throw new Error("Split Body needs an active upstream body.");
+    const componentId = featureComponentId(document, owner), rawPlane = args.plane as SplitPlaneInput;
+    let plane: SplitFeature["plane"];
+    if (rawPlane.type === "origin") {
+      plane = { ...rawPlane, offset: expression(rawPlane.offset) };
+      splitOriginPlane(plane, evaluateParameters(document.parameters).values);
+    } else {
+      const sketchId = reference(rawPlane.sketchId, "plane.sketchId");
+      if (!Object.hasOwn(document.sketches, sketchId) || sketchComponentId(document, sketchId) !== componentId)
+        throw new Error("Choose a split plane sketch in the same component as the target.");
+      plane = { type: "sketch", sketchId };
+    }
+    const keep = args.keep as SplitFeature["keep"];
+    const feature: SplitFeature = { id: createId("feature"), type: "split", name: string("name", "Split Body")!,
+      createdAt: nowIso(), componentId, targetBodyId, plane, keep };
+    putFeature(feature);
+    result = { ...result, bodyId: targetBodyId,
+      bodyIds: [targetBodyId, ...(keep === "both" ? [stableBodyIdForFeature(feature.id)] : [])] };
   } else if (call.command === "cad.feature.combine") {
     const targetBodyId = reference(args.targetBodyId, "Target body");
     const toolBodyId = reference(args.toolBodyId, "Tool body");

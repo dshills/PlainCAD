@@ -16,6 +16,7 @@ import type { CadStore } from "../../state/useCadStore";
 import { useCadStore } from "../../state/useCadStore";
 import { createId } from "../../cad/document/ids";
 import { upsertFeature } from "../../cad/document/CadDocument";
+import { createsBody } from "../../cad/document/bodyScopes";
 import { stableBodyIdForFeature } from "../../cad/features/featureGraph";
 import { MODEL_RESOURCE_LIMITS } from "../../cad/resourceLimits";
 import { documentAtFeature } from "../../cad/document/featureStage";
@@ -135,8 +136,8 @@ export function holeCreationContext(state: CadStore, sketchId?: string) {
         featureComponentId(document, f) ===
           sketchComponentId(document, sketch.id) &&
         !f.suppressed &&
-        (f.type === "extrude" || f.type === "revolve" || f.type === "stepImport") &&
-        f.operation === "newBody",
+        (f.type === "extrude" || f.type === "revolve" || f.type === "stepImport" || f.type === "split") &&
+        createsBody(f),
     )
     .flatMap((f) => {
       const bodyId = stableBodyIdForFeature(f.id);
