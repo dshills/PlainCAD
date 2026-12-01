@@ -1,12 +1,18 @@
 import { expect, test } from "vitest";
 import type { CadDocument } from "../cad/document/schema";
 import { documentTimeline } from "../cad/document/timelineOrdering";
+import { stableBodyIdForFeature } from "../cad/document/ids";
+import { planFeatureGraph } from "../cad/features/featureGraph";
+import { faceReferenceBodyId, pocketFloorId } from "../cad/document/faceReferences";
+import { linkedComponentSource } from "../cad/document/linkedParts";
+import { validateDocument } from "../cad/document/validate";
 import { MODEL_RESOURCE_LIMITS } from "../cad/resourceLimits";
 import { instantiatePart, makePartIndependent } from "../commands/linkedPartEdits";
 import { appendProject } from "../persistence/appendProject";
 import { serializeProject } from "../persistence/exportProject";
 import { importProjectText } from "../persistence/projectCodec";
 import { createBoxTemplate } from "../templates/templates";
+import { machinedReferenceFixture } from "./fixtures/machinedReferences";
 
 function linkedProject() {
   const source = createBoxTemplate();
@@ -56,4 +62,60 @@ test("preserves source linkage on project round trip and remaps complete source 
   const source = copied.features.at(-2)!;
   expect(copy).toMatchObject({ type: "linkedPart", sourceFeatureId: source.id });
   expect(source.id).not.toBe(linked.features[0].id);
+});
+
+test("makes a machined instance independent with local sketches, body targets, and parameter copies", () => {
+  const { document: source } = machinedReferenceFixture();
+  const linked = instantiatePart(source, source.rootComponentId, "Machined copy", { translation: [100, 0, 7], rotation: [0, 0, 0] });
+  const base = linked.result.featureId, bodyId = stableBodyIdForFeature(base);
+  const tail = appendProject(linked.document, createBoxTemplate()).document;
+  const link = tail.features.find(feature => feature.id === base)!;
+  const independent = makePartIndependent({ ...tail, timelineCursor: link.timelineStep }, linked.result.id).document;
+  expect(validateDocument(independent)).toEqual([]);
+  expect(planFeatureGraph(independent).errors).toEqual([]);
+  const component = independent.components[linked.result.id];
+  expect(component.placement).toEqual({ translation: [100, 0, 7], rotation: [0, 0, 0] });
+  const [stock, pocket, hole] = independent.features.filter(feature => feature.componentId === component.id);
+  expect(stock).toMatchObject({ id: base, type: "extrude", operation: "newBody" });
+  expect(pocket).toMatchObject({ type: "extrude", operation: "cut", targetBodyIds: [bodyId], distance: { expression: "pocketDepth_2" } });
+  expect(hole).toMatchObject({ type: "hole", targetBodyIds: [bodyId], diameter: { expression: "boreSize_2" } });
+  if (pocket.type !== "extrude" || hole.type !== "hole") throw new Error("Detached features were not preserved.");
+  for (const sketchId of [pocket.sketchId, hole.sketchId]) {
+    const plane = independent.sketches[sketchId].plane;
+    expect(plane).toMatchObject({ type: "face", featureId: base });
+    expect(plane.type === "face" && faceReferenceBodyId(independent, plane)).toBe(bodyId);
+  }
+  expect(independent.parameters.pocketDepth_2.id).not.toBe(independent.parameters.pocketDepth.id);
+  expect(independent.parameters.boreSize_2.id).not.toBe(independent.parameters.boreSize.id);
+  expect(independent.timelineCursor).toBe(link.timelineStep! + 5);
+  expect(hole.timelineStep).toBe(independent.timelineCursor);
+  expect(independent.features.at(-1)!.timelineStep).toBeGreaterThan(independent.timelineCursor!);
+  expect(independent.features.slice(0, source.features.length)).toEqual(source.features);
+  const reopened = importProjectText(serializeProject(independent));
+  expect(reopened.features.find(feature => feature.id === pocket.id)).toMatchObject({ targetBodyIds: [bodyId] });
+});
+
+test("a link follows its latest active source operation and rejects external machining", () => {
+  const { document: source } = machinedReferenceFixture();
+  const { document, result } = instantiatePart(source, source.rootComponentId);
+  const movedAhead = { ...document, features: document.features.map(feature =>
+    feature.id === result.featureId ? { ...feature, timelineStep: 0 } : feature) };
+  expect(planFeatureGraph(movedAhead).errors[0].message).toMatch(/all active source operations/);
+
+  const link = document.features.at(-1)!;
+  const hole = document.features.find(feature => feature.type === "hole")!;
+  const beforeHole = { ...document, features: document.features.map(feature =>
+    feature.id === link.id ? { ...feature, timelineStep: hole.timelineStep } :
+      feature.id === hole.id ? { ...feature, timelineStep: link.timelineStep } : feature) };
+  expect(planFeatureGraph(beforeHole).errors[0].message).toMatch(/all active source operations/);
+  expect(planFeatureGraph({ ...beforeHole, features: beforeHole.features.map(feature =>
+    feature.id === hole.id ? { ...feature, suppressed: true } : feature) }).errors).toEqual([]);
+
+  const differentComponent = { ...document, features: document.features.map(feature =>
+    feature.id === hole.id ? { ...feature, componentId: result.id } : feature) };
+  expect(() => linkedComponentSource(differentComponent, source.rootComponentId)).toThrow(/local Cut, Hole, Fillet or Chamfer/);
+  const externalPlane = { ...document, sketches: { ...document.sketches, [hole.sketchId]: {
+    ...document.sketches[hole.sketchId], plane: { type: "face" as const, featureId: "outside", stableFaceId: pocketFloorId("outside") },
+  } } };
+  expect(() => linkedComponentSource(externalPlane, source.rootComponentId)).toThrow(/contained in the source component/);
 });

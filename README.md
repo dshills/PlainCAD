@@ -404,16 +404,22 @@ hide stale measurements.
 
 ### Use linked parts
 
-Activate a component with one supported distance extrusion or STEP solid, then
-choose **Create linked instance** from its component menu or the command palette.
-Preview and apply the copy, then use **Move component** to position it. Source
-dimensions update every linked instance while each placement stays independent.
+Activate a component with one supported native solid, then choose **Create linked
+instance** from its component menu or the command palette. A source can be a
+distance extrusion with local Cut, Hole, Fillet and Chamfer operations, or a
+standalone STEP solid. Preview and apply the copy, then use **Move component** to
+position it. Editing source parameters or feature settings rebuilds every linked
+instance at its own pose.
 
-To edit a single copy, activate the instance and choose **Make independent**.
-The part keeps its position and body identity. Editable extrusions get their own
-sketch and driving parameters. Shop drawing parts lists and CSV group linked
-bodies by source design and show their quantity. STL exports each physical body
-at its own placement.
+To edit a single copy, activate it and choose **Make independent**. The part
+keeps its pose and body ID and gets its own editable feature history, sketches
+and driving parameters. The parts list groups linked bodies by source design
+and includes each placed instance in its quantity. STL exports each physical
+body at its own placement.
+
+Keep active source operations ahead of linked instances in History. To add a
+later machining step, suppress the links, move the step and any required sketch
+ahead of them, then restore the links through native preview.
 
 ### Model and edit solids
 

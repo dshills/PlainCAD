@@ -6,6 +6,9 @@ import { stableBodyIdForFeature } from "../src/cad/document/ids";
 import type { CadDocument } from "../src/cad/document/schema";
 import type { JsonValue } from "../src/commands/registry";
 import { createBoxTemplate } from "../src/templates/templates";
+import { importProjectText } from "../src/persistence/projectCodec";
+import { expectedVolume, machinedReferenceFixture } from "../src/tests/fixtures/machinedReferences";
+import { stableExtrudeEdgeId } from "../src/cad/features/topologyRefs";
 import { stlSignedVolume } from "./aiAcceptanceHelpers";
 import { stepCommand, stepFixture } from "./stepImportAcceptance";
 
@@ -177,4 +180,88 @@ export async function assertLinkedStepInstance(page: Page) {
   const independent = await apply(page);
   expect(independent.document.features.at(-1)).toMatchObject({ type: "stepImport", id: instance.id, stepSource: feature.stepSource });
   assertBody(independent, bodyId, volume, [71, -17, 9], [81, 3, 19]);
+}
+
+export async function assertLinkedMachinedPart(page: Page, info: TestInfo, mode: "bore" | "fillet") {
+  const boring = mode === "bore";
+  const fixture = boring ? machinedReferenceFixture(false).document :
+    importProjectText(await readFile("src/persistence/fixtures/schema-v30.pcaddoc", "utf8"));
+  const parameter = boring ? fixture.parameters.pocketDepth :
+    { id: "linked-floor-radius", name: "floorRadius", expression: "0.5mm", value: 0.5, unit: "mm" as const };
+  const model = boring ? fixture : upsertParameter({
+    ...fixture,
+    features: fixture.features.map(feature => feature.type === "fillet"
+      ? { ...feature, radius: { expression: parameter.name, unit: "mm" } } : feature),
+  }, parameter);
+  const sourceBodyId = stableBodyIdForFeature(model.features[0].id);
+  const volume = (value: number) => boring ? expectedVolume(value) : 11800 + 10 * (1 - Math.PI / 4) * value ** 2;
+  const stockBounds = boring ? [60, 40, 20] : [40, 30, 10];
+  const pose = { translation: [120, 10, 7], rotation: [0, 0, Math.PI / 2] };
+  const copyBounds = { min: [pose.translation[0] - stockBounds[1], pose.translation[1], pose.translation[2]],
+    max: [pose.translation[0], pose.translation[1] + stockBounds[0], pose.translation[2] + stockBounds[2]] };
+  const initial = boring ? 6 : 0.5, changed = boring ? 8 : 0.75, copyEdit = boring ? 4 : 0.25;
+  await page.goto("/");
+  await page.waitForFunction(() => Boolean(window.plaincadCommands));
+  await command(page, "document.import", { text: JSON.stringify(model) });
+  assertBody(await native(page), sourceBodyId, volume(initial), [0, 0, 0], stockBounds);
+
+  await selectCommand(page, "Create linked instance");
+  const linked = await apply(page);
+  const instance = linked.document.features.at(-1)!;
+  expect(instance).toMatchObject({ type: "linkedPart", sourceFeatureId: model.features[0].id });
+  const id = stableBodyIdForFeature(instance.id), componentId = instance.componentId!;
+  await command(page, "cad.component.place", { componentId, ...pose });
+  assertBody(await native(page), id, volume(initial), copyBounds.min, copyBounds.max);
+  await command(page, "cad.parameter.update", { parameterId: parameter.id, expression: `${changed}mm` });
+  const propagated = await native(page);
+  assertBody(propagated, sourceBodyId, volume(changed), [0, 0, 0], stockBounds);
+  assertBody(propagated, id, volume(changed), copyBounds.min, copyBounds.max);
+
+  await command(page, "plan.preview", { steps: [{ command: "cad.component.makeIndependent", arguments: { componentId } }] });
+  expect((await command<Snapshot>(page, "runtime.snapshot")).document).toEqual(propagated.document);
+  const detached = await apply(page);
+  expect(detached.history.undo).toBe(propagated.history.undo + 1);
+  expect(detached.document.components[componentId].placement).toEqual(pose);
+  assertBody(detached, id, volume(changed), copyBounds.min, copyBounds.max);
+  const [stock, pocket, finish] = detached.document.features.filter(feature => feature.componentId === componentId);
+  expect(stock).toMatchObject({ type: "extrude", id: instance.id });
+  expect(pocket).toMatchObject({ type: "extrude", operation: "cut", targetBodyIds: [id] });
+  if (boring) expect(finish).toMatchObject({ type: "hole", targetBodyIds: [id] });
+  else {
+    expect(finish).toMatchObject({ type: "fillet", radius: { expression: "floorRadius_2" } });
+    if (pocket.type !== "extrude" || finish.type !== "fillet") throw new Error("Missing copied pocket edge treatment.");
+    const edge = finish.targetEdgeRefs[0], stableId = stableExtrudeEdgeId(pocket.id, "pocketFloorEdge", edge.sourceEntityId);
+    expect(edge).toMatchObject({ featureId: pocket.id, role: "pocketFloorEdge", targetBodyId: id, transientId: stableId, stableHint: stableId });
+    expect(detached.document.sketches[pocket.sketchId].entities[edge.sourceEntityId!].type).toBe("line");
+  }
+
+  await command(page, "history.undo");
+  expect((await native(page)).document).toEqual(propagated.document);
+  await command(page, "history.redo");
+  await native(page);
+  const copyParameter = detached.document.parameters[`${parameter.name}_2`];
+  await command(page, "cad.parameter.update", { parameterId: copyParameter.id, expression: `${copyEdit}mm` });
+  const editedCopy = await native(page);
+  assertBody(editedCopy, sourceBodyId, volume(changed), [0, 0, 0], stockBounds);
+  assertBody(editedCopy, id, volume(copyEdit), copyBounds.min, copyBounds.max);
+
+  const saving = page.waitForEvent("download");
+  await command(page, "file.saveProject");
+  const path = info.outputPath(`linked-${mode}.pcaddoc`);
+  await (await saving).saveAs(path);
+  const file = { name: `linked-${mode}.pcaddoc`, text: await readFile(path, "utf8") };
+  await command(page, "file.openProject", { file });
+  const reopened = await native(page);
+  expect(reopened.session).toBeGreaterThan(editedCopy.session);
+  assertBody(reopened, sourceBodyId, volume(changed), [0, 0, 0], stockBounds);
+  assertBody(reopened, id, volume(copyEdit), copyBounds.min, copyBounds.max);
+  await command(page, "file.exportStl");
+  const dialog = page.getByRole("dialog", { name: "STL export options" });
+  await dialog.getByLabel("Output files").selectOption("shells");
+  const exporting = page.waitForEvent("download");
+  await dialog.getByRole("button", { name: "Generate STL", exact: true }).click();
+  const meshPath = info.outputPath(`linked-${mode}.stl`);
+  await (await exporting).saveAs(meshPath);
+  const actual = stlSignedVolume(await readFile(meshPath));
+  expect(Math.abs(actual / (volume(changed) + volume(copyEdit)) - 1)).toBeLessThan(0.002);
 }

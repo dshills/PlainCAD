@@ -28,6 +28,11 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
   const featureRanks = new Map(orderedFeatures.map((feature, index) => [feature.id, index]));
   const bodyOwnerRanks = new Map(orderedFeatures.flatMap((feature, index) =>
     createsBody(feature) ? [[stableBodyIdForFeature(feature.id), index] as const] : []));
+  const lastBodyModifier = new Map<string, Feature>();
+  for (const feature of orderedFeatures)
+    if (!feature.suppressed)
+      for (const id of [...targetBodyIds(feature), ...absorbedBodyIds(feature)])
+        lastBodyModifier.set(id, feature);
   const stepOwner = new Map<number, string>();
   for (const sketch of Object.values(document.sketches).sort((a, b) =>
     compareStrings(a.id, b.id),
@@ -58,10 +63,15 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
       if (sourceIndex === undefined || sourceIndex >= featureRanks.get(feature.id)!)
         errors.push({ id: `feature:${feature.id}:pattern-source`, source: "feature", sourceId: feature.id, message: "Pattern must appear after its source feature in the timeline. Restore the source or move the pattern after it." });
     }
-    if (feature.type === "linkedPart" && !feature.suppressed &&
-        (featureRanks.get(feature.sourceFeatureId) ?? Infinity) >= featureRanks.get(feature.id)!)
-      errors.push({ id: `feature:${feature.id}:linked-part-order`, source: "feature", featureId: feature.id, sourceId: feature.id,
-        message: "Linked part must follow its source solid in the timeline. Restore the source or move it earlier." });
+    if (feature.type === "linkedPart" && !feature.suppressed) {
+      const sourceBodyId = stableBodyIdForFeature(feature.sourceFeatureId);
+      const lastModifier = lastBodyModifier.get(sourceBodyId);
+      const rank = featureRanks.get(feature.id)!;
+      if ((featureRanks.get(feature.sourceFeatureId) ?? Infinity) >= rank ||
+          (lastModifier && featureRanks.get(lastModifier.id)! >= rank))
+        errors.push({ id: `feature:${feature.id}:linked-part-order`, source: "feature", featureId: feature.id, sourceId: feature.id,
+          message: "Linked part must follow its source body and all active source operations in History. Suppress the link while moving source operations before it, then restore it." });
+    }
     if (feature.type === "leadNut" && !feature.suppressed) {
       const rank = featureRanks.get(feature.screwFeatureId);
       if (rank === undefined || rank >= featureRanks.get(feature.id)! || orderedFeatures[rank].type !== "leadScrew" || orderedFeatures[rank].suppressed)
@@ -151,7 +161,7 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
     let depth = 1;
     if (feature.type === "fit") depth = Math.max(depth, 1 + (bodyDepths.get(feature.sourceBodyId) ?? 0));
     if (feature.type === "pattern") depth = Math.max(depth, 1 + (featureDepths.get(feature.sourceFeatureId) ?? 0));
-    if (feature.type === "linkedPart") depth = Math.max(depth, 1 + (featureDepths.get(feature.sourceFeatureId) ?? 0));
+    if (feature.type === "linkedPart") depth = Math.max(depth, 1 + (bodyDepths.get(stableBodyIdForFeature(feature.sourceFeatureId)) ?? 0));
     if (feature.type === "leadNut") depth = Math.max(depth, 1 + (featureDepths.get(feature.screwFeatureId) ?? 0));
     for (const id of featureBodyInputs(feature))
       depth = Math.max(depth, 1 + (bodyDepths.get(id) ?? 0));

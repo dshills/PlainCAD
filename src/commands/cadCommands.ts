@@ -136,8 +136,8 @@ export const CAD_COMMANDS: CommandDescriptor[] = (Object.keys(CAD_COMMAND_SCHEMA
     id === "cad.feature.shell" ? "Plan-only native Shell. Choose one supported rectangular extrusion cap and inward wall thickness; Apply requires a valid cavity proof." :
     id === "cad.feature.split" ? "Plan-only native planar Split Body. Use an origin offset or an upstream same-component sketch plane. Keep both sides, or one side relative to the plane normal." :
     id === "cad.feature.combine" ? "Plan-only native Cut or Join of two existing solids. Choose a target and tool body, and whether to keep the tool." :
-    id === "cad.component.instantiate" ? "Plan-only native linked instance of a simple same-project component. Its pose is independent of the source." :
-    id === "cad.component.makeIndependent" ? "Plan-only detach of a linked instance. Preserve body identity and pose while copying the source's editable inputs." :
+    id === "cad.component.instantiate" ? "Plan-only linked instance of one same-project native solid, including supported local machining operations. Its pose is independent of the source." :
+    id === "cad.component.makeIndependent" ? "Plan-only detach of a linked instance. Preserve body identity and pose while copying the source's editable history and parameters." :
     id === "cad.feature.sweep" ? "Plan-only native Sweep. Choose a perpendicular circular section and one line or arc, or give ordered IDs for a tangent-connected path. In PlainSolid, provide wallThickness for an open-ended tube." :
     id === "cad.feature.loft" ? "Plan-only native Loft. Two axis-aligned rectangles in this component on distinct parallel planes with matching axes." :
     "Immutable semantic CAD edit. Geometry requires a successful current native rebuild; use command plans for preview and one-step Undo.",

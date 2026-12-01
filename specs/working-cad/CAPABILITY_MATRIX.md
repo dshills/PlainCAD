@@ -1350,16 +1350,22 @@ Validated native feature output reuse holds independently owned shape copies, wi
 
 Schema 16 stores finite rigid component placement: translations within ±100,000,000 mm and Euler rotations within ±360 degrees. Move component offers pointer/keyboard handles and numeric fields; Apply requires an exact current native candidate with unchanged body IDs and solid counts. Independent moved bodies retain exact volume; traced consumers of schema-17 world projections may change geometry under normal native validity checks. Completed native BReps and mesh normals/vertices are positioned together. Legacy projections stay in authored coordinates; new links follow source/target world placement on parallel planes. Face-based creation retains its documented matching-placement scope. Schema-18 rigid/hinge/slider joints support an acyclic one-parent component graph; nested project hierarchies remain unavailable. See the assembly section below.
 
-Schema 36 supports linked instances of a same-project component with one active
-native distance extrusion from an origin or origin-offset sketch without linked
-projections, or one supported STEP import. The instance has its own component
-and body IDs and rigid pose. Source geometry edits update each linked body;
-linked instances need **Make independent** before adding local sketches or
-features. This preserves the instance pose and body ID while copying its
-editable sketch and transitive parameter dependencies, or its STEP source.
-Both actions use the native command-plan preview. BOM groups current linked
-bodies by source design, and STL still contains each selected physical body.
+Schema 36 supports linked instances of a same-project native solid. The source
+can be a distance New Body extrusion from an origin or origin-offset sketch,
+followed by local Cut, Hole, Fillet or Chamfer operations on that body, or a
+standalone STEP import. Required sketches and topology references stay within
+the source component. Linked sketch projections, cross-component machining,
+and multiple solid owners are outside this workflow. The link reads the final
+active source body, so all its source operations precede it in History. Native
+proof requires one valid solid.
 
+Each instance has its own component and body IDs and rigid pose. Source geometry
+edits update all linked bodies. **Make independent** retains the instance pose
+and body ID while copying the active editable feature history, its sketches and
+transitive parameter dependencies, or the original STEP source. Native
+command-plan preview verifies geometry before either operation commits. BOM
+groups current linked bodies by source design, and STL includes each selected
+physical body.
 
 Projection source picking supports complete retained authored extrusion cap boundaries through mouse, touch and Enter/Space, with native preview before explicit Apply. Schema-17 links support differently placed components when source and target planes are parallel. Arbitrary BRep edges, oblique boundaries and lost references remain diagnostic.
 

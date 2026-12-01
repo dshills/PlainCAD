@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-12-01.
 - Change: PlainSolid kernel pin at `c8a6a456`.
 - Result: `npm run release:check` passed: type checks, 1732 unit/component tests, seven native WASM contracts, production build and bundle budget (74 bundles, largest 470.21 kB), 374 development and 91 production browser tests.
-- Completed items since that full gate: **3**.
-- Next full gate: after 2 more completed items.
+- Completed items since that full gate: **4**.
+- Next full gate: after 1 more completed items.
 
 ## Completed batch
 
@@ -2347,3 +2347,19 @@ Apply retains the chosen side or sides, with stable IDs for downstream work.
 - Four focused Chromium workflows passed for Split and reference repair.
   Split coverage includes actual viewport picks, exact complementary volumes,
   Keep Side, a cut on the new half, Undo/Redo, reopen, and separate STL files.
+
+## Multi-feature linked part histories (2026-12-01)
+
+A linked source can contain a supported local distance extrude and cuts, holes,
+fillets, or chamfers on its one final body. Instances follow the latest active
+writer. Make independent preserves the body ID and pose while copying editable
+history, local references and transitive parameters.
+
+- Independent internal review passed for the bounded same-component feature
+  histories, source ordering, and exact native detachment proof.
+- Reduced gate passed with 1737 unit/component tests, eight WASM contracts,
+  76 production bundles (largest 482.12 kB), six development and sixteen
+  production smoke cases.
+- Four development and two production Chromium workflows passed covering
+  multi-feature edit propagation, pocket and edge remapping, independently
+  editable copies, Undo/Redo, save/reopen, BOM grouping, and STL.

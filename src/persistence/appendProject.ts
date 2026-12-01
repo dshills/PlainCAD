@@ -18,6 +18,8 @@ import { detectProfiles, type SketchProfile } from "../cad/sketch/profileDetecti
 import { assertProjectJsonShape, parseProjectJson } from "./importSafety";
 export interface AppendProjectOptions {
   componentId?: string;
+  /** Replace a link with its copied source while keeping its component and body IDs. */
+  replaceLinkedPartId?: string;
 }
 export interface AppendProjectResult {
   document: CadDocument;
@@ -26,6 +28,19 @@ export interface AppendProjectResult {
 }
 /** Copies authored content at the shared origin; never adopts project identity, cameras, or metadata. */
 export function appendProject(target: CadDocument, source: CadDocument, options: AppendProjectOptions = {}): AppendProjectResult {
+  const retainedIds = new Map<string, string>();
+  if (options.replaceLinkedPartId !== undefined) {
+    const link = target.features.find(feature => feature.id === options.replaceLinkedPartId);
+    const root = source.features.find(feature => feature.id === (link?.type === "linkedPart" ? link.sourceFeatureId : undefined));
+    if (link?.type !== "linkedPart" || !link.componentId || !target.components[link.componentId] ||
+        !root || !("operation" in root) || root.operation !== "newBody" || root.suppressed ||
+        Object.keys(source.components).length !== 1 || featureComponentId(source, root) !== source.rootComponentId ||
+        (options.componentId !== undefined && options.componentId !== source.rootComponentId))
+      throw new Error("Could not replace the linked part with its source in the same component.");
+    retainedIds.set(source.rootComponentId, link.componentId);
+    retainedIds.set(root.id, link.id);
+    target = { ...target, features: target.features.filter(feature => feature.id !== link.id) };
+  }
   const sourceIssues = validateDocument(source, "storage");
   if (sourceIssues.length)
     throw new Error(`Source project: ${sourceIssues[0].message}`);
@@ -53,13 +68,15 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
   const selected: CadDocument = { ...bound, sketches: Object.fromEntries(sketches.map((s) => [s.id, s])), features };
   const ids = new Set<string>([...componentIds, ...joints.map(joint => joint.id), ...Object.values(bound.parameters).map((p) => p.id), ...sketches.flatMap((s) => [s.id, ...Object.keys(s.entities), ...s.constraints.map((c) => c.id), ...s.dimensions.map((d) => d.id), ...(s.projections ?? []).flatMap((p) => [p.id, projectionConstraintId(p.id)])]), ...features.map((f) => f.id)]);
   const occupied = occupiedDocumentIds(target);
+  for (const id of retainedIds.values()) occupied.add(id);
   // One prefix preserves ordering within the solver and gives repeated insertions independent identities.
   const generatedConstraints = new Map(sketches.flatMap((s) => (s.projections ?? []).map((p) => [projectionConstraintId(p.id), p.id] as const)));
-  const newId = (prefix: string, id: string) => generatedConstraints.has(id) ? projectionConstraintId(`${prefix}:${generatedConstraints.get(id)!}`) : `${prefix}:${id}`;
+  const newId = (prefix: string, id: string) => retainedIds.get(id) ??
+    (generatedConstraints.has(id) ? projectionConstraintId(`${prefix}:${generatedConstraints.get(id)!}`) : `${prefix}:${id}`);
   let prefix = "";
   for (let attempt = 0; attempt < 8; attempt++) {
     const candidate = createId("insert");
-    if (![...ids].some((id) => occupied.has(newId(candidate, id)))) {
+    if (![...ids].some(id => !retainedIds.has(id) && occupied.has(newId(candidate, id)))) {
       prefix = candidate;
       break;
     }
@@ -208,6 +225,8 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
   });
   const names = new Set(Object.values(target.components).map((c) => c.name));
   const mappedComponents = Object.fromEntries(componentIds.map((id) => {
+    const retained = retainedIds.get(id);
+    if (retained !== undefined) return [retained, target.components[retained]];
     const original = source.components[id];
     const baseName = (id === source.rootComponentId ? source.name : original.name).slice(0, 120);
     let name = baseName, n = 2;

@@ -144,7 +144,10 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
     if (f.type === "fit") { const owner = owners.get(f.sourceBodyId); connect(reference("feature", bodyWriters.get(f.sourceBodyId) ?? owner?.id ?? f.sourceBodyId), to, "Fitted reference envelope"); }
     if (f.type === "pattern")
       connect(reference("feature", f.sourceFeatureId), to, "Pattern source feature");
-    if (f.type === "linkedPart") connect(reference("feature", f.sourceFeatureId), to, "Linked part source");
+    if (f.type === "linkedPart") {
+      const bodyId = stableBodyIdForFeature(f.sourceFeatureId);
+      connect(reference("feature", bodyWriters.get(bodyId) ?? f.sourceFeatureId), to, "Linked part source");
+    }
     if (f.type === "leadNut")
       connect(reference("feature", f.screwFeatureId), to, "Matching lead screw profile");
     if (f.type === "revolve" && f.axis.type === "sketchLine")
