@@ -1,3 +1,4 @@
+import { linkedPartSource } from "./linkedParts";
 import { validSweepPathIds } from "./sweepPath";
 import { STEP_IMPORT_PROJECT_MAX_BYTES, stepSourceDiagnostic } from "./stepImportSource";
 import { assemblyJointIssues } from "./assemblyJoints";
@@ -452,6 +453,14 @@ export function validateDocument(document: CadDocument, mode: "modeling" | "stor
     // Well-typed broken references must survive open/recovery so the inspector can repair them.
     // Modeling still rejects them below; malformed fields and duplicate IDs always fail.
     if (mode === "storage") continue;
+    if (feature.type === "linkedPart" && !feature.suppressed) {
+      try {
+        const source = linkedPartSource(document, feature.sourceFeatureId);
+        if (source.componentId === feature.componentId) throw new Error("Linked part must have its own component.");
+      } catch (error) {
+        issues.push({ source: "feature", sourceId: feature.id, message: error instanceof Error ? error.message : String(error) });
+      }
+    }
     if (feature.type === "shell" && !feature.suppressed &&
         !isShellSource(document.features.find(item => item.id === feature.sourceFeatureId))) {
       issues.push({ source: "feature", sourceId: feature.id, message: "Shell opening owner was lost, suppressed or changed. Restore its positive distance extrusion or suppress the Shell feature." });
@@ -759,6 +768,15 @@ function validatePersistedFields(document: CadDocument): ValidationIssue[] {
       checkFeature((feature.operation === "cut" || feature.operation === "join") && bodyId(feature.targetBodyId) &&
         bodyId(feature.toolBodyId) && feature.targetBodyId !== feature.toolBodyId && typeof feature.keepTool === "boolean",
       "Combine requires Cut or Join, two distinct body IDs and an explicit Keep tool setting.");
+    }
+    if (feature.type === "linkedPart") {
+      const owner = feature.componentId;
+      checkFeature(feature.operation === "newBody" && typeof owner === "string" && owner !== document.rootComponentId &&
+        typeof feature.sourceFeatureId === "string" && feature.sourceFeatureId.length > 0 && feature.sourceFeatureId.length <= 300 &&
+        feature.sourceFeatureId !== feature.id, "A linked part needs an explicit non-root component and a distinct source feature.");
+      checkFeature(!document.features.some(item => item.id !== feature.id && featureComponentId(document, item) === owner) &&
+        !Object.values(document.sketches).some(sketch => sketchComponentId(document, sketch.id) === owner),
+      "Make the linked part independent before adding sketches or features to its component.");
     }
     if (feature.type === "stepImport") {
       const sourceError = stepSourceDiagnostic(feature.stepSource);

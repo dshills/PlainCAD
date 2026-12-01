@@ -31,6 +31,8 @@ export type CadCommandArguments = {
   "cad.component.create": { name: string; as?: string };
   "cad.component.rename": { componentId: string; name: string };
   "cad.component.appearance": { componentId: string; finish: ComponentAppearance | "default" };
+  "cad.component.instantiate": Named & { componentId: string; translation?: [number, number, number]; rotation?: [number, number, number] };
+  "cad.component.makeIndependent": { componentId: string };
   "cad.component.place": { componentId: string; translation: [number, number, number]; rotation: [number, number, number] };
   "cad.sketch.create": { name: string; plane: OriginPlane; componentId?: string; offset?: string; as?: string };
   "cad.sketch.createOnFace": Face & { name: string; componentId?: string; as?: string };

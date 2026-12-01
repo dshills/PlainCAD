@@ -1,3 +1,4 @@
+import { instantiatePart, makePartIndependent } from "./linkedPartEdits";
 import { readConstructionPlane, requireConstructionPlaneProof } from "./constructionPlaneCommands";
 import { combineScope } from "../cad/features/combineBodies";
 import { validSweepPathIds } from "../cad/document/sweepPath";
@@ -165,6 +166,16 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
     const finish = string("finish") as ComponentAppearance | "default";
     next = withComponentAppearance(document, componentId, finish === "default" ? undefined : finish);
     result.id = componentId;
+  } else if (call.command === "cad.component.instantiate") {
+    const id = getComponent(), current = document.components[id].placement ?? IDENTITY_PLACEMENT;
+    const applied = instantiatePart(document, id, string("name"), {
+      translation: args.translation as [number, number, number] | undefined ?? current.translation,
+      rotation: args.rotation as [number, number, number] | undefined ?? current.rotation,
+    });
+    next = applied.document; result = applied.result;
+  } else if (call.command === "cad.component.makeIndependent") {
+    const applied = makePartIndependent(document, getComponent());
+    next = applied.document; result = applied.result;
   } else if (call.command === "cad.component.place") {
     const id = getComponent();
     next = touchDocument(withComponentPlacement(document, id, { translation: args.translation as [number, number, number], rotation: args.rotation as [number, number, number] }));

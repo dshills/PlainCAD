@@ -180,6 +180,7 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
     const base = { ...f, id: remap(f.id), componentId: remap(featureComponentId(bound, f)) };
     switch (f.type) {
       case "stepImport": return { ...f, id: base.id, componentId: base.componentId };
+      case "linkedPart": return { ...f, id: base.id, componentId: base.componentId, sourceFeatureId: remap(f.sourceFeatureId) };
       case "leadScrew": return { ...f, id: base.id, componentId: base.componentId };
       case "leadNut": return { ...f, id: base.id, componentId: base.componentId, screwFeatureId: remap(f.screwFeatureId) };
       case "sweep": return { ...f, id: base.id, componentId: base.componentId, sketchId: remap(f.sketchId), profileId: profile(f.sketchId, f.profileId),
@@ -300,6 +301,7 @@ function occupiedDocumentIds(document: CadDocument): Set<string> {
       case "hole": feature.centerPointIds.forEach((id) => ids.add(id)); if (feature.targetFeatureId) ids.add(feature.targetFeatureId); if (feature.targetBodyId) addBody(feature.targetBodyId); break;
       case "fillet": case "chamfer": feature.targetEdgeRefs.forEach(addTopology); break;
       case "stepImport": break;
+      case "linkedPart": ids.add(feature.sourceFeatureId); break;
       case "leadScrew": break;
       case "leadNut": ids.add(feature.screwFeatureId); break;
       case "sweep": ids.add(feature.pathSketchId); feature.pathEntityIds.forEach(id => ids.add(id)); break;

@@ -1,6 +1,7 @@
 import "./PartsBrowser.css";
 import { CaretDownIcon, CaretRightIcon } from "../design-system/Icons";
 import { useViewerState } from "../../state/viewerState";
+import { componentLink } from "../../cad/document/linkedParts";
 import { bodyDisplayNames } from "../../cad/document/bodyDisplayNames";
 import { useCommandEnablement } from "../commands/useCommandEnablement";
 import { CommitInput } from "./CommitInput";
@@ -155,6 +156,9 @@ export function SketchPanel({ compact = false }: { compact?: boolean }) {
                 !document.features.some((feature) =>
                   featureComponentId(document, feature) === component.id,
                 );
+              const linked = componentLink(document, component.id);
+              const source = linked && document.features.find(feature => feature.id === linked.sourceFeatureId);
+              const sourceName = source && document.components[featureComponentId(document, source)]?.name;
               return (
                 <ComponentFolder
                   key={`${session}:${component.id}`}
@@ -193,6 +197,11 @@ export function SketchPanel({ compact = false }: { compact?: boolean }) {
                   }
                   settings={active ? (
                     <div className="component-settings">
+                      {linked ? <>
+                        <p>{sourceName ? `Linked to ${sourceName}` : "Linked source unavailable"}</p>
+                        <button type="button" disabled={!enablement.makeIndependent} onClick={() => void runCommand("component.makeIndependent")}>Make independent</button>
+                      </> : enablement.instantiatePart ?
+                        <button type="button" onClick={() => void runCommand("component.createLinkedInstance")}>Create linked instance</button> : null}
                       <button type="button" disabled={!enablement.manufacturingCoach} onClick={() => void runCommand("manufacturing.coach")}>Manufacturing coach</button>
                       <button type="button" disabled={!enablement.productFamily} onClick={() => void runCommand("family.manage")}>Product configurations</button>
                       <button type="button" disabled={!enablement.shopDrawing} onClick={() => void runCommand("drawing.open")}>Shop drawing</button>

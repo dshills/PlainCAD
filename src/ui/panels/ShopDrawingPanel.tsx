@@ -113,7 +113,7 @@ function DrawingDialog({ owner }: { owner: DrawingSession }) {
     {error ? <p role="alert">{error}</p> : null}
     <ShopDrawingFeatureDimensions key={layout.bodyId} layout={layout} preview={proven} onEdit={editLayout} />
     {proven ? <>
-      <p>Section area: {proven.drawing.sectionAreaMm2.toFixed(3)} mm² · {proven.drawing.bom.length} current bodies in the parts list</p>
+      <p>Section area: {proven.drawing.sectionAreaMm2.toFixed(3)} mm² · {proven.drawing.bom.reduce((sum, row) => sum + row.quantity, 0)} current bodies in the parts list</p>
       {proven.drawing.warnings.map(warning => <p role="alert" key={warning}>{warning}</p>)}
     </> : null}
     <div className="drawing-controls">

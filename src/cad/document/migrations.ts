@@ -107,6 +107,11 @@ const migrations = new Map<number, Migration>([
       return legacy;
     }),
   })],
+  [35, document => {
+    if (Array.isArray(document.features) && document.features.some(feature => feature?.type === "linkedPart"))
+      throw new Error("Linked parts require project schema 36 or later.");
+    return { ...document, schemaVersion: 36 };
+  }],
 ]);
 
 function migrateV16ToV17(document: CadDocument): CadDocument {
@@ -483,6 +488,7 @@ function sanitizeFeature(feature: Feature): Feature | undefined {
     timelineStep: feature.timelineStep,
     createdAt: feature.createdAt,
   };
+  if (feature.type === "linkedPart") return { ...base, type: "linkedPart", operation: feature.operation, sourceFeatureId: feature.sourceFeatureId };
   if (feature.type === "stepImport") return { ...base, type: "stepImport", operation: feature.operation, stepSource: feature.stepSource };
   if (feature.type === "combine") return { ...base, type: "combine", operation: feature.operation, targetBodyId: feature.targetBodyId, toolBodyId: feature.toolBodyId, keepTool: feature.keepTool };
   if (feature.type === "sweep") return { ...base, type: "sweep", operation: feature.operation, sketchId: feature.sketchId,

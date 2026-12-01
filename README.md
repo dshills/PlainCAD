@@ -402,6 +402,19 @@ preview clips along global X/Y/Z with an offset and retained side; it is an unca
 visual view and leaves saved geometry and STL complete. Pending or failed rebuilds
 hide stale measurements.
 
+### Use linked parts
+
+Activate a component with one supported distance extrusion or STEP solid, then
+choose **Create linked instance** from its component menu or the command palette.
+Preview and apply the copy, then use **Move component** to position it. Source
+dimensions update every linked instance while each placement stays independent.
+
+To edit a single copy, activate the instance and choose **Make independent**.
+The part keeps its position and body identity. Editable extrusions get their own
+sketch and driving parameters. Shop drawing parts lists and CSV group linked
+bodies by source design and show their quantity. STL exports each physical body
+at its own placement.
+
 ### Model and edit solids
 
 | Operation | Supported workflow and main limits |

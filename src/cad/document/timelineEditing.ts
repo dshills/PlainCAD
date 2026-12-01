@@ -179,6 +179,8 @@ export function timelineDependencyErrors(document: CadDocument): string[] {
       else requireOwner(owner.id, feature, "target body");
     }
     for (const id of absorbedBodyIds(feature)) absorbed.set(id, feature);
+    if (feature.type === "linkedPart" && !feature.suppressed)
+      requireOwner(feature.sourceFeatureId, feature, "linked part source");
     if (feature.type === "extrude" && feature.termination?.type === "toFace")
       requireOwner(
         feature.termination.faceRef.featureId,

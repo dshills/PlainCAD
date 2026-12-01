@@ -3,6 +3,8 @@ import type { CadDocument } from "../document/schema";
 import type { RebuildResult } from "../worker/workerProtocol";
 import type { NativeBore } from "../kernel/nativeDrawing";
 import type { BoundingBox } from "../kernel/KernelAdapter";
+import { bodyComponentId } from "../document/components";
+import { stableBodyIdForFeature } from "../document/ids";
 import { bodyDisplayNames } from "../document/bodyDisplayNames";
 import { targetBodyIds } from "../document/bodyScopes";
 import { documentTimeline } from "../document/timelineOrdering";
@@ -17,7 +19,7 @@ import { drawBoreCenterlines, drawPlacedDimension, projectDetail } from "./drawi
 import { renderDrawingSvg, sheetPath, sheetRect, sheetText, type DrawingSheet, type SheetPath, type SheetText } from "./drawingSheet";
 export { escapeDrawingText } from "./drawingSheet";
 export const DRAWING_MAX_BYTES = 8 * 1024 * 1024;
-export interface DrawingBomRow { number: number; bodyId: string; name: string; quantity: 1; volumeMm3: number; solids: number }
+export interface DrawingBomRow { number: number; bodyId: string; name: string; quantity: number; volumeMm3: number; solids: number }
 export interface ShopDrawing { bodyId: string; name: string; bounds: BoundingBox; dimensions: [number, number, number]; bores: NativeBore[]; sectionHeight: number; sectionAreaMm2: number; bom: DrawingBomRow[]; warnings: string[]; svg: string; bomCsv: string; sheet?: DrawingSheet; featurePicks?: DrawingFeaturePick[]; dimensionIssues?: DrawingDimensionIssue[] }
 const number = (value: number) => value.toFixed(3);
 function csv(value: string) { const protectedValue = /^[\s]*[=+\-@]/.test(value) ? `'${value}` : value; return `"${protectedValue.replace(/"/g, '""')}"`; }
@@ -62,7 +64,17 @@ export function buildShopDrawing(document: CadDocument, result: RebuildResult, b
   if (geometry.bores.length > 64 || geometry.bores.some(bore => ![bore.diameter, bore.length, ...bore.start, ...bore.direction].every(Number.isFinite) || bore.diameter <= 0 || bore.length <= 0 || Math.abs(Math.hypot(...bore.direction) - 1) > 1e-7)) throw new Error("Native bore drawing measurements are invalid or excessive.");
   const bounds = geometry.bounds, labels = bodyDisplayNames(document, result.bodies), name = labels[bodyId] ?? bodyId, dimensions = bounds.max.map((value, axis) => value - bounds.min[axis]) as [number, number, number];
   const height = layout.sectionHeight ?? (bounds.min[2] + bounds.max[2]) / 2, section = drawingSection(mesh, bounds, height);
-  const bom: DrawingBomRow[] = result.meshes.map((mesh, index) => ({ number: index + 1, bodyId: mesh.bodyId, name: labels[mesh.bodyId] ?? mesh.bodyId, quantity: 1, volumeMm3: mesh.geometryAssertions!.volume, solids: mesh.geometryAssertions!.solidCount }));
+  const sourceBodies = new Map(document.features.flatMap(feature => feature.type === "linkedPart" && !feature.suppressed
+    ? [[stableBodyIdForFeature(feature.id), stableBodyIdForFeature(feature.sourceFeatureId)] as const] : []));
+  const groups = new Map<string, DrawingBomRow>();
+  for (const mesh of result.meshes) {
+    const key = sourceBodies.get(mesh.bodyId) ?? mesh.bodyId;
+    const existing = groups.get(key);
+    if (existing) existing.quantity += 1;
+    else groups.set(key, { number: groups.size + 1, bodyId: key, name: labels[key] ?? document.components[bodyComponentId(document, key) ?? ""]?.name ?? labels[mesh.bodyId] ?? key,
+      quantity: 1, volumeMm3: mesh.geometryAssertions!.volume, solids: mesh.geometryAssertions!.solidCount });
+  }
+  const bom = [...groups.values()];
   const warnings = [...geometry.warnings];
   const presets = currentBorePresets(document, result, bodyId, geometry.bores);
   const viewRects = {
@@ -138,12 +150,12 @@ export function buildShopDrawing(document: CadDocument, result: RebuildResult, b
 
   const side = [
     sheetText(865, 100, "PROJECT PARTS LIST", 15),
-    sheetText(865, 122, "One row per current body · quantity 1", 11),
+    sheetText(865, 122, "Linked design instances share a row", 11),
   ];
   let cursor = 148;
   for (const row of bom) {
     side.push(sheetText(865, cursor, `${row.number}. ${truncate(row.name, 31)}`),
-      sheetText(865, cursor + 15, `Qty 1 · ${number(row.volumeMm3)} mm³ · ${row.solids} solid(s)`, 11));
+      sheetText(865, cursor + 15, `Qty ${row.quantity} · ${number(row.volumeMm3)} mm³ · ${row.solids} solid(s)`, 11));
     cursor += 34;
   }
   side.push(sheetText(865, cursor + 18, "VERIFIED INTERNAL BORES", 15));
@@ -162,11 +174,11 @@ export function buildShopDrawing(document: CadDocument, result: RebuildResult, b
     sheetText(30, footer + 21, "Orthographic outlines and sections use tessellation. Tolerances are authored design requirements.", 12),
     sheetText(30, footer + 42, "Section A–A is a horizontal XY slice at the stated world Z.", 12),
     ...warnings.map((warning, index) => sheetText(30, footer + 73 + index * 20, truncate(warning, 150), 11)),
-    sheetText(30, sheetHeight - 20, "PlainCAD · current project geometry · complete body identities and names in CSV", 11),
+    sheetText(30, sheetHeight - 20, "PlainCAD · current project geometry · design source identities and quantities in CSV", 11),
   ] });
   const svg = renderDrawingSvg(sheet, name, bodyId, `${document.name} — ${name}`);
   if (new TextEncoder().encode(svg).byteLength > DRAWING_MAX_BYTES) throw new Error("Drawing exceeds the 8 MiB SVG resource limit. Select a simpler part.");
-  const bomCsv = ["Item,Part,Quantity,Volume mm3,Solids,Source body", ...bom.map(row => `${row.number},${csv(row.name)},1,${number(row.volumeMm3)},${row.solids},${csv(row.bodyId)}`)].join("\r\n");
+  const bomCsv = ["Item,Part,Quantity,Volume mm3,Solids,Source body", ...bom.map(row => `${row.number},${csv(row.name)},${row.quantity},${number(row.volumeMm3)},${row.solids},${csv(row.bodyId)}`)].join("\r\n");
   if (new TextEncoder().encode(bomCsv).byteLength > 128 * 1024) throw new Error("Parts list exceeds its 128 KiB resource limit. Shorten part names or identities.");
   return { bodyId, name, bounds, dimensions, bores: geometry.bores, sectionHeight: height, sectionAreaMm2: section.area, bom, warnings, svg, bomCsv, ...(settings ? { sheet, featurePicks: drawingFeaturePicks(anchors, bounds, viewRects), dimensionIssues } : {}) };
 }

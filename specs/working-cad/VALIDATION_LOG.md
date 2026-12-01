@@ -8,11 +8,11 @@ missing or the count cannot be determined, establish a baseline with the full ga
 
 ## Last successful full gate
 
-- Date: 2026-11-30.
-- Change: Connected file saves, pocket edge treatments, native shop drawing dimensions, multi-solid STEP import, and connected-path Sweep.
-- Result: `npm run release:check` passed: type checks, 1720 unit/component tests, 6 native WASM contracts, production build and bundle budget (72 bundles, largest 499.51 kB), 363 development and 88 production browser tests.
-- Completed items since that full gate: **5**.
-- Next full gate: after the final priority in the current five-item batch, as requested.
+- Date: 2026-12-01.
+- Change: Dimensioned sketch slots and fillets, solid Combine, associative construction planes, hollow Sweep, and linked part instances.
+- Result: `npm run release:check` passed: type checks, 1732 unit/component tests, seven native WASM contracts, production build and bundle budget (74 bundles, largest 470.21 kB), 374 development and 91 production browser tests.
+- Completed items since that full gate: **0**.
+- Next full gate: after 5 more completed items.
 
 ## Completed batch
 
@@ -2254,3 +2254,20 @@ native preview proof.
   watertight STL, parameter changes, wall preview and reactivation, Undo/Redo,
   and project reopen.
 - The full release gate follows the final priority, as requested for this batch.
+
+## Same-project linked part instances (priority 5 of 5, 2026-12-01)
+
+Schema 36 links each occurrence to a supported native source component in the
+same project. Instances carry independent placements and body IDs. Source
+changes propagate, Make independent preserves the instance's pose and History
+cursor, and the shop drawing BOM groups quantities by source.
+
+- Independent internal review and re-review passed after History rollback and
+  component-limit handling were fixed.
+- Reduced gate passed with 1732 unit/component tests, seven WASM contracts,
+  74 bundles (largest 470.21 kB), six development and sixteen production
+  smoke tests.
+- Two development and one built-app Chromium cases passed with edits,
+  detach, STEP, save/open, positioned STL export, and grouped quantities.
+- The full release gate passed after all five priorities were implemented.
+  All 374 development and 91 production browser tests passed.

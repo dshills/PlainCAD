@@ -1,3 +1,5 @@
+import { componentLink } from "../../cad/document/linkedParts";
+import { canInstantiatePart, canMakeIndependent, previewLinkedPartEdit } from "./linkedPartCommand";
 import { isNativeGeometrySource } from "../../cad/kernel/geometrySource";
 import { activeMatchingNuts } from "../../cad/hardware/leadScrewSettings";
 import { beginCoach, canCoach } from "./manufacturingCoachCommand";
@@ -213,6 +215,8 @@ export interface CommandEnablement {
   suppressFeature: boolean;
   newComponent: boolean;
   createSketch: boolean;
+  instantiatePart: boolean;
+  makeIndependent: boolean;
   finishSketch: boolean;
   undo: boolean;
   redo: boolean;
@@ -269,7 +273,7 @@ export function selectCommandEnablement(state: CadStore, scopeCaptureBusy = useT
   const selectedFeature = getSelectedFeature(state);
   const threadReady = Boolean(state.rebuild.result?.threadsAvailable && isRegisteredCommandAvailable("plan.preview", "domain"));
   const helicalSelected = selectedFeature?.type === "thread" || selectedFeature?.type === "leadScrew" || selectedFeature?.type === "leadNut";
-  const reactivationNeedsPlan = selectedFeature?.type === "combine" || (selectedFeature?.type === "sweep" && selectedFeature.wallThickness !== undefined);
+  const reactivationNeedsPlan = selectedFeature?.type === "combine" || selectedFeature?.type === "linkedPart" || (selectedFeature?.type === "sweep" && selectedFeature.wallThickness !== undefined);
   const spaceForHardware = Object.keys(state.history.present.components).length < MODEL_RESOURCE_LIMITS.maxComponents;
   return {
     aiAssistant: useAiDrawer.getState().open || (!transientPickerActive && !guidedHoleStartBlocked && !scopeCaptureBusy && !state.fileBusy),
@@ -320,7 +324,9 @@ export function selectCommandEnablement(state: CadStore, scopeCaptureBusy = useT
       (!helicalSelected || !selectedFeature?.suppressed || threadReady) &&
       (!selectedFeature?.suppressed || !reactivationNeedsPlan || isRegisteredCommandAvailable("plan.preview", "domain")),
     newComponent: !targetPickerActive && !guidedHoleStartBlocked && !state.fileBusy && !canvasActive && Object.keys(state.history.present.components).length < MODEL_RESOURCE_LIMITS.maxComponents,
-    createSketch: !targetPickerActive && !state.fileBusy && !canvasActive,
+    createSketch: !targetPickerActive && !state.fileBusy && !canvasActive && !componentLink(state.history.present, state.activeComponentId),
+    instantiatePart: !targetPickerActive && canInstantiatePart(state),
+    makeIndependent: !targetPickerActive && canMakeIndependent(state),
     finishSketch: !targetPickerActive && canvasActive,
     drawSketch: !targetPickerActive && !guidedHoleStartBlocked && !scopeCaptureBusy && canBeginSketchCanvasTool(state),
     sketchCanvas: !targetPickerActive && !canvasActive && Boolean(selectedCanvasSketch(state)),
@@ -447,6 +453,8 @@ export const commands: CadCommand[] = [
   { id: "fit.edit", label: "Edit fitted part", description: "Repair the reference or edit clearance, wall thickness and fitted style.", enablementKey: "editFit", run: () => beginFit(true) },
   { id: "assembly.motion", label: "Assembly motion", description: "Move hinges, sliders and screw drives, check sampled interference, or detach a joint.", enablementKey: "assemblyMotion", run: () => beginAssemblyMotion() },
   { id: "component.move", label: "Move component", description: "Move or rotate the active component with mouse handles or precise numeric coordinates, then apply a validated native preview.", enablementKey: "moveComponent", run: ({ componentId }) => beginComponentPlacement(componentId) },
+  { id: "component.createLinkedInstance", label: "Create linked instance", description: "Add a separately positioned body that rebuilds from this component's source solid.", enablementKey: "instantiatePart", run: () => previewLinkedPartEdit(false) },
+  { id: "component.makeIndependent", label: "Make independent", description: "Keep the current shape and pose with separate editable source inputs.", enablementKey: "makeIndependent", run: () => previewLinkedPartEdit(true) },
   { id: "component.create", label: "New Component", enablementKey: "newComponent", run: () => beginProjectWorkflow("component") },
   {
     id: "component.rename", internal: true, label: "Rename Active Component", enablementKey: "editProject",
@@ -803,7 +811,7 @@ export const commands: CadCommand[] = [
       const state = useCadStore.getState();
       const feature = getSelectedFeature();
       if (!feature) return;
-      if (feature.suppressed && (feature.type === "combine" || (feature.type === "sweep" && feature.wallThickness))) {
+      if (feature.suppressed && (feature.type === "combine" || feature.type === "linkedPart" || (feature.type === "sweep" && feature.wallThickness))) {
         return executeCommand({ command: "plan.preview", session: state.documentSession, arguments: {
           label: `Restore ${feature.name}`,
           steps: [{ command: "cad.feature.update", arguments: { featureId: feature.id, suppressed: false } }],

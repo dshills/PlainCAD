@@ -1,7 +1,7 @@
 import type { ShopDrawingLayout } from "./shopDrawingLayouts";
 import type { HolePreset } from "../hardware/fastenerCatalog";
 
-export const CURRENT_SCHEMA_VERSION = 35;
+export const CURRENT_SCHEMA_VERSION = 36;
 
 export type UnitSystem = "metric" | "imperial";
 
@@ -355,6 +355,7 @@ export type Feature =
   | FeaturePatternFeature
   | CombineFeature
   | FittedPartFeature
+  | LinkedPartFeature
   | StepImportFeature;
 
 /** A native boolean between the current timeline states of two existing bodies. */
@@ -364,6 +365,13 @@ export interface CombineFeature extends FeatureBase {
   targetBodyId: string;
   toolBodyId: string;
   keepTool: boolean;
+}
+
+/** A separate component pose with one native body rebuilt from its source feature. */
+export interface LinkedPartFeature extends FeatureBase {
+  type: "linkedPart";
+  operation: "newBody";
+  sourceFeatureId: string;
 }
 
 /** Original bounded exchange source, rebuilt into a native solid on demand. */

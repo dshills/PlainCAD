@@ -432,6 +432,23 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
           publishPreparedBodies(runtimeBodies, [{ ...target, bodyId: id, shape, mesh: withStableBodyId(mesh, id) }], absorbedBodyIds(feature));
           continue;
         }
+        if (feature.type === "linkedPart") {
+          const sourceId = stableBodyIdForFeature(feature.sourceFeatureId);
+          const source = runtimeBodies.get(sourceId), proof = source?.mesh?.geometryAssertions;
+          if (!kernel.cloneShape || !source || failedBodies.has(sourceId) || !isNativeGeometrySource(source.mesh?.geometrySource) ||
+              !proof?.valid || proof.solidCount !== 1 || !Number.isFinite(proof.volume) || proof.volume <= 0)
+            throw new Error("Linked part requires an available single native source solid. Restore the source or suppress the link.");
+          const shape = kernel.cloneShape(source.shape);
+          shapesToDispose.add(shape);
+          const bodyId = stableBodyIdForFeature(feature.id);
+          const mesh = withStableBodyId(kernel.tessellate(shape, TESSELLATION_LOD.default), bodyId);
+          const copy = mesh.geometryAssertions;
+          if (!isNativeGeometrySource(mesh.geometrySource) || !copy?.valid || copy.solidCount !== 1 ||
+              !Number.isFinite(copy.volume) || Math.abs(copy.volume - proof.volume) > Math.max(1e-9, proof.volume * 1e-10))
+            throw new Error("Linked native copy does not match the source solid's volume and count. Rebuild the source.");
+          setRuntimeBody(runtimeBodies, bodyId, { shape, mesh, featureId: feature.id, name: feature.name, planeKey: "" });
+          continue;
+        }
         if (feature.type === "stepImport") {
           try {
             if (!kernel.importStep) throw new Error("STEP import requires the native STEP reader.");

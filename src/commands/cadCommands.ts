@@ -55,6 +55,8 @@ export const CAD_COMMAND_SCHEMAS = {
   "cad.component.create": objectSchema({ name: nameSchema, as: aliasSchema }, ["name"]),
   "cad.component.rename": objectSchema({ componentId: referenceSchema, name: nameSchema }, ["componentId", "name"]),
   "cad.component.appearance": objectSchema({ componentId: referenceSchema, finish: enumSchema(["default", ...COMPONENT_APPEARANCES]) }, ["componentId", "finish"]),
+  "cad.component.instantiate": objectSchema({ componentId: referenceSchema, name: nameSchema, translation: vector, rotation, as: aliasSchema }, ["componentId"]),
+  "cad.component.makeIndependent": objectSchema({ componentId: referenceSchema }, ["componentId"]),
   "cad.component.place": objectSchema({ componentId: referenceSchema, translation: vector, rotation }, ["componentId", "translation", "rotation"]),
   "cad.sketch.create": objectSchema({ name: nameSchema, componentId: referenceSchema, plane: enumSchema(["XY", "XZ", "YZ"]), offset: expressionSchema, as: aliasSchema }, ["name", "plane"]),
   "cad.sketch.createOnFace": objectSchema({ name: nameSchema, componentId: referenceSchema, featureId: referenceSchema, stableFaceId: referenceSchema, as: aliasSchema }, ["name", "featureId", "stableFaceId"]),
@@ -124,6 +126,8 @@ export const CAD_COMMANDS: CommandDescriptor[] = (Object.keys(CAD_COMMAND_SCHEMA
     id === "cad.hardware.leadNut" ? "Plan-only matching nut component. Links to a lead screw feature, with a nut length and radial clearance. Native preview verifies coaxial fit." :
     id === "cad.feature.shell" ? "Plan-only native Shell. Choose one supported rectangular extrusion cap and inward wall thickness; Apply requires a valid cavity proof." :
     id === "cad.feature.combine" ? "Plan-only native Cut or Join of two existing solids. Choose a target and tool body, and whether to keep the tool." :
+    id === "cad.component.instantiate" ? "Plan-only native linked instance of a simple same-project component. Its pose is independent of the source." :
+    id === "cad.component.makeIndependent" ? "Plan-only detach of a linked instance. Preserve body identity and pose while copying the source's editable inputs." :
     id === "cad.feature.sweep" ? "Plan-only native Sweep. Choose a perpendicular circular section and one line or arc, or give ordered IDs for a tangent-connected path. In PlainSolid, provide wallThickness for an open-ended tube." :
     id === "cad.feature.loft" ? "Plan-only native Loft. Two axis-aligned rectangles in this component on distinct parallel planes with matching axes." :
     "Immutable semantic CAD edit. Geometry requires a successful current native rebuild; use command plans for preview and one-step Undo.",

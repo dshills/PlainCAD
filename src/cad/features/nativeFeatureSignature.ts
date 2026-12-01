@@ -28,6 +28,7 @@ export function nativeFeatureSignature(
   if (sketchId && (!solved || solved.errors.length || !planes.has(sketchId))) return undefined;
   const dependencies = new Set(featureBodyInputs(feature));
   if (feature.type === "fit") dependencies.add(feature.sourceBodyId);
+  if (feature.type === "linkedPart") dependencies.add(stableBodyIdForFeature(feature.sourceFeatureId));
   if (feature.type === "leadNut") dependencies.add(stableBodyIdForFeature(feature.screwFeatureId));
   if (feature.type === "extrude" && feature.termination?.type === "toFace") dependencies.add(stableBodyIdForFeature(feature.termination.faceRef.featureId));
   for (const id of dependencies) if (!bodyVersions.has(id)) return undefined;

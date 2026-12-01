@@ -131,6 +131,17 @@ export async function previewCommandPlan(value: CommandPlanInput) {
         if (++nativeChecks > PLAN_LIMITS.nativeChecks) throw new Error("Split this plan into at most 16 edits to modeled geometry per preview.");
         result = await previewModeling(document, abort.signal); ensureCurrent(); nativeProof(result, document);
         provedDocument = document;
+        if (call.command === "cad.component.makeIndependent") {
+          const id = applied.result.bodyId;
+          const previous = prior?.meshes.find(mesh => mesh.bodyId === id), copy = result.meshes.find(mesh => mesh.bodyId === id);
+          const before = previous?.geometryAssertions, after = copy?.geometryAssertions;
+          if (!previous || !copy || !isNativeGeometrySource(previous.geometrySource) || !before?.valid || !after?.valid ||
+              before.solidCount !== after.solidCount || Math.abs(before.volume - after.volume) > Math.max(1e-9, before.volume * 1e-10) ||
+              Math.abs(before.surfaceArea - after.surfaceArea) > Math.max(1e-9, before.surfaceArea * 1e-10) ||
+              (["min", "max"] as const).some(side => previous.bounds[side].some((value, axis) =>
+                Math.abs(value - copy.bounds[side][axis]) > 1e-6)))
+            throw new Error("The independent part must preserve the current native volume, surface area, solid count and placed bounds. Rebuild the source and retry.");
+        }
         if (call.command === "cad.feature.pocket") {
           const bodyId = applied.result.bodyId;
           if (!bodyId) throw new Error("Pocket did not identify its native target body.");

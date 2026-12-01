@@ -56,6 +56,14 @@ with `name`, optional `componentId`, and `plane`. Use
 `cad.sketch.repairConstructionPlane` with `sketchId` and the replacement `plane`.
 Command discovery lists the three supported plane argument forms.
 
+Use `plan.preview` with `cad.component.instantiate` to create a linked
+same-project copy. Supply the source `componentId`, optional `name`, and
+optional absolute `translation` (mm) and `rotation` (radians). The result
+identifies the new component, feature and body. Change its pose using the
+existing placement command. Stage `cad.component.makeIndependent` with the
+instance's component ID to retain its body and pose and copy its editable inputs.
+Apply either proposal using its current `planId`.
+
 Use `cad.component.appearance` with a component ID and a `finish` of
 `steel`, `aluminum`, `brass`, `polymer`, or `default` to restore the
 studio finish. `file.exportProjectPng` accepts `pngResolution` of `viewport`,
