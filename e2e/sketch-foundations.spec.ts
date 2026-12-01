@@ -273,7 +273,7 @@ test("arc authoring, construction, driving dimensions, face offsets, save/open a
     .first()
     .click();
   await expect(
-    page.getByText(/Geometry is preserved; select a replacement plane/),
+    page.getByText(/Geometry is preserved\. Select a replacement plane/),
   ).toBeVisible();
   await page
     .getByLabel("Sketch plane type", { exact: true })

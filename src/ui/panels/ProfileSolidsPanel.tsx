@@ -64,14 +64,14 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
     if (!response.ok) setError(response.error.message);
     return response;
   };
-  if (!originSketch(sketch) || !Object.values(document.sketches).some(candidate => candidate.id !== sketch.id && sketchComponentId(document, candidate.id) === owner)) return null;
+  if ((!originSketch(sketch) && (sketch.plane.type !== "pathNormal" || sketch.projections?.length)) || !Object.values(document.sketches).some(candidate => candidate.id !== sketch.id && sketchComponentId(document, candidate.id) === owner)) return null;
   return <details className="inspector-form">
     <summary>Sweep and loft</summary>
     <fieldset disabled={planning || !enabled.editProject}>
     <legend>Profile and path</legend>
     <label>Solid operation<select value={mode} onChange={event => { setMode(event.target.value === "loft" ? "loft" : "sweep"); setSourceId(""); setSecondId(""); setSelected(""); setFollowPath(false); setError(""); }}>
       <option value="sweep">Sweep circle along a path</option>
-      <option value="loft">Loft between rectangles</option>
+      {originSketch(sketch) && <option value="loft">Loft between rectangles</option>}
     </select></label>
     <p className="muted">{mode === "sweep" ? "Center the circle at the path start on a perpendicular plane." : "Use two rectangles on separate parallel planes in this component."}</p>
     <label>Starting profile<select value={profileId ?? ""} onChange={event => { setSourceId(event.target.value); setError(""); }}>

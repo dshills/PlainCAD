@@ -1,4 +1,4 @@
-import type { ComponentPlacement, PocketEdgeRole } from "../document/schema";
+import type { ComponentPlacement, FacePlaneReference, PocketEdgeRole, StraightPlaneEdgeReference } from "../document/schema";
 import type { SketchProfile } from "../sketch/profileDetection";
 import type { ResolvedSketch } from "../sketch/SketchSolver";
 import type { AvailableFace, Point3, SketchPlaneTransform } from "../sketch/planes";
@@ -45,6 +45,11 @@ export interface AvailablePocketTreatmentEdge extends AvailablePocketEdge {
   sourceEntityId: string;
 }
 
+export interface ConstructionPlaneProof {
+  edge?: StraightPlaneEdgeReference;
+  faces?: Array<Pick<FacePlaneReference, "featureId" | "stableFaceId">>;
+}
+
 export interface RebuildResult {
   documentId: string;
   success: boolean;
@@ -67,6 +72,8 @@ export interface RebuildResult {
   availableFaces?: AvailableFace[];
   /** Native-validated current sharp authored edges, never persisted. */
   availableEdges?: AvailableEdge[];
+  /** Each original reference independently proved at its existing sketch's timeline position. */
+  constructionPlaneProofs?: Record<string, ConstructionPlaneProof>;
   availableHoleRims?: AvailableHoleRim[];
   availablePocketEdges?: AvailablePocketEdge[];
   availablePocketTreatmentEdges?: AvailablePocketTreatmentEdge[];

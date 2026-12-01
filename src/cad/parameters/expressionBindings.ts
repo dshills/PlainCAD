@@ -46,7 +46,7 @@ export function mapDocumentExpressions(
           plane:
             s.plane.type === "offset"
               ? { ...s.plane, offset: read(s.plane.offset, "offset") }
-              : s.plane,
+              : s.plane.type === "angle" ? { ...s.plane, angle: read(s.plane.angle, "planeAngle") } : s.plane,
           entities: Object.fromEntries(
             Object.entries(s.entities).map(([key, e]) => [
               key,
@@ -181,7 +181,7 @@ export function bindDocumentExpressions(
                   : "";
         } else {
           const angle =
-            field === "angle" ||
+            field === "angle" || field === "planeAngle" ||
             (s === "sketch" &&
               field.startsWith("dimension:") &&
               document.sketches[id]?.dimensions.find(

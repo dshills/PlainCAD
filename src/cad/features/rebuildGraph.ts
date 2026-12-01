@@ -1,3 +1,4 @@
+import { isConstructionPlane } from "../document/constructionPlaneReferences";
 import { buildCombine, combineScope } from "./combineBodies";
 import { isNativeGeometrySource } from "../kernel/geometrySource";
 import { createFittedPartShape, followFittedPlacements } from "./fittedPart";
@@ -251,13 +252,15 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     solvedSketches,
     nativeReferences,
   );
-  for (const [id, message] of planes.errors)
+  for (const [id, message] of planes.errors) {
+    if (nativeReferences && isConstructionPlane(document.sketches[id].plane)) continue;
     errors.push({
       id: `sketch:${id}:plane`,
       source: "sketch",
       sourceId: id,
       message,
     });
+  }
 
   const bodies: CadBody[] = [];
   const meshes = [];
@@ -290,7 +293,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
   const failedBodies = new Set<string>();
   edgeProofCache.begin(document.id, kernel);
   const nativePlanes = nativeReferences
-    ? nativeSketchPlaneValidator(document, planes, kernel, runtimeBodies, failedBodies, errors)
+    ? nativeSketchPlaneValidator(document, planes, kernel, runtimeBodies, failedBodies, errors, edgeProofCache)
     : undefined;
   const nativeProjections = nativeProjectionValidator(document, kernel, runtimeBodies, failedBodies, errors, nativeReferences, edgeProofCache);
 
@@ -346,7 +349,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
             continue;
           }
           if (nativePlanes?.invalidSketchIds.has(feature.sketchId)) {
-            errors.push({ id: `feature:${feature.id}:invalid-plane`, source: "feature", sourceId: feature.id, message: "Sketch plane failed native validation. Repair its face reference before rebuilding this feature." });
+            errors.push({ id: `feature:${feature.id}:invalid-plane`, source: "feature", sourceId: feature.id, message: "Sketch plane failed native validation. Repair the plane reference before rebuilding this feature." });
             continue;
           }
           const plane = document.sketches[feature.sketchId]?.plane;
@@ -445,11 +448,14 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
         if (feature.type === "sweep" || feature.type === "loft") {
           try {
             const sourceId = feature.sketchId, secondId = secondarySketchId(feature)!;
-            const requireOriginSketch = (id: string) => {
+            const requireProfileSketch = (id: string, allowPathNormal = false) => {
               const sketch = document.sketches[id], solved = solvedSketches.get(id), plane = planes.transforms.get(id);
-              if (!sketch || !solved || solved.errors.length || !plane || sketch.projections?.length || sketch.plane.type === "face" ||
-                  (sketch.plane.type === "offset" && typeof sketch.plane.base !== "string"))
-                throw new Error("Choose solved origin or origin-offset sketches without linked projections.");
+              if (!sketch || !solved || solved.errors.length || !plane || sketch.projections?.length ||
+                  !(sketch.plane.type === "origin" || (sketch.plane.type === "offset" && typeof sketch.plane.base === "string") ||
+                    (allowPathNormal && sketch.plane.type === "pathNormal")))
+                throw new Error(allowPathNormal
+                  ? "Choose a solved origin, origin-offset or path-normal section without linked projections."
+                  : "Choose solved origin or origin-offset sketches without linked projections.");
               return { solved, plane };
             };
             const profile = (id: string, profileId: string) => {
@@ -459,7 +465,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
             };
             if (feature.type === "loft" && !loftAvailable) throw new Error("Rectangular Loft requires the PlainSolid geometry worker.");
             if (!nativeReferences) throw new Error("Sweep requires a native geometry worker.");
-            const start = requireOriginSketch(sourceId), second = requireOriginSketch(secondId);
+            const start = requireProfileSketch(sourceId, feature.type === "sweep"), second = requireProfileSketch(secondId);
             const section = profile(sourceId, feature.profileId);
             const { shape, volume } = feature.type === "sweep" ? sweepCircle(kernel, section, start.plane, second.solved, second.plane, feature.pathEntityIds) :
               loftRectangles(kernel, section, start.plane, profile(secondId, feature.endProfileId), second.plane);
@@ -878,6 +884,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     ? nativePlanes?.pocketEdges.placed(document).filter(edge => runtimeBodies.has(edge.bodyId)) : undefined;
   const availableHoleRims = nativeReferences && !errors.length ? currentNativeHoleRims(document, kernel, runtimeBodies, failedBodies, solvedSketches, placedPlanes.transforms, evaluated.values) : undefined;
   const edgeProofStarted = performance.now();
+  const constructionPlaneProofs = nativePlanes?.constructionProofs;
   const availableEdges = nativeReferences ? currentNativeEdges(document, kernel, runtimeBodies, failedBodies, warnings, edgeProofCache) : undefined;
   const nativeEdgeProofMs = performance.now() - edgeProofStarted;
   let nativeStepExport: NativeStepExport | undefined;
@@ -940,6 +947,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     sketchPlanes: Object.fromEntries(placedPlanes.transforms),
     ...(availableFaces !== undefined ? { availableFaces } : {}),
     ...(availableEdges !== undefined ? { availableEdges } : {}),
+    ...(constructionPlaneProofs?.size ? { constructionPlaneProofs: Object.fromEntries(constructionPlaneProofs) } : {}),
     ...(availableHoleRims?.length ? { availableHoleRims } : {}),
     ...(availablePocketEdges?.length ? { availablePocketEdges } : {}),
     ...(availablePocketTreatmentEdges?.length ? { availablePocketTreatmentEdges } : {}),
@@ -1667,8 +1675,8 @@ function sanitizeTriangleMesh(mesh: RenderMesh): RenderMesh {
 function sketchPlaneKey(sketch: CadDocument["sketches"][string]): string {
   const plane = sketch.plane;
   if (plane.type === "origin") return `origin:${plane.plane}`;
-  if (plane.type === "offset") return JSON.stringify(plane);
-  return `face:${plane.featureId}:${plane.stableFaceId}`;
+  if (plane.type === "face") return `face:${plane.featureId}:${plane.stableFaceId}`;
+  return JSON.stringify(plane);
 }
 
 function kernelErrorMessage(type: string, error: unknown): string {

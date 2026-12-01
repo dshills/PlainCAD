@@ -82,7 +82,7 @@ export function drawOnPocketFace() {
   if (!choice || typeof choice.reference === "string") throw new Error("Select a supported planar face before choosing Draw here.");
   // Camera setup is view-only. Validate it before publishing the authored sketch,
   // so a renderer/controller error leaves the picker available for retry.
-  alignToSketchPlane(choice);
+  alignToSketchPlane(choice.transform);
   const state = useCadStore.getState();
   if (!facePocketCurrent(frame, state)) throw new Error("The project changed before drawing could start. Choose the face again.");
   const { id } = invokeCommand("cad.sketch.createOnFace", "domain", [{

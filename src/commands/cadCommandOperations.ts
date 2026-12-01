@@ -1,3 +1,4 @@
+import { readConstructionPlane, requireConstructionPlaneProof } from "./constructionPlaneCommands";
 import { combineScope } from "../cad/features/combineBodies";
 import { validSweepPathIds } from "../cad/document/sweepPath";
 import { withComponentAppearance, type ComponentAppearance } from "../cad/document/componentAppearance";
@@ -33,7 +34,7 @@ import { CAD_COMMAND_SCHEMAS, isCadCommandId } from "./cadCommands";
 import { validateCommandArguments } from "./commandSchemas";
 import type { JsonValue } from "./registry";
 import type { RebuildResult } from "../cad/worker/workerProtocol";
-import type { TypedCadCommandCall } from "./cadCommandTypes";
+import type { ConstructionPlaneInput, TypedCadCommandCall } from "./cadCommandTypes";
 
 export interface CadCommandCall { command: string; arguments?: JsonValue }
 export interface CadCommandContext {
@@ -41,7 +42,7 @@ export interface CadCommandContext {
   /** Local interactive draft identity, never read from JSON arguments. */
   draftPocketId?: string;
   /** Local analysis from the exact immutable document being edited. */
-  native?: Pick<RebuildResult, "profiles" | "availableFaces"> & Partial<Pick<RebuildResult, "componentPlacements">>;
+  native?: Pick<RebuildResult, "profiles" | "availableFaces" | "availableEdges" | "constructionPlaneProofs"> & Partial<Pick<RebuildResult, "componentPlacements">>;
 }
 export interface CadCommandResult {
   id?: string;
@@ -192,6 +193,18 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
       const resolution = resolveDocumentPlanes(next, evaluateParameters(next.parameters).values, undefined, true);
       if (!resolution.transforms.has(sketch.id)) throw new Error(resolution.errors.get(sketch.id) ?? "The supported face reference was lost.");
     }
+    result = { id: sketch.id };
+  } else if (call.command === "cad.sketch.createOnConstructionPlane" || call.command === "cad.sketch.repairConstructionPlane") {
+    const existing = call.command === "cad.sketch.repairConstructionPlane" ? getSketch() : undefined;
+    const plane = readConstructionPlane(args.plane as unknown as ConstructionPlaneInput, reference, document, existing?.plane);
+    if (context.native?.availableEdges || context.native?.availableFaces)
+      requireConstructionPlaneProof(plane, context.native, existing?.id);
+    const sketch = existing ? { ...existing, plane } :
+      { ...createSketchOnPlane(string("name")!, plane), componentId: getComponent() };
+    next = upsertSketch(document, sketch);
+    const resolution = resolveDocumentPlanes(next, evaluateParameters(next.parameters).values, undefined, true);
+    if (!resolution.transforms.has(sketch.id))
+      throw new Error(resolution.errors.get(sketch.id) ?? "Select a usable construction plane.");
     result = { id: sketch.id };
   } else if (call.command.startsWith("cad.sketch.")) {
     let sketch = getSketch();
@@ -523,7 +536,8 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
 
   next = bindDocumentExpressions(next, document);
   const issues = validateDocument(next, "storage");
-  const dependency = timelineDependencyErrors(next)[0];
+  const priorDependencies = call.command === "cad.sketch.repairConstructionPlane" ? new Set(timelineDependencyErrors(document)) : undefined;
+  const dependency = timelineDependencyErrors(next).find(error => !priorDependencies?.has(error));
   if (issues.length || dependency) throw new Error(issues[0]?.message ?? dependency);
   const parameters = evaluateParameters(next.parameters);
   if (parameters.errors.length) {

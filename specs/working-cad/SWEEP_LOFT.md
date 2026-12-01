@@ -26,7 +26,8 @@ the resulting body.
   volume of the transition.
 
 Use origin or origin-offset sketches without linked projections and a solid
-section without holes. Features produce one native body. Modified or lost
+section without holes. A Sweep section can also use a [path-normal sketch
+plane](CONSTRUCTION_PLANES.md) for an associative start point and direction. Features produce one native body. Modified or lost
 references give a diagnostic linked to the feature. Edit the sketch or undo the
 change to restore the path. Schema 32 stores ordered path entity IDs. Earlier
 single-segment routes migrate to the corresponding one-element path without

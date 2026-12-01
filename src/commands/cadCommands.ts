@@ -33,6 +33,15 @@ const termination: CommandSchema = {
   oneOf: [objectSchema({ type: enumSchema(["throughAll"]) }, ["type"]),
     objectSchema({ type: enumSchema(["toFace"]), ...endFace }, ["type", "featureId", "stableFaceId"])],
 };
+const faceReference = objectSchema(endFace, ["featureId", "stableFaceId"]);
+const planeEdgeReference = objectSchema({ featureId: referenceSchema, role: enumSchema(["startCapPerimeter", "endCapPerimeter"]), sourceEntityId: referenceSchema }, ["featureId", "role", "sourceEntityId"]);
+const constructionPlane: CommandSchema = {
+  ...objectSchema({ type: enumSchema(["angle", "midplane", "pathNormal"]), edge: planeEdgeReference, angle: expressionSchema, firstFace: faceReference, secondFace: faceReference, pathSketchId: referenceSchema, pathEntityId: referenceSchema }, ["type"]),
+  oneOf: [
+  objectSchema({ type: enumSchema(["angle"]), edge: planeEdgeReference, angle: expressionSchema }, ["type", "edge", "angle"]),
+  objectSchema({ type: enumSchema(["midplane"]), firstFace: faceReference, secondFace: faceReference }, ["type", "firstFace", "secondFace"]),
+  objectSchema({ type: enumSchema(["pathNormal"]), pathSketchId: referenceSchema, pathEntityId: referenceSchema }, ["type", "pathSketchId", "pathEntityId"]),
+] };
 const extrusionFields = { ...featureProperties, direction };
 const pocketFields = { name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema, targetBodyId: referenceSchema, as: aliasSchema };
 const throughAll: CommandSchema = { type: "boolean", enum: [true], description: "Use true instead of distance to cut through the explicit body." };
@@ -49,6 +58,8 @@ export const CAD_COMMAND_SCHEMAS = {
   "cad.component.place": objectSchema({ componentId: referenceSchema, translation: vector, rotation }, ["componentId", "translation", "rotation"]),
   "cad.sketch.create": objectSchema({ name: nameSchema, componentId: referenceSchema, plane: enumSchema(["XY", "XZ", "YZ"]), offset: expressionSchema, as: aliasSchema }, ["name", "plane"]),
   "cad.sketch.createOnFace": objectSchema({ name: nameSchema, componentId: referenceSchema, featureId: referenceSchema, stableFaceId: referenceSchema, as: aliasSchema }, ["name", "featureId", "stableFaceId"]),
+  "cad.sketch.createOnConstructionPlane": objectSchema({ name: nameSchema, componentId: referenceSchema, plane: constructionPlane, as: aliasSchema }, ["name", "plane"]),
+  "cad.sketch.repairConstructionPlane": objectSchema({ sketchId: referenceSchema, plane: constructionPlane }, ["sketchId", "plane"]),
   "cad.sketch.draw": objectSchema({ sketchId: referenceSchema, tool: enumSchema(["point", "line", "rectangle", "circle", "arc", "slot"]), points: arraySchema(canvasPoint, 3), construction: bool, clockwise: bool, sizes: objectSchema({ width: expressionSchema, height: expressionSchema, diameter: expressionSchema, slotWidth: expressionSchema, rectangleMode: enumSchema(["corner", "center"]) }), as: aliasSchema }, ["sketchId", "tool", "points"]),
   "cad.sketch.fillet": objectSchema({ sketchId: referenceSchema, lineIds: arraySchema(referenceSchema, 2, 2), radius: expressionSchema, as: aliasSchema }, ["sketchId", "lineIds", "radius"]),
   "cad.sketch.point": objectSchema({ sketchId: referenceSchema, point: pointSchema, construction: bool, as: aliasSchema }, ["sketchId", "point"]),
@@ -105,6 +116,8 @@ export type { CadCommandArguments, TypedCadCommandCall } from "./cadCommandTypes
 export const CAD_COMMANDS: CommandDescriptor[] = (Object.keys(CAD_COMMAND_SCHEMAS) as CadCommandId[]).map(id => ({
   id, label: id.replace("cad.", "").replaceAll(".", " "), kind: "domain", source: "src/commands/cadCommandOperations.ts",
   description: id === "cad.feature.pocket" ? "Plan-only inward cut from a supported face sketch into its explicit body. Provide distance or throughAll: true. Native preview must reduce volume and leave one solid." :
+    id === "cad.sketch.createOnConstructionPlane" ? "Create a sketch at a signed angle around an authored straight extrusion edge, halfway between parallel faces, or perpendicular to a line or arc at its authored start." :
+    id === "cad.sketch.repairConstructionPlane" ? "Replace an existing sketch's construction plane references or angle while retaining its authored sketch geometry." :
     id === "cad.hardware.fastener" ? "Plan-only socket-head fastener blank with a smooth shaft, named size and length below the head." :
     id === "cad.feature.thread" ? "Plan-only modeled thread on one full nominal shaft or tap-drill bore. Length is 1–12 pitches with space at each end." :
     id === "cad.hardware.leadScrew" ? "Plan-only lead screw component. Select nominal trapezoidal or Acme, hand, 1–4 starts and length expressions. Returns the feature ID for a matching nut." :

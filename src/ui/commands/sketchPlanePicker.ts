@@ -6,9 +6,11 @@ import {
   type SketchPlaneChoice,
 } from "../../cad/sketch/planePicking";
 import { useCadStore, type CadStore } from "../../state/useCadStore";
+import type { SketchPlaneTransform } from "../../cad/sketch/planes";
 import { captureCamera, restoreCamera } from "../../viewer/cameraController";
 export const useSketchPlanePicker = create<{
   offset?: string;
+  construction?: boolean;
   hover?: SketchPlaneChoice;
   error?: string;
 }>(() => ({}));
@@ -25,9 +27,8 @@ export function currentPlaneChoices(state: CadStore = useCadStore.getState()) {
     return feature && componentPlacementsEqual(document, featureComponentId(document, feature), state.activeComponentId);
   }).map(choice => typeof choice.reference === "string" ? { ...choice, transform: placePlane(choice.transform, document.components[state.activeComponentId]?.placement) } : choice);
 }
-export function alignToSketchPlane(choice: SketchPlaneChoice) {
-  const current = captureCamera(),
-    plane = choice.transform;
+export function alignToSketchPlane(plane: SketchPlaneTransform) {
+  const current = captureCamera();
   const distance = current
     ? Math.max(
         10,

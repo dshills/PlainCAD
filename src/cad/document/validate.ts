@@ -160,6 +160,22 @@ export function validateDocument(document: CadDocument, mode: "modeling" | "stor
           typeof p.stableFaceId === "string" &&
           (p.lost === undefined || typeof p.lost === "boolean")
         );
+      if (p.type === "angle") {
+        const edge = p.edge as Record<string, unknown> | undefined;
+        const angle = p.angle as Record<string, unknown> | undefined;
+        return !!edge && typeof edge.featureId === "string" && !!edge.featureId.trim() && edge.featureId.length <= 300 &&
+          typeof edge.sourceEntityId === "string" && !!edge.sourceEntityId.trim() && edge.sourceEntityId.length <= 300 &&
+          (edge.role === "startCapPerimeter" || edge.role === "endCapPerimeter") &&
+          !!angle && typeof angle.expression === "string" && (angle.unit === "deg" || angle.unit === "rad") &&
+          (angle.authoredUnit === undefined || angle.authoredUnit === "deg" || angle.authoredUnit === "rad");
+      }
+      if (p.type === "midplane")
+        return [p.firstFace, p.secondFace].every(face =>
+          !!face && typeof face === "object" && (face as Record<string, unknown>).type === "face" && !!(face as Record<string, unknown>).featureId &&
+          !!(face as Record<string, unknown>).stableFaceId && planeValid(face));
+      if (p.type === "pathNormal")
+        return typeof p.pathSketchId === "string" && !!p.pathSketchId.trim() && p.pathSketchId.length <= 300 &&
+          typeof p.pathEntityId === "string" && !!p.pathEntityId.trim() && p.pathEntityId.length <= 300;
       if (p.type === "offset") {
         const offset = p.offset as Record<string, unknown> | undefined;
         return (

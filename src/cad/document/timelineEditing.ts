@@ -1,3 +1,4 @@
+import { planeFeatureIds } from "./constructionPlaneReferences";
 import { featureComponentId, sketchComponentId } from "./components";
 import { absorbedBodyIds, featureBodyInputs } from "./bodyScopes";
 export { absorbedBodyIds, targetBodyIds } from "./bodyScopes";
@@ -152,17 +153,13 @@ export function timelineDependencyErrors(document: CadDocument): string[] {
   };
   for (const sketch of Object.values(document.sketches)) {
     const plane = sketch.plane;
-    const ref =
-      plane.type === "face"
-        ? plane
-        : plane.type === "offset" && typeof plane.base !== "string"
-          ? plane.base
-          : undefined;
-    // Static dependencies check identity/order, not retained geometry. Native
-    // rebuilds validate sketch faces at their timeline position; fallback
-    // rebuilds keep the explicit modified-owner diagnostic.
-    // To-face termination below retains its stricter unmodified-owner rule.
-    if (ref) requireOwner(ref.featureId, sketch, "sketch plane");
+    // Native references are verified against actual geometry during rebuild.
+    for (const id of planeFeatureIds(plane)) requireOwner(id, sketch, "sketch plane");
+    if (plane.type === "pathNormal") {
+      const path = document.sketches[plane.pathSketchId];
+      if (!path || (path.timelineStep ?? Infinity) >= (sketch.timelineStep ?? Infinity))
+        errors.push(`${sketch.name} must appear after its plane's path sketch. Reselect the upstream path.`);
+    }
   }
   const absorbed = new Map<string, Feature>();
   for (const item of documentTimeline(document)) {

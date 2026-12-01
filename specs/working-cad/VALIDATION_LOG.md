@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Connected file saves, pocket edge treatments, native shop drawing dimensions, multi-solid STEP import, and connected-path Sweep.
 - Result: `npm run release:check` passed: type checks, 1720 unit/component tests, 6 native WASM contracts, production build and bundle budget (72 bundles, largest 499.51 kB), 363 development and 88 production browser tests.
-- Completed items since that full gate: **3**.
-- Next full gate: after 2 more completed items.
+- Completed items since that full gate: **4**.
+- Next full gate: after 1 more completed items.
 
 ## Completed batch
 
@@ -2223,3 +2223,17 @@ Cross-component joint-driven placement is diagnosed before cache reuse.
 - Two development and two built Chromium cases passed, including exact native
   Cut/Join volumes, STEP tools, reactivation proof, Move component, undo/redo,
   save/open, and unchanged history for rejected geometry.
+
+## Associative construction planes (priority 3 of 5, 2026-12-01)
+
+Schema 34 stores angled, midplane, and path-normal sketch references. Sketches
+retain geometry and stable IDs across repair. Existing reference proofs use
+their sketch timeline position even when a later feature changes the source.
+
+- Independent internal review and re-review passed after timeline-reference
+  editing and stale inspector state were fixed.
+- Reduced gate passed: type checks, 1728 unit/component tests, six WASM
+  contracts, 74 production bundles (largest 466.18 kB), six development and
+  sixteen production browser smoke tests.
+- Nine focused Chromium cases passed, including angle parameter edits, midplane
+  repair, path-normal Sweep, established face-offset repair, save/open, and STL.

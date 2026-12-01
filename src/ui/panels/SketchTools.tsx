@@ -1,4 +1,7 @@
-import { runCommand } from "../commands/commandRegistry";
+import { invokeCommand, isRegisteredCommandAvailable } from "../../commands/registry";
+import { isConstructionPlane } from "../../cad/document/constructionPlaneReferences";
+import { sketchComponentId } from "../../cad/document/components";
+import { ConstructionPlaneForm } from "./ConstructionPlaneForm";
 import { useMemo, useState } from "react";
 import {
   CadDocument,
@@ -22,6 +25,7 @@ import {
 } from "../../cad/sketch/SketchModel";
 import {
   faceOwnerModifiedBefore,
+  sketchPlaneLabel,
   resolveDocumentPlanes,
 } from "../../cad/sketch/planes";
 import { solveSketch } from "../../cad/sketch/SketchSolver";
@@ -81,14 +85,14 @@ export function SketchTools({
       ? sketch.plane.plane
       : sketch.plane.type === "face"
         ? sketch.plane.stableFaceId
-        : typeof sketch.plane.base === "string"
-          ? sketch.plane.base
-          : sketch.plane.base.stableFaceId;
+        : sketch.plane.type === "offset"
+          ? typeof sketch.plane.base === "string" ? sketch.plane.base : sketch.plane.base.stableFaceId
+          : "XY";
   const [base, setBase] = useState(initialBase),
     [offset, setOffset] = useState(
       sketch.plane.type === "offset" ? sketch.plane.offset.expression : "0mm",
     ),
-    [planeKind, setPlaneKind] = useState<string>(sketch.plane.type);
+    [planeKind, setPlaneKind] = useState<string>(isConstructionPlane(sketch.plane) ? "origin" : sketch.plane.type);
   const parameters = useMemo(
     () => evaluateParameters(document.parameters).values,
     [document.parameters],
@@ -228,7 +232,10 @@ export function SketchTools({
         Reset sketch solve
       </button>
       <h3>Draw geometry</h3>
-      <button onClick={() => { useCadStore.getState().select({ kind: "sketch", id: sketch.id, documentId: document.id }); void runCommand("sketch.editCanvas"); }}>Open sketch canvas</button>
+      <button onClick={() => {
+        useCadStore.getState().select({ kind: "sketch", id: sketch.id, documentId: document.id });
+        if (isRegisteredCommandAvailable("sketch.editCanvas", "domain")) invokeCommand("sketch.editCanvas", "domain");
+      }}>Open sketch canvas</button>
       <label>
         Geometry type
         <select
@@ -584,12 +591,21 @@ export function SketchTools({
       ))}
       <h3>Sketch plane</h3>
       {sketch.plane.type === "offset" ? <AuthoredUnitsNote expressions={[["Offset", sketch.plane.offset]]} /> : null}
-      {planes.errors.has(sketch.id) ? (
-        <p className="error-text">
-          {planes.errors.get(sketch.id)} Geometry is preserved; select a
-          replacement plane.
-        </p>
-      ) : null}
+      {(() => {
+        const error = planes.errors.get(sketch.id) ?? currentResult?.errors.find(issue => issue.id === `sketch:${sketch.id}:native-plane`)?.message;
+        return error ? <p className="error-text">{error} Geometry is preserved. Select a replacement plane.</p> : null;
+      })()}
+      {isConstructionPlane(sketch.plane) && <>
+        <p>{sketchPlaneLabel(sketch.plane)}</p>
+        {sketch.plane.type === "angle" && <AuthoredUnitsNote expressions={[["Angle", sketch.plane.angle]]} />}
+      </>}
+      <details open={isConstructionPlane(sketch.plane)}>
+        <summary>{isConstructionPlane(sketch.plane) ? "Edit or repair construction plane" : "Use a construction plane"}</summary>
+        <ConstructionPlaneForm key={JSON.stringify(sketch.plane)} componentId={sketchComponentId(document, sketch.id)} sketch={sketch}
+          plane={isConstructionPlane(sketch.plane) ? sketch.plane : undefined}
+          apply={plane => { invokeCommand("cad.sketch.repairConstructionPlane", "domain", [{ sketchId: sketch.id, plane }]); }} />
+      </details>
+      {isConstructionPlane(sketch.plane) && <h4>Replace with origin, offset or face plane</h4>}
       <label>
         Plane type
         <select

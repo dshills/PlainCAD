@@ -1,3 +1,4 @@
+import { planeFeatureIds } from "../document/constructionPlaneReferences";
 import type { CadDocument } from "../document/schema";
 import { featureComponentId, sketchComponentId } from "../document/components";
 import { documentTimeline } from "../document/timelineOrdering";
@@ -16,8 +17,9 @@ export function placedProjectionConsumerBodies(document: CadDocument, movedCompo
   for (const item of documentTimeline(document)) {
     if (item.kind === "sketch") {
       const sketch = item.sketch, targetOwner = sketchComponentId(document, item.sketch.id);
-      const plane = sketch.plane.type === "face" ? sketch.plane : sketch.plane.type === "offset" && typeof sketch.plane.base !== "string" ? sketch.plane.base : undefined;
-      const affected = (plane && features.has(plane.featureId)) || sketch.projections?.some((projection) => {
+      const plane = sketch.plane;
+      const affected = planeFeatureIds(plane).some(id => features.has(id)) ||
+        (plane.type === "pathNormal" && sketches.has(plane.pathSketchId)) || sketch.projections?.some((projection) => {
         if (features.has(projection.sourceFeatureId)) return true;
         if (projection.coordinateSpace !== "world") return false;
         const source = byId.get(projection.sourceFeatureId);

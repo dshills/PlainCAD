@@ -1,3 +1,4 @@
+import { planeFaceReferences } from "../cad/document/constructionPlaneReferences";
 import { isPocketEdgeRole } from "../cad/document/bodyScopes";
 import { createExtrudeEdgeRef, stableExtrudeEdgeId } from "../cad/features/topologyRefs";
 import type { CadDocument, FacePlaneReference, Feature, Sketch, SketchEntity, SketchPlaneReference, TopologyRef } from "../cad/document/schema";
@@ -109,7 +110,14 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
     }
     return { ...ref, featureId, stableFaceId: stable(ref.stableFaceId, ref.featureId) };
   };
-  const plane = (ref: SketchPlaneReference): SketchPlaneReference => ref.type === "face" ? face(ref) : ref.type === "offset" && typeof ref.base !== "string" ? { ...ref, base: face(ref.base) } : ref;
+  const plane = (ref: SketchPlaneReference): SketchPlaneReference => {
+    if (ref.type === "face") return face(ref);
+    if (ref.type === "offset" && typeof ref.base !== "string") return { ...ref, base: face(ref.base) };
+    if (ref.type === "midplane") return { ...ref, firstFace: face(ref.firstFace), secondFace: face(ref.secondFace) };
+    if (ref.type === "angle") return { ...ref, edge: { ...ref.edge, featureId: remap(ref.edge.featureId), sourceEntityId: remap(ref.edge.sourceEntityId) } };
+    if (ref.type === "pathNormal") return { ...ref, pathSketchId: remap(ref.pathSketchId), pathEntityId: remap(ref.pathEntityId) };
+    return ref;
+  };
   const topology = (ref: TopologyRef): TopologyRef => {
     if (isPocketEdgeRole(ref.role)) {
       const id = stableExtrudeEdgeId(ref.featureId, ref.role, ref.sourceEntityId);
@@ -266,8 +274,10 @@ function occupiedDocumentIds(document: CadDocument): Set<string> {
   for (const sketch of Object.values(document.sketches)) {
     ids.add(sketch.id);
     if (sketch.componentId) ids.add(sketch.componentId);
-    const plane = sketch.plane.type === "face" ? sketch.plane : sketch.plane.type === "offset" && typeof sketch.plane.base !== "string" ? sketch.plane.base : undefined;
-    if (plane) { ids.add(plane.featureId); ids.add(plane.stableFaceId); }
+    const plane = sketch.plane;
+    for (const ref of planeFaceReferences(plane)) { ids.add(ref.featureId); ids.add(ref.stableFaceId); }
+    if (plane.type === "angle") { ids.add(plane.edge.featureId); ids.add(plane.edge.sourceEntityId); }
+    if (plane.type === "pathNormal") { ids.add(plane.pathSketchId); ids.add(plane.pathEntityId); }
     for (const entity of Object.values(sketch.entities)) {
       ids.add(entity.id);
       if (entity.type === "line" || entity.type === "arc") { ids.add(entity.startPointId); ids.add(entity.endPointId); }

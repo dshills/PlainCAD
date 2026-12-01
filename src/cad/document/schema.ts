@@ -1,7 +1,7 @@
 import type { ShopDrawingLayout } from "./shopDrawingLayouts";
 import type { HolePreset } from "../hardware/fastenerCatalog";
 
-export const CURRENT_SCHEMA_VERSION = 33;
+export const CURRENT_SCHEMA_VERSION = 34;
 
 export type UnitSystem = "metric" | "imperial";
 
@@ -86,7 +86,19 @@ export type SketchPlaneReference =
       base: OriginPlane | FacePlaneReference;
       offset: ExpressionRef;
     }
-  | FacePlaneReference;
+  | FacePlaneReference
+  | ConstructionPlaneReference;
+
+export type ConstructionPlaneReference =
+  | { type: "angle"; edge: StraightPlaneEdgeReference; angle: ExpressionRef }
+  | { type: "midplane"; firstFace: FacePlaneReference; secondFace: FacePlaneReference }
+  | { type: "pathNormal"; pathSketchId: string; pathEntityId: string };
+
+export interface StraightPlaneEdgeReference {
+  featureId: string;
+  role: "startCapPerimeter" | "endCapPerimeter";
+  sourceEntityId: string;
+}
 
 export interface FacePlaneReference {
   type: "face";

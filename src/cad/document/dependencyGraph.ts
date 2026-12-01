@@ -1,3 +1,4 @@
+import { planeFeatureIds } from "./constructionPlaneReferences";
 import type { CadDocument, SelectionRef } from "./schema";
 import { documentTimeline } from "./timelineOrdering";
 import { absorbedBodyIds, featureBodyInputs, targetBodyIds } from "./bodyScopes";
@@ -84,7 +85,9 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
         : source === "sketch"
           ? field === "offset"
             ? "Plane offset"
-            : field.startsWith("dimension:")
+            : field === "planeAngle"
+              ? "Plane angle"
+              : field.startsWith("dimension:")
               ? "Driving dimension"
               : "Sketch geometry"
           : field === "termination.distance"
@@ -127,19 +130,11 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
     if (item.kind === "sketch") {
       for (const projection of item.sketch.projections ?? [])
         connect(reference("feature", projection.sourceFeatureId), dependencyKey("sketch", item.sketch.id), "Projected cap boundary");
-      const p = item.sketch.plane,
-        face =
-          p.type === "face"
-            ? p
-            : p.type === "offset" && typeof p.base !== "string"
-              ? p.base
-              : undefined;
-      if (face)
-        connect(
-          reference("feature", face.featureId),
-          dependencyKey("sketch", item.sketch.id),
-          "Sketch plane face",
-        );
+      const plane = item.sketch.plane, to = dependencyKey("sketch", item.sketch.id);
+      for (const featureId of planeFeatureIds(plane))
+        connect(reference("feature", featureId), to, plane.type === "angle" ? "Plane angle edge" : "Sketch plane face");
+      if (plane.type === "pathNormal")
+        connect(reference("sketch", plane.pathSketchId), to, "Plane path tangent");
       continue;
     }
     const f = item.feature,

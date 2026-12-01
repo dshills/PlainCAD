@@ -106,7 +106,7 @@ their existing constraints; free Corner rectangles retain their positional freed
 - One local project file containing components, sketches, parameters, and a feature timeline.
 - Mouse drawing, box/Shift selection, whole-shape deletion, and dimensions shown by default.
 - Points, lines, circles, arcs, construction geometry, supported constraints, and driving dimensions.
-- XY/XZ/YZ, offset, and supported feature-owned face sketch planes.
+- XY/XZ/YZ, offset, supported face, and [associative construction sketch planes](specs/working-cad/CONSTRUCTION_PLANES.md).
 - Native Extrude, Revolve, Cut/Join, Hole, Fillet, and Chamfer with preview, Apply, and Cancel.
 - [Sweep and Loft](specs/working-cad/SWEEP_LOFT.md) build a solid from a circular section and a tangent-connected line or arc path, or between two parallel rectangular profiles.
 - [Native Shell](specs/working-cad/SHELL.md) opens one cap of a rectangular extrusion and keeps the original body and outside size.
@@ -242,6 +242,11 @@ insertion rejects dependencies outside that component. The task checks portable
 file/resource limits and creates one Undo step. It preserves the open project's
 identity and saved views; overlapping parts stay separate solids. See
 [insertion limits](specs/working-cad/REUSABLE_PARTS.md).
+
+Choose **Create Sketch → Use construction plane** to sketch at an angle around
+an authored extrusion edge, halfway between parallel faces, or perpendicular to
+a line or arc at its start. Under **Sketch Properties**, use **Edit or repair
+construction plane** to change an angle or replace a lost reference.
 
 In a sketch, **Project edges** previews a complete surviving authored extrusion
 cap boundary on a parallel plane. Linked geometry follows upstream dimensions;

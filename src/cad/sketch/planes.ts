@@ -1,3 +1,6 @@
+import { angledPlane, midplane, pathNormalPlane } from "./constructionPlaneGeometry";
+import { isConstructionPlane, planeFaceReferences } from "../document/constructionPlaneReferences";
+import { documentTimeline, timelineItemId } from "../document/timelineOrdering";
 import { importedPlaneFromId } from "./importedPlanes";
 import { revolvePlanes } from "./revolvePlanes";
 import { extrusionSweep } from "../features/extrusionSweep";
@@ -42,6 +45,9 @@ export function sketchPlaneLabel(
   if (ref.type === "origin") return ref.plane;
   if (ref.type === "offset")
     return `${typeof ref.base === "string" ? ref.base : "Face"} offset`;
+  if (ref.type === "angle") return "Plane at angle";
+  if (ref.type === "midplane") return "Midplane";
+  if (ref.type === "pathNormal") return "Plane perpendicular to path";
   return ref.lost ? "Lost face plane" : "Face plane";
 }
 
@@ -68,6 +74,8 @@ export function sketchPlaneTransform(
       );
     return result;
   }
+  if (isConstructionPlane(ref))
+    throw new Error("Resolve this construction plane in its project to use the current references.");
   const base =
     typeof ref.base === "string"
       ? transformForOriginPlane(ref.base)
@@ -136,12 +144,23 @@ export function resolveDocumentPlanes(
   const transforms = new Map<string, SketchPlaneTransform>(),
     errors = new Map<string, string>();
   const published = new Set<string>();
+  const featuresById = new Map(document.features.map(feature => [feature.id, feature]));
   const solveCache = new Map(solvedSketches);
   const profileCache = new Map<string, ReturnType<typeof detectProfiles>>();
   const faces: AvailableFace[] = [],
     faceMap = new Map<string, SketchPlaneTransform>(),
     pocketFloorProfiles = new Map<string, SketchProfile>(),
     visiting = new Set<string>();
+  let ranks: Map<string, number> | undefined;
+  const precedes = (source: string, destination: string) => {
+    ranks ??= new Map(documentTimeline(document).map((item, i) => [timelineItemId(item), i]));
+    return (ranks.get(source) ?? Infinity) < (ranks.get(destination) ?? -Infinity);
+  };
+  const solve = (sketch: CadDocument["sketches"][string]) => {
+    const result = solveCache.get(sketch.id) ?? solveSketch(sketch, parameters);
+    solveCache.set(sketch.id, result);
+    return result;
+  };
   const resolve = (sketchId: string): SketchPlaneTransform => {
     const cached = transforms.get(sketchId);
     if (cached) return cached;
@@ -153,15 +172,59 @@ export function resolveDocumentPlanes(
       );
     visiting.add(sketchId);
     try {
-      const ref =
-        sketch.plane.type === "face"
-          ? sketch.plane
-          : sketch.plane.type === "offset" &&
-              typeof sketch.plane.base !== "string"
-            ? sketch.plane.base
-            : undefined;
-      if (ref) publishOwner(ref, sketchId);
-      const result = sketchPlaneTransform(sketch.plane, parameters, faceMap);
+      const ref = sketch.plane;
+      let result: SketchPlaneTransform;
+      let midplaneError: unknown;
+      for (const face of planeFaceReferences(ref)) {
+        if (ref.type === "midplane") {
+          const owner = featuresById.get(face.featureId);
+          try {
+            if (!owner || !precedes(owner.id, sketchId) || featureComponentId(document, owner) !== sketchComponentId(document, sketchId))
+              throw new Error("Midplane requires two upstream faces in the sketch's component. Reselect the faces.");
+            publishOwner(face, sketchId);
+          } catch (error) {
+            midplaneError ??= error;
+          }
+        } else {
+          publishOwner(face, sketchId);
+        }
+      }
+      if (ref.type === "angle") {
+        if (!allowModifiedFaces) throw new Error("Plane at angle requires a native straight edge. Wait for the native model or reselect a plane.");
+        const owner = featuresById.get(ref.edge.featureId);
+        const source = owner?.type === "extrude" ? document.sketches[owner.sketchId] : undefined;
+        if (owner?.type !== "extrude" || !source || !precedes(owner.id, sketchId) ||
+            featureComponentId(document, owner) !== sketchComponentId(document, sketchId))
+          throw new Error("Plane at angle requires an upstream extrusion edge in the sketch's component. Reselect the edge.");
+        const role = ref.edge.role === "startCapPerimeter" ? "startCap" : "endCap";
+        const capId = stableFaceId(owner.id, role);
+        publishOwner({ type: "face", featureId: owner.id, stableFaceId: capId }, sketchId);
+        const solved = solve(source);
+        const line = solved.lines.find(line => line.id === ref.edge.sourceEntityId && !line.construction);
+        const profile = profileCache.get(source.id)?.profiles.find(p => p.id === owner.profileId || p.alternateIds?.includes(owner.profileId));
+        if (!line || !profile || !orientedSegments(profile.outerLoop, false).some(segment => segment.type === "line" && segment.id === line.id))
+          throw new Error("The straight outer cap edge was lost. Reselect a surviving upstream edge.");
+        const cap = faceMap.get(capId)!;
+        const base = resolve(source.id);
+        result = angledPlane({ ...base, origin: cap.origin }, line, ref.angle, parameters);
+      } else if (ref.type === "midplane") {
+        if (midplaneError) throw midplaneError;
+        if (!allowModifiedFaces) throw new Error("Midplane requires native planar faces. Wait for the native model or reselect a plane.");
+        result = midplane(sketchPlaneTransform(ref.firstFace, parameters, faceMap), sketchPlaneTransform(ref.secondFace, parameters, faceMap));
+      } else if (ref.type === "pathNormal") {
+        const path = document.sketches[ref.pathSketchId];
+        if (!path || !precedes(path.id, sketchId) || sketchComponentId(document, path.id) !== sketchComponentId(document, sketchId))
+          throw new Error("Path-normal plane requires an upstream path sketch in this component. Reselect the path.");
+        if (path.projections?.length)
+          throw new Error("Path-normal plane requires an authored path without linked projections. Reselect the path.");
+        const solved = solve(path);
+        const segment = [...solved.lines, ...solved.arcs].find(segment => segment.id === ref.pathEntityId && !segment.construction);
+        if (!segment || solved.errors.length)
+          throw new Error("Path start tangent was lost or the path sketch failed to solve. Repair or reselect its first line or arc.");
+        result = pathNormalPlane(resolve(path.id), segment);
+      } else {
+        result = sketchPlaneTransform(ref, parameters, faceMap);
+      }
       transforms.set(sketchId, result);
       return result;
     } finally {
@@ -169,7 +232,7 @@ export function resolveDocumentPlanes(
     }
   };
   const publishOwner = (ref: FacePlaneReference, consumerId?: string) => {
-    const owner = document.features.find((f) => f.id === ref.featureId);
+    const owner = featuresById.get(ref.featureId);
     if (owner?.type === "stepImport") {
       const consumer = consumerId ? document.sketches[consumerId] : undefined;
       const transform = importedPlaneFromId(owner.id, ref.stableFaceId);
@@ -226,12 +289,9 @@ export function resolveDocumentPlanes(
     }
     const authoredBase = resolve(owner.sketchId),
       ownerSketch = document.sketches[owner.sketchId];
-    const solved =
-        solvedSketches?.get(ownerSketch.id) ??
-        solveSketch(ownerSketch, parameters),
+    const solved = solve(ownerSketch),
       detected = profileCache.get(ownerSketch.id) ?? detectProfiles(solved);
     profileCache.set(ownerSketch.id, detected);
-    solveCache.set(ownerSketch.id, solved);
     const profile = detected.profiles.find(
       (p) =>
         p.id === owner.profileId || p.alternateIds?.includes(owner.profileId),
@@ -472,10 +532,10 @@ function vector(x: number, y: number, z: number): Point3 {
   return { x, y, z };
 }
 
-function subtract(a: Point3, b: Point3): Point3 {
+export function subtract(a: Point3, b: Point3): Point3 {
   return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z };
 }
 
-function dot(a: Point3, b: Point3): number {
+export function dot(a: Point3, b: Point3): number {
   return a.x * b.x + a.y * b.y + a.z * b.z;
 }

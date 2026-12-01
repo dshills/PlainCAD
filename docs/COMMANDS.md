@@ -48,6 +48,14 @@ validated `planId` for `plan.apply`; the project stays unchanged until Apply.
 The result references the surviving target body, and Undo restores the prior tool
 if it was consumed.
 
+Use `runtime.constructionPlaneReferences` to list current supported straight cap
+edges, planar faces, and authored path segments. Pass `componentId` to choose a
+component and `sketchId` to restrict repair choices to upstream references.
+Continue at `nextOffset` when present. Use `cad.sketch.createOnConstructionPlane`
+with `name`, optional `componentId`, and `plane`. Use
+`cad.sketch.repairConstructionPlane` with `sketchId` and the replacement `plane`.
+Command discovery lists the three supported plane argument forms.
+
 Use `cad.component.appearance` with a component ID and a `finish` of
 `steel`, `aluminum`, `brass`, `polymer`, or `default` to restore the
 studio finish. `file.exportProjectPng` accepts `pngResolution` of `viewport`,

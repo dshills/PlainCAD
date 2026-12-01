@@ -58,7 +58,7 @@ export function installSketchPlanePicking(
     const guided = useGuidedHole.getState().draft;
     if (guided?.phase === "face" && guidedHoleCurrent(guided)) return guided;
     const workflow = useProjectWorkflow.getState().active;
-    return workflow?.kind === "sketch" && workflowCurrent(workflow)
+    return workflow?.kind === "sketch" && !useSketchPlanePicker.getState().construction && workflowCurrent(workflow)
       ? workflow
       : undefined;
   };
@@ -331,7 +331,7 @@ export function installSketchPlanePicking(
     useProjectWorkflow.subscribe(refresh),
     useGuidedHole.subscribe(refresh),
     useFacePocket.subscribe(refresh),
-    useSketchPlanePicker.subscribe(hovered),
+    useSketchPlanePicker.subscribe(() => { refresh(); hovered(); }),
   ];
   renderer.domElement.addEventListener("pointermove", move);
   renderer.domElement.addEventListener("pointerleave", leave);

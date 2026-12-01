@@ -1,3 +1,5 @@
+import { isConstructionPlane } from "../cad/document/constructionPlaneReferences";
+import { requireConstructionPlaneProof } from "./constructionPlaneCommands";
 import { useCadStore } from "../state/useCadStore";
 import { nativeCommandFaces } from "./nativeCommandFaces";
 import { CAD_COMMANDS } from "./cadCommands";
@@ -40,13 +42,20 @@ export function registerCadCommands(canEdit: (id: string) => boolean): () => voi
           Object.keys(input).some(key => !["featureId", "name"].includes(key) && !(key === "suppressed" && input.suppressed === true)))
         throw new Error("Use plan.preview to validate changes to helical geometry before applying them.");
       const result = state.rebuild.result;
-      const native = state.rebuild.status === "succeeded" && state.rebuild.kernelReady && result?.success && result.documentId === before.id ? result : undefined;
+      const construction = descriptor.id === "cad.sketch.createOnConstructionPlane" || descriptor.id === "cad.sketch.repairConstructionPlane";
+      const native = state.rebuild.kernelReady && result?.documentId === before.id &&
+        (state.rebuild.status === "succeeded" && result.success || construction && state.rebuild.status === "failed") ? result : undefined;
       const applied = applyCadCommand(before, { command: descriptor.id, arguments: input }, { native });
       if (descriptor.id === "cad.sketch.createOnFace") {
         const id = applied.result.id;
         const plane = id ? applied.document.sketches[id]?.plane : undefined;
         if (plane?.type !== "face" || !nativeCommandFaces(state).some(face => face.id === plane.stableFaceId && face.featureId === plane.featureId))
           throw new Error("Choose a currently proved native planar face. Wait for the rebuild or refresh the face list.");
+      }
+      if (construction && applied.result.id) {
+        const plane = applied.document.sketches[applied.result.id].plane;
+        if (isConstructionPlane(plane)) requireConstructionPlaneProof(plane, native,
+          descriptor.id === "cad.sketch.repairConstructionPlane" ? applied.result.id : undefined);
       }
       useCadStore.getState().setFileError(undefined);
       useCadStore.getState().updateDocument(current => {

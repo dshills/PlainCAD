@@ -1,6 +1,8 @@
+import { ConstructionPlaneForm } from "./ConstructionPlaneForm";
 import { useEffect, useMemo, useRef } from "react";
 import { useCadStore } from "../../state/useCadStore";
 import {
+  finishConstructionSketch,
   finishProjectWorkflow,
   useProjectWorkflow,
 } from "../commands/projectWorkflowCommand";
@@ -31,7 +33,8 @@ export function SketchPlanePickerPanel() {
     rebuild = useCadStore((state) => state.rebuild);
   const hover = useSketchPlanePicker((state) => state.hover),
     error = useSketchPlanePicker((state) => state.error),
-    offset = useSketchPlanePicker((state) => state.offset);
+    offset = useSketchPlanePicker((state) => state.offset),
+    construction = useSketchPlanePicker((state) => state.construction);
   const choices = useMemo(() => currentPlaneChoices(), [document, rebuild]);
   const ref = useRef<HTMLElement>(null);
   const close = () => useProjectWorkflow.setState({ active: undefined });
@@ -56,6 +59,7 @@ export function SketchPlanePickerPanel() {
         hover: undefined,
         error: undefined,
         offset: undefined,
+        construction: undefined,
       });
       if (
         previous?.isConnected &&
@@ -81,6 +85,10 @@ export function SketchPlanePickerPanel() {
           Cancel leaves the project unchanged.
         </p>
       ) : null}
+      {!active.partName && <button type="button" aria-pressed={Boolean(construction)} onClick={() =>
+        useSketchPlanePicker.setState({ construction: !construction, hover: undefined, error: undefined })
+      }>{construction ? "Choose origin or face plane" : "Use construction plane"}</button>}
+      {construction ? <ConstructionPlaneForm componentId={active.componentId} apply={plane => finishConstructionSketch(active, plane)} /> : <>
       <p>
         Click a colored origin plane or a supported planar face in the viewer.
         Hover highlights the choice. These buttons also support keyboard
@@ -196,6 +204,7 @@ export function SketchPlanePickerPanel() {
           faces remain unavailable.
         </p>
       </details>
+      </>}
       <button onClick={close}>Cancel plane selection</button>
     </section>
   );

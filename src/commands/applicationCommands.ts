@@ -1,3 +1,5 @@
+import { constructionPlaneChoices } from "../cad/sketch/constructionPlaneChoices";
+import { sketchComponentId } from "../cad/document/components";
 import { isNativeGeometrySource } from "../cad/kernel/geometrySource";
 import { bindCommand, invokeCommand, configureCommandRuntime, describeCommands, executeCommand, type CommandDescriptor, type JsonValue } from "./registry";
 import { nativeCommandFaces } from "./nativeCommandFaces";
@@ -34,6 +36,23 @@ export function registerApplicationCommands(editable: () => boolean, parameterEd
   configureCommandRuntime(() => useCadStore.getState().documentSession, invoke => flushSync(invoke));
   register("commands.list", "Discover commands", schema({}), value => { objectArguments(value, []); return { session: useCadStore.getState().documentSession, commands: describeCommands() } as unknown as JsonValue; });
   register("runtime.snapshot", "Inspect project and native geometry", schema({}), value => { objectArguments(value, []); return snapshot(); });
+  register("runtime.constructionPlaneReferences", "Discover eligible construction plane references", schema({
+    componentId: { type: "string" }, sketchId: { type: "string" }, offset: { type: "integer", minimum: 0 },
+  }), value => {
+    const args = objectArguments(value, ["componentId", "sketchId", "offset"]);
+    const state = useCadStore.getState(), document = state.history.present, rebuild = state.rebuild;
+    const sketchId = args.sketchId === undefined ? undefined : stringArgument(args.sketchId, "Sketch ID", 300);
+    const sketch = sketchId !== undefined && Object.hasOwn(document.sketches, sketchId) ? document.sketches[sketchId] : undefined;
+    const componentId = args.componentId === undefined ? sketch ? sketchComponentId(document, sketch.id) : state.activeComponentId : stringArgument(args.componentId, "Component ID", 300);
+    const offset = args.offset ?? 0;
+    if (!Number.isSafeInteger(offset) || Number(offset) < 0) throw new Error("Offset must be a nonnegative integer.");
+    if (!Object.hasOwn(document.components, componentId) || (sketchId !== undefined && (!Object.hasOwn(document.sketches, sketchId) || sketchComponentId(document, sketchId) !== componentId)))
+      throw new Error("Select a current component and an optional sketch in that component.");
+    const current = (rebuild.status === "succeeded" || rebuild.status === "failed") && rebuild.result?.documentId === document.id ? rebuild.result : undefined;
+    const { edges, faces, paths } = constructionPlaneChoices(document, componentId, current, sketch);
+    const start = Number(offset), end = start + 64;
+    return { edges: edges.slice(start, end), faces: faces.slice(start, end), paths: paths.slice(start, end), ...(Math.max(edges.length, faces.length, paths.length) > end ? { nextOffset: end } : {}) };
+  });
   register("document.serialize", "Read editable project JSON", schema({}), value => { objectArguments(value, []); return { text: serializeProject(useCadStore.getState().history.present) }; });
   register("runtime.artifacts", "Inspect initiated downloads", schema({}), value => { objectArguments(value, []); return downloadRequests() as unknown as JsonValue; });
   register("runtime.awaitArtifact", "Wait for an initiated download", schema({ after: { type: "integer", minimum: 0 }, timeoutMs: { type: "integer", minimum: 1, maximum: 60000 } }, ["after"]), async (value) => {

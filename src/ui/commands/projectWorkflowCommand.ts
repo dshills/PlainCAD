@@ -1,3 +1,5 @@
+import type { ConstructionPlaneInput } from "../../commands/cadCommandTypes";
+import { invokeCommand } from "../../commands/registry";
 import { withComponentPlacement, positionedDocument } from "../../cad/document/componentPlacement";
 import {
   currentPlaneChoices,
@@ -5,7 +7,7 @@ import {
   useSketchPlanePicker,
 } from "./sketchPlanePicker";
 import { evaluateExpressionRef, evaluateParameters } from "../../cad/parameters/expressionEvaluator";
-import { transformPoint } from "../../cad/sketch/planes";
+import { resolvePlacedDocumentPlanes, transformPoint } from "../../cad/sketch/planes";
 import type { SketchPlaneReference, FacePlaneReference } from "../../cad/document/schema";
 import { create } from "zustand";
 import { useCadStore, type CadStore } from "../../state/useCadStore";
@@ -39,7 +41,7 @@ export function activeComponentId(state: CadStore): string {
 export function beginProjectWorkflow(kind: WorkflowSession["kind"]) {
   const state = useCadStore.getState();
   if (state.fileBusy) return;
-  useSketchPlanePicker.setState({ hover: undefined, error: undefined, offset: undefined });
+  useSketchPlanePicker.setState({ hover: undefined, error: undefined, offset: undefined, construction: undefined });
   useProjectWorkflow.setState({
     active: {
       kind,
@@ -152,11 +154,27 @@ export function finishProjectWorkflow(
       );
     if (initialPart) state.activateComponent(initialPart.component.id);
     state.select({ kind: "sketch", id: sketch.id, documentId: before.id });
-    alignToSketchPlane({ ...choice, transform });
+    alignToSketchPlane(transform);
     beginSketchCanvas();
   }
   useProjectWorkflow.setState({ active: undefined });
 }
+export function finishConstructionSketch(active: WorkflowSession, plane: ConstructionPlaneInput) {
+  const state = useCadStore.getState();
+  if (active.kind !== "sketch" || active.partName || !workflowCurrent(active, state))
+    throw new Error("The project or sketch component changed. Start Create Sketch again.");
+  const before = state.history.present;
+  const name = `Sketch ${Object.keys(before.sketches).length + 1}`;
+  const { id } = invokeCommand("cad.sketch.createOnConstructionPlane", "domain", [{ name, componentId: active.componentId, plane }]) as { id: string };
+  const after = useCadStore.getState().history.present;
+  const positioned = positionedDocument(after, state.rebuild.result);
+  const transform = resolvePlacedDocumentPlanes(positioned, evaluateParameters(after.parameters).values, undefined, true).transforms.get(id);
+  useProjectWorkflow.setState({ active: undefined });
+  state.select({ kind: "sketch", id, documentId: after.id });
+  if (transform) alignToSketchPlane(transform);
+  beginSketchCanvas();
+}
+
 export function finishSketchCanvas() {
   const active = useSketchCanvas.getState().active,
     state = useCadStore.getState();

@@ -1,3 +1,4 @@
+import { planeFeatureIds } from "../document/constructionPlaneReferences";
 import { featureComponentId, sketchComponentId } from "../document/components";
 import { secondarySketchId } from "./featureMetadata";
 import { stableBodyIdForFeature } from "../document/ids";
@@ -140,14 +141,8 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
       for (const projection of document.sketches[feature.sketchId]?.projections ?? [])
         depth = Math.max(depth, 1 + (featureDepths.get(projection.sourceFeatureId) ?? 0));
       const plane = document.sketches[feature.sketchId]?.plane;
-      const ref =
-        plane?.type === "face"
-          ? plane
-          : plane?.type === "offset" && typeof plane.base !== "string"
-            ? plane.base
-            : undefined;
-      if (ref)
-        depth = Math.max(depth, 1 + (featureDepths.get(ref.featureId) ?? 0));
+      for (const id of planeFeatureIds(plane))
+        depth = Math.max(depth, 1 + (featureDepths.get(id) ?? 0));
     }
     if (feature.type === "extrude" && feature.termination?.type === "toFace")
       depth = Math.max(

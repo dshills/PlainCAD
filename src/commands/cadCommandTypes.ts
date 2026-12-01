@@ -1,7 +1,7 @@
 import type { ComponentAppearance } from "../cad/document/componentAppearance";
 import type { CanvasPoint, CanvasTool } from "../cad/sketch/canvasGeometry";
 import type { CanvasSizeInput } from "../cad/sketch/sizedCanvasGeometry";
-import type { LeadScrewFeature, OriginPlane, ShellFeature, SketchDimension, ThreadFeature, UnitSettings } from "../cad/document/schema";
+import type { StraightPlaneEdgeReference, LeadScrewFeature, OriginPlane, ShellFeature, SketchDimension, ThreadFeature, UnitSettings } from "../cad/document/schema";
 import type { SupportedEdgeRole } from "../cad/features/topologyRefs";
 import type { HolePreset } from "../cad/hardware/fastenerCatalog";
 
@@ -14,6 +14,10 @@ type Direction = "positive" | "negative" | "symmetric";
 type FeatureInput = Named & { sketchId: string; profileId?: string; operation?: Operation; targetBodyIds?: string[] };
 type Edge = { featureId: string; role: SupportedEdgeRole; sourceEntityId?: string };
 type Face = { featureId: string; stableFaceId: string };
+export type ConstructionPlaneInput =
+  | { type: "angle"; edge: StraightPlaneEdgeReference; angle: string }
+  | { type: "midplane"; firstFace: Face; secondFace: Face }
+  | { type: "pathNormal"; pathSketchId: string; pathEntityId: string };
 type ExtrudeEnd = { distance: string; termination?: never } | { termination: { type: "throughAll" } | ({ type: "toFace" } & Face); distance?: never };
 type AuthoredUnit = "" | UnitSettings["length"] | UnitSettings["angle"];
 type ThreadInput = { size: string; side: ThreadFeature["side"]; hand: ThreadFeature["hand"]; threadLength: string; threadOffset?: string };
@@ -30,6 +34,8 @@ export type CadCommandArguments = {
   "cad.component.place": { componentId: string; translation: [number, number, number]; rotation: [number, number, number] };
   "cad.sketch.create": { name: string; plane: OriginPlane; componentId?: string; offset?: string; as?: string };
   "cad.sketch.createOnFace": Face & { name: string; componentId?: string; as?: string };
+  "cad.sketch.createOnConstructionPlane": { name: string; componentId?: string; plane: ConstructionPlaneInput; as?: string };
+  "cad.sketch.repairConstructionPlane": { sketchId: string; plane: ConstructionPlaneInput };
   "cad.sketch.draw": SketchGeometry & { tool: CanvasTool; points: CanvasPoint[]; clockwise?: boolean; sizes?: CanvasSizeInput };
   "cad.sketch.fillet": SketchGeometry & { lineIds: [string, string]; radius: string };
   "cad.sketch.point": SketchGeometry & { point: Point };

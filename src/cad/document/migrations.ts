@@ -93,6 +93,12 @@ const migrations = new Map<number, Migration>([
       throw new Error("Combine features require project schema 33 or later.");
     return { ...document, schemaVersion: 33 };
   }],
+  [33, document => {
+    if (isRecord(document.sketches) && Object.values(document.sketches).some(sketch =>
+      ["angle", "midplane", "pathNormal"].includes(sketch?.plane?.type)))
+      throw new Error("Associative construction planes require project schema 34 or later.");
+    return { ...document, schemaVersion: 34 };
+  }],
 ]);
 
 function migrateV16ToV17(document: CadDocument): CadDocument {
@@ -683,6 +689,11 @@ function comparableOrder(value: unknown): string | number | undefined {
   return undefined;
 }
 
+function sanitizeConstructionFace(value: unknown): Extract<Sketch["plane"], { type: "face" }> {
+  const face = isRecord(value) ? value : {};
+  return { type: face.type, featureId: face.featureId, stableFaceId: face.stableFaceId, ...(face.lost !== undefined ? { lost: face.lost } : {}) };
+}
+
 function normalizePlaneReference(value: unknown): Sketch["plane"] {
   if (value === "XZ" || value === "YZ" || value === "XY") return { type: "origin", plane: value };
   if (isRecord(value) && value.type === "origin" && (value.plane === "XY" || value.plane === "XZ" || value.plane === "YZ")) {
@@ -719,6 +730,14 @@ function normalizePlaneReference(value: unknown): Sketch["plane"] {
       offset,
     };
   }
+  if (isRecord(value) && value.type === "angle") {
+    const edge = isRecord(value.edge) ? value.edge : {};
+    return { type: "angle", edge: { featureId: edge.featureId, role: edge.role, sourceEntityId: edge.sourceEntityId }, angle: sanitizeExpressionRef(value.angle) };
+  }
+  if (isRecord(value) && value.type === "midplane")
+    return { type: "midplane", firstFace: sanitizeConstructionFace(value.firstFace), secondFace: sanitizeConstructionFace(value.secondFace) };
+  if (isRecord(value) && value.type === "pathNormal")
+    return { type: "pathNormal", pathSketchId: value.pathSketchId, pathEntityId: value.pathEntityId };
   if (isRecord(value) && value.type === "face") {
     return {
       type: "face",

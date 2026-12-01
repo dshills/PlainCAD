@@ -1,9 +1,11 @@
-import type { CadDocument } from "../document/schema";
+import { isConstructionPlane, planeFaceReferences } from "../document/constructionPlaneReferences";
+import { NativeEdgeProofCache } from "./nativeEdgeProofCache";
+import type { CadDocument, FacePlaneReference } from "../document/schema";
 import { documentTimeline, timelineItemId } from "../document/timelineOrdering";
 import { stableBodyIdForFeature } from "./featureGraph";
 import { faceReferenceBodyId } from "../document/faceReferences";
 import { PocketFloorMismatchError, type KernelAdapter, type KernelShape, type RenderMesh } from "../kernel/KernelAdapter";
-import type { RebuildError } from "../worker/workerProtocol";
+import type { ConstructionPlaneProof, RebuildError } from "../worker/workerProtocol";
 import { importedPlanePrefix } from "../sketch/importedPlanes";
 import { trackPocketTreatmentEdges } from "./pocketEdgeTreatment";
 import type { AvailableFace, resolveDocumentPlanes } from "../sketch/planes";
@@ -40,6 +42,7 @@ export function nativeSketchPlaneValidator(
   bodies: ReadonlyMap<string, { shape: KernelShape; mesh?: RenderMesh }>,
   failedBodies: ReadonlySet<string>,
   errors: RebuildError[],
+  edgeProofCache = new NativeEdgeProofCache(),
 ) {
   const timeline = documentTimeline(document);
   const rank = new Map(
@@ -47,13 +50,9 @@ export function nativeSketchPlaneValidator(
   );
   const pending = timeline
     .flatMap((item) => (item.kind === "sketch" ? [item.sketch] : []))
-    .filter(
-      (sketch) =>
-        sketch.plane.type === "face" ||
-        (sketch.plane.type === "offset" &&
-          typeof sketch.plane.base !== "string"),
-    );
+    .filter(sketch => isConstructionPlane(sketch.plane) || planeFaceReferences(sketch.plane).length > 0);
   const invalidSketchIds = new Set<string>();
+  const constructionProofs = new Map<string, ConstructionPlaneProof>();
   const pocketEdges = trackPocketTreatmentEdges(document, planes, kernel);
   const retainedFloors = new Map<string, KernelShape>(), lostFloorErrors = new Map<string, string>();
   const floors = planes.faces.filter(face => face.role === "pocketFloor");
@@ -61,41 +60,62 @@ export function nativeSketchPlaneValidator(
   const floorsById = new Map(floors.map(face => [face.id, face]));
   let pocketInput: { featureId: string; shape: KernelShape } | undefined;
   let next = 0;
+  const proveFace = (ref: FacePlaneReference) => {
+    const bodyId = faceReferenceBodyId(document, ref),
+      body = bodyId && bodies.get(bodyId),
+      face = planes.faces.find(
+        (face) =>
+          face.id === ref.stableFaceId && face.featureId === ref.featureId,
+      );
+    if (!bodyId || !body || failedBodies.has(bodyId) || !face)
+      throw new Error(
+        "Sketch plane owner failed to build or was absorbed. Reselect a surviving upstream planar face.",
+      );
+    const lostFloor = lostFloorErrors.get(face.id);
+    if (lostFloor) throw new Error(lostFloor);
+    const imported = importedPlanePrefix(ref.featureId);
+    if (face.id.startsWith(imported)) {
+      if (body.mesh?.kernelOperation !== "stepImport")
+        throw new Error("The original imported solid was modified before this sketch. Reselect a supported upstream face.");
+      const plane = kernel.inspectPlanarFace?.(body.shape, face.transform.origin, face.transform.normal);
+      const coordinates = plane && [plane.origin.x, plane.origin.y, plane.origin.z, plane.normal.x, plane.normal.y, plane.normal.z];
+      if (!coordinates || imported + coordinates.join(",") !== face.id)
+        throw new Error("Imported STEP plane identity changed. Reselect a supported planar face.");
+    } else {
+      validateRetainedFace(kernel, body.shape, face, planes.pocketFloorProfiles, retainedFloors);
+    }
+  };
   const validateUntil = (limit: number) => {
     while (next < pending.length && rank.get(pending[next].id)! < limit) {
-      const sketch = pending[next++],
-        ref =
-          sketch.plane.type === "face"
-            ? sketch.plane
-            : sketch.plane.type === "offset" &&
-                typeof sketch.plane.base !== "string"
-              ? sketch.plane.base
-              : undefined;
-      if (!ref) continue;
+      const sketch = pending[next++], plane = sketch.plane;
       try {
-        const bodyId = faceReferenceBodyId(document, ref),
-          body = bodyId && bodies.get(bodyId),
-          face = planes.faces.find(
-            (face) =>
-              face.id === ref.stableFaceId && face.featureId === ref.featureId,
-          );
-        if (!bodyId || !body || failedBodies.has(bodyId) || !face)
-          throw new Error(
-            "Sketch plane owner failed to build or was absorbed. Reselect a surviving upstream planar face.",
-          );
-        const lostFloor = lostFloorErrors.get(face.id);
-        if (lostFloor) throw new Error(lostFloor);
-        const imported = importedPlanePrefix(ref.featureId);
-        if (face.id.startsWith(imported)) {
-          if (body.mesh?.kernelOperation !== "stepImport")
-            throw new Error("The original imported solid was modified before this sketch. Reselect a supported upstream face.");
-          const plane = kernel.inspectPlanarFace?.(body.shape, face.transform.origin, face.transform.normal);
-          const coordinates = plane && [plane.origin.x, plane.origin.y, plane.origin.z, plane.normal.x, plane.normal.y, plane.normal.z];
-          if (!coordinates || imported + coordinates.join(",") !== face.id)
-            throw new Error("Imported STEP plane identity changed. Reselect a supported planar face.");
-        } else {
-          validateRetainedFace(kernel, body.shape, face, planes.pocketFloorProfiles, retainedFloors);
+        const metadataError = planes.errors.get(sketch.id);
+        if (metadataError && !isConstructionPlane(plane))
+          continue; // Already reported during the initial plane resolution.
+        if (plane.type === "pathNormal" && invalidSketchIds.has(plane.pathSketchId))
+          throw new Error("The path sketch plane failed native validation. Repair the path or reselect it.");
+        if (plane.type === "angle") {
+          const id = stableBodyIdForFeature(plane.edge.featureId), body = bodies.get(id);
+          if (!body || failedBodies.has(id) || !edgeProofCache.read(kernel, body.shape).some(edge =>
+            edge.role === plane.edge.role && edge.sourceEntityId === plane.edge.sourceEntityId))
+            throw new Error(metadataError ?? "The selected straight edge was lost, split or absorbed. Reselect a surviving upstream edge.");
+          constructionProofs.set(sketch.id, { edge: plane.edge });
         }
+        let faceError: unknown;
+        for (const ref of planeFaceReferences(plane)) {
+          try {
+            proveFace(ref);
+            if (plane.type === "midplane") {
+              const faces = constructionProofs.get(sketch.id)?.faces ?? [];
+              faces.push({ featureId: ref.featureId, stableFaceId: ref.stableFaceId });
+              constructionProofs.set(sketch.id, { faces });
+            }
+          } catch (error) {
+            faceError ??= error;
+          }
+        }
+        if (metadataError) throw new Error(metadataError);
+        if (faceError) throw faceError;
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         invalidSketchIds.add(sketch.id);
@@ -112,6 +132,7 @@ export function nativeSketchPlaneValidator(
   };
   return {
     invalidSketchIds,
+    constructionProofs,
     retainedFloors,
     pocketEdges,
     afterFeature: (id: string, affectedBodyIds: readonly string[]) => {
