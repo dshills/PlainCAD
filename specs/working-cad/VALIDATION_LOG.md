@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-12-01.
 - Change: PlainSolid kernel pin at `c8a6a456`.
 - Result: `npm run release:check` passed: type checks, 1732 unit/component tests, seven native WASM contracts, production build and bundle budget (74 bundles, largest 470.21 kB), 374 development and 91 production browser tests.
-- Completed items since that full gate: **0**.
-- Next full gate: after 5 more completed items.
+- Completed items since that full gate: **1**.
+- Next full gate: after 4 more completed items.
 
 ## Completed batch
 
@@ -2293,3 +2293,25 @@ and built the committed source with Go 1.27.4; the WASM hash is
 - PlainSolid's nine-gate qualification passed the same kernel source at
   `0d18db04` (`c8a6a456` adds only records) against the application at
   `66a61ba`, not at this revision.
+
+## PlainSolid kernel pin at fb3ead03 (2026-12-01)
+
+Item 1 after the `c8a6a456` full gate. CI release run 46700507635 failed six
+Chromium cases on that pin, twice: ORBIT and the 40-body fixture waited past
+20 s on slower native rebuilds and display meshes. The pin moves to
+PlainSolid `fb3ead03`, which speeds up the general Boolean and chart meshing
+on cone and torus bodies, and meshes such bodies no finer than deflection 0.5
+and facet angle 0.15 at the default detail, with finer requests eased by the
+square root. ORBIT's display mesh falls from 17 MB to about 2 MB. No
+application code changes; the hollow Sweep patch applied unchanged.
+`npm run kernel:plainsolid` built the committed source with Go 1.27.4; the
+WASM hash is `16eb6d294a2ab02bb77b2c8f0fa15e32cdb11ca7e39a38b146a2942e3740e911`.
+
+- Reduced gate passed: type checks, 1732 unit/component tests, seven native
+  WASM contracts, 74 production bundles (largest 470.21 kB), six development
+  and sixteen production smoke tests.
+- Locally the six failing cases took 2.5 min, against 4.4 on `c8a6a456` and
+  1.9 on `463c79ea`; display-mesh, sketch-mouse, render-view and png-export
+  passed with them.
+- The nine-gate qualification and the full release gate were not run for this
+  pin.

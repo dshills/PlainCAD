@@ -317,7 +317,7 @@ can support a different set of geometry. A feature outside PlainSolid's domain
 fails at its source and blocks export until repaired or suppressed. Its availability
 in the toolbar means the operation can be attempted on eligible inputs; native
 preview still has to prove the result before Apply. See the upstream
-[PlainCAD readiness record](https://github.com/dshills/PlainSolid/blob/c8a6a4563186f9b66291a50d069fad8d817e292f/docs/PLAINCAD_READINESS.md)
+[PlainCAD readiness record](https://github.com/dshills/PlainSolid/blob/fb3ead03ba58d57af74e64744664e2f0d6bd7a64/docs/PLAINCAD_READINESS.md)
 for tested combinations and explicit gaps.
 
 The default kernel rebuilds all 42 built-in gallery designs. Qualified feature
