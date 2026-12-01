@@ -204,7 +204,10 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
       case "sweep": return { ...f, id: base.id, componentId: base.componentId, sketchId: remap(f.sketchId), profileId: profile(f.sketchId, f.profileId),
         pathSketchId: remap(f.pathSketchId), pathEntityIds: f.pathEntityIds.map(remap) };
       case "loft": return { ...f, id: base.id, componentId: base.componentId, sketchId: remap(f.sketchId), profileId: profile(f.sketchId, f.profileId),
-        endSketchId: remap(f.endSketchId), endProfileId: profile(f.endSketchId, f.endProfileId) };
+        endSketchId: remap(f.endSketchId), endProfileId: profile(f.endSketchId, f.endProfileId),
+        ...(f.intermediateSections ? { intermediateSections: f.intermediateSections.map(section => ({
+          sketchId: remap(section.sketchId), profileId: profile(section.sketchId, section.profileId),
+        })) } : {}) };
       case "fit": return { ...f, id: base.id, componentId: base.componentId, sourceBodyId: body(f.sourceBodyId) };
       case "split": return { ...f, id: base.id, componentId: base.componentId, targetBodyId: body(f.targetBodyId),
         plane: f.plane.type === "origin" ? f.plane : { ...f.plane, sketchId: remap(f.plane.sketchId) } };
@@ -327,7 +330,10 @@ function occupiedDocumentIds(document: CadDocument): Set<string> {
       case "leadScrew": break;
       case "leadNut": ids.add(feature.screwFeatureId); break;
       case "sweep": ids.add(feature.pathSketchId); feature.pathEntityIds.forEach(id => ids.add(id)); break;
-      case "loft": ids.add(feature.endSketchId); break;
+      case "loft":
+        ids.add(feature.endSketchId);
+        for (const section of feature.intermediateSections ?? []) ids.add(section.sketchId);
+        break;
       case "fit": addBody(feature.sourceBodyId); break;
       case "split": addBody(feature.targetBodyId); if (feature.plane.type === "sketch") ids.add(feature.plane.sketchId); break;
       case "combine": addBody(feature.targetBodyId); addBody(feature.toolBodyId); break;

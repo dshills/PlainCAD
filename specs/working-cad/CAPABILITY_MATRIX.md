@@ -1587,6 +1587,9 @@ volume. Single-segment solid sweeps retain their existing scope. Hollow Sweep
 uses a wall thickness expression to create a concentric open bore on these
 PlainSolid routes, with bends under 180° and one closed native boundary for
 STL. Schema 35 preserves the wall expression. Loft interpolates two axis-aligned rectangles on distinct parallel planes with
-matching axes. The enclosed planar faces form a real native solid. Both create
-one new body. Schema 32 keeps the ordered authored Sweep path references.
+matching axes, or 2–8 coaxial circles on distinct parallel planes in section
+order. The circular transition uses real native cylinder and cone faces with
+exact-volume proof across each band. Both Sweep and Loft create one native
+body. Schema 38 stores intermediate Loft references. Schema 32 keeps the
+ordered authored Sweep path references.
 Invalid or lost references reject the preview. See [Sweep and Loft](SWEEP_LOFT.md).

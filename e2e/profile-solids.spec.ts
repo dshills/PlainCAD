@@ -226,3 +226,61 @@ test("previews and edits an open-ended hollow Sweep, then reopens and exports it
   await (await exporting).saveAs(path);
   expect(Math.abs(stlSignedVolume(await readFile(path)) / volume(4, 2) - 1)).toBeLessThan(0.01);
 });
+
+test("lofts three circular sections into one native reducer and rebuilds after changing the middle radius", async ({ page }, info) => {
+  test.skip(expectedGeometrySource !== "plainsolid", "Circular Loft requires PlainSolid");
+  const { run, cad, plan } = commands(page);
+  await page.goto("/");
+  await page.waitForFunction(() => Boolean(window.plaincadCommands));
+  const radius = await cad("cad.parameter.add", { name: "middle_radius", expression: "8mm" });
+  const circle = async (name: string, radius: string, offset?: string, x = "4mm") => {
+    const sketch = await cad("cad.sketch.create", { name, plane: "XY", ...(offset ? { offset } : {}) });
+    await cad("cad.sketch.circle", { sketchId: sketch.id, center: { x, y: "6mm" }, radius });
+    return sketch.id;
+  };
+  const start = await circle("Wide inlet", "15mm");
+  const mid = await circle("Intermediate diameter", "middle_radius", "12mm");
+  const end = await circle("Narrow outlet", "3mm", "24mm");
+  const offAxis = await circle("Off-axis section", "6mm", "6mm", "5mm");
+  await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
+  const args = { sketchId: start, endSketchId: end, intermediateSections: [{ sketchId: offAxis }] };
+  await expect(plan("cad.feature.loft", args)).rejects.toThrow(/common axis/);
+  await run("plan.cancel");
+  await expect(plan("cad.feature.loft", { ...args, endSketchId: mid, intermediateSections: [{ sketchId: end }] }))
+    .rejects.toThrow(/order loft sections/i);
+  await run("plan.cancel");
+  await run("selection.set", { kind: "sketch", id: start });
+  await page.getByText("Sweep and loft", { exact: true }).click();
+  await page.getByLabel("Solid operation").selectOption("circleLoft");
+  await page.getByRole("combobox", { name: "Ending sketch", exact: true }).selectOption(end);
+  await page.getByRole("button", { name: "Add intermediate section", exact: true }).click();
+  await page.getByRole("combobox", { name: "Intermediate sketch 1", exact: true }).selectOption(mid);
+  const before = await run<NativeSnapshot>("runtime.snapshot");
+  await page.getByRole("button", { name: "Preview Loft", exact: true }).click();
+  const apply = page.getByRole("button", { name: "Apply command plan", exact: true });
+  await expect(apply).toBeEnabled();
+  expect((await run<NativeSnapshot>("runtime.snapshot")).history.undo).toBe(before.history.undo);
+  await apply.click();
+  const volume = (middle: number) => 4 * Math.PI * (15 ** 2 + 15 * middle + 2 * middle ** 2 + middle * 3 + 3 ** 2);
+  const initial = await run<NativeSnapshot>("runtime.awaitNative");
+  const id = assertBody(initial, volume(8), [-11, -9, 0], [19, 21, 24]);
+  expect(initial.history.undo).toBe(before.history.undo + 1);
+  await cad("cad.parameter.update", { parameterId: radius.id, expression: "9mm" });
+  expect(assertBody(await run<NativeSnapshot>("runtime.awaitNative"), volume(9), [-11, -9, 0], [19, 21, 24])).toBe(id);
+  await cad("cad.parameter.update", { parameterId: radius.id, expression: "10mm" });
+  const assertChanged = async () => expect(assertBody(await run<NativeSnapshot>("runtime.awaitNative"),
+    volume(10), [-11, -9, 0], [19, 21, 24])).toBe(id);
+  await assertChanged();
+  await run("history.undo");
+  expect(assertBody(await run<NativeSnapshot>("runtime.awaitNative"), volume(9), [-11, -9, 0], [19, 21, 24])).toBe(id);
+  await run("history.redo");
+  const saved = await run<{ text: string }>("document.serialize");
+  expect(JSON.parse(saved.text).features.at(-1).intermediateSections).toMatchObject([{ sketchId: mid }]);
+  await run("document.import", { text: saved.text });
+  await assertChanged();
+  const downloading = page.waitForEvent("download");
+  await run("file.exportStl");
+  const path = info.outputPath("three-section-reducer.stl");
+  await (await downloading).saveAs(path);
+  expect(Math.abs(stlSignedVolume(await readFile(path)) / volume(10) - 1)).toBeLessThan(0.01);
+});

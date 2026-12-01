@@ -108,7 +108,7 @@ their existing constraints; free Corner rectangles retain their positional freed
 - Points, lines, circles, arcs, construction geometry, supported constraints, and driving dimensions.
 - XY/XZ/YZ, offset, supported face, and [associative construction sketch planes](specs/working-cad/CONSTRUCTION_PLANES.md).
 - Native Extrude, Revolve, Cut/Join, Hole, Fillet, and Chamfer with preview, Apply, and Cancel.
-- [Sweep and Loft](specs/working-cad/SWEEP_LOFT.md) create solid and hollow circular sweeps along tangent-connected lines and arcs, or loft between parallel rectangular profiles.
+- [Sweep and Loft](specs/working-cad/SWEEP_LOFT.md) create solid and hollow circular sweeps along tangent-connected lines and arcs, or loft between parallel rectangles or coaxial circles.
 - [Native Shell](specs/working-cad/SHELL.md) opens one cap of a rectangular extrusion and keeps the original body and outside size.
 - Sketch Trim/Extend, Mirror, linear patterns, and bounded outline Offset.
 - Linked projection of complete supported cap boundaries into parallel sketches.
@@ -435,6 +435,7 @@ preview the downstream rebuild before applying. [Reference repair](specs/working
 | Revolve | Closed analytic regions around a coplanar world X/Y/Z or same-sketch line axis; angles greater than 0 through 360 degrees; New Body/Cut/Join. Crossing the axis is rejected. |
 | Cut/Join | Explicit saved upstream target IDs. Cuts must remove material from every target; joins must add material and produce one connected solid. Capture intersected targets is an explicit action. |
 | Combine solids | Select a target and tool in Model view, choose Cut or Join and whether to keep the tool, then preview and apply. Preserves the target body ID and honors directly positioned components. The selected geometry must produce one valid native solid and change target volume. |
+| Loft | Two axis-aligned rectangles, or 2–8 coaxial circles on distinct parallel sketch planes. Add intermediate circles in start-to-end order and preview one native solid. |
 | Hole | Up to 64 explicit centers and target bodies, blind or through-all, in either sketch-normal direction. Every center must cut a target and every target must lose volume. |
 | Fillet/Chamfer | Supported authored extrusion cap perimeters, complete line/arc/circle cap edges, and source-line side corners. Retained authored edges can work after supported booleans; lost/trimmed edges require repair. |
 

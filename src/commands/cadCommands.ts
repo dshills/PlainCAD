@@ -1,3 +1,4 @@
+import { MAX_LOFT_SECTIONS } from "../cad/document/loftSections";
 import { MAX_SWEEP_SEGMENTS } from "../cad/document/sweepPath";
 import { COMPONENT_APPEARANCES } from "../cad/document/componentAppearance";
 import type { CommandDescriptor } from "./registry";
@@ -100,7 +101,9 @@ export const CAD_COMMAND_SCHEMAS = {
     ],
   },
   "cad.feature.loft": objectSchema({ name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema,
-    endSketchId: referenceSchema, endProfileId: referenceSchema, as: aliasSchema }, ["sketchId", "endSketchId"]),
+    endSketchId: referenceSchema, endProfileId: referenceSchema, intermediateSections: arraySchema(objectSchema({
+      sketchId: referenceSchema, profileId: referenceSchema,
+    }, ["sketchId"]), MAX_LOFT_SECTIONS - 2, 1), as: aliasSchema }, ["sketchId", "endSketchId"]),
   "cad.feature.split": objectSchema({ name: nameSchema, targetBodyId: referenceSchema, plane: splitPlane,
     keep: enumSchema(["both", "negative", "positive"]), as: aliasSchema }, ["targetBodyId", "plane", "keep"]),
   "cad.feature.combine": objectSchema({ name: nameSchema, targetBodyId: referenceSchema, toolBodyId: referenceSchema,
@@ -139,7 +142,7 @@ export const CAD_COMMANDS: CommandDescriptor[] = (Object.keys(CAD_COMMAND_SCHEMA
     id === "cad.component.instantiate" ? "Plan-only linked instance of one same-project native solid, including supported local machining operations. Its pose is independent of the source." :
     id === "cad.component.makeIndependent" ? "Plan-only detach of a linked instance. Preserve body identity and pose while copying the source's editable history and parameters." :
     id === "cad.feature.sweep" ? "Plan-only native Sweep. Choose a perpendicular circular section and one line or arc, or give ordered IDs for a tangent-connected path. In PlainSolid, provide wallThickness for an open-ended tube." :
-    id === "cad.feature.loft" ? "Plan-only native Loft. Two axis-aligned rectangles in this component on distinct parallel planes with matching axes." :
+    id === "cad.feature.loft" ? "Plan-only native Loft. Two axis-aligned rectangles or 2–8 coaxial circles on distinct parallel planes. List intermediate sections in start-to-end order." :
     "Immutable semantic CAD edit. Geometry requires a successful current native rebuild; use command plans for preview and one-step Undo.",
   input: commandSchemaJson(CAD_COMMAND_SCHEMAS[id]),
 }));

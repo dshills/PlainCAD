@@ -3,7 +3,7 @@ import type { CadDocument, SelectionRef } from "./schema";
 import { documentTimeline } from "./timelineOrdering";
 import { absorbedBodyIds, createsBody, featureBodyInputs, targetBodyIds } from "./bodyScopes";
 import { stableBodyIdForFeature } from "../features/featureGraph";
-import { secondarySketchId } from "../features/featureMetadata";
+import { secondarySketchIds } from "../features/featureMetadata";
 import {
   mapDocumentExpressions,
   parameterTokens,
@@ -139,8 +139,8 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
       connect(reference("sketch", f.sketchId), to, "Source sketch");
     if (f.type === "split" && f.plane.type === "sketch")
       connect(reference("sketch", f.plane.sketchId), to, "Split plane sketch");
-    const secondary = secondarySketchId(f);
-    if (secondary) connect(reference("sketch", secondary), to, f.type === "sweep" ? "Sweep path" : "Loft end profile");
+    for (const secondary of secondarySketchIds(f))
+      connect(reference("sketch", secondary), to, f.type === "sweep" ? "Sweep path" : "Loft section");
     if (f.type === "fit") { const owner = owners.get(f.sourceBodyId); connect(reference("feature", bodyWriters.get(f.sourceBodyId) ?? owner?.id ?? f.sourceBodyId), to, "Fitted reference envelope"); }
     if (f.type === "pattern")
       connect(reference("feature", f.sourceFeatureId), to, "Pattern source feature");

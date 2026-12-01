@@ -1,3 +1,4 @@
+import { validLoftIntermediateSections } from "./loftSections";
 import { sanitizeShopDrawingLayouts } from "./shopDrawingLayouts";
 import { featureComponentId } from "./components";
 import { isPocketEdgeRole, targetBodyIds } from "./bodyScopes";
@@ -116,6 +117,11 @@ const migrations = new Map<number, Migration>([
     if (Array.isArray(document.features) && document.features.some(feature => feature?.type === "split"))
       throw new Error("Split Body requires project schema 37 or later.");
     return { ...document, schemaVersion: 37 };
+  }],
+  [37, document => {
+    if (Array.isArray(document.features) && document.features.some(feature => feature?.type === "loft" && feature.intermediateSections !== undefined))
+      throw new Error("Intermediate Loft sections require project schema 38 or later.");
+    return { ...document, schemaVersion: 38 };
   }],
 ]);
 
@@ -508,8 +514,14 @@ function sanitizeFeature(feature: Feature): Feature | undefined {
   if (feature.type === "sweep") return { ...base, type: "sweep", operation: feature.operation, sketchId: feature.sketchId,
     profileId: feature.profileId, pathSketchId: feature.pathSketchId, pathEntityIds: feature.pathEntityIds,
     ...(feature.wallThickness !== undefined ? { wallThickness: sanitizeExpressionRef(feature.wallThickness) } : {}) };
-  if (feature.type === "loft") return { ...base, type: "loft", operation: feature.operation, sketchId: feature.sketchId,
-    profileId: feature.profileId, endSketchId: feature.endSketchId, endProfileId: feature.endProfileId };
+  if (feature.type === "loft") {
+    const intermediate = feature.intermediateSections;
+    if (intermediate !== undefined && !validLoftIntermediateSections(intermediate))
+      throw new Error("Malformed intermediate Loft sketch or profile references.");
+    return { ...base, type: "loft", operation: feature.operation, sketchId: feature.sketchId,
+      profileId: feature.profileId, endSketchId: feature.endSketchId, endProfileId: feature.endProfileId,
+      ...(intermediate ? { intermediateSections: intermediate.map(({ sketchId, profileId }) => ({ sketchId, profileId })) } : {}) };
+  }
   if (feature.type === "fit") return { ...base, type: "fit", operation: feature.operation, sourceBodyId: feature.sourceBodyId, style: feature.style, clearance: sanitizeExpressionRef(feature.clearance), wallThickness: sanitizeExpressionRef(feature.wallThickness), followSourcePlacement: feature.followSourcePlacement };
   if (feature.type === "shell") return { ...base, type: "shell", sourceFeatureId: feature.sourceFeatureId, opening: feature.opening, wallThickness: sanitizeExpressionRef(feature.wallThickness) };
   if (feature.type === "thread") return { ...base, type: "thread", targetBodyId: feature.targetBodyId,

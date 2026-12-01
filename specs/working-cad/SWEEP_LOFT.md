@@ -27,11 +27,17 @@ the resulting body.
   into one solid. To change the thickness, select the Sweep in History, edit
   **Wall thickness** in Properties, and preview and apply the change. Restoring
   a suppressed hollow Sweep also requires a successful native preview.
-- **Loft** uses the PlainSolid kernel to join two axis-aligned rectangles on distinct parallel planes with matching
-  axes. Each rectangle may have its own size and position. PlainCAD constructs six
-  exact planar faces from the two sets of authored corners. The native reader sews
-  their closed boundary into one solid, which the worker checks against the analytic
-  volume of the transition.
+- **Loft between rectangles** joins two axis-aligned rectangles on distinct
+  parallel planes with matching axes. They can differ in size and position.
+- **Loft between circles** joins 2–8 circles on distinct parallel planes along
+  a common axis. Select the first sketch, open **Sweep and loft** in Properties,
+  and choose the ending sketch. Add intermediate sketches in order from start
+  to end. The radius interpolates linearly between each pair of sections.
+  PlainSolid creates one native solid with shared rims, and the worker verifies
+  its volume against the sum of the frustum volumes. Change a station diameter
+  or offset to rebuild the same body. Schema 38 stores intermediate references.
+  Mixed section shapes, eccentric centers and nonparallel planes are outside
+  this workflow.
 
 Use origin or origin-offset sketches without linked projections and an authored
 section without holes. A Sweep section can also use a [path-normal sketch

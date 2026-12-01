@@ -59,7 +59,8 @@ export type CadCommandArguments = {
   "cad.feature.combine": Named & { targetBodyId: string; toolBodyId: string; operation: "cut" | "join"; keepTool: boolean };
   "cad.feature.sweep": Named & { sketchId: string; profileId?: string; pathSketchId: string; wallThickness?: string } &
     ({ pathEntityId: string; pathEntityIds?: never } | { pathEntityIds: string[]; pathEntityId?: never });
-  "cad.feature.loft": Named & { sketchId: string; profileId?: string; endSketchId: string; endProfileId?: string };
+  "cad.feature.loft": Named & { sketchId: string; profileId?: string; endSketchId: string; endProfileId?: string;
+    intermediateSections?: Array<{ sketchId: string; profileId?: string }> };
   "cad.feature.hole": Named & { sketchId: string; centerPointIds: string[]; targetBodyIds: string[]; direction?: "positive" | "negative" } & ({ diameter: string; preset?: never } | { preset: HolePreset; diameter?: never }) & ({ depth: string; throughAll?: false } | { throughAll: true });
   "cad.hardware.fastener": Named & { size: string; length: string };
   "cad.feature.thread": Named & ThreadInput & { targetBodyId: string };

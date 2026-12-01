@@ -1,3 +1,4 @@
+import { validLoftIntermediateSections } from "./loftSections";
 import { linkedPartSource } from "./linkedParts";
 import { validSweepPathIds } from "./sweepPath";
 import { STEP_IMPORT_PROJECT_MAX_BYTES, stepSourceDiagnostic } from "./stepImportSource";
@@ -810,6 +811,12 @@ function validatePersistedFields(document: CadDocument): ValidationIssue[] {
         second !== feature.sketchId, "Sweep and Loft require two distinct sketches and valid profile or path references.");
       if (feature.type === "sweep" && feature.wallThickness !== undefined)
         checkFeature(expression(feature.wallThickness), "Malformed Sweep wall thickness expression.");
+      if (feature.type === "loft" && feature.intermediateSections !== undefined) {
+        const sections = feature.intermediateSections;
+        checkFeature(validLoftIntermediateSections(sections) &&
+          new Set([feature.sketchId, ...sections.map(section => section.sketchId), feature.endSketchId]).size === sections.length + 2,
+        "Loft intermediate sections need distinct bounded sketch and profile references.");
+      }
     }
     if (feature.type === "fit") {
       checkFeature(typeof feature.componentId === "string" && feature.componentId !== document.rootComponentId, "A fitted part requires its own explicit non-root component.");

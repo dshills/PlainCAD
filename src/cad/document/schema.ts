@@ -1,7 +1,7 @@
 import type { ShopDrawingLayout } from "./shopDrawingLayouts";
 import type { HolePreset } from "../hardware/fastenerCatalog";
 
-export const CURRENT_SCHEMA_VERSION = 37;
+export const CURRENT_SCHEMA_VERSION = 38;
 
 export type UnitSystem = "metric" | "imperial";
 
@@ -326,6 +326,7 @@ export interface LoftFeature extends FeatureBase {
   profileId: string;
   endSketchId: string;
   endProfileId: string;
+  intermediateSections?: Array<{ sketchId: string; profileId: string }>;
 }
 
 /** Count includes the source. Coordinates and axes belong to the source sketch plane. */

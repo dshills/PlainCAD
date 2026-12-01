@@ -61,8 +61,8 @@ import { getDisposableScopeMetrics } from "../kernel/disposableScope";
 import { placeDocumentPlanes, resolveDocumentPlanes, SketchPlaneTransform } from "../sketch/planes";
 import { planFeatureGraph, stableBodyIdForFeature } from "./featureGraph";
 import { resolveRevolveAxis } from "./revolveAxis";
-import { loftRectangles, sweepCircle } from "./profileSolids";
-import { secondarySketchId } from "./featureMetadata";
+import { circularSection, loftCircularSections, loftRectangles, sweepCircle } from "./profileSolids";
+import { loftSections } from "../document/loftSections";
 import { treatPocketEdge, type trackPocketTreatmentEdges } from "./pocketEdgeTreatment";
 import { resolveSupportedEdgeRefs } from "./topologyRefs";
 import { featurePatternTransforms, patternSource, patternToolBounds, patternBoundsMayOverlap, MAX_FEATURE_PATTERN_COUNT } from "./featurePattern";
@@ -476,7 +476,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
         }
         if (feature.type === "sweep" || feature.type === "loft") {
           try {
-            const sourceId = feature.sketchId, secondId = secondarySketchId(feature)!;
+            const sourceId = feature.sketchId, secondId = feature.type === "sweep" ? feature.pathSketchId : feature.endSketchId;
             const requireProfileSketch = (id: string, allowPathNormal = false) => {
               const sketch = document.sketches[id], solved = solvedSketches.get(id), plane = planes.transforms.get(id);
               if (!sketch || !solved || solved.errors.length || !plane || sketch.projections?.length ||
@@ -492,7 +492,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
               if (!selected) throw new Error("A source profile was lost. Restore its closed sketch or choose another profile.");
               return selected;
             };
-            if (feature.type === "loft" && !loftAvailable) throw new Error("Rectangular Loft requires the PlainSolid geometry worker.");
+            if (feature.type === "loft" && !loftAvailable) throw new Error("Loft requires the PlainSolid geometry worker.");
             if (!nativeReferences) throw new Error("Sweep requires a native geometry worker.");
             const start = requireProfileSketch(sourceId, feature.type === "sweep"), second = requireProfileSketch(secondId);
             const section = profile(sourceId, feature.profileId);
@@ -503,8 +503,14 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
                 throw new Error(evaluatedWall.error ?? "Sweep wall thickness requires a positive length.");
               thickness = evaluatedWall.quantity.value;
             }
-            const { shape, volume } = feature.type === "sweep" ? sweepCircle(kernel, section, start.plane, second.solved, second.plane, feature.pathEntityIds, thickness) :
-              loftRectangles(kernel, section, start.plane, profile(secondId, feature.endProfileId), second.plane);
+            const { shape, volume } = feature.type === "sweep"
+              ? sweepCircle(kernel, section, start.plane, second.solved, second.plane, feature.pathEntityIds, thickness)
+              : feature.intermediateSections?.length || circularSection(section)
+                ? loftCircularSections(kernel, loftSections(feature).map(item => ({
+                    profile: profile(item.sketchId, item.profileId),
+                    plane: requireProfileSketch(item.sketchId).plane,
+                  })))
+                : loftRectangles(kernel, section, start.plane, profile(secondId, feature.endProfileId), second.plane);
             shapesToDispose.add(shape);
             const bodyId = stableBodyIdForFeature(feature.id);
             const mesh = withStableBodyId(kernel.tessellate(shape, TESSELLATION_LOD.default), bodyId);

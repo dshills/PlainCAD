@@ -1,3 +1,4 @@
+import { MAX_LOFT_SECTIONS } from "../document/loftSections";
 import { MAX_SWEEP_SEGMENTS, validSweepPathIds } from "../document/sweepPath";
 import type { KernelAdapter, KernelShape, SweepPathPiece } from "../kernel/KernelAdapter";
 import { dot, subtract } from "../kernel/occtGeometry";
@@ -214,4 +215,69 @@ export function loftRectangles(kernel: KernelAdapter, start: SketchProfile, star
   // Integrate the area of the linearly interpolated width and height exactly.
   const volume = Math.abs(distance) * (2 * a.width * a.height + a.width * b.height + b.width * a.height + 2 * b.width * b.height) / 6;
   return { shape: kernel.importStep(facetedLoftStep(points)), volume };
+}
+
+export function circularSection(profile: SketchProfile): boolean {
+  return profile.outerLoop.type === "circle" && !profile.innerLoops.length && !profile.holes.length;
+}
+
+/** Revolve the axial section through each authored radius. The resulting
+ * cylinder/cone faces share the exact intermediate rims and close at both ends. */
+export function loftCircularSections(kernel: KernelAdapter, sections: readonly {
+  profile: SketchProfile;
+  plane: SketchPlaneTransform;
+}[]): { shape: KernelShape; volume: number } {
+  if (sections.length < 2 || sections.length > MAX_LOFT_SECTIONS ||
+      sections.some(({ profile }) => !circularSection(profile)))
+    throw new Error("Circular Loft needs 2–8 complete circular profiles without holes.");
+  const first = sections[0], last = sections[sections.length - 1];
+  const origin = sectionCenter(first.profile, first.plane);
+  const normal = first.plane.normal;
+  const span = dot(subtract(sectionCenter(last.profile, last.plane), origin), normal);
+  if (Math.abs(span) <= KERNEL_LINEAR_TOLERANCE)
+    throw new Error("Start and end Loft sections must occupy distinct planes.");
+  const axis = scale(normal, Math.sign(span));
+  const stations = sections.map(({ profile, plane }) => {
+    const { minX, maxX, minY, maxY } = profile.bounds;
+    const radius = (maxX - minX) / 2;
+    const offset = subtract(sectionCenter(profile, plane), origin);
+    if (!Number.isFinite(radius) || radius <= KERNEL_LINEAR_TOLERANCE ||
+        Math.abs((maxY - minY) / 2 - radius) > KERNEL_LINEAR_TOLERANCE)
+      throw new Error("Each Loft section needs one finite circle with a positive radius.");
+    if (magnitude(cross(plane.normal, axis)) > ANGULAR_TOLERANCE)
+      throw new Error("Choose circular Loft sections on parallel sketch planes.");
+    if (magnitude(cross(offset, axis)) > KERNEL_LINEAR_TOLERANCE)
+      throw new Error("Align all circular Loft centers on a common axis.");
+    return { x: radius, y: dot(offset, axis) };
+  });
+  let volume = 0;
+  for (let index = 1; index < stations.length; index++) {
+    const a = stations[index - 1], b = stations[index];
+    const distance = b.y - a.y;
+    if (distance <= KERNEL_LINEAR_TOLERANCE)
+      throw new Error("Order Loft sections from start to end, on distinct planes.");
+    volume += Math.PI / 3 * distance * (a.x * a.x + a.x * b.x + b.x * b.x);
+  }
+  const height = stations[stations.length - 1].y;
+  // A straight band still passes through its authored intermediate circles.
+  // Revolve requires a corner at every meridian vertex.
+  const corners = stations.filter((b, index) => {
+    const a = stations[index - 1], c = stations[index + 1];
+    return !a || !c || (b.x - a.x) * (c.y - b.y) !== (c.x - b.x) * (b.y - a.y);
+  });
+  const outline = [{ x: 0, y: 0 }, ...corners, { x: 0, y: height }];
+  const segments = outline.map((start, index) => ({
+    type: "line" as const, id: String(index), start, end: outline[(index + 1) % outline.length],
+  }));
+  const section: SketchProfile = {
+    sketchId: first.profile.sketchId,
+    id: "loft-axial-section", signature: "loft-axial-section",
+    outerLoop: { type: "polygon", entityIds: segments.map(segment => segment.id), segments },
+    innerLoops: [], holes: [],
+    bounds: { minX: 0, minY: 0, maxX: Math.max(...stations.map(point => point.x)), maxY: height },
+  };
+  const radial = first.plane.u;
+  const axialPlane = { origin, u: radial, v: axis, normal: cross(radial, axis) };
+  return { shape: kernel.revolveProfile(section, { type: "origin", axis: "Z" }, 2 * Math.PI,
+    axialPlane, { origin, direction: axis }), volume };
 }

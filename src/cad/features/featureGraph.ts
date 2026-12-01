@@ -1,6 +1,6 @@
 import { planeFeatureIds } from "../document/constructionPlaneReferences";
 import { featureComponentId, sketchComponentId } from "../document/components";
-import { secondarySketchId, sketchIdForFeature } from "./featureMetadata";
+import { secondarySketchIds, sketchIdForFeature } from "./featureMetadata";
 import { stableBodyIdForFeature } from "../document/ids";
 export { stableBodyIdForFeature } from "../document/ids";
 import { absorbedBodyIds, createsBody, featureBodyInputs, targetBodyIds } from "../document/bodyScopes";
@@ -143,13 +143,12 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
         errors.push({ id: `feature:${feature.id}:split-plane`, source: "feature", featureId: feature.id, sourceId: feature.id,
           message: "Split Body requires a plane from an upstream sketch in the same component." });
     }
-    const secondary = secondarySketchId(feature);
-    if (secondary) {
+    for (const secondary of secondarySketchIds(feature)) {
       const sketch = document.sketches[secondary];
       if (!sketch || sketchComponentId(document, secondary) !== featureComponentId(document, feature) ||
           (sketch.timelineStep !== undefined && feature.timelineStep !== undefined && sketch.timelineStep >= feature.timelineStep))
-        errors.push({ id: `feature:${feature.id}:second-sketch`, source: "feature", featureId: feature.id, sourceId: feature.id,
-          message: `${feature.name} needs both of its references in upstream sketches in the same component.` });
+        errors.push({ id: `feature:${feature.id}:section:${secondary}`, source: "feature", featureId: feature.id, sourceId: feature.id,
+          message: `${feature.name} requires all sections or paths to be upstream sketches in the same component.` });
     }
   }
 

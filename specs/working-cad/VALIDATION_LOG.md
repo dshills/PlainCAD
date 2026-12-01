@@ -9,10 +9,10 @@ missing or the count cannot be determined, establish a baseline with the full ga
 ## Last successful full gate
 
 - Date: 2026-12-01.
-- Change: PlainSolid kernel pin at `c8a6a456`.
-- Result: `npm run release:check` passed: type checks, 1732 unit/component tests, seven native WASM contracts, production build and bundle budget (74 bundles, largest 470.21 kB), 374 development and 91 production browser tests.
-- Completed items since that full gate: **4**.
-- Next full gate: after 1 more completed items.
+- Change: Transactional reference repair, planar Split Body, multi-feature linked part histories, and circular multi-section Loft.
+- Result: `npm run release:check` passed on the pinned PlainSolid kernel and local bridge overlays. Type checks, 1739 unit/component tests, eight WASM contracts, production build and bundle budget (76 bundles, largest 482.11 kB), 381 development and 92 production browser tests.
+- Completed items since that full gate: **0**.
+- Next full gate: after 5 more completed items.
 
 ## Completed batch
 
@@ -2363,3 +2363,22 @@ history, local references and transitive parameters.
 - Four development and two production Chromium workflows passed covering
   multi-feature edit propagation, pocket and edge remapping, independently
   editable copies, Undo/Redo, save/reopen, BOM grouping, and STL.
+
+## Native circular Loft sections (2026-12-01)
+
+Loft creates an exact native cylinder or conical transition through two to
+eight coaxial circles on distinct parallel planes. Schema 38 keeps the
+intermediate section references in station order. Plan preview proves the
+closed body and integrated volume before Apply.
+
+- Independent internal review and re-review passed after preserving valid
+  straight-through stations during editing.
+- Reduced gate passed with 1739 unit/component tests, eight WASM contracts,
+  76 production bundles (largest 482.11 kB), six development and sixteen
+  production smoke cases.
+- Six focused Chromium workflows passed for Sweep and Loft. Circular Loft
+  coverage includes wrong-order and eccentric input rejection, exact volume,
+  intermediate radius edit through a straight taper, Undo/Redo, save/reopen,
+  and STL.
+- The full local release gate passed on the combined app changes using the
+  pinned fb3ead03 kernel and the Split Body bridge extension.

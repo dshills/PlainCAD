@@ -395,7 +395,19 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
       })) throw new Error("Choose 1–16 distinct lines or arcs from the path sketch in route order.");
       const wallThickness = args.wallThickness === undefined ? undefined : positive(string("wallThickness")!, "Sweep wall thickness");
       putFeature({ ...base, type: "sweep", pathSketchId: secondId, pathEntityIds, ...(wallThickness ? { wallThickness } : {}) });
-    } else putFeature({ ...base, type: "loft", endSketchId: secondId, endProfileId: profile(second, args.endProfileId) });
+    } else {
+      const used = new Set([start.id, second.id]);
+      const intermediateSections = (args.intermediateSections as { sketchId: JsonValue; profileId?: JsonValue }[] | undefined)?.map(item => {
+        const id = reference(item.sketchId, "intermediate section sketch");
+        const sketch = Object.hasOwn(document.sketches, id) ? document.sketches[id] : undefined;
+        if (!sketch || used.has(id) || (sketch.componentId ?? document.rootComponentId) !== componentId)
+          throw new Error("Each Loft section needs a distinct sketch in the same component.");
+        used.add(id);
+        return { sketchId: id, profileId: profile(sketch, item.profileId) };
+      });
+      putFeature({ ...base, type: "loft", endSketchId: secondId, endProfileId: profile(second, args.endProfileId),
+        ...(intermediateSections ? { intermediateSections } : {}) });
+    }
   } else if (call.command === "cad.feature.pocket") {
     const sketch = getSketch();
     const targetBodyId = reference(args.targetBodyId, "targetBodyId");

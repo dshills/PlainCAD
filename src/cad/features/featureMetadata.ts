@@ -6,7 +6,8 @@ export function sketchIdForFeature(feature: Feature): string | undefined {
   return undefined;
 }
 
-export function secondarySketchId(feature: Feature): string | undefined {
-  if (feature.type === "sweep") return feature.pathSketchId;
-  if (feature.type === "loft") return feature.endSketchId;
+export function secondarySketchIds(feature: Feature): string[] {
+  if (feature.type === "sweep") return [feature.pathSketchId];
+  if (feature.type === "loft") return [...(feature.intermediateSections ?? []).map(section => section.sketchId), feature.endSketchId];
+  return [];
 }
