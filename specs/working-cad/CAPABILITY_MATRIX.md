@@ -360,6 +360,13 @@ The operation-token picker uses native proofs of original sharp cap boundaries
 on extrusion or supported Cut/Join results. Whole-cap groups require every
 original edge; arbitrary transient BRep edge picks are unavailable.
 
+**Reference repair preview.** Repair supported sketch faces, midplane faces,
+angle edges and single cap or pocket treatment references from the Inspector.
+Replacement options come from the geometry immediately before the selected
+History item. The dialog highlights native-proved original locations when
+available and validates the full downstream model before a one-step Apply.
+[Reference repair scope](REFERENCE_REPAIR.md)
+
 ## Measurement and inspection
 
 - Current solved sketch points measure world-space distance and X/Y/Z delta across

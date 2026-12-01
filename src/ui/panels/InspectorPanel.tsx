@@ -1,3 +1,4 @@
+import { invokeCommand, isRegisteredCommandAvailable } from "../../commands/registry";
 import { runCommand } from "../commands/commandRegistry";
 import { useCommandEnablement } from "../commands/useCommandEnablement";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
@@ -178,6 +179,8 @@ export function InspectorPanel() {
               />
             </label>
           </div>
+          {isRegisteredCommandAvailable("referenceRepair.open", "domain") ?
+            <RepairReferenceButton label="Repair sketch reference" /> : null}
           <Suspense fallback={null}><ProfileSolidsPanel key={sketch.id} sketch={sketch} /></Suspense>
         </div>
       ) : null}
@@ -191,6 +194,8 @@ export function InspectorPanel() {
           {feature.type === "sweep" && feature.wallThickness ?
             <Suspense fallback={null}><SweepWallPanel key={`${feature.id}:${feature.wallThickness.expression}`} featureId={feature.id} wallThickness={feature.wallThickness} /></Suspense> :
             <button disabled={!enablement.editFeature} onClick={() => void runCommand("feature.edit")}>Edit feature with preview</button>}
+          {isRegisteredCommandAvailable("referenceRepair.open", "domain") ?
+            <RepairReferenceButton label="Repair edge reference" /> : null}
           <ModelingFeatureControls feature={feature} />
           <AuthoredUnitsNote expressions={
             feature.type === "extrude" ? [["Distance", feature.termination?.type === "distance" ? feature.termination.distance ?? feature.distance : feature.distance]] :
@@ -607,4 +612,13 @@ function updateSketchEntityExpression(
       entities: { ...sketch.entities, [entityId]: updatedEntity },
     });
   });
+}
+
+
+function RepairReferenceButton({ label }: { label: string }) {
+  return <button type="button" onClick={() => {
+    // The mounted repair dialog reports current errors. Stale opens are
+    // harmless and must not replace an existing project-level diagnostic.
+    void Promise.resolve().then(() => invokeCommand("referenceRepair.open", "domain", [{}])).catch(() => {});
+  }}>{label}</button>;
 }

@@ -1,3 +1,4 @@
+import { registerReferenceRepairCommands } from "./referenceRepairCommand";
 import { componentLink } from "../../cad/document/linkedParts";
 import { canInstantiatePart, canMakeIndependent, previewLinkedPartEdit } from "./linkedPartCommand";
 import { isNativeGeometrySource } from "../../cad/kernel/geometrySource";
@@ -918,6 +919,13 @@ for (const command of commands) bindCommand({ id: command.id, label: command.lab
     return result;
   },
 });
+registerReferenceRepairCommands(() =>
+  !interactionDraftBusy("referenceRepair") && !operationDraftBusy() &&
+  !useAiFacePicking.getState().frame && !currentAiCanvasPreview(useCadStore.getState()) &&
+  !useTargetScopeCapture.getState().busy && !useFileJobs.getState().exportOpen &&
+  !useSketchCanvas.getState().active && !useGuidedHole.getState().draft &&
+  !useExtrudeDraft.getState().draft && !useHoleDraft.getState().draft &&
+  !useModelingDraft.getState().draft && !useProjectWorkflow.getState().active);
 registerCommandPlanCommands(() => {
   const state = useCadStore.getState();
   const preview = currentAiCanvasPreview(state);

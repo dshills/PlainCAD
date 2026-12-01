@@ -15,6 +15,7 @@ import { viewerThemeColors } from "../ui/themes/themes";
 import { useWorkspaceState } from "../state/useWorkspaceState";
 import { ArrowsOutLineVerticalIcon } from "@phosphor-icons/react/dist/csr/ArrowsOutLineVertical";
 import type { RenderMesh } from "../cad/kernel/KernelAdapter";
+import type { Point3 } from "../cad/sketch/planes";
 
 interface PreviewRuntime {
   scene: THREE.Scene;
@@ -50,15 +51,23 @@ export interface ExtrudeDistanceHandle extends DistanceAxis {
   onCancel: (expression: string) => void;
   onDragging?: (dragging: boolean) => void;
 }
+export interface PreviewOutline {
+  points: readonly Point3[];
+  color: string;
+  closed?: boolean;
+}
+
 /** Independent camera and resources: never registers the project viewer controller. */
 export function ExtrudePreview({
   meshes,
   label = "Native extrusion geometry preview",
   distanceHandle,
+  outlines,
 }: {
   meshes: RenderMesh[];
   label?: string;
   distanceHandle?: ExtrudeDistanceHandle;
+  outlines?: readonly PreviewOutline[];
 }) {
   const theme = useThemeState((state) => state.theme);
   const workbench = useWorkspaceState((state) => state.layout === "workbench");
@@ -270,8 +279,24 @@ export function ExtrudePreview({
       group.add(object);
       bounds.expandByObject(object);
     }
+    for (const outline of outlines ?? []) {
+      const count = outline.closed ? outline.points.length : outline.points.length - 1;
+      const segments = [];
+      for (let index = 0; index < count; index++) {
+        const a = outline.points[index], b = outline.points[(index + 1) % outline.points.length];
+        segments.push(new THREE.Vector3(a.x, a.y, a.z), new THREE.Vector3(b.x, b.y, b.z));
+      }
+      if (segments.length) {
+        const geometry = new THREE.BufferGeometry().setFromPoints(segments);
+        const marker = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({
+          color: outline.color, depthTest: false, depthWrite: false,
+        }));
+        marker.renderOrder = 5;
+        group.add(marker);
+      }
+    }
     if (
-      meshes.length &&
+      (meshes.length || outlines?.length) &&
       !drag.current &&
       (!state.fitted ||
         (!handleRef.current && state.keepFitted) ||
@@ -282,7 +307,7 @@ export function ExtrudePreview({
       state.fit();
     }
     render();
-  }, [meshes, distanceHandle?.key]);
+  }, [meshes, distanceHandle?.key, outlines]);
   useEffect(() => {
     if (
       drag.current &&
@@ -331,6 +356,7 @@ export function ExtrudePreview({
         );
       if (
         object instanceof THREE.LineSegments &&
+        object.renderOrder === 0 &&
         object.material instanceof THREE.LineBasicMaterial
       )
         object.material.color.set(theme === "light" ? "#725327" : "#082732");
@@ -352,7 +378,7 @@ export function ExtrudePreview({
           aria-label={label}
         />
         <button type="button" className="preview-fit" aria-label={`Fit ${label}`}
-          disabled={!meshes.length} onClick={() => runtime.current?.fit()}>Fit preview</button>
+          disabled={!meshes.length && !outlines?.length} onClick={() => runtime.current?.fit()}>Fit preview</button>
         {distanceHandle && projection ? (
           <>
             <svg

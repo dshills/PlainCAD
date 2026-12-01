@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-12-01.
 - Change: PlainSolid kernel pin at `c8a6a456`.
 - Result: `npm run release:check` passed: type checks, 1732 unit/component tests, seven native WASM contracts, production build and bundle budget (74 bundles, largest 470.21 kB), 374 development and 91 production browser tests.
-- Completed items since that full gate: **1**.
-- Next full gate: after 4 more completed items.
+- Completed items since that full gate: **2**.
+- Next full gate: after 3 more completed items.
 
 ## Completed batch
 
@@ -2315,3 +2315,20 @@ WASM hash is `16eb6d294a2ab02bb77b2c8f0fa15e32cdb11ca7e39a38b146a2942e3740e911`.
   passed with them.
 - The nine-gate qualification and the full release gate were not run for this
   pin.
+
+## Transactional face and edge reference repair (2026-12-01)
+
+Repair lists current native-proved candidates at the selected history step.
+Original and proposed locations appear in the preview when their supporting
+evidence is available. Apply requires a successful current rebuild of all
+active downstream features and changes only the selected references.
+
+- Independent internal review and re-review passed after invalidating stale
+  candidate proof, deferring later joints during discovery, and retaining
+  verified saved choices at the candidate limit.
+- Reduced gate passed with 1734 unit/component tests, seven WASM contracts,
+  75 production bundles (largest 477.29 kB), six development and sixteen
+  production smoke cases.
+- Two focused Chromium workflows passed. They verify actual downstream
+  movement, rejected invalid and stale previews, edge material removal,
+  Undo/Redo and save/reopen.

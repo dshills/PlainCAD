@@ -1,3 +1,4 @@
+import { useReferenceRepair } from "./referenceRepairState";
 import { useManufacturingCoach } from "./manufacturingCoachState";
 import { useProductFamily } from "./productFamilyState";
 import { useShopDrawing } from "./shopDrawingState";
@@ -35,10 +36,11 @@ export const useCombine = create<{ frame?: CombineFrame }>(() => ({}));
 export const useFacePocket = create<{ frame?: FacePocketFrame }>(() => ({}));
 export const useFeaturePattern = create<{ frame?: FeaturePatternFrame }>(() => ({}));
 
-export type InteractionDraftOwner = "combine" | "commandPlan" | "inspection" | "drawing" | "family" | "coach" | "fit" | "shell" | "solidDimension" | "sketchRefinement" | "constraint" | "trimExtend" | "facePocket" | "replication" | "featureAddition" | "offset" | "reusablePart" | "pattern" | "projection" | "partLibrary" | "componentPlacement" | "stepExport" | "stepImport";
+export type InteractionDraftOwner = "referenceRepair" | "combine" | "commandPlan" | "inspection" | "drawing" | "family" | "coach" | "fit" | "shell" | "solidDimension" | "sketchRefinement" | "constraint" | "trimExtend" | "facePocket" | "replication" | "featureAddition" | "offset" | "reusablePart" | "pattern" | "projection" | "partLibrary" | "componentPlacement" | "stepExport" | "stepImport";
 /** Each draft can inspect competing owners without counting its own frame. */
 export function interactionDraftBusy(owner?: InteractionDraftOwner) {
   return Boolean(
+    (owner !== "referenceRepair" && useReferenceRepair.getState().frame) ||
     (owner !== "combine" && useCombine.getState().frame) ||
     (owner !== "commandPlan" && useCommandPlan.getState().frame) ||
     (owner !== "drawing" && useShopDrawing.getState().frame) ||

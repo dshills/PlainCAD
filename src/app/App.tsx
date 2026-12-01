@@ -1,3 +1,4 @@
+import { useReferenceRepair } from "../ui/commands/referenceRepairState";
 import { cancelCombine } from "../ui/commands/combineCommand";
 import { useCombine } from "../ui/commands/interactionDraftState";
 import { ReusablePartPanel } from "../ui/panels/ReusablePartPanel";
@@ -55,6 +56,7 @@ const CanvasSelectionActions = lazy(() => import("../ui/panels/CanvasSelectionAc
 const ManufacturingCoachPanel = lazy(() => import("../ui/panels/ManufacturingCoachPanel").then(module => ({ default: module.ManufacturingCoachPanel })));
 const ProductFamilyPanel = lazy(() => import("../ui/panels/ProductFamilyPanel").then(module => ({ default: module.ProductFamilyPanel })));
 const ShopDrawingPanel = lazy(() => import("../ui/panels/ShopDrawingPanel").then(module => ({ default: module.ShopDrawingPanel })));
+const ReferenceRepairPanel = lazy(() => import("../ui/panels/ReferenceRepairPanel").then(module => ({ default: module.ReferenceRepairPanel })));
 const CombinePanel = lazy(() => import("../ui/panels/CombinePanel").then(module => ({ default: module.CombinePanel })));
 const FittedPartPanel = lazy(() => import("../ui/panels/FittedPartPanel").then(module => ({ default: module.FittedPartPanel })));
 const ShellPanel = lazy(() => import("../ui/panels/ShellPanel").then(module => ({ default: module.ShellPanel })));
@@ -596,6 +598,7 @@ export function App() {
       <ExtrudeCreationPanel />
       <FacePocketPanel />
       <ModelingCreationPanel />
+      <ReferenceRepairHost />
       <div className="workspace-control-row">
         <WorkspaceControls />
         <ProjectStart context={commandContext} />
@@ -685,4 +688,10 @@ export function App() {
     </div>
   );
   return <ProjectFileDrop>{shell}</ProjectFileDrop>;
+}
+
+
+function ReferenceRepairHost() {
+  const open = useReferenceRepair(state => Boolean(state.frame));
+  return open ? <Suspense fallback={<p role="status">Loading reference repair…</p>}><ReferenceRepairPanel /></Suspense> : null;
 }

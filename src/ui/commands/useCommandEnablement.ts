@@ -1,3 +1,4 @@
+import { useReferenceRepair } from "./referenceRepairState";
 import { useCommandPlan } from "../../state/commandPlanState";
 import { useManufacturingCoach } from "./manufacturingCoachState";
 import { useProductFamily } from "./productFamilyState";
@@ -44,6 +45,7 @@ import { useAiDrawer } from "./aiCommand";
 export function useCommandEnablement() {
   useCommandPlan(state => state.frame);
   useCombine(state => state.frame);
+  useReferenceRepair(state => state.frame);
   useAiHistory(state => state.transaction);
   useAiCanvasPreview(state => state.preview);
   useAiDrawer(state => state.open);

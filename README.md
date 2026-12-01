@@ -417,6 +417,11 @@ at its own placement.
 
 ### Model and edit solids
 
+When a sketch support or edge treatment reference is lost, select the item in
+History and open **Repair sketch reference** or **Repair edge reference** in
+the Inspector. Pick from native references verified at that History step and
+preview the downstream rebuild before applying. [Reference repair](specs/working-cad/REFERENCE_REPAIR.md)
+
 | Operation | Supported workflow and main limits |
 | --- | --- |
 | Extrude | Closed line/arc/circle regions with holes; positive/negative/symmetric distance, New Body/Cut/Join, and through-all. Symmetric distance is the total span. |
