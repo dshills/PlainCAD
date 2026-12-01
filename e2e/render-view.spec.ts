@@ -63,6 +63,9 @@ test("native Render keeps geometry/camera/visibility, hides overlays, idles with
     expect(render.studioEffects).toMatchObject({ ambientOcclusion: true, groundShadow: true });
     expect(render.studioEffects!.drawCalls).toBe(render.performance!.drawCalls);
     expect(render.studioEffects!.occlusionWidth).toBeLessThanOrEqual(720);
+    // Finer display detail arrives from its worker on its own time and is
+    // drawn when it lands; the view is idle only once that has happened.
+    expect(render.displayDetail?.status).not.toBe("pending");
     expect(render.performance?.scheduled).toBe(false);
   }).toPass();
   await expect(page.getByRole("group", { name: "Solid driving dimensions" })).toHaveCount(0);

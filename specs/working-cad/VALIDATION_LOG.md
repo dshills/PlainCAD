@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-12-01.
 - Change: Transactional reference repair, planar Split Body, multi-feature linked part histories, and circular multi-section Loft.
 - Result: `npm run release:check` passed on the pinned PlainSolid kernel and local bridge overlays. Type checks, 1739 unit/component tests, eight WASM contracts, production build and bundle budget (76 bundles, largest 482.11 kB), 381 development and 92 production browser tests.
-- Completed items since that full gate: **0**.
-- Next full gate: after 5 more completed items.
+- Completed items since that full gate: **1**.
+- Next full gate: after 4 more completed items.
 
 ## Completed batch
 
@@ -2382,3 +2382,20 @@ closed body and integrated volume before Apply.
   and STL.
 - The full local release gate passed on the combined app changes using the
   pinned fb3ead03 kernel and the Split Body bridge extension.
+
+## Render idle check waits for display detail (2026-12-01)
+
+Item 1 after the Loft full gate. CI release run 46724825372 failed the Render
+case twice on shard 3 with one frame more than expected while idle. Logged
+locally, ORBIT's finer display detail was still pending when the case took
+its settled frame count and became ready about half a second later, drawing
+that frame. With PlainSolid `fb3ead03` the detail now arrives within the
+400 ms idle window; before, it arrived earlier or long after. The case now
+counts the view as settled only once the display detail is no longer
+pending. Test-only change.
+
+- Independent internal review found no blocking issues.
+- The Render cases passed three times locally.
+- Reduced gate passed: type checks, 1739 unit/component tests, eight native
+  WASM contracts, 76 production bundles (largest 482.11 kB), six development
+  and sixteen production smoke tests.
