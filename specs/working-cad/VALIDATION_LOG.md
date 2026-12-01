@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Connected file saves, pocket edge treatments, native shop drawing dimensions, multi-solid STEP import, and connected-path Sweep.
 - Result: `npm run release:check` passed: type checks, 1720 unit/component tests, 6 native WASM contracts, production build and bundle budget (72 bundles, largest 499.51 kB), 363 development and 88 production browser tests.
-- Completed items since that full gate: **0**.
-- Next full gate: after 5 more completed items.
+- Completed items since that full gate: **1**.
+- Next full gate: after 4 more completed items.
 
 ## Completed batch
 
@@ -2176,3 +2176,19 @@ bridge extension's source hash.
   parametric edits, save/open, and STL export.
 - The full release gate passed after all five priorities were implemented.
   All 363 development and 88 production browser tests passed.
+
+## Native refinement and thread CI timing (2026-12-01)
+
+Release run 46628591496 exposed two deadline issues. The optional display
+worker stopped while refining the lead screw and nut after 20 seconds. It now
+allows up to 40 seconds, with cancellation and accepted-mesh fallback. The
+modeled-thread browser case reached its last rebuild as its 90-second total
+budget expired. That case now has the same 180-second budget as the lead-screw
+case and requires a successful native rebuild with both expected solids.
+
+- Independent internal review and re-review passed.
+- Reduced gate passed: type checks, 1721 unit/component tests, six native WASM
+  contracts, 72 production bundles (largest 499.51 kB), six development and
+  sixteen production smoke tests.
+- Five focused native display and studio cases and the modeled-thread preview,
+  save/open, and STL case passed.

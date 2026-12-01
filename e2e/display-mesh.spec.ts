@@ -13,13 +13,21 @@ function view(page: Page): Promise<ViewerSnapshot> {
   });
 }
 
+function detailStatus(page: Page) {
+  return page.evaluate(async () => {
+    const modulePath = "/src/viewer/viewerDiagnostics.ts";
+    const frame: ViewerSnapshot | undefined = (await import(modulePath)).inspectViewer();
+    return frame?.displayDetail?.status;
+  });
+}
+
 test("fitted and zoomed native display reuse fine triangles without replacing pick geometry or issuing another rebuild", async ({ page }, info) => {
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles(orbitFile);
   await expect(page.locator(".rebuild-pill")).toHaveText("succeeded");
   await expect.poll(async () => (await view(page))?.meshes.length).toBe(1);
   const accepted = await aiSnapshot(page);
-  await expect.poll(async () => (await view(page)).displayDetail?.status, { timeout: 25000 }).toBe("ready");
+  await expect.poll(() => detailStatus(page), { timeout: 25000 }).toBe("ready");
   await expect.poll(async () => {
     const frame = await view(page);
     return frame.performance?.triangles === frame.displayDetail?.triangles;
@@ -29,7 +37,7 @@ test("fitted and zoomed native display reuse fine triangles without replacing pi
   const canvas = page.getByLabel("3D modeling canvas", { exact: true });
   await canvas.hover();
   await page.mouse.wheel(0, -1300);
-  await expect.poll(async () => (await view(page)).displayDetail?.status, { timeout: 25000 }).toBe("ready");
+  await expect.poll(() => detailStatus(page), { timeout: 25000 }).toBe("ready");
   await expect.poll(async () => {
     const frame = await view(page);
     return frame.performance?.triangles === frame.displayDetail?.triangles;
@@ -56,7 +64,9 @@ test("fitted and zoomed native display reuse fine triangles without replacing pi
   await expect.poll(async () => (await aiSnapshot(page)).document.name).toBe("Trapezoidal lead screw and nut");
   await expect(page.locator(".rebuild-pill")).toHaveText("succeeded", { timeout: 40000 });
   await expect.poll(async () => (await view(page))?.meshes.length).toBe(2);
-  await expect.poll(async () => (await view(page)).displayDetail?.status, { timeout: 25000 }).toBe("ready");
+  // This cold helical refinement includes two native bodies. Allow the worker
+  // its bounded deadline and give the next rendered frame time to settle.
+  await expect.poll(() => detailStatus(page), { timeout: 50000 }).toBe("ready");
   await expect.poll(async () => {
     const frame = await view(page);
     return frame.performance?.triangles === frame.displayDetail?.triangles;

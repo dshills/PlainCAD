@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { createBoxTemplate } from "../templates/templates";
-import { requestDisplayMeshes } from "../cad/worker/displayMeshClient";
+import { DISPLAY_MESH_TIMEOUT_MS, requestDisplayMeshes } from "../cad/worker/displayMeshClient";
 import type { DisplayMeshRequest } from "../cad/kernel/displayMesh";
 
 const runtime = vi.hoisted(() => ({ workers: [] as Array<{
@@ -54,7 +54,20 @@ it("never starts an aborted detail job and terminates a stalled detail worker at
   expect(runtime.workers).toHaveLength(0);
   const pending = requestDisplayMeshes(largeRequest(), new AbortController().signal);
   const rejection = expect(pending).rejects.toThrow("resource/time limit");
-  await vi.advanceTimersByTimeAsync(20000);
+  await vi.advanceTimersByTimeAsync(DISPLAY_MESH_TIMEOUT_MS - 1);
+  expect(runtime.workers[0].terminate).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1);
   await rejection;
+  expect(runtime.workers[0].terminate).toHaveBeenCalledOnce();
+});
+
+it("accepts slow detail that completes after the former 20-second deadline", async () => {
+  vi.useFakeTimers();
+  const pending = requestDisplayMeshes(largeRequest(), new AbortController().signal);
+  const completion = expect(pending).resolves.toEqual([]);
+  await vi.advanceTimersByTimeAsync(25_000);
+  expect(runtime.workers[0].terminate).not.toHaveBeenCalled();
+  runtime.workers[0].onmessage?.({ data: { result: [] } } as MessageEvent);
+  await completion;
   expect(runtime.workers[0].terminate).toHaveBeenCalledOnce();
 });

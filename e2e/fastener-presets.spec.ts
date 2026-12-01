@@ -98,6 +98,9 @@ test("guided holes save preset intent and place a verified tap-drill callout on 
 });
 
 test("modeled Thread previews and persists native external and internal grooves", async ({ page }) => {
+  // This workflow previews several thread revisions, reopens the external
+  // thread, and builds both native solids again for the internal thread.
+  test.setTimeout(180_000);
   await page.goto("/");
   await palette(page, "Insert fastener");
   await page.getByRole("button", { name: "Preview fastener" }).click();
@@ -161,9 +164,11 @@ test("modeled Thread previews and persists native external and internal grooves"
   await command(page, { command: "plan.apply", arguments: { planId: nut.planId } });
   await expect(async () => {
     const state = await snapshot(page);
+    expect(state.rebuild.status).toBe("succeeded");
+    expect(state.rebuild.native).toBe(true);
     expect(state.rebuild.bodies).toHaveLength(2);
     expect(state.rebuild.bodies[1].assertions.volume).toBeCloseTo(Math.PI * (9 - 1.25 ** 2) * 4 - 3.372, 2);
-  }).toPass();
+  }).toPass({ timeout: 40_000 });
 });
 
 

@@ -232,4 +232,5 @@ during a settled 450 ms interval. These are observations under that load.
 The native browser fixture test separately exercised all 40 rotary fixture
 bodies through parameter editing, Undo, and project replacement. The measured
 close-up wait includes native rebuild and tessellation in the disposable
-worker. The viewer displays the modeling mesh during that wait.
+worker. The worker has a 40-second deadline and can be canceled on project
+change. The viewer displays the modeling mesh while detail is pending.
