@@ -14,7 +14,7 @@ function unit(vector: Point3) {
 }
 
 export function sweepCircle(kernel: KernelAdapter, section: SketchProfile, plane: SketchPlaneTransform,
-  path: ResolvedSketch, pathPlane: SketchPlaneTransform, pathEntityIds: readonly string[]): { shape: KernelShape; volume: number } {
+  path: ResolvedSketch, pathPlane: SketchPlaneTransform, pathEntityIds: readonly string[], wallThickness?: number): { shape: KernelShape; volume: number } {
   if (section.outerLoop.type !== "circle" || section.innerLoops.length || section.holes.length)
     throw new Error("Sweep needs one complete circular profile without holes.");
   const { minX, maxX } = section.bounds;
@@ -22,8 +22,11 @@ export function sweepCircle(kernel: KernelAdapter, section: SketchProfile, plane
   const radius = (maxX - minX) / 2;
   if (!(radius > KERNEL_LINEAR_TOLERANCE)) throw new Error("Sweep profile radius must be positive.");
   if (!validSweepPathIds(pathEntityIds)) throw new Error("Sweep needs 1–16 distinct path segments.");
-  if (pathEntityIds.length > 1)
-    return sweepAlongChain(kernel, path, pathPlane, pathEntityIds, center, plane.normal, radius);
+  if (wallThickness !== undefined && (!Number.isFinite(wallThickness) || wallThickness <= KERNEL_LINEAR_TOLERANCE ||
+      radius - wallThickness <= KERNEL_LINEAR_TOLERANCE))
+    throw new Error("Sweep wall thickness must be positive and smaller than the circle radius, leaving an open bore.");
+  if (pathEntityIds.length > 1 || wallThickness !== undefined)
+    return sweepAlongChain(kernel, path, pathPlane, pathEntityIds, center, plane.normal, radius, wallThickness);
   const [pathEntityId] = pathEntityIds;
   const arc = path.arcs.find(arc => arc.id === pathEntityId);
   const segment = arc ?? path.lines.find(line => line.id === pathEntityId);
@@ -83,9 +86,11 @@ function traversesInReverse(
 }
 
 function sweepAlongChain(
-  kernel: KernelAdapter, path: ResolvedSketch, pathPlane: SketchPlaneTransform, ids: string[],
-  center: Point3, sectionNormal: Point3, radius: number,
+  kernel: KernelAdapter, path: ResolvedSketch, pathPlane: SketchPlaneTransform, ids: readonly string[],
+  center: Point3, sectionNormal: Point3, radius: number, wallThickness?: number,
 ): { shape: KernelShape; volume: number } {
+  if (wallThickness !== undefined && !kernel.hollowSweepAvailable)
+    throw new Error("Hollow Sweep requires the current PlainSolid kernel.");
   if (!kernel.sweepChain) throw new Error("Connected Sweep requires the current PlainSolid kernel.");
   const segments = new Map<string, ResolvedSweepSegment>([...path.lines, ...path.arcs].map(segment => [segment.id, segment]));
   const pieces: SweepPathPiece[] = [];
@@ -113,7 +118,8 @@ function sweepAlongChain(
       throw new Error("The sweep circle plane must be perpendicular to the path at its start.");
     cursor = end;
   }
-  return { shape: kernel.sweepChain(pathPlane.normal, radius, pieces), volume: Math.PI * radius ** 2 * length };
+  const area = Math.PI * (wallThickness === undefined ? radius ** 2 : wallThickness * (2 * radius - wallThickness));
+  return { shape: kernel.sweepChain(pathPlane.normal, radius, pieces, wallThickness), volume: area * length };
 }
 
 /** Choose a single continuation at each open endpoint. The native preview

@@ -774,6 +774,8 @@ function validatePersistedFields(document: CadDocument): ValidationIssue[] {
       const validReference = feature.type === "sweep" ? validSweepPathIds(feature.pathEntityIds) : id(feature.endProfileId);
       checkFeature(feature.operation === "newBody" && id(feature.sketchId) && id(feature.profileId) && id(second) && validReference &&
         second !== feature.sketchId, "Sweep and Loft require two distinct sketches and valid profile or path references.");
+      if (feature.type === "sweep" && feature.wallThickness !== undefined)
+        checkFeature(expression(feature.wallThickness), "Malformed Sweep wall thickness expression.");
     }
     if (feature.type === "fit") {
       checkFeature(typeof feature.componentId === "string" && feature.componentId !== document.rootComponentId, "A fitted part requires its own explicit non-root component.");

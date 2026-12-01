@@ -31,6 +31,8 @@ const DEFAULT_SKETCH_NAME = "Untitled Sketch";
 const DEFAULT_FEATURE_NAME = "Untitled Feature";
 const ProfileSolidsPanel = lazy(() => import("./ProfileSolidsPanel").then(module => ({ default: module.ProfileSolidsPanel })));
 
+const SweepWallPanel = lazy(() => import("./ProfileSolidsPanel").then(module => ({ default: module.SweepWallPanel })));
+
 export function InspectorPanel() {
   const enablement = useCommandEnablement();
   const [pendingToFace, setPendingToFace] = useState<string>();
@@ -186,7 +188,9 @@ export function InspectorPanel() {
             {feature.type}
             {feature.suppressed ? " suppressed" : ""}
           </p>
-          <button disabled={!enablement.editFeature} onClick={() => void runCommand("feature.edit")}>Edit feature with preview</button>
+          {feature.type === "sweep" && feature.wallThickness ?
+            <Suspense fallback={null}><SweepWallPanel key={`${feature.id}:${feature.wallThickness.expression}`} featureId={feature.id} wallThickness={feature.wallThickness} /></Suspense> :
+            <button disabled={!enablement.editFeature} onClick={() => void runCommand("feature.edit")}>Edit feature with preview</button>}
           <ModelingFeatureControls feature={feature} />
           <AuthoredUnitsNote expressions={
             feature.type === "extrude" ? [["Distance", feature.termination?.type === "distance" ? feature.termination.distance ?? feature.distance : feature.distance]] :

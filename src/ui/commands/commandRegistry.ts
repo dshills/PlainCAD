@@ -269,6 +269,7 @@ export function selectCommandEnablement(state: CadStore, scopeCaptureBusy = useT
   const selectedFeature = getSelectedFeature(state);
   const threadReady = Boolean(state.rebuild.result?.threadsAvailable && isRegisteredCommandAvailable("plan.preview", "domain"));
   const helicalSelected = selectedFeature?.type === "thread" || selectedFeature?.type === "leadScrew" || selectedFeature?.type === "leadNut";
+  const reactivationNeedsPlan = selectedFeature?.type === "combine" || (selectedFeature?.type === "sweep" && selectedFeature.wallThickness !== undefined);
   const spaceForHardware = Object.keys(state.history.present.components).length < MODEL_RESOURCE_LIMITS.maxComponents;
   return {
     aiAssistant: useAiDrawer.getState().open || (!transientPickerActive && !guidedHoleStartBlocked && !scopeCaptureBusy && !state.fileBusy),
@@ -317,7 +318,7 @@ export function selectCommandEnablement(state: CadStore, scopeCaptureBusy = useT
     createLeadNut: !targetPickerActive && threadReady && spaceForHardware && Boolean(selectedLeadScrew(state)),
     suppressFeature: !targetPickerActive && !canvasActive && Boolean(selectedFeature) &&
       (!helicalSelected || !selectedFeature?.suppressed || threadReady) &&
-      (!selectedFeature?.suppressed || selectedFeature.type !== "combine" || isRegisteredCommandAvailable("plan.preview", "domain")),
+      (!selectedFeature?.suppressed || !reactivationNeedsPlan || isRegisteredCommandAvailable("plan.preview", "domain")),
     newComponent: !targetPickerActive && !guidedHoleStartBlocked && !state.fileBusy && !canvasActive && Object.keys(state.history.present.components).length < MODEL_RESOURCE_LIMITS.maxComponents,
     createSketch: !targetPickerActive && !state.fileBusy && !canvasActive,
     finishSketch: !targetPickerActive && canvasActive,
@@ -802,7 +803,7 @@ export const commands: CadCommand[] = [
       const state = useCadStore.getState();
       const feature = getSelectedFeature();
       if (!feature) return;
-      if (feature.type === "combine" && feature.suppressed) {
+      if (feature.suppressed && (feature.type === "combine" || (feature.type === "sweep" && feature.wallThickness))) {
         return executeCommand({ command: "plan.preview", session: state.documentSession, arguments: {
           label: `Restore ${feature.name}`,
           steps: [{ command: "cad.feature.update", arguments: { featureId: feature.id, suppressed: false } }],

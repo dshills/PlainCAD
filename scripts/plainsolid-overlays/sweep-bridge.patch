@@ -1,21 +1,54 @@
 --- a/internal/plaincadbridge/bridge.go
 +++ b/internal/plaincadbridge/bridge.go
-@@ -104,6 +104,7 @@
+@@ -104,6 +104,8 @@
  	Nut               bool                 `json:"nut,omitempty"`
  	Thread            *threadRequest       `json:"thread,omitempty"`
  	Profile           *mixedProfileRequest `json:"profile,omitempty"`
 +	SweepPath         []sweepPieceRequest  `json:"sweepPath,omitempty"`
++	SweepWallThickness optionalNumber      `json:"sweepWallThickness,omitempty"`
  	Angle             number               `json:"angle,omitempty"`
  	Height            number               `json:"height,omitempty"`
  	LinearDeflection  optionalNumber       `json:"linearDeflection,omitempty"`
-@@ -254,7 +255,9 @@
+@@ -254,7 +256,9 @@
  	}
  	switch q.Op {
  	case "capabilities":
 -		return map[string]any{"schema": 1, "kernel": "plainsolid", "domain": "planar_and_circular_brep", "operations": []string{"box", "prism", "prismToFace", "circleToFace", "circle", "mixedExtrude", "revolvePolygon", "revolveCircle", "edgeAvailable", "fillet", "filletCylinderRims", "chamferCylinderRims", "chamfer", "capChamfer", "capFillet", "cut", "cutMany", "overlapVolume", "fuse", "joinAll", "common", "shell", "planarFace", "pocketFloor", "holeRim", "drawingGeometry", "displayEdges", "thread", "leadPart", "assertLeadPair", "importStep", "exportStep", "clone", "transform", "inspect", "mesh", "stl", "dispose"}, "maxHandles": MaxHandles, "maxProfileVertices": MaxProfileVertices, "cancellation": "terminate-worker"}, nil
-+		return map[string]any{"schema": 1, "kernel": "plainsolid", "domain": "planar_and_circular_brep", "operations": []string{"box", "prism", "prismToFace", "circleToFace", "circle", "mixedExtrude", "revolvePolygon", "revolveCircle", "sweepChain", "edgeAvailable", "fillet", "filletCylinderRims", "chamferCylinderRims", "chamfer", "capChamfer", "capFillet", "cut", "cutMany", "overlapVolume", "fuse", "joinAll", "common", "shell", "planarFace", "pocketFloor", "holeRim", "drawingGeometry", "displayEdges", "thread", "leadPart", "assertLeadPair", "importStep", "exportStep", "clone", "transform", "inspect", "mesh", "stl", "dispose"}, "maxHandles": MaxHandles, "maxProfileVertices": MaxProfileVertices, "cancellation": "terminate-worker"}, nil
-+	case "sweepChain":
++		return map[string]any{"schema": 1, "kernel": "plainsolid", "domain": "planar_and_circular_brep", "operations": []string{"box", "prism", "prismToFace", "circleToFace", "circle", "mixedExtrude", "revolvePolygon", "revolveCircle", "sweepChain", "hollowSweep", "edgeAvailable", "fillet", "filletCylinderRims", "chamferCylinderRims", "chamfer", "capChamfer", "capFillet", "cut", "cutMany", "overlapVolume", "fuse", "joinAll", "common", "shell", "planarFace", "pocketFloor", "holeRim", "drawingGeometry", "displayEdges", "thread", "leadPart", "assertLeadPair", "importStep", "exportStep", "clone", "transform", "inspect", "mesh", "stl", "dispose"}, "maxHandles": MaxHandles, "maxProfileVertices": MaxProfileVertices, "cancellation": "terminate-worker"}, nil
++	case "sweepChain", "hollowSweep":
 +		return b.sweepChain(ctx, q)
  	case "leadPart", "assertLeadPair":
  		if q.Lead == nil {
  			return nil, errors.New("lead screw operation requires dimensions")
+--- a/internal/plaincadbridge/analytic.go
++++ b/internal/plaincadbridge/analytic.go
+@@ -46,6 +46,7 @@
+ 	// general marks a body that putGeneral published: a result of the
+ 	// general Boolean, or a boundary read from STEP and passed through it.
+ 	general bool
++	sweepTube *sweepTube
+ }
+
+ func (b *Bridge) putAnalytic(s trimmed.Solid, volume, area float64) (Shape, error) {
+@@ -86,6 +87,9 @@
+ }
+
+ func (a *analyticBody) tessellate(o parametric.TessellationOptions) (mesh.Mesh, error) {
++	if a.sweepTube != nil {
++		return a.sweepTube.tessellate(o)
++	}
+ 	if a.stepRevolution != nil && a.stepRevolution.conical != nil {
+ 		return a.stepRevolution.tessellateConical(context.Background(), o)
+ 	}
+@@ -137,6 +141,11 @@
+ 		return nil, err
+ 	}
+ 	out := *a
++	if a.sweepTube != nil {
++		tube := *a.sweepTube
++		tube.placement = m.Mul(tube.placement)
++		out.sweepTube = &tube
++	}
+ 	if m != geom.Identity() {
+ 		// Original STEP entities describe their original world placement.
+ 		out.stepRevolution = nil

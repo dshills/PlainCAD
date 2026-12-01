@@ -24,3 +24,19 @@ it("round-trips ordered Sweep references and rejects duplicated or oversized pat
     expect(() => importProjectText(JSON.stringify(document))).toThrow(/valid profile or path references/);
   }
 });
+
+it("keeps legacy Sweep solid and round-trips a current wall expression", () => {
+  const text = readFileSync("src/persistence/fixtures/schema-v32.pcaddoc", "utf8");
+  const legacy = JSON.parse(text);
+  const wallThickness = { expression: "1.25", authoredUnit: "mm", unit: "mm" };
+  legacy.features[0].wallThickness = wallThickness;
+  expect(importProjectText(JSON.stringify(legacy)).features[0]).not.toHaveProperty("wallThickness");
+
+  const current = importProjectText(text);
+  const source = current.features[0];
+  if (source.type !== "sweep") throw new Error("Fixture must include Sweep.");
+  const hollow = { ...current, features: [{ ...source, wallThickness }] };
+  expect(importProjectText(serializeProject(hollow)).features[0]).toMatchObject({ wallThickness });
+  const malformed = { ...hollow, features: [{ ...source, wallThickness: { expression: "" } }] };
+  expect(() => importProjectText(JSON.stringify(malformed))).toThrow(/wall thickness expression/i);
+});

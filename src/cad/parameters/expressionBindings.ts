@@ -68,7 +68,8 @@ export function mapDocumentExpressions(
   const features = document.features.map((f): Feature => {
     const read = (v: ExpressionRef, field: string) =>
       visit(v, "feature", f.id, field) as ExpressionRef;
-    if (f.type === "stepImport" || f.type === "combine" || f.type === "sweep" || f.type === "loft") return f;
+    if (f.type === "stepImport" || f.type === "combine" || f.type === "loft") return f;
+    if (f.type === "sweep") return f.wallThickness ? { ...f, wallThickness: read(f.wallThickness, "wallThickness") } : f;
     if (f.type === "fit") return { ...f, clearance: read(f.clearance, "clearance"), wallThickness: read(f.wallThickness, "wallThickness") };
     if (f.type === "shell") return { ...f, wallThickness: read(f.wallThickness, "wallThickness") };
     if (f.type === "thread") return { ...f, threadLength: read(f.threadLength, "threadLength"), threadOffset: read(f.threadOffset, "threadOffset") };

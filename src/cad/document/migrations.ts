@@ -99,6 +99,14 @@ const migrations = new Map<number, Migration>([
       throw new Error("Associative construction planes require project schema 34 or later.");
     return { ...document, schemaVersion: 34 };
   }],
+  [34, document => ({
+    ...document, schemaVersion: 35, features: document.features.map(feature => {
+      if (feature?.type !== "sweep") return feature;
+      // Earlier projects authored solid Sweep only.
+      const { wallThickness: _thickness, ...legacy } = feature;
+      return legacy;
+    }),
+  })],
 ]);
 
 function migrateV16ToV17(document: CadDocument): CadDocument {
@@ -478,7 +486,8 @@ function sanitizeFeature(feature: Feature): Feature | undefined {
   if (feature.type === "stepImport") return { ...base, type: "stepImport", operation: feature.operation, stepSource: feature.stepSource };
   if (feature.type === "combine") return { ...base, type: "combine", operation: feature.operation, targetBodyId: feature.targetBodyId, toolBodyId: feature.toolBodyId, keepTool: feature.keepTool };
   if (feature.type === "sweep") return { ...base, type: "sweep", operation: feature.operation, sketchId: feature.sketchId,
-    profileId: feature.profileId, pathSketchId: feature.pathSketchId, pathEntityIds: feature.pathEntityIds };
+    profileId: feature.profileId, pathSketchId: feature.pathSketchId, pathEntityIds: feature.pathEntityIds,
+    ...(feature.wallThickness !== undefined ? { wallThickness: sanitizeExpressionRef(feature.wallThickness) } : {}) };
   if (feature.type === "loft") return { ...base, type: "loft", operation: feature.operation, sketchId: feature.sketchId,
     profileId: feature.profileId, endSketchId: feature.endSketchId, endProfileId: feature.endProfileId };
   if (feature.type === "fit") return { ...base, type: "fit", operation: feature.operation, sourceBodyId: feature.sourceBodyId, style: feature.style, clearance: sanitizeExpressionRef(feature.clearance), wallThickness: sanitizeExpressionRef(feature.wallThickness), followSourcePlacement: feature.followSourcePlacement };

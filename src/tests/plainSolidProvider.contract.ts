@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { beforeAll, describe, expect, it } from "vitest";
+import { validateMesh } from "../fabrication/meshValidation";
 import { treatPocketEdge } from "../cad/features/pocketEdgeTreatment";
 import type { KernelShape } from "../cad/kernel/KernelAdapter";
 import { initializePlainSolidRuntime } from "./fixtures/plainSolidRuntime";
@@ -175,4 +176,36 @@ describe("PlainSolid real WASM provider contracts", () => {
       if (clockwise) kernel.disposeShape(clockwise);
     }
   });
+
+  it("models one hollow Sweep with concentric walls through tangent joins", () => {
+    const normal = { x: 0, y: 0, z: 1 };
+    const point = (x: number, y: number) => ({ x, y, z: 0 });
+    const route = [
+      { start: point(-20, 0), end: point(0, 0) },
+      { start: point(0, 0), end: point(20, 20), arc: { center: point(0, 20), angle: Math.PI / 2 } },
+      { start: point(20, 20), end: point(20, 40) },
+    ];
+    const length = 40 + 10 * Math.PI;
+    const wall = 0.65, outer = 3, inner = outer - wall;
+    const area = Math.PI * (outer ** 2 - inner ** 2);
+    const shape = kernel.sweepChain(normal, outer, route, wall);
+    try {
+      const mesh = kernel.tessellate(shape, meshOptions);
+      expect(mesh.geometrySource).toBe("plainsolid");
+      expect(mesh.geometryAssertions).toMatchObject({ valid: true, solidCount: 1 });
+      expect(mesh.geometryAssertions!.volume).toBeCloseTo(area * length, 8);
+      expect(mesh.geometryAssertions!.surfaceArea).toBeCloseTo(2 * Math.PI * (outer + inner) * length + 2 * area, 8);
+      const endRadii = Array.from({ length: mesh.positions.length / 3 }, (_, index) => {
+        const offset = index * 3;
+        return Math.abs(mesh.positions[offset] + 20) < 1e-6 ? Math.hypot(mesh.positions[offset + 1], mesh.positions[offset + 2]) : undefined;
+      }).filter((value): value is number => value !== undefined);
+      expect(Math.min(...endRadii)).toBeCloseTo(inner, 5);
+      expect(Math.max(...endRadii)).toBeCloseTo(outer, 5);
+      expect(validateMesh(mesh, false).shells).toBe(1);
+      expect(() => kernel.sweepChain(normal, outer, route, 0)).toThrow(/wall thickness must be positive/);
+      expect(() => kernel.sweepChain(normal, outer, route, outer)).toThrow(/leaving an open bore/);
+    } finally {
+      kernel.disposeShape(shape);
+    }
+  }, 20000);
 });

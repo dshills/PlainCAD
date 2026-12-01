@@ -21,7 +21,7 @@ const leadNutFields = { nutLength: expressionSchema, clearance: expressionSchema
 const vector = arraySchema({ type: "number", minimum: -1e8, maximum: 1e8 }, 3, 3);
 const rotation = arraySchema({ type: "number", minimum: -2 * Math.PI, maximum: 2 * Math.PI }, 3, 3);
 const refs = arraySchema(referenceSchema);
-const sweepFields = { name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema, pathSketchId: referenceSchema, as: aliasSchema };
+const sweepFields = { name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema, pathSketchId: referenceSchema, wallThickness: expressionSchema, as: aliasSchema };
 const sweepRequired = ["sketchId", "pathSketchId"];
 const sweepPath = arraySchema(referenceSchema, MAX_SWEEP_SEGMENTS);
 const edges = arraySchema(objectSchema({ featureId: referenceSchema, role: enumSchema(["profileEdge", "startCapPerimeter", "endCapPerimeter", "pocketRimEdge", "pocketFloorEdge"]), sourceEntityId: referenceSchema }, ["featureId", "role"]));
@@ -124,7 +124,7 @@ export const CAD_COMMANDS: CommandDescriptor[] = (Object.keys(CAD_COMMAND_SCHEMA
     id === "cad.hardware.leadNut" ? "Plan-only matching nut component. Links to a lead screw feature, with a nut length and radial clearance. Native preview verifies coaxial fit." :
     id === "cad.feature.shell" ? "Plan-only native Shell. Choose one supported rectangular extrusion cap and inward wall thickness; Apply requires a valid cavity proof." :
     id === "cad.feature.combine" ? "Plan-only native Cut or Join of two existing solids. Choose a target and tool body, and whether to keep the tool." :
-    id === "cad.feature.sweep" ? "Plan-only native Sweep. Choose a perpendicular circular section and one line or arc, or give ordered IDs for a tangent-connected path in PlainSolid." :
+    id === "cad.feature.sweep" ? "Plan-only native Sweep. Choose a perpendicular circular section and one line or arc, or give ordered IDs for a tangent-connected path. In PlainSolid, provide wallThickness for an open-ended tube." :
     id === "cad.feature.loft" ? "Plan-only native Loft. Two axis-aligned rectangles in this component on distinct parallel planes with matching axes." :
     "Immutable semantic CAD edit. Geometry requires a successful current native rebuild; use command plans for preview and one-step Undo.",
   input: commandSchemaJson(CAD_COMMAND_SCHEMAS[id]),

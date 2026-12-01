@@ -358,7 +358,8 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
         const entity = Object.hasOwn(second.entities, id) ? second.entities[id] : undefined;
         return entity?.type !== "line" && entity?.type !== "arc";
       })) throw new Error("Choose 1–16 distinct lines or arcs from the path sketch in route order.");
-      putFeature({ ...base, type: "sweep", pathSketchId: secondId, pathEntityIds });
+      const wallThickness = args.wallThickness === undefined ? undefined : positive(string("wallThickness")!, "Sweep wall thickness");
+      putFeature({ ...base, type: "sweep", pathSketchId: secondId, pathEntityIds, ...(wallThickness ? { wallThickness } : {}) });
     } else putFeature({ ...base, type: "loft", endSketchId: secondId, endProfileId: profile(second, args.endProfileId) });
   } else if (call.command === "cad.feature.pocket") {
     const sketch = getSketch();
@@ -456,7 +457,7 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
     const id = reference(args.featureId, "featureId");
     const feature = document.features.find(item => item.id === id);
     if (!feature) throw new Error("Feature reference was lost.");
-    const allowed = new Set(["featureId", "name", "suppressed", ...(feature.type === "extrude" ? ["distance", "direction", "operation", "targetBodyIds"] : feature.type === "revolve" ? ["angle", "axis", "operation", "targetBodyIds"] : feature.type === "hole" ? ["diameter", "preset", "depth", "throughAll", "direction", "targetBodyIds"] : feature.type === "fillet" ? ["radius"] : feature.type === "chamfer" ? ["distance"] : feature.type === "shell" ? ["opening", "wallThickness"] : feature.type === "thread" ? ["size", "side", "hand", "threadLength", "threadOffset"] :
+    const allowed = new Set(["featureId", "name", "suppressed", ...(feature.type === "extrude" ? ["distance", "direction", "operation", "targetBodyIds"] : feature.type === "revolve" ? ["angle", "axis", "operation", "targetBodyIds"] : feature.type === "hole" ? ["diameter", "preset", "depth", "throughAll", "direction", "targetBodyIds"] : feature.type === "fillet" ? ["radius"] : feature.type === "chamfer" ? ["distance"] : feature.type === "shell" ? ["opening", "wallThickness"] : feature.type === "sweep" ? ["wallThickness"] : feature.type === "thread" ? ["size", "side", "hand", "threadLength", "threadOffset"] :
       feature.type === "leadScrew" ? ["form", "hand", "starts", "diameter", "pitch", "screwLength"] : feature.type === "leadNut" ? ["nutLength", "clearance"] : [])]);
     for (const key of Object.keys(args)) if (!allowed.has(key)) throw new Error(`${key} is not a setting for ${feature.type}.`);
     let updated: Feature = { ...feature, ...(args.name === undefined ? {} : { name: string("name")! }), ...(args.suppressed === undefined ? {} : { suppressed: args.suppressed as boolean }) };
@@ -493,6 +494,8 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
       if (args.wallThickness !== undefined && string("wallThickness") !== updated.wallThickness.expression)
         updated = { ...updated, wallThickness: positive(string("wallThickness")!, "Wall thickness") };
     }
+    else if (updated.type === "sweep" && args.wallThickness !== undefined && args.wallThickness !== updated.wallThickness?.expression)
+      updated = { ...updated, wallThickness: positive(string("wallThickness")!, "Sweep wall thickness") };
     else if (updated.type === "thread") {
       if (args.size !== undefined) updated.size = string("size")!;
       if (args.side !== undefined) updated.side = args.side as ThreadFeature["side"];

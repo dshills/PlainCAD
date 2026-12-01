@@ -1558,8 +1558,10 @@ Use the Inspector's Sweep and loft tools or a shared command plan. Sweep takes
 one circular profile centered perpendicular to the path at its start. PlainSolid
 supports open, tangent-connected planar routes with up to 16 lines or arcs and
 bends under 180°. Native validation checks continuity, clearance, and solid
-volume. Single-segment sweeps retain their existing scope.
-Loft interpolates two axis-aligned rectangles on distinct parallel planes with
+volume. Single-segment solid sweeps retain their existing scope. Hollow Sweep
+uses a wall thickness expression to create a concentric open bore on these
+PlainSolid routes, with bends under 180° and one closed native boundary for
+STL. Schema 35 preserves the wall expression. Loft interpolates two axis-aligned rectangles on distinct parallel planes with
 matching axes. The enclosed planar faces form a real native solid. Both create
 one new body. Schema 32 keeps the ordered authored Sweep path references.
 Invalid or lost references reject the preview. See [Sweep and Loft](SWEEP_LOFT.md).

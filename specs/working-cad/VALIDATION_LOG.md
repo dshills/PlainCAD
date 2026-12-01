@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Connected file saves, pocket edge treatments, native shop drawing dimensions, multi-solid STEP import, and connected-path Sweep.
 - Result: `npm run release:check` passed: type checks, 1720 unit/component tests, 6 native WASM contracts, production build and bundle budget (72 bundles, largest 499.51 kB), 363 development and 88 production browser tests.
-- Completed items since that full gate: **4**.
-- Next full gate: after 1 more completed items.
+- Completed items since that full gate: **5**.
+- Next full gate: after the final priority in the current five-item batch, as requested.
 
 ## Completed batch
 
@@ -2237,3 +2237,20 @@ their sketch timeline position even when a later feature changes the source.
   sixteen production browser smoke tests.
 - Nine focused Chromium cases passed, including angle parameter edits, midplane
   repair, path-normal Sweep, established face-offset repair, save/open, and STL.
+
+## Native hollow Sweep (priority 4 of 5, 2026-12-01)
+
+Schema 35 adds a driving wall-thickness expression to supported circular
+Sweep. PlainSolid builds analytic inner and outer walls, shared seams, and
+annular ends. Wall edits and reactivating a suppressed hollow Sweep require
+native preview proof.
+
+- Independent internal review and re-review passed after wall draft isolation
+  and suppression reactivation were fixed.
+- Rebuilt the pinned PlainSolid kernel. Reduced gate passed with 1729
+  unit/component tests, seven WASM contracts, 74 bundles (largest 466.92 kB),
+  six development and sixteen production smoke tests.
+- Five focused Chromium tests passed. Hollow Sweep checks exact volume and
+  watertight STL, parameter changes, wall preview and reactivation, Undo/Redo,
+  and project reopen.
+- The full release gate follows the final priority, as requested for this batch.

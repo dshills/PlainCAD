@@ -108,7 +108,7 @@ their existing constraints; free Corner rectangles retain their positional freed
 - Points, lines, circles, arcs, construction geometry, supported constraints, and driving dimensions.
 - XY/XZ/YZ, offset, supported face, and [associative construction sketch planes](specs/working-cad/CONSTRUCTION_PLANES.md).
 - Native Extrude, Revolve, Cut/Join, Hole, Fillet, and Chamfer with preview, Apply, and Cancel.
-- [Sweep and Loft](specs/working-cad/SWEEP_LOFT.md) build a solid from a circular section and a tangent-connected line or arc path, or between two parallel rectangular profiles.
+- [Sweep and Loft](specs/working-cad/SWEEP_LOFT.md) create solid and hollow circular sweeps along tangent-connected lines and arcs, or loft between parallel rectangular profiles.
 - [Native Shell](specs/working-cad/SHELL.md) opens one cap of a rectangular extrusion and keeps the original body and outside size.
 - Sketch Trim/Extend, Mirror, linear patterns, and bounded outline Offset.
 - Linked projection of complete supported cap boundaries into parallel sketches.

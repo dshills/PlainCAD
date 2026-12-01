@@ -8,6 +8,7 @@ import (
 	"plainsolid/brep/parametric"
 	"plainsolid/brep/trimmed"
 	"plainsolid/geom"
+	"plainsolid/mesh"
 )
 
 const maxSweepSegments = 16
@@ -194,7 +195,38 @@ func (b *sweepBoundary) addCap(frame geom.Frame, rim int, radius float64, revers
 	return nil
 }
 
-func (b *sweepBoundary) addWalls(p sweepPiece, start geom.Frame, rim int, radius float64) error {
+// Each end ring uses a polar chart so a thin annulus has no folds caused
+// by chord approximations. Radial edges join the four exact planar sectors.
+func (b *sweepBoundary) addTubeEnd(frame geom.Frame, outerRim, innerRim int, radius, inner float64, end bool) error {
+	surface, err := parametric.RevolutionSide(frame, geom.Vec2{X: inner}, geom.Vec2{X: radius})
+	if err != nil {
+		return err
+	}
+	outer, bore := outerRim*sweepQuadrants, innerRim*sweepQuadrants
+	radial := len(b.edges)
+	for k := 0; k < sweepQuadrants; k++ {
+		from, to := b.vertices[bore+k], b.vertices[outer+k]
+		delta := to.Sub(from)
+		line, err := geom.NewLine(from, delta)
+		if err != nil {
+			return err
+		}
+		b.edges = append(b.edges, parametric.Edge{Start: bore + k, End: outer + k, Curve: line, Range: parametric.Interval{Max: delta.Length()}})
+	}
+	for k := 0; k < sweepQuadrants; k++ {
+		lo, hi := angleAtRim(k), angleAtRim(k+1)
+		a, z, q, r := geom.Vec2{X: lo}, geom.Vec2{X: hi}, geom.Vec2{X: hi, Y: 1}, geom.Vec2{X: lo, Y: 1}
+		b.faces = append(b.faces, trimmed.Face{Surface: surface, Reversed: end, Outer: []trimmed.Use{
+			{Edge: bore + k, UVStart: a, UVEnd: z},
+			{Edge: radial + (k+1)%sweepQuadrants, UVStart: z, UVEnd: q},
+			{Edge: outer + k, Reversed: true, UVStart: q, UVEnd: r},
+			{Edge: radial + k, Reversed: true, UVStart: r, UVEnd: a},
+		}})
+	}
+	return nil
+}
+
+func (b *sweepBoundary) addWalls(p sweepPiece, start geom.Frame, rim int, radius float64, inside bool) error {
 	var surface geom.Surface
 	var err error
 	span := p.length
@@ -241,7 +273,7 @@ func (b *sweepBoundary) addWalls(p sweepPiece, start geom.Frame, rim int, radius
 	for k := 0; k < sweepQuadrants; k++ {
 		lo, hi := angleAtRim(k), angleAtRim(k+1)
 		a, z, q, r := uv(lo, 0), uv(hi, 0), uv(hi, span), uv(lo, span)
-		b.faces = append(b.faces, trimmed.Face{Surface: surface, Outer: []trimmed.Use{
+		b.faces = append(b.faces, trimmed.Face{Surface: surface, Reversed: inside, Outer: []trimmed.Use{
 			{Edge: oldRim + k, UVStart: a, UVEnd: z},
 			{Edge: firstRail + (k+1)%sweepQuadrants, UVStart: z, UVEnd: q},
 			{Edge: newRim + k, Reversed: true, UVStart: q, UVEnd: r},
@@ -253,9 +285,22 @@ func (b *sweepBoundary) addWalls(p sweepPiece, start geom.Frame, rim int, radius
 
 func (b *Bridge) sweepChain(ctx context.Context, q request) (Shape, error) {
 	radius := float64(q.Radius)
-	if q.Normal == nil || len(q.SweepPath) < 2 || len(q.SweepPath) > maxSweepSegments ||
+	hollow := q.Op == "hollowSweep"
+	minimum := 2
+	if hollow {
+		minimum = 1
+	}
+	if q.Normal == nil || len(q.SweepPath) < minimum || len(q.SweepPath) > maxSweepSegments ||
 		!finite(radius) || radius <= sweepTolerance {
-		return Shape{}, sweepFailure("Sweep needs a positive circle radius and 2–16 path segments.")
+		return Shape{}, sweepFailure(fmt.Sprintf("Sweep needs a positive circle radius and %d–16 path segments.", minimum))
+	}
+	wall, inner := 0.0, 0.0
+	if hollow {
+		wall = float64(q.SweepWallThickness.value)
+		inner = radius - wall
+		if !q.SweepWallThickness.set || !finite(wall) || wall <= sweepTolerance || inner <= sweepTolerance {
+			return Shape{}, sweepFailure("Sweep wall thickness must be positive and smaller than the circle radius, leaving an open bore.")
+		}
 	}
 	normal, err := q.Normal.vec().Unit()
 	if err != nil {
@@ -295,10 +340,6 @@ func (b *Bridge) sweepChain(ctx context.Context, q request) (Shape, error) {
 	if err != nil {
 		return Shape{}, err
 	}
-	if err = boundary.addRim(start, radius); err != nil {
-		return Shape{}, err
-	}
-	// Create all shared circular edges before adding any longitudinal edges.
 	frames := []geom.Frame{start}
 	for _, p := range pieces {
 		frame, err := geom.NewFrame(p.end, normal, p.endTangent)
@@ -306,20 +347,47 @@ func (b *Bridge) sweepChain(ctx context.Context, q request) (Shape, error) {
 			return Shape{}, err
 		}
 		frames = append(frames, frame)
+	}
+	// Reserve contiguous rim edge IDs for both walls before adding the
+	// longitudinal edges. At each end, one annular face joins the walls.
+	for _, frame := range frames {
 		if err = boundary.addRim(frame, radius); err != nil {
 			return Shape{}, err
 		}
 	}
-	for i, p := range pieces {
-		if err = boundary.addWalls(p, frames[i], i, radius); err != nil {
-			return Shape{}, err
+	innerStart := len(frames)
+	if hollow {
+		for _, frame := range frames {
+			if err = boundary.addRim(frame, inner); err != nil {
+				return Shape{}, err
+			}
 		}
 	}
-	if err = boundary.addCap(start, 0, radius, true); err != nil {
-		return Shape{}, err
+	for i, p := range pieces {
+		if err = boundary.addWalls(p, frames[i], i, radius, false); err != nil {
+			return Shape{}, err
+		}
+		if hollow {
+			if err = boundary.addWalls(p, frames[i], innerStart+i, inner, true); err != nil {
+				return Shape{}, err
+			}
+		}
 	}
-	if err = boundary.addCap(frames[len(pieces)], len(pieces), radius, false); err != nil {
-		return Shape{}, err
+	end := len(pieces)
+	if hollow {
+		if err = boundary.addTubeEnd(start, 0, innerStart, radius, inner, false); err != nil {
+			return Shape{}, err
+		}
+		if err = boundary.addTubeEnd(frames[end], end, innerStart+end, radius, inner, true); err != nil {
+			return Shape{}, err
+		}
+	} else {
+		if err = boundary.addCap(start, 0, radius, true); err != nil {
+			return Shape{}, err
+		}
+		if err = boundary.addCap(frames[end], end, radius, false); err != nil {
+			return Shape{}, err
+		}
 	}
 
 	solid, err := trimmed.NewSolidContext(ctx, boundary.vertices, boundary.edges, boundary.faces, sweepTolerance)
@@ -331,13 +399,113 @@ func (b *Bridge) sweepChain(ctx context.Context, q request) (Shape, error) {
 		return Shape{}, fmt.Errorf("Sweep volume: %w", err)
 	}
 	endArea := math.Pi * radius * radius
+	if hollow {
+		endArea = math.Pi * wall * (radius + inner)
+	}
 	volume := endArea * length
-	area := 2*math.Pi*radius*length + 2*endArea
+	area := 2*math.Pi*(radius+inner)*length + 2*endArea
 	within := func(actual, expected float64) bool {
 		return math.Abs(actual-expected) <= max(1e-7, expected*1e-7)
 	}
 	if !within(mass.Volume, volume) || !within(mass.Area, area) {
 		return Shape{}, sweepFailure("Sweep boundary did not retain the expected native volume and area.")
 	}
+	if hollow {
+		tube := &sweepTube{pieces: pieces, frames: frames, radius: radius, inner: inner, placement: geom.Identity()}
+		return b.putAnalyticBody(&analyticBody{solid: solid, volume: volume, area: area, sweepTube: tube})
+	}
 	return b.putAnalytic(solid, volume, area)
+}
+
+// A tube retains its exact sweep charts. Sampling them on a common angular
+// grid pairs every cap, wall and seam vertex, even with a very thin wall.
+type sweepTube struct {
+	pieces        []sweepPiece
+	frames        []geom.Frame
+	radius, inner float64
+	placement     geom.Affine
+}
+
+func sweepTubeSteps(angle, radius float64, o parametric.TessellationOptions) (int, error) {
+	// Allow one quarter of the deflection for interpolating in each
+	// circular direction. The remaining half bounds interpolation across
+	// a diagonal. The mid-angle facet normals use both of the angular steps.
+	step := min(o.Angle, math.Sqrt(2*o.Deflection/radius))
+	n := math.Ceil(angle / step)
+	if !finite(n) || n > float64(o.MaxSubdivisions) {
+		return 0, parametric.ErrBudget
+	}
+	return max(1, int(n)), nil
+}
+
+func (tube *sweepTube) tessellate(o parametric.TessellationOptions) (mesh.Mesh, error) {
+	quadrant, err := sweepTubeSteps(math.Pi/2, tube.radius, o)
+	if err != nil {
+		return mesh.Mesh{}, err
+	}
+	ring := sweepQuadrants * quadrant
+	steps := make([]int, len(tube.pieces))
+	sections := 1
+	for i, p := range tube.pieces {
+		steps[i] = 1
+		if p.angle != 0 {
+			steps[i], err = sweepTubeSteps(math.Abs(p.angle), p.major+tube.radius, o)
+			if err != nil {
+				return mesh.Mesh{}, err
+			}
+		}
+		sections += steps[i]
+	}
+	if ring > o.MaxSubdivisions || sections > o.MaxTriangles/(4*ring) {
+		return mesh.Mesh{}, parametric.ErrBudget
+	}
+
+	out := mesh.Mesh{Vertices: make([]geom.Vec3, 0, 2*ring*sections), Triangles: make([][3]int, 0, 4*ring*sections)}
+	// Consecutive ring indices are outer, inner for each section.
+	addSection := func(frame geom.Frame) {
+		for _, r := range []float64{tube.radius, tube.inner} {
+			for j := 0; j < ring; j++ {
+				sine, cosine := math.Sincos(2 * math.Pi * float64(j) / float64(ring))
+				out.Vertices = append(out.Vertices, frame.ToWorld(geom.Vec3{X: r * cosine, Y: r * sine}))
+			}
+		}
+	}
+	addSection(tube.frames[0])
+	for i, p := range tube.pieces {
+		for k := 1; k < steps[i]; k++ {
+			sine, cosine := math.Sincos(math.Abs(p.angle) * float64(k) / float64(steps[i]))
+			tangent := p.arc.YAxis().Scale(cosine).Sub(p.arc.XAxis().Scale(sine))
+			center := p.arc.ToWorld(geom.Vec3{X: p.major * cosine, Y: p.major * sine})
+			frame, err := geom.NewFrame(center, tube.frames[i].XAxis(), tangent)
+			if err != nil {
+				return mesh.Mesh{}, err
+			}
+			addSection(frame)
+		}
+		addSection(tube.frames[i+1])
+	}
+	quad := func(a, b, c, d int, reverse bool) {
+		if reverse {
+			b, d = d, b
+		}
+		out.Triangles = append(out.Triangles, [3]int{a, b, c}, [3]int{a, c, d})
+	}
+	for j := 0; j < ring; j++ {
+		next := (j + 1) % ring
+		for i := 1; i < sections; i++ {
+			previous, current := 2*ring*(i-1), 2*ring*i
+			quad(previous+j, previous+next, current+next, current+j, false)
+			quad(previous+ring+j, previous+ring+next, current+ring+next, current+ring+j, true)
+		}
+		last := 2 * ring * (sections - 1)
+		quad(j, ring+j, ring+next, next, false)
+		quad(last+j, last+ring+j, last+ring+next, last+next, true)
+	}
+	if tube.placement != geom.Identity() {
+		out, err = out.Transformed(tube.placement)
+		if err != nil {
+			return mesh.Mesh{}, err
+		}
+	}
+	return out, out.ValidateSolid()
 }

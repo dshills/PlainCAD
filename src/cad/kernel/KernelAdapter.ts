@@ -82,7 +82,8 @@ export interface SweepPathPiece {
 
 export interface KernelAdapter {
   readonly sweepChainAvailable?: boolean;
-  sweepChain?(normal: Point3, radius: number, path: readonly SweepPathPiece[]): KernelShape;
+  sweepChain?(normal: Point3, radius: number, path: readonly SweepPathPiece[], wallThickness?: number): KernelShape;
+  readonly hollowSweepAvailable?: boolean;
   /** Independent native shape ownership; copied history contains no retained handles. */
   cloneShape?(shape: KernelShape): KernelShape;
   /** Rigidly position a complete component with independent native ownership. */

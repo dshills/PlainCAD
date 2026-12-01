@@ -29,6 +29,7 @@ const runtime = globalThis as Runtime;
 let initialization: Promise<void> | undefined;
 let wasmMemory: WebAssembly.Memory | undefined;
 let sweepChainSupported = false;
+let hollowSweepSupported = false;
 
 function request<T>(args: Record<string, unknown>): T {
   if (!runtime.plainSolidCall) throw new Error("PlainSolid WebAssembly is not initialized.");
@@ -265,6 +266,7 @@ export class PlainSolidKernel implements KernelAdapter {
       if (!runtime.plainSolidCall) throw new Error("PlainSolid WASM did not install its dispatcher.");
       const capabilities = request<{ operations: string[] }>({ op: "capabilities" });
       sweepChainSupported = capabilities.operations?.includes("sweepChain") ?? false;
+      hollowSweepSupported = capabilities.operations?.includes("hollowSweep") ?? false;
     })();
     return initialization;
   }
@@ -275,13 +277,17 @@ export class PlainSolidKernel implements KernelAdapter {
   static threadsAvailable() { return Boolean(runtime.plainSolidCall); }
 
   get sweepChainAvailable() { return sweepChainSupported; }
-  sweepChain(normal: SweepPathPiece["start"], radius: number, path: readonly SweepPathPiece[]): KernelShape {
+  get hollowSweepAvailable() { return hollowSweepSupported; }
+  sweepChain(normal: SweepPathPiece["start"], radius: number, path: readonly SweepPathPiece[], wallThickness?: number): KernelShape {
+    if (wallThickness !== undefined && !this.hollowSweepAvailable)
+      throw new Error("Hollow Sweep requires the current PlainSolid kernel. Rebuild the kernel.");
     if (!this.sweepChainAvailable) throw new Error("Connected Sweep requires the current PlainSolid kernel. Rebuild the kernel.");
     const sweepPath = path.map(piece => ({
       start: xyz(piece.start), end: xyz(piece.end),
       ...(piece.arc ? { center: xyz(piece.arc.center), angle: piece.arc.angle } : {}),
     }));
-    return owned(request({ op: "sweepChain", normal: xyz(normal), radius, sweepPath }), "sweep");
+    const operation = wallThickness === undefined ? { op: "sweepChain" } : { op: "hollowSweep", sweepWallThickness: wallThickness };
+    return owned(request({ ...operation, normal: xyz(normal), radius, sweepPath }), "sweep");
   }
 
   createBox(width: number, height: number, depth: number): KernelShape {

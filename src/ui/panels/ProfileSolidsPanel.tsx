@@ -2,12 +2,13 @@ import { useState } from "react";
 import { executeCommand, isRegisteredCommandAvailable } from "../../commands/registry";
 import type { CadCommandArguments } from "../../commands/cadCommandTypes";
 import { sketchComponentId } from "../../cad/document/components";
-import type { Sketch } from "../../cad/document/schema";
+import type { ExpressionRef, Sketch } from "../../cad/document/schema";
 import type { SketchProfile } from "../../cad/sketch/profileDetection";
 import { connectedSweepPath, rectangularSection } from "../../cad/features/profileSolids";
 import { useCadStore } from "../../state/useCadStore";
 import { useCommandPlan } from "../../state/commandPlanState";
 import { useCommandEnablement } from "../commands/useCommandEnablement";
+import { AuthoredUnitsNote } from "./AuthoredUnitsNote";
 
 const originSketch = (sketch: Sketch) => !sketch.projections?.length && (sketch.plane.type === "origin" ||
   (sketch.plane.type === "offset" && typeof sketch.plane.base === "string"));
@@ -24,6 +25,8 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
   const [secondId, setSecondId] = useState("");
   const [selected, setSelected] = useState("");
   const [followPath, setFollowPath] = useState(false);
+  const [hollow, setHollow] = useState(false);
+  const [wall, setWall] = useState("1mm");
   const [error, setError] = useState("");
   const result = rebuild.status === "succeeded" && rebuild.result?.success && rebuild.result.documentId === document.id ? rebuild.result : undefined;
   const profiles = (result?.profiles?.[sketch.id] ?? []).filter(profile => eligibleProfile(profile, mode));
@@ -40,15 +43,16 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
   const profileId = profiles.find(option => option.id === sourceId)?.id ?? (profiles.length === 1 ? profiles[0].id : undefined);
   const reference = sources.find(option => option.id === selected)?.id ?? (sources.length === 1 ? sources[0].id : undefined);
   const canFollowPath = sources.length > 1 && result?.sweepChainAvailable === true;
+  const canHollow = result?.hollowSweepAvailable === true;
   const canPreview = Boolean(result && rebuild.kernelReady && (mode === "sweep" || result.loftAvailable) && enabled.editProject && !planning &&
-    profileId && second && reference && (!followPath || mode !== "sweep" || canFollowPath) &&
+    profileId && second && reference && (mode !== "sweep" || ((!followPath || canFollowPath) && (!hollow || canHollow && wall.trim()))) &&
     isRegisteredCommandAvailable("plan.preview", "domain"));
   const preview = async () => {
     if (!canPreview || !profileId || !second || !reference) return;
     const state = useCadStore.getState();
     if (state.history.present !== document || state.rebuild.result !== result) return;
     setError("");
-    const label = mode === "sweep" ? "Sweep" : "Loft";
+    const label = mode === "sweep" ? hollow ? "Hollow Sweep" : "Sweep" : "Loft";
     const base = { sketchId: sketch.id, profileId };
     let pathEntityIds = [reference];
     if (mode === "sweep" && followPath) {
@@ -58,7 +62,8 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
       try { pathEntityIds = connectedSweepPath(path, pathPlane, reference, section, sectionPlane); }
       catch (error) { setError(error instanceof Error ? error.message : "Choose a connected path."); return; }
     }
-    const step = mode === "sweep" ? { command: "cad.feature.sweep", arguments: { ...base, pathSketchId: second.id, pathEntityIds } satisfies CadCommandArguments["cad.feature.sweep"] } :
+    const step = mode === "sweep" ? { command: "cad.feature.sweep", arguments: { ...base, pathSketchId: second.id, pathEntityIds,
+      ...(hollow ? { name: label, wallThickness: wall.trim() } : {}) } satisfies CadCommandArguments["cad.feature.sweep"] } :
       { command: "cad.feature.loft", arguments: { ...base, endSketchId: second.id, endProfileId: reference } satisfies CadCommandArguments["cad.feature.loft"] };
     const response = await executeCommand({ command: "plan.preview", session: state.documentSession, arguments: { label, steps: [step] } });
     if (!response.ok) setError(response.error.message);
@@ -91,9 +96,47 @@ export function ProfileSolidsPanel({ sketch }: { sketch: Sketch }) {
       Follow connected path
     </label>}
     {mode === "sweep" && followPath && result && !canFollowPath && <p className="muted">Clear Follow connected path to sweep a single segment.</p>}
+    {mode === "sweep" && (canHollow || hollow) && <label>
+      <input type="checkbox" checked={hollow} disabled={!canHollow && !hollow}
+        onChange={event => { setHollow(event.target.checked); setError(""); }} />
+      Hollow tube
+    </label>}
+    {mode === "sweep" && hollow && <label>Wall thickness
+      <input value={wall} onChange={event => { setWall(event.target.value); setError(""); }} />
+    </label>}
+    {mode === "sweep" && hollow && result && !canHollow && <p className="muted">Hollow Sweep requires the current PlainSolid kernel.</p>}
     <button type="button" disabled={!canPreview} onClick={preview}>Preview {mode === "sweep" ? "Sweep" : "Loft"}</button>
     </fieldset>
     {mode === "loft" && result && !result.loftAvailable && <p className="muted">Loft requires PlainSolid.</p>}
     {error && <p role="alert">{error}</p>}
   </details>;
+}
+
+export function SweepWallPanel({ featureId, wallThickness }: { featureId: string; wallThickness: ExpressionRef }) {
+  const enabled = useCommandEnablement();
+  const planning = useCommandPlan(state => Boolean(state.frame));
+  const document = useCadStore(state => state.history.present);
+  const rebuild = useCadStore(state => state.rebuild);
+  const [wall, setWall] = useState(wallThickness.expression);
+  const [error, setError] = useState("");
+  const canPreview = enabled.editProject && !planning && rebuild.kernelReady && rebuild.result?.hollowSweepAvailable &&
+    wall.trim() !== "" && wall.trim() !== wallThickness.expression && isRegisteredCommandAvailable("plan.preview", "domain");
+  const preview = async () => {
+    if (!canPreview) return;
+    const state = useCadStore.getState();
+    if (state.history.present !== document) return;
+    setError("");
+    const response = await executeCommand({ command: "plan.preview", session: state.documentSession, arguments: {
+      label: "Edit Sweep wall", steps: [{ command: "cad.feature.update", arguments: { featureId, wallThickness: wall.trim() } }],
+    } });
+    if (!response.ok) setError(response.error.message);
+    return response;
+  };
+  return <div className="inspector-form">
+    <label>Wall thickness<input value={wall} disabled={planning || !enabled.editProject}
+      onChange={event => { setWall(event.target.value); setError(""); }} /></label>
+    <AuthoredUnitsNote expressions={[["Wall thickness", wallThickness]]} />
+    <button type="button" disabled={!canPreview} onClick={preview}>Preview wall change</button>
+    {error && <p role="alert">{error}</p>}
+  </div>;
 }

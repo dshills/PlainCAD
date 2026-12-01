@@ -246,6 +246,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
   const nativeReferences = NativeKernel.isInitialized() && typeof kernel.validatePlanarFace === "function";
   const loftAvailable = nativeReferences && String(NativeKernel.source) === "plainsolid";
   const sweepChainAvailable = nativeReferences && "sweepChainAvailable" in kernel && kernel.sweepChainAvailable === true;
+  const hollowSweepAvailable = nativeReferences && "hollowSweepAvailable" in kernel && kernel.hollowSweepAvailable === true;
   const planes = resolveDocumentPlanes(
     document,
     evaluated.values,
@@ -467,7 +468,14 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
             if (!nativeReferences) throw new Error("Sweep requires a native geometry worker.");
             const start = requireProfileSketch(sourceId, feature.type === "sweep"), second = requireProfileSketch(secondId);
             const section = profile(sourceId, feature.profileId);
-            const { shape, volume } = feature.type === "sweep" ? sweepCircle(kernel, section, start.plane, second.solved, second.plane, feature.pathEntityIds) :
+            let thickness: number | undefined;
+            if (feature.type === "sweep" && feature.wallThickness !== undefined) {
+              const evaluatedWall = evaluateExpressionRef(feature.wallThickness, { parameters: evaluated.values });
+              if (evaluatedWall.error || evaluatedWall.quantity?.dimension !== "length")
+                throw new Error(evaluatedWall.error ?? "Sweep wall thickness requires a positive length.");
+              thickness = evaluatedWall.quantity.value;
+            }
+            const { shape, volume } = feature.type === "sweep" ? sweepCircle(kernel, section, start.plane, second.solved, second.plane, feature.pathEntityIds, thickness) :
               loftRectangles(kernel, section, start.plane, profile(secondId, feature.endProfileId), second.plane);
             shapesToDispose.add(shape);
             const bodyId = stableBodyIdForFeature(feature.id);
@@ -957,6 +965,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
     threadsAvailable: nativeReferences && NativeKernel.threadsAvailable(),
     loftAvailable,
     sweepChainAvailable,
+    hollowSweepAvailable,
     ...(stepDiagnostic ? { stepExportDiagnostic: stepDiagnostic } : {}),
     stepImportAvailable: nativeReferences && !stepImportDiagnostic,
     ...(stepImportDiagnostic ? { stepImportDiagnostic } : {}),

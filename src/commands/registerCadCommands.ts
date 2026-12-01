@@ -38,6 +38,10 @@ export function registerCadCommands(canEdit: (id: string) => boolean): () => voi
           (Object.hasOwn(input, "wallThickness") || Object.hasOwn(input, "opening") || input.suppressed === false))
         throw new Error("Use plan.preview to validate changes to Shell geometry before applying them.");
       if (descriptor.id === "cad.feature.update" && input && typeof input === "object" && !Array.isArray(input) &&
+          before.features.some(feature => feature.type === "sweep" && feature.id === input.featureId &&
+            (Object.hasOwn(input, "wallThickness") || (feature.wallThickness && input.suppressed === false))))
+        throw new Error("Use plan.preview to validate changes to hollow Sweep geometry before applying them.");
+      if (descriptor.id === "cad.feature.update" && input && typeof input === "object" && !Array.isArray(input) &&
           before.features.some(feature => (feature.type === "thread" || feature.type === "leadScrew" || feature.type === "leadNut") && feature.id === input.featureId) &&
           Object.keys(input).some(key => !["featureId", "name"].includes(key) && !(key === "suppressed" && input.suppressed === true)))
         throw new Error("Use plan.preview to validate changes to helical geometry before applying them.");
