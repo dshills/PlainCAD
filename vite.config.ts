@@ -108,8 +108,8 @@ export default defineConfig({
           if (path.endsWith("/src/commands/liveSession.ts")) return "live-command-runtime";
           if (path.includes("/src/state/") || path.includes("/src/ui/themes/")) return "application-state";
           if (path.includes("/src/ai/") || path.includes("/src/templates/")) return "cad-recipes";
-          // These persistence helpers are dependencies of CAD/worker modules.
-          if (path.includes("/src/cad/") || /\/src\/persistence\/(importSafety|backgroundJob|projectCodec)\.ts$/.test(path)) return "cad";
+          // Keep project data and library codecs with their CAD dependencies.
+          if (path.includes("/src/cad/") || /\/src\/persistence\/(appendProject|importSafety|backgroundJob|projectCodec|exportProject|filenames|partLibrary|partLibraryPack)\.ts$/.test(path)) return "cad";
         },
       },
     },

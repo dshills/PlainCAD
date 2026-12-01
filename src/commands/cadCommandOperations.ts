@@ -27,6 +27,7 @@ import { createExtrudeEdgeRef, resolveSupportedEdgeRefs, type SupportedEdgeRole 
 import { stableBodyIdForFeature } from "../cad/features/featureGraph";
 import { addSizedCanvasGeometry, type CanvasSizeInput } from "../cad/sketch/sizedCanvasGeometry";
 import type { CanvasPoint, CanvasTool } from "../cad/sketch/canvasGeometry";
+import { addSketchFillet } from "../cad/sketch/roundedCanvasGeometry";
 import { CAD_COMMAND_SCHEMAS, isCadCommandId } from "./cadCommands";
 import { validateCommandArguments } from "./commandSchemas";
 import type { JsonValue } from "./registry";
@@ -220,6 +221,11 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
       sketch = drawn.sketch;
       if (drawn.endpoint) result.endpoint = drawn.endpoint;
       result.id = Object.values(sketch.entities).find(entity => !originalIds.has(entity.id) && entity.type !== "point")?.id ?? Object.values(sketch.entities).find(entity => !originalIds.has(entity.id))?.id;
+    } else if (call.command === "cad.sketch.fillet") {
+      const parameters = evaluateParameters(document.parameters).values;
+      const fillet = addSketchFillet(sketch, solveSketch(sketch, parameters), references(args.lineIds, "lineIds"), string("radius")!, parameters, document.unitSettings.length);
+      sketch = fillet.sketch;
+      result.id = fillet.arcId;
     } else if (call.command === "cad.sketch.point") result.id = addCoordinates(args.point);
     else if (call.command === "cad.sketch.rectangle") {
       positive(string("width")!, "Width"); positive(string("height")!, "Height");

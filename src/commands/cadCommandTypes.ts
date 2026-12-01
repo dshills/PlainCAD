@@ -31,6 +31,7 @@ export type CadCommandArguments = {
   "cad.sketch.create": { name: string; plane: OriginPlane; componentId?: string; offset?: string; as?: string };
   "cad.sketch.createOnFace": Face & { name: string; componentId?: string; as?: string };
   "cad.sketch.draw": SketchGeometry & { tool: CanvasTool; points: CanvasPoint[]; clockwise?: boolean; sizes?: CanvasSizeInput };
+  "cad.sketch.fillet": SketchGeometry & { lineIds: [string, string]; radius: string };
   "cad.sketch.point": SketchGeometry & { point: Point };
   "cad.sketch.rectangle": SketchGeometry & { width: string; height: string; origin?: Point };
   "cad.sketch.circle": SketchGeometry & { center: Point; radius: string };

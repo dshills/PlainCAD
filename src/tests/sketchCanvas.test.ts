@@ -4,6 +4,10 @@ import { createEmptyDocument, upsertSketch } from "../cad/document/CadDocument";
 import { createXySketch } from "../cad/sketch/SketchModel";
 import { solveSketch } from "../cad/sketch/SketchSolver";
 import { detectProfiles } from "../cad/sketch/profileDetection";
+import { addSizedCanvasGeometry } from "../cad/sketch/sizedCanvasGeometry";
+import { addSketchFillet } from "../cad/sketch/roundedCanvasGeometry";
+import { withCanvasDimension } from "../cad/sketch/canvasDimensions";
+import { deleteSketchEntities } from "../cad/sketch/entityDeletion";
 import {
   addCanvasGeometry,
   snapCanvasPoint,
@@ -27,6 +31,66 @@ beforeEach(() => {
   useSketchCanvas.setState({ active: undefined });
 });
 describe("canvas sketch authoring", () => {
+  it("drives both slot caps from the full width while keeping the dragged centerline", () => {
+    const original = createXySketch();
+    const points = [{ x: 5, y: 3 }, { x: 17, y: 12 }, { x: 5, y: 5 }];
+    const { sketch } = addSizedCanvasGeometry(original, solveSketch(original, {}), "slot", points, false, false, { slotWidth: "6mm" }, {}, "mm");
+    const size = sketch.dimensions[0];
+    const resized = withCanvasDimension(sketch, {
+      id: size.id, type: "diameter", refs: size.entityIds, expression: "10mm", authoredUnit: "mm",
+    });
+    const solved = solveSketch(resized, {});
+    expect(solved.errors).toEqual([]);
+    expect(detectProfiles(solved).profiles).toHaveLength(1);
+    for (const [index, arc] of [...solved.arcs].sort((left, right) => left.center.x - right.center.x).entries()) {
+      expect(arc.center.x).toBeCloseTo(points[index].x, 7);
+      expect(arc.center.y).toBeCloseTo(points[index].y, 7);
+      expect(arc.radius).toBeCloseTo(5, 6);
+      expect(Math.abs(arc.sweep)).toBeCloseTo(Math.PI, 6);
+    }
+    for (const line of solved.lines)
+      expect(Math.hypot(line.end.x - line.start.x, line.end.y - line.start.y)).toBeCloseTo(15, 6);
+    const removed = deleteSketchEntities(resized, [...solved.lines, ...solved.arcs].map(item => item.id), { features: [] });
+    expect(removed.entities).toEqual({});
+    expect(removed.constraints).toEqual([]);
+  });
+  it("keeps both original lines and a tangent arc when a sketch fillet radius is edited", () => {
+    const original = createXySketch();
+    const { sketch } = addCanvasGeometry(original, solveSketch(original, {}), "rectangle", [{ x: 0, y: 0 }, { x: 20, y: 12 }]);
+    const solved = solveSketch(sketch, {});
+    const bottom = solved.lines.find(line => line.start.y === 0 && line.end.y === 0)!;
+    const right = solved.lines.find(line => line.start.x === 20 && line.end.x === 20)!;
+    const top = solved.lines.find(line => line.start.y === 12 && line.end.y === 12)!;
+    const sides = [bottom.id, right.id];
+    expect(() => addSketchFillet(sketch, solved, sides, "13mm", {}, "mm")).toThrow(/positive length/);
+    expect(() => addSketchFillet(sketch, solved, [bottom.id, top.id], "2mm", {}, "mm")).toThrow(/share an endpoint/);
+    const supported = withCanvasDimension(sketch, {
+      type: "distance", refs: [bottom.start.id, top.end.id], expression: "12mm", authoredUnit: "mm",
+    });
+    expect(() => addSketchFillet(supported, solveSketch(supported, {}), sides, "2mm", {}, "mm")).toThrow(/dimensions or constraints/);
+    const round = addSketchFillet(sketch, solved, sides, "2mm", {}, "mm");
+    const size = round.sketch.dimensions[0];
+    const resized = withCanvasDimension(round.sketch, {
+      id: size.id, type: "radius", refs: [round.arcId], expression: "4mm", authoredUnit: "mm",
+    });
+    const after = solveSketch(resized, {});
+    expect(after.errors).toEqual([]);
+    expect(after.arcs[0].radius).toBeCloseTo(4, 6);
+    expect(Math.abs(after.arcs[0].sweep)).toBeCloseTo(Math.PI / 2, 4);
+    expect(after.lines.filter(line => !line.construction).map(line => line.id)).toEqual(solved.lines.map(line => line.id));
+    expect(detectProfiles(after).profiles).toHaveLength(1);
+    const removed = deleteSketchEntities(resized, [...after.lines.filter(line => !line.construction), ...after.arcs].map(item => item.id), { features: [] });
+    expect(removed.entities).toEqual({});
+    expect(removed.constraints).toEqual([]);
+    const withoutFlank = deleteSketchEntities(resized, [sides[0]], { features: [] });
+    const withoutFillet = deleteSketchEntities(withoutFlank, [round.arcId], { features: [] });
+    expect(Object.values(withoutFillet.entities).every(entity => !entity.construction)).toBe(true);
+    expect(withoutFillet.constraints).toEqual([]);
+    const oversized = withCanvasDimension(resized, {
+      id: size.id, type: "radius", refs: [round.arcId], expression: "13mm", authoredUnit: "mm",
+    });
+    expect(solveSketch(oversized, {}).errors).toContainEqual(expect.objectContaining({ constraintId: size.id, message: expect.stringContaining("positive length") }));
+  });
   it("draws a non-template triangle with shared endpoint IDs and a stable closed profile", () => {
     let sketch = createXySketch();
     const first = addCanvasGeometry(sketch, solveSketch(sketch, {}), "line", [

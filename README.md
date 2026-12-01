@@ -210,6 +210,11 @@ the base feature asks for confirmation, keeps its sketch, and supports Undo.
 Selected sketch geometry has Offset, Mirror, Pattern and Delete shortcuts.
 See [canvas action scope](specs/working-cad/CANVAS_ACTIONS.md).
 
+In a sketch, choose **Slot**, drag its centerline, then drag or enter its full
+width. To round a sketch corner, select two adjoining lines and choose **Sketch
+fillet**. Edit the resulting width or radius through the sketch dimension.
+[Sketch mouse workflows](specs/working-cad/SKETCH_MOUSE.md)
+
 Offset, Mirror/Pattern, Trim/Extend and projection preview automatically after a short pause. Apply stays disabled for unfinished, invalid or stale inputs; Preview remains available for explicit retries. Less common settings are under Details. These previews are local native CAD operations and make no AI provider calls. See [local task previews](specs/working-cad/LOCAL_TASK_PREVIEWS.md).
 
 Move component guides two picks: source, then destination. Destination, Gap and Flip update its native preview; exact numeric poses remain under Details. Supported geometry markers and named lists remain available. Placement only saves one static pose in one Undo step. Keep connected creates rigid, hinge or slider joints from two supported flat faces; Assembly motion previews motion and highlights native collisions before Apply. See [guided alignment](specs/working-cad/GUIDED_COMPONENT_ALIGNMENT.md).

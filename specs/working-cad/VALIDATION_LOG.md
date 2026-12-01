@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Connected file saves, pocket edge treatments, native shop drawing dimensions, multi-solid STEP import, and connected-path Sweep.
 - Result: `npm run release:check` passed: type checks, 1720 unit/component tests, 6 native WASM contracts, production build and bundle budget (72 bundles, largest 499.51 kB), 363 development and 88 production browser tests.
-- Completed items since that full gate: **1**.
-- Next full gate: after 4 more completed items.
+- Completed items since that full gate: **2**.
+- Next full gate: after 3 more completed items.
 
 ## Completed batch
 
@@ -2192,3 +2192,18 @@ case and requires a successful native rebuild with both expected solids.
   sixteen production smoke tests.
 - Five focused native display and studio cases and the modeled-thread preview,
   save/open, and STL case passed.
+
+## Mouse-first slots and sketch fillets (priority 1 of 5, 2026-12-01)
+
+Slots use two real tangents and two arcs driven by width. Fillets trim two
+supported straight lines without replacing their IDs and retain a driving
+radius. Generated supports clean up when their curves are removed. PlainSolid
+builds diagonal slots in a local chart before native placement.
+
+- Independent internal review and re-review passed after endpoint eligibility,
+  support cleanup, and diagonal slot native geometry fixes.
+- Reduced gate passed: type checks, 1723 unit/component tests, six native WASM
+  contracts, 72 production bundles (largest 474.95 kB), six development and
+  sixteen production browser smoke tests.
+- Three focused Chromium workflows proved horizontal and diagonal slots and a
+  sketch fillet, exact native volume after dimension edits, save/open and STL.

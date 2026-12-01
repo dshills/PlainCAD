@@ -14,11 +14,13 @@ import {
 import { withCanvasDimension } from "./canvasDimensions";
 import { entityPoints } from "./canvasPointMove";
 import { MIN_ENTITY_SIZE, SKETCH_TOLERANCE } from "./tolerances";
+import { addSlot } from "./roundedCanvasGeometry";
 
 export interface CanvasSizeInput {
   width?: string;
   height?: string;
   diameter?: string;
+  slotWidth?: string;
   /** Creation mode; center intent persists as ordinary construction geometry and constraints. */
   rectangleMode?: "corner" | "center";
 }
@@ -52,6 +54,16 @@ export function sizedCanvasPoints(
   parameters: Record<string, Quantity>,
   unit: UnitSettings["length"],
 ): CanvasPoint[] {
+  if (tool === "slot" && input.length === 3 && sizes.slotWidth?.trim()) {
+    const [start, end] = input;
+    const length = distance2d(start, end);
+    if (length <= MIN_ENTITY_SIZE) throw new Error("Choose distinct slot centers.");
+    const radius = readSize(sizes.slotWidth, "Slot width", parameters, unit) / 2;
+    return [start, end, {
+      x: end.x + (start.y - end.y) * radius / length,
+      y: end.y + (end.x - start.x) * radius / length,
+    }];
+  }
   if (input.length !== 2 || (tool !== "rectangle" && tool !== "circle"))
     return input;
   const [a, b] = input;
@@ -111,6 +123,13 @@ export function addSizedCanvasGeometry(
   if (centered && sketch.solveMode === "validate" && Object.keys(sketch.entities).length)
     throw new Error("Center rectangles require driving solving. Use Corner mode for this legacy sketch, or create a new sketch to preserve its existing validation intent.");
   const points = sizedCanvasPoints(tool, input, sizes, parameters, unit);
+  if (tool === "slot") {
+    if (points.length !== 3 || points.some(point =>
+      !Number.isFinite(point.x) || !Number.isFinite(point.y) ||
+      Math.max(Math.abs(point.x), Math.abs(point.y)) > 1e8))
+      throw new Error("Choose two slot centers and a width handle within the sketch coordinate limits.");
+    return addSlot(sketch, solved, points, construction, sizes.slotWidth, parameters, unit);
+  }
   const result = addCanvasGeometry(
     sketch,
     solved,

@@ -1,5 +1,6 @@
 import type { CadDocument, Sketch, SketchEntity, SketchLine } from "../document/schema";
 import { RECTANGLE_CENTER_DIAGONAL_PREFIX, RECTANGLE_CENTER_LINK_PREFIX, RECTANGLE_CENTER_POINT_PREFIX } from "./SketchModel";
+import { FILLET_GUIDE_PREFIX, filletSupport, hasRoundedPrefix, SLOT_CENTER_POINT_PREFIX } from "./roundedSketchSeeds";
 
 function pointReferences(entity: SketchEntity): string[] {
   switch (entity.type) {
@@ -85,10 +86,28 @@ export function planSketchEntitiesDeletion(
       entityIds.add(candidate.id);
   }
   removeCenterRectangleSupports(sketch, entityIds, document);
+  const removedSupports = new Set<string>();
+  const supportPoints = new Set<string>();
+  for (const id of [...entityIds]) {
+    const arc = sketch.entities[id];
+    if (arc?.type !== "arc") continue;
+    const support = filletSupport(sketch, arc);
+    if (!support) continue;
+    removedSupports.add(support.constraint.id);
+    supportPoints.add(support.corner);
+    for (const entity of Object.values(sketch.entities)) {
+      if (entity.type !== "line" || !hasRoundedPrefix(entity.id, FILLET_GUIDE_PREFIX) ||
+          entity.startPointId !== support.corner ||
+          ![support.first, support.second].includes(entity.endPointId)) continue;
+      if ([...sketch.constraints, ...sketch.dimensions].some(reference =>
+        reference.entityIds.includes(entity.id) && !hasRoundedPrefix(reference.id, FILLET_GUIDE_PREFIX))) continue;
+      entityIds.add(entity.id);
+    }
+  }
   const referencesDeletedBy =
     (deleted: ReadonlySet<string>) =>
-    (reference: { entityIds: string[]; pointIds?: string[] }) =>
-      reference.entityIds.some((id) => deleted.has(id)) ||
+    (reference: { id: string; entityIds: string[]; pointIds?: string[] }) =>
+      removedSupports.has(reference.id) || reference.entityIds.some((id) => deleted.has(id)) ||
       reference.pointIds?.some((id) => deleted.has(id)) === true;
   // A helper may outlive its first rectangle when another rectangle borrows it.
   // After the final owned link is removed, clean that generated support too.
@@ -122,6 +141,10 @@ export function planSketchEntitiesDeletion(
   }
   for (const reference of [...sketch.constraints, ...sketch.dimensions]) {
     if (!referencesInitiallyDeleted(reference)) {
+      // A generated slot center exists to locate its cap. Its own anchor
+      // should not keep it alive after the last geometry using it is deleted.
+      if (reference.type === "fixed" && reference.entityIds.length === 0 &&
+          reference.pointIds?.length === 1 && hasRoundedPrefix(reference.pointIds[0], SLOT_CENTER_POINT_PREFIX)) continue;
       [...reference.entityIds, ...(reference.pointIds ?? [])].forEach((id) =>
         retainedPointIds.add(id),
       );
@@ -131,6 +154,8 @@ export function planSketchEntitiesDeletion(
     if (feature.type === "hole" && feature.sketchId === sketch.id)
       feature.centerPointIds.forEach((id) => retainedPointIds.add(id));
   }
+  for (const id of supportPoints)
+    if (!retainedPointIds.has(id)) entityIds.add(id);
   // Only points belonging to removed curves are candidates for automatic cleanup.
   for (const id of [...entityIds]) {
     for (const pointId of pointReferences(sketch.entities[id])) {

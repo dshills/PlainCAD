@@ -56,7 +56,12 @@ function straightLoopCorners(segments: NonNullable<ProfileLoop["segments"]>) {
   });
 }
 
-function mixedExtrusionRequest(profile: SketchProfile, distance: number, transform: SketchPlaneTransform): Record<string, unknown> | undefined {
+type MixedExtrusionRequest = {
+  op: "mixedExtrude";
+  profile: { kind: string; [key: string]: unknown };
+  placement?: number[][];
+};
+function mixedExtrusionRequest(profile: SketchProfile, distance: number, transform: SketchPlaneTransform): MixedExtrusionRequest | undefined {
   type Point = { x: number; y: number };
   type Arc = Extract<NonNullable<ProfileLoop["segments"]>[number], { type: "arc" }>;
   const epsilon = 1e-8;
@@ -136,7 +141,7 @@ function mixedExtrusionRequest(profile: SketchProfile, distance: number, transfo
     const segments = validateLoop(profile.outerLoop);
     return { op: "mixedExtrude", profile: { ...common, kind: "polygon", outer: straightLoopCorners(segments).map(point => [point.x, point.y]), circles: circleHoles() } };
   }
-  const arcLoop = () => {
+  const arcLoop = (): MixedExtrusionRequest => {
     if (profile.innerLoops.length || profile.holes.length) return fail();
     const segments = validateLoop(profile.outerLoop);
     const point = (p: Point) => [p.x, p.y];
@@ -148,7 +153,7 @@ function mixedExtrusionRequest(profile: SketchProfile, distance: number, transfo
       })),
     } };
   };
-  if (arcs.length === 1) {
+  if (arcs.length === 1 && profile.outerLoop.segments?.length === 2) {
     const segments = validateLoop(profile.outerLoop), arc = arcs[0];
     if (segments.length !== 2 || profile.innerLoops.length || profile.holes.length) return arcLoop();
     if (Math.abs(arc.sweep) !== Math.PI) {
@@ -159,9 +164,11 @@ function mixedExtrusionRequest(profile: SketchProfile, distance: number, transfo
     const u = scale(subtract(arc.start, arc.center), Math.sign(arc.sweep) / arc.radius);
     return { op: "mixedExtrude", profile: { ...localFrame(arc.center, u), kind: "semicircle", center: [0, 0], radius: arc.radius } };
   }
-  if (arcs.length === 4) {
+  // A rounded rectangle can retain sharp corners. Recognize it only when
+  // every corner and connecting side exactly matches the authored boundary.
+  if (arcs.length <= 4 && profile.outerLoop.segments?.length === 4 + arcs.length) {
     const segments = validateLoop(profile.outerLoop), lines = segments.filter(segment => segment.type === "line");
-    if (segments.length !== 8 || lines.length !== 4 || arcs.some(arc => Math.abs(arc.sweep) !== Math.PI / 2)) return arcLoop();
+    if (lines.length !== 4 || arcs.some(arc => Math.abs(arc.sweep) !== Math.PI / 2)) return arcLoop();
     // This bounded family is proved from authored cardinal endpoints, not from
     // sampled bounds or a tolerance-based replacement of an arbitrary arc.
     const points = segments.flatMap(segment => [segment.start, segment.end]);
@@ -181,11 +188,18 @@ function mixedExtrusionRequest(profile: SketchProfile, distance: number, transfo
         const end = { x: corner.x + radius * b.x, y: corner.y + radius * b.y };
         return exact(arc.center, center) && ((arc.sweep > 0 && exact(arc.start, start) && exact(arc.end, end)) || (arc.sweep < 0 && exact(arc.start, end) && exact(arc.end, start)));
       });
+      if (matches.length === 0) {
+        radii.push(0);
+        starts.push(corner);
+        ends.push(corner);
+        continue;
+      }
       if (matches.length !== 1 || used.has(matches[0])) return arcLoop();
       const arc = matches[0], radius = arc.radius; used.add(arc); radii.push(radius);
       starts.push({ x: corner.x + radius * a.x, y: corner.y + radius * a.y });
       ends.push({ x: corner.x + radius * b.x, y: corner.y + radius * b.y });
     }
+    if (used.size !== arcs.length) return arcLoop();
     const usedLines = new Set<typeof lines[number]>();
     for (let i = 0; i < 4; i++) {
       const a = ends[i], b = starts[(i + 1) % 4];
@@ -211,7 +225,24 @@ function mixedExtrusionRequest(profile: SketchProfile, distance: number, transfo
     if (!((same(inner.center, outer.center) && same(inner.right, outer.right)) || (same(inner.center, outer.right) && same(inner.right, outer.center))) || inner.radius >= outer.radius) return fail();
     innerRadius = inner.radius;
   } else if (profile.holes.length) return fail();
-  return { op: "mixedExtrude", profile: { ...localFrame(outer.center, outer.u), kind: "capsule", center: [0, 0], right: [outer.separation, 0], radius: outer.radius, innerRadius } };
+  const frame = localFrame(outer.center, outer.u);
+  const profileInput = { kind: "capsule", center: [0, 0], right: [outer.separation, 0], radius: outer.radius, innerRadius };
+  const cardinal = (axis: number[]) => axis.filter(value => value === 0).length === 2 &&
+    axis.some(value => Math.abs(value) === 1);
+  if (cardinal(frame.normal) && cardinal(frame.xDirection))
+    return { op: "mixedExtrude", profile: { ...frame, ...profileInput } };
+  // Create the analytic capsule in a cardinal local frame, then rigidly
+  // place the native BRep. The primitive constructor needs exact chart axes.
+  const y = xyz({
+    x: transform.v.x * outer.u.x - transform.u.x * outer.u.y,
+    y: transform.v.y * outer.u.x - transform.u.y * outer.u.y,
+    z: transform.v.z * outer.u.x - transform.u.z * outer.u.y,
+  });
+  return {
+    op: "mixedExtrude",
+    profile: { ...profileInput, origin: [0, 0, 0], normal: [0, 0, 1], xDirection: [1, 0, 0], height: distance },
+    placement: frame.origin.map((origin, axis) => [frame.xDirection[axis], y[axis], frame.normal[axis], origin]),
+  };
 }
 
 export class PlainSolidKernel implements KernelAdapter {
@@ -260,7 +291,20 @@ export class PlainSolidKernel implements KernelAdapter {
     if (!Number.isFinite(distance) || distance <= 0) throw new Error("Extrude distance must be a positive finite length.");
     const mixed = mixedExtrusionRequest(profile, distance, transform);
     if (mixed) {
-      const shape = owned(request(mixed), "extrusion");
+      const { placement, ...construction } = mixed;
+      const shape = withDisposableScope(scope => {
+        try {
+          const proof = request<Proof>(construction);
+          if (!placement) return owned(proof, "extrusion");
+          scope.use({ delete: () => request({ op: "dispose", handle: proof.handle }) });
+          return owned(request({ op: "transform", handle: proof.handle, matrix: placement }), "extrusion");
+        } catch (error) {
+          if (mixed.profile.kind === "capsule" && error instanceof Error &&
+              error.message.includes("exact spline coefficient is not representable"))
+            throw new Error("PlainSolid cannot represent this slot width and center spacing exactly. Try changing the width or placing its centers on the grid.");
+          throw error;
+        }
+      });
       handle(shape).extrusion = { profile: structuredClone(profile), distance, transform: structuredClone(transform) };
       return shape;
     }

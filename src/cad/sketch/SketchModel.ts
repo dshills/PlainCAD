@@ -116,6 +116,7 @@ export function addConstraint(
   sketch: Sketch,
   type: ConstraintType,
   input: { entityIds?: string[]; pointIds?: string[] },
+  constraintId = createId("constraint"),
 ): Sketch {
   assertEditableGeometry(sketch, [...(input.entityIds ?? []), ...(input.pointIds ?? [])]);
   return {
@@ -123,7 +124,7 @@ export function addConstraint(
     constraints: [
       ...sketch.constraints,
       {
-        id: createId("constraint"),
+        id: constraintId,
         type,
         entityIds: input.entityIds ?? [],
         pointIds: input.pointIds ?? [],
@@ -138,8 +139,9 @@ export function addArc(
   startPointId: string,
   endPointId: string,
   clockwise = false,
+  idPrefix = "arc",
 ): { sketch: Sketch; arcId: string } {
-  const arcId = createId("arc");
+  const arcId = createId(idPrefix);
   return {
     arcId,
     sketch: {

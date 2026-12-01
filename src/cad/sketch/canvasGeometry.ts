@@ -9,7 +9,7 @@ import {
 } from "./SketchModel";
 import { MIN_ENTITY_SIZE, SKETCH_TOLERANCE } from "./tolerances";
 
-export type CanvasTool = "point" | "line" | "rectangle" | "circle" | "arc";
+export type CanvasTool = "point" | "line" | "rectangle" | "circle" | "arc" | "slot";
 export interface CanvasPoint {
   x: number;
   y: number;
@@ -21,6 +21,7 @@ export const CANVAS_POINT_COUNT: Record<CanvasTool, number> = {
   rectangle: 2,
   circle: 2,
   arc: 3,
+  slot: 3,
 };
 export const distance2d = (a: CanvasPoint, b: CanvasPoint) =>
   Math.hypot(a.x - b.x, a.y - b.y);
@@ -75,7 +76,7 @@ export function arcEndpoint(
 export function addCanvasGeometry(
   sketch: Sketch,
   solved: ResolvedSketch,
-  tool: CanvasTool,
+  tool: Exclude<CanvasTool, "slot">,
   input: CanvasPoint[],
   construction = false,
   clockwise = false,

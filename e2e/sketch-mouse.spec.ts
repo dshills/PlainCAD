@@ -7,7 +7,7 @@ import { expectedGeometrySource } from "./expectedGeometrySource";
 async function ready(page: Page, volume?: number) {
   await expect(async () => {
     const s = await aiSnapshot(page);
-    expect(s.status).toBe("succeeded");
+    expect(s.status, JSON.stringify(s.result?.errors)).toBe("succeeded");
     expect(s.result?.success).toBe(true);
     if (volume !== undefined) {
       expect(s.result!.meshes).toHaveLength(1);
@@ -161,4 +161,83 @@ for (const plane of ["XY", "XZ"] as const) test(`mouse pan, finite intersection/
   await (await exporting).saveAs(stl);
   expect(stlSignedVolume(await readFile(stl))).toBeCloseTo(1000, 3);
   expect(errors).toEqual([]);
+});
+
+for (const shape of ["slot", "oblique slot", "fillet"] as const) test(`mouse-first ${shape} rebuilds exact native geometry after a dimension edit`, async ({ page }, info) => {
+  await fixture(page, "XY");
+  const sketchId = Object.keys((await aiSnapshot(page)).document.sketches)[0];
+  const height = 5;
+  const slot = shape !== "fillet";
+  const centerLength = shape === "oblique slot" ? Math.hypot(14, 14) : 20;
+  const area = (size: number) => slot ? centerLength * size + Math.PI * (size / 2) ** 2 :
+    20 * 12 - (1 - Math.PI / 4) * size ** 2;
+  await page.getByRole("button", { name: `Draw tool: ${slot ? "slot" : "rectangle"}`, exact: true }).click();
+  const a = await client(page, -8, -10), b = await client(page, shape === "oblique slot" ? 6 : 12,
+    shape === "oblique slot" ? 4 : slot ? -10 : 2);
+  await page.mouse.move(a.x, a.y);
+  await page.mouse.down();
+  await page.mouse.move(b.x, b.y, { steps: 4 });
+  await page.mouse.up();
+  if (shape === "slot") {
+    const from = await client(page, 4, -10), width = await client(page, 4, -8);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(width.x, width.y, { steps: 4 });
+    await page.mouse.up();
+  } else if (slot) {
+    // Use a typed width for the oblique case so that the expected native
+    // radius is independent of rounding the pointer to the grid.
+    await page.getByRole("textbox", { name: "Draft slot width" }).fill("4mm");
+    await page.getByRole("button", { name: "Accept shape" }).click();
+  } else {
+    await page.getByRole("button", { name: "Draw tool: select", exact: true }).click();
+    const bottom = await client(page, 5, -10);
+    await page.mouse.click(bottom.x, bottom.y);
+    await expect(page.getByRole("status", { name: "Sketch selection count" })).toHaveText("1 selected");
+    const right = await client(page, 12, -5);
+    await page.keyboard.down("Shift");
+    await page.mouse.click(right.x, right.y);
+    await page.keyboard.up("Shift");
+    await expect(page.getByRole("status", { name: "Sketch selection count" })).toHaveText("2 selected");
+    await page.getByRole("button", { name: "Fillet sketch corner" }).click();
+    await page.getByRole("textbox", { name: "Sketch fillet radius" }).fill("20mm");
+    await expect(page.getByRole("button", { name: "Apply sketch fillet" })).toBeDisabled();
+    await page.getByRole("textbox", { name: "Sketch fillet radius" }).fill("2mm");
+    await page.getByRole("button", { name: "Apply sketch fillet" }).click();
+  }
+  const firstSize = slot ? 4 : 2, updatedSize = slot ? 6 : 3;
+  await page.getByRole("button", { name: "Finish Sketch", exact: true }).click();
+  await page.getByRole("button", { name: "Extrude selected sketch", exact: true }).click();
+  await page.getByLabel("Extrude distance", { exact: true }).fill(`${height}mm`);
+  await applyExtrusion(page);
+  await ready(page, area(firstSize) * height);
+  const applied = await aiSnapshot(page);
+  const dimension = applied.document.sketches[sketchId].dimensions.at(-1)!;
+  const edited = await page.evaluate(async ({ sketchId, dimension, updatedSize }) => {
+    const discovered = await window.plaincadCommands.list();
+    if (!discovered.ok) throw new Error(discovered.error.message);
+    return window.plaincadCommands.execute({
+      command: "cad.sketch.dimension",
+      session: (discovered.value as { session: number }).session,
+      arguments: {
+        sketchId, dimensionId: dimension.id, refs: dimension.entityIds,
+        type: dimension.type, expression: `${updatedSize}mm`,
+      },
+    });
+  }, { sketchId, dimension, updatedSize });
+  expect(edited.ok, JSON.stringify(edited)).toBe(true);
+  const volume = area(updatedSize) * height;
+  await ready(page, volume);
+  const saving = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Save project", exact: true }).click();
+  const project = info.outputPath(`${shape}.pcaddoc`);
+  await (await saving).saveAs(project);
+  await page.locator('input[type="file"]').setInputFiles(project);
+  await expect.poll(async () => (await aiSnapshot(page)).session).toBeGreaterThan(applied.session);
+  await ready(page, volume);
+  const exporting = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export STL", exact: true }).click();
+  const stl = info.outputPath(`${shape}.stl`);
+  await (await exporting).saveAs(stl);
+  expect(Math.abs(stlSignedVolume(await readFile(stl)) / volume - 1)).toBeLessThan(0.002);
 });

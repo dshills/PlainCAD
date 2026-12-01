@@ -28,6 +28,16 @@ export function sketchPointReferences(
     );
   return refs;
 }
+
+export function sharedArcTangentEndpoint(sketch: Sketch, entityIds: string[], pointIds: string[]) {
+  if (entityIds.length !== 2 || pointIds.length !== 1) return;
+  const entities = entityIds.map(id => sketch.entities[id]);
+  const line = entities.find(entity => entity?.type === "line");
+  const arc = entities.find(entity => entity?.type === "arc");
+  const point = pointIds[0];
+  if (line && arc && [line.startPointId, line.endPointId].includes(point) &&
+      [arc.startPointId, arc.endPointId].includes(point)) return point;
+}
 // Geometry validation stays in the solver/rebuild so invalid edits remain visible and undoable.
 export function replaceSketchPointReference(
   sketch: Sketch,

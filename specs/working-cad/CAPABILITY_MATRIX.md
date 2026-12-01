@@ -706,6 +706,12 @@ creation and a second sketch/component during this mode. The 3D viewer remains
 mounted so finishing does not discard its runtime resources or camera controller.
 Project replacement, sketch removal and component changes end obsolete sessions.
 
+The Slot tool draws a two-line, two-arc capsule by centerline and full width.
+Sketch Fillet trims two adjoining straight lines around an editable tangent arc
+in one undo step. Compatible horizontal and vertical constraints and line IDs
+are preserved. The native browser workflow proves editable slot and partially
+rounded rectangle extrusion, project round trips, and STL export.
+
 ### Interactive sketch-plane selection
 
 Create Sketch offers colored origin planes and native cap/straight-side picking in

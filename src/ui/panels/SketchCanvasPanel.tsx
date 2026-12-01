@@ -70,6 +70,9 @@ import {
 } from "../../cad/sketch/canvasSnapping";
 import type { ResolvedSketch } from "../../cad/sketch/SketchSolver";
 import { sketchPlaneLabel } from "../../cad/sketch/planes";
+import { sketchFilletGeometry, slotCorners } from "../../cad/sketch/roundedCanvasGeometry";
+import { invokeCommand } from "../../commands/registry";
+import { MIN_ENTITY_SIZE } from "../../cad/sketch/tolerances";
 
 interface CanvasCursor extends CanvasPoint {
   snap?: CanvasSnapFeedback;
@@ -136,6 +139,7 @@ const instructions: Record<CanvasMode, string> = {
   circle:
     "Click the center and radius point, or drag from the center. Type a diameter to make the draft exact.",
   arc: "Click center, start, then end. A free endpoint is projected onto the radius.",
+  slot: "Drag from one slot center to the other, or click both centers. Click or drag away from the centerline to set the width, or type it.",
 };
 export function SketchCanvasPanel() {
   const active = useSketchCanvas((s) => s.active);
@@ -168,6 +172,7 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
   const projectionFrame = useSketchProjection((s) => s.frame);
   const focused = useWorkspaceState((s) => s.layout !== "full");
   const [sizes, setSizes] = useState<CanvasSizeInput>({});
+  const [filletRadius, setFilletRadius] = useState<string>();
   const [rectangleMode, setRectangleMode] = useState<"corner" | "center">("corner");
   const creationSizes = useMemo(
     () => ({ ...sizes, rectangleMode }),
@@ -198,7 +203,7 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
       gesture.element.releasePointerCapture(gesture.pointerId);
   }, []);
   const primitiveGesture = useRef<
-    | { pointerId: number; x: number; y: number; element: SVGSVGElement }
+    | { pointerId: number; x: number; y: number; element: SVGSVGElement; finishOnRelease: boolean }
     | undefined
   >(undefined);
   const releasePrimitiveGesture = useCallback(() => {
@@ -380,6 +385,7 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
     }
   };
   const cancel = () => {
+    setFilletRadius(undefined);
     releasePan(true);
     cancelBox();
     setDraft([]);
@@ -391,12 +397,12 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
   };
   useEffect(() => {
     const protectDrawing = (event: Event) => {
-      if (draft.length || drag.inProgress || panning || selectionBox || primitiveGesture.current || panGesture.current || boxGesture.current || svgRef.current?.closest(".sketch-workspace")?.querySelector(".canvas-inline-dimension"))
+      if (filletRadius !== undefined || draft.length || drag.inProgress || panning || selectionBox || primitiveGesture.current || panGesture.current || boxGesture.current || svgRef.current?.closest(".sketch-workspace")?.querySelector(".canvas-inline-dimension"))
         event.preventDefault();
     };
     window.addEventListener(BEFORE_LINKED_SOURCE_EDIT_EVENT, protectDrawing);
     return () => window.removeEventListener(BEFORE_LINKED_SOURCE_EDIT_EVENT, protectDrawing);
-  }, [draft.length, drag.inProgress, panning, selectionBox]);
+  }, [filletRadius, draft.length, drag.inProgress, panning, selectionBox]);
   const cancelGestureRef = useRef(cancel);
   useLayoutEffect(() => { cancelGestureRef.current = cancel; });
   useEffect(() => {
@@ -459,7 +465,7 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
   useLayoutEffect(() => registerPngCapture("sketch", (request) => {
     if (request.document !== document || request.session !== active.session || request.sketchId !== active.sketchId || !svgRef.current || !context)
       throw new Error("Sketch view is updating. Reopen the current sketch before exporting PNG.");
-    if (disabled || draft.length || drag.inProgress || panGesture.current || boxGesture.current)
+    if (disabled || filletRadius !== undefined || draft.length || drag.inProgress || panGesture.current || boxGesture.current)
       throw new Error("Finish or cancel the sketch edit and resolve sketch errors before exporting PNG.");
     return sketchPng(svgRef.current);
   }));
@@ -625,15 +631,18 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
     if (!point) return;
     event.preventDefault();
     event.currentTarget.focus({ preventScroll: true });
-    if ((tool === "rectangle" || tool === "circle") && !draft.length) {
+    const slotWidthDrag = tool === "slot" && draft.length === 2;
+    if (slotWidthDrag || ((tool === "rectangle" || tool === "circle" || tool === "slot") && !draft.length)) {
       primitiveGesture.current = {
         pointerId: event.pointerId,
         x: event.clientX,
         y: event.clientY,
         element: event.currentTarget,
+        finishOnRelease: slotWidthDrag,
       };
       event.currentTarget.setPointerCapture(event.pointerId);
     }
+    if (slotWidthDrag) return;
     place(point);
   };
   const place = (point: CanvasPoint) => {
@@ -713,7 +722,8 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
     [document.parameters],
   );
   const previewAnalysis = useMemo(() => {
-    const rawPreview = draft.length && cursor ? [...draft, cursor] : draft;
+    const rawPreview = draft.length && cursor ? [...draft, cursor] :
+      tool === "slot" && draft.length === 2 && sizes.slotWidth?.trim() ? [...draft, draft[1]] : draft;
     if (!context || tool === "select" || isDragTool)
       return { points: rawPreview };
     try {
@@ -741,8 +751,19 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
     parameters,
     document.unitSettings.length,
     isDragTool,
+    sizes.slotWidth,
   ]);
   const preview = previewAnalysis.points;
+  const slotPreview = tool === "slot" && preview.length === 3 && distance2d(preview[0], preview[1]) > MIN_ENTITY_SIZE
+    ? slotCorners(preview[0], preview[1], preview[2]) : undefined;
+  const filletPreview = useMemo(() => {
+    if (!context || filletRadius === undefined || selectedIds.length !== 2) return;
+    try {
+      return { geometry: sketchFilletGeometry(context.sketch, context.solved, selectedIds, filletRadius, parameters, document.unitSettings.length) };
+    } catch (failure) {
+      return { error: failure instanceof Error ? failure.message : String(failure) };
+    }
+  }, [context, selectedIds, filletRadius, parameters, document.unitSettings.length]);
   const radius = view.width * 0.005;
   const dimensions = useCanvasDimensions(
     active,
@@ -888,7 +909,7 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
           event.stopPropagation();
           if (panGesture.current) releasePan(true);
           else if (boxGesture.current) cancelBox();
-          else if (draft.length || drag.inProgress) cancel();
+          else if (filletRadius !== undefined || draft.length || drag.inProgress) cancel();
           else void close();
         }
         if (
@@ -928,7 +949,7 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
         aria-label="Drawing tools"
       >
         {([
-          "select", "line", "rectangle", "circle", "arc",
+          "select", "line", "rectangle", "circle", "arc", "slot",
           "move", "translate", "deform",
         ] as const).map(
           (kind) => (
@@ -966,6 +987,9 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
         ) : null}
         <button type="button" aria-label="Trim sketch lines" disabled={!selectCommandEnablement(useCadStore.getState()).trimSketch} onClick={() => { cancel(); void runCommand("sketch.trim"); }}>Trim</button>
         <button type="button" aria-label="Extend sketch lines" disabled={!selectCommandEnablement(useCadStore.getState()).trimSketch} onClick={() => { cancel(); void runCommand("sketch.extend"); }}>Extend</button>
+        <button type="button" aria-label="Fillet sketch corner" title="Select two adjoining lines, then fillet their corner."
+          disabled={disabled || tool !== "select" || selectedIds.length !== 2 || selectedIds.some(id => sketch?.entities[id]?.type !== "line")}
+          onClick={() => { cancel(); setFilletRadius("2mm"); }}>Sketch fillet</button>
         <button type="button" aria-label="Mirror selected sketch geometry" disabled={!selectCommandEnablement(useCadStore.getState()).replicateSketch} onClick={() => { cancel(); void runCommand("sketch.mirror"); }}>Mirror</button>
         <button type="button" aria-label="Linear pattern selected sketch geometry" disabled={!selectCommandEnablement(useCadStore.getState()).replicateSketch} onClick={() => { cancel(); void runCommand("sketch.linearPattern"); }}>Pattern</button>
         <button type="button" aria-label="Offset sketch outline" disabled={!selectCommandEnablement(useCadStore.getState()).offsetSketch} onClick={() => { cancel(); void runCommand("sketch.offsetOutline"); }}>Offset</button>
@@ -1096,14 +1120,45 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
               ? "Click the center then a corner, or drag from the center. Width and height specify the full rectangle size; Tab moves between sizes and Enter accepts. Dimensions keep the picked center in place. A construction diagonal and midpoint constraint preserve the center; a snapped center follows its coordinate expressions."
               : instructions[tool]}
           </p>
-          {draft.length === 1 && (tool === "rectangle" || tool === "circle") ? (
+          {filletRadius !== undefined && selectedIds.length === 2 ? (
+            <form aria-label="Sketch fillet radius" className="canvas-draft-size" onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                event.stopPropagation();
+                cancel();
+                svgRef.current?.focus({ preventScroll: true });
+              }
+            }} onSubmit={(event) => {
+              event.preventDefault();
+              if (disabled || !filletPreview?.geometry) return;
+              try {
+                if (useCadStore.getState().history.present !== document) throw new Error("Sketch changed. Select the two lines again.");
+                invokeCommand("cad.sketch.fillet", "domain", [{ sketchId: active.sketchId, lineIds: selectedIds, radius: filletRadius }]);
+                cancel();
+                svgRef.current?.focus({ preventScroll: true });
+              } catch (failure) {
+                setError(failure instanceof Error ? failure.message : String(failure));
+              }
+            }}>
+              <label>
+                Radius ({document.unitSettings.length})
+                <input aria-label="Sketch fillet radius" value={filletRadius} maxLength={2000}
+                  onChange={event => setFilletRadius(event.target.value)} />
+              </label>
+              <button type="submit" disabled={disabled || !filletPreview?.geometry}>Apply sketch fillet</button>
+              <button type="button" onClick={cancel}>Cancel fillet</button>
+              {filletPreview?.error ? <p role="alert">{filletPreview.error}</p> : null}
+            </form>
+          ) : null}
+          {(draft.length === 1 && (tool === "rectangle" || tool === "circle")) ||
+            (draft.length === 2 && tool === "slot") ? (
             <form
               className="canvas-draft-size"
               aria-label="Draft shape size"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!previewAnalysis.error)
-                  place(cursor ?? { x: draft[0].x + 1, y: draft[0].y + 1 });
+                  place(cursor ?? (tool === "slot" ? draft[1] : { x: draft[0].x + 1, y: draft[0].y + 1 }));
               }}
               onKeyDown={(e) => {
                 if (e.key === "Escape") {
@@ -1115,16 +1170,16 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
               }}
             >
               <strong>
-                {tool === "rectangle" ? "Rectangle size" : "Circle diameter"}
+                {tool === "rectangle" ? "Rectangle size" : tool === "slot" ? "Slot width" : "Circle diameter"}
               </strong>
               {(tool === "rectangle"
                 ? (["width", "height"] as const)
-                : (["diameter"] as const)
+                : tool === "slot" ? (["slotWidth"] as const) : (["diameter"] as const)
               ).map((name) => (
                 <label key={name}>
-                  {name} ({document.unitSettings.length})
+                  {name === "slotWidth" ? "Width" : name} ({document.unitSettings.length})
                   <input
-                    aria-label={`Draft ${name}`}
+                    aria-label={name === "slotWidth" ? "Draft slot width" : `Draft ${name}`}
                     value={sizes[name] ?? ""}
                     placeholder="Pointer size"
                     maxLength={2000}
@@ -1135,7 +1190,9 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
                 </label>
               ))}
               <span>
-                {preview.length === 2
+                {tool === "slot"
+                  ? slotPreview?.radius ? `${(2 * slotPreview.radius).toFixed(3)} mm` : "Move away from the centerline or enter a width."
+                  : preview.length === 2
                   ? tool === "rectangle"
                     ? `${Math.abs(preview[1].x - preview[0].x).toFixed(3)} × ${Math.abs(preview[1].y - preview[0].y).toFixed(3)} mm`
                     : `Ø ${(distance2d(preview[0], preview[1]) * 2).toFixed(3)} mm`
@@ -1149,7 +1206,7 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
                   (!cursor &&
                     (tool === "rectangle"
                       ? !sizes.width?.trim() || !sizes.height?.trim()
-                      : !sizes.diameter?.trim()))
+                      : tool === "slot" ? !sizes.slotWidth?.trim() : !sizes.diameter?.trim()))
                 }
               >
                 Accept shape
@@ -1505,7 +1562,7 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
               const gesture = primitiveGesture.current;
               if (gesture?.pointerId === event.pointerId) {
                 primitiveGesture.current = undefined;
-                if (
+                if (gesture.finishOnRelease ||
                   Math.hypot(
                     event.clientX - gesture.x,
                     event.clientY - gesture.y,
@@ -1695,7 +1752,7 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
               ) : null}
               {drag.preview}
               <g className="canvas-preview">
-                {preview.length > 1 && tool === "line" ? (
+                {preview.length > 1 && (tool === "line" || (tool === "slot" && !slotPreview?.radius)) ? (
                   <line
                     x1={preview[0].x}
                     y1={preview[0].y}
@@ -1703,6 +1760,18 @@ function SketchCanvas({ active }: { active: CanvasSession }) {
                     y2={preview[1].y}
                   />
                 ) : null}
+                {slotPreview?.radius ? (
+                  <>
+                    <line x1={slotPreview.a.x} y1={slotPreview.a.y} x2={slotPreview.b.x} y2={slotPreview.b.y} />
+                    <path d={arcPath(preview[1], slotPreview.b, slotPreview.c, true)} />
+                    <line x1={slotPreview.c.x} y1={slotPreview.c.y} x2={slotPreview.d.x} y2={slotPreview.d.y} />
+                    <path d={arcPath(preview[0], slotPreview.d, slotPreview.a, true)} />
+                  </>
+                ) : null}
+                {filletPreview?.geometry ? <path d={arcPath(
+                  filletPreview.geometry.center, filletPreview.geometry.start,
+                  filletPreview.geometry.end, filletPreview.geometry.clockwise,
+                )} /> : null}
                 {preview.length > 1 && tool === "rectangle" ? (
                   <rect
                     x={Math.min(preview[0].x, preview[1].x)}

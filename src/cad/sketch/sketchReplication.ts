@@ -1,5 +1,6 @@
 import type { CadDocument, ExpressionRef, Sketch, SketchEntity } from "../document/schema";
 import { createId } from "../document/ids";
+import { FILLET_ARC_PREFIX, FILLET_GUIDE_PREFIX, filletSupportArc, filletSupportId, hasRoundedPrefix, SLOT_CENTER_POINT_PREFIX } from "./roundedSketchSeeds";
 import { upsertSketch } from "../document/CadDocument";
 import { evaluateExpressionRef, evaluateParameters, collectExpressionDependencies } from "../parameters/expressionEvaluator";
 import { solveSketch, type ResolvedSketch } from "./SketchSolver";
@@ -119,7 +120,10 @@ export function buildSketchReplication(document: CadDocument, sketchId: string, 
   let next = { ...sketch, entities: { ...sketch.entities }, constraints: [...sketch.constraints], dimensions: [...sketch.dimensions] };
   const copies: SketchReplicationCopy[] = [];
   for (const transform of transforms) {
-    const entityIds = Object.fromEntries(sourceEntities.map((entity) => [entity.id, createId(entity.type)])), constraintIds: Record<string, string> = {}, dimensionIds: Record<string, string> = {};
+    const entityIds = Object.fromEntries(sourceEntities.map((entity) => {
+      const generatedType = [FILLET_ARC_PREFIX, FILLET_GUIDE_PREFIX, SLOT_CENTER_POINT_PREFIX].find(prefix => hasRoundedPrefix(entity.id, prefix));
+      return [entity.id, createId(generatedType ?? entity.type)];
+    })), constraintIds: Record<string, string> = {}, dimensionIds: Record<string, string> = {};
     let moved = false;
     for (const entity of sourceEntities) {
       let copied: SketchEntity;
@@ -138,7 +142,10 @@ export function buildSketchReplication(document: CadDocument, sketchId: string, 
     if (!moved) throw new Error("This mirror leaves the selected geometry on its source. Choose another axis; no coincident copy was created.");
     const refs = <T extends { entityIds: string[]; pointIds?: string[] }>(item: T) => ({ ...item, entityIds: item.entityIds.map((id) => entityIds[id]), ...(item.pointIds ? { pointIds: item.pointIds.map((id) => entityIds[id]) } : {}) });
     for (const constraint of constraints) {
-      const id = createId("constraint"); constraintIds[constraint.id] = id;
+      const arcId = filletSupportArc(constraint.id);
+      const id = arcId && entityIds[arcId] ? filletSupportId(entityIds[arcId]) :
+        createId(hasRoundedPrefix(constraint.id, FILLET_GUIDE_PREFIX) ? FILLET_GUIDE_PREFIX : "constraint");
+      constraintIds[constraint.id] = id;
       const type = transform.swapAxes && (constraint.type === "horizontal" || constraint.type === "vertical") ? constraint.type === "horizontal" ? "vertical" : "horizontal" : constraint.type;
       next.constraints.push({ ...refs(constraint), id, type });
     }

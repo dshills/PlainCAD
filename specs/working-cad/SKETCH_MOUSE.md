@@ -53,6 +53,25 @@ and movement previews without saving them. While a refinement frame is active,
 pointer drawing/movement is disabled and the status asks users to Cancel or
 Apply. Selection changes invalidate the proposal through the refinement guard.
 
+## Slots and sketch fillets
+
+- Choose **Slot** and drag between the centers of the two rounded ends. Click or
+  drag to set the width, or enter an expression in the width field. A regular
+  driving diameter dimension controls both arcs and keeps the picked centers
+  stationary. Each cap and straight flank remains selectable sketch geometry.
+- Use **Select** and Shift-click the second of two straight lines sharing an
+  endpoint. Choose **Sketch fillet**, enter a radius, examine the arc preview, and
+  apply. The tool trims both lines in one undo step and keeps their IDs. The
+  radius dimension drives the tangent arc along the two original supports.
+  Projected or multiply connected corners, moved support coordinates and
+  incompatible constraints have diagnostics. Start with an undimensioned corner
+  or a corner with horizontal and vertical relations.
+- PlainSolid extrusion supports capsule profiles and exactly representable
+  axis-aligned rectangular profiles with a mix of sharp and rounded corners.
+  Diagonal capsules are built in a local frame and placed at the sketch angle.
+  PlainSolid diagnoses widths or center spacings whose exact rim coordinates it
+  cannot represent. Other curves use the kernel's bounded mixed-profile path.
+
 ## Verification
 
 - `canvasCurveSnapping.test.ts`: finite segments; positive/negative arc sweeps;
@@ -66,6 +85,8 @@ Apply. Selection changes invalidate the proposal through the refinement guard.
   temporary Alt suspension, cancelled/accepted group translation, one Undo,
   Redo, stable entity IDs/design intent, exact native volume and plane-oriented
   bounds, project save/open and positive-volume STL.
+- The same browser file also covers mouse-authored slots and sketch fillets,
+  driving dimension edits, exact native extrusion volume, save/open and STL.
 
 These checks prove the bounded workflows above. Arbitrary free deformation,
 automatically authored geometric constraints and unconstrained movement of

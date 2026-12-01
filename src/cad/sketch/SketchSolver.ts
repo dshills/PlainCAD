@@ -5,6 +5,8 @@ import {
 } from "../parameters/expressionEvaluator";
 import { Quantity } from "../parameters/units";
 import { solveSketch as solveLegacySketch } from "./legacySketchSolver";
+import { sharedArcTangentEndpoint } from "./entityReferences";
+import { seedRoundedDimension } from "./roundedSketchSeeds";
 import {
   ANGULAR_TOLERANCE,
   MIN_ENTITY_SIZE,
@@ -474,6 +476,9 @@ export function solveSketch(
       } else if (c.type === "tangent") {
         if (ids.length !== 2)
           throw new Error("Tangent constraint requires exactly two entities.");
+        const contact = sharedArcTangentEndpoint(sketch, ids, pts);
+        if (pts.length && !contact)
+          throw new Error("Tangent contact requires a shared line and arc endpoint.");
         const lineId = ids.find((id) => entity(id).type === "line");
         if (lineId) {
           const roundId = ids.find((id) => id !== lineId)!;
@@ -481,6 +486,14 @@ export function solveSketch(
             (v) => {
               const l = line(lineId, v),
                 r = round(roundId, v);
+              if (contact) {
+                // At a shared endpoint, segment distance is numerically flat.
+                // A zero dot product defines tangency with a usable derivative.
+                const radial = delta(r.c, point(contact, v));
+                const axis = delta(l.a, l.b);
+                return (radial.x * axis.x + radial.y * axis.y) /
+                  Math.max(MIN_ENTITY_SIZE, Math.hypot(axis.x, axis.y));
+              }
               return segmentDistance(r.c, l.a, l.b) - r.r;
             },
           ]);
@@ -506,6 +519,7 @@ export function solveSketch(
       addError(c.id, error instanceof Error ? error.message : String(error));
     }
   }
+  const intendedRadii = new Map<string, number>();
   for (const d of sketch.dimensions) {
     const result = evaluateExpressionRef(d.expression, { parameters });
     const angle = d.type === "angle";
@@ -536,6 +550,18 @@ export function solveSketch(
         `${d.type} dimension must be positive (angles between 0 and 180 degrees).`,
       );
       continue;
+    }
+    try {
+      seedRoundedDimension(sketch, d, expected, id => point(id, authored), (id, position) => {
+        if (fixedPoints.has(id)) return;
+        const indexes = pointVars.get(id);
+        if (indexes) {
+          x[indexes[0]] = position.x;
+          x[indexes[1]] = position.y;
+        }
+      }, (arcId, radius) => intendedRadii.set(arcId, radius));
+    } catch (error) {
+      addError(d.id, error instanceof Error ? error.message : String(error));
     }
     const pts = d.pointIds ?? [],
       ids = d.entityIds;
@@ -760,7 +786,10 @@ export function solveSketch(
           addError(e.id, "Arc references unresolved endpoints.", true);
           continue;
         }
-        const radius = distance(center, start),
+        const measuredRadius = distance(center, start);
+        const intended = intendedRadii.get(e.id);
+        const radius = intended !== undefined && Math.abs(measuredRadius - intended) <= SOLVE_TOLERANCE &&
+            Math.abs(distance(center, end) - intended) <= SOLVE_TOLERANCE ? intended : measuredRadius,
           startAngle = Math.atan2(start.y - center.y, start.x - center.x),
           endAngle = Math.atan2(end.y - center.y, end.x - center.x);
         let sweep =
@@ -806,6 +835,12 @@ export function solveSketch(
             l = line(lineId, x),
             d = delta(l.a, l.b),
             norm = d.x * d.x + d.y * d.y;
+          if (constraint.pointIds?.length === 1) {
+            const seed = line(lineId, authored);
+            const direction = delta(seed.a, seed.b);
+            if (d.x * direction.x + d.y * direction.y <= 0)
+              throw new Error("The rounded corner exceeds the adjoining line. Reduce the radius.");
+          }
           const t = ((r.c.x - l.a.x) * d.x + (r.c.y - l.a.y) * d.y) / norm;
           if (t < -SOLVE_TOLERANCE || t > 1 + SOLVE_TOLERANCE)
             throw new Error(

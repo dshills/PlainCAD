@@ -1,6 +1,7 @@
 import type { Sketch } from "../document/schema";
 import type { ResolvedSketch } from "./SketchSolver";
 import type { CanvasPoint } from "./canvasGeometry";
+import { sharedArcTangentEndpoint } from "./entityReferences";
 
 export const MAX_CANVAS_CONSTRAINT_REFERENCES = 750;
 export const CONSTRAINT_REFERENCE_HINTS = {
@@ -16,7 +17,7 @@ export const CONSTRAINT_REFERENCE_HINTS = {
   symmetric:
     "Four ordered points: reflected point, matching point, axis start, axis end. No entity references.",
   tangent:
-    "Two circles/arcs, or one line and one circle/arc. No point references.",
+    "Two circles/arcs, or one line and one circle/arc. A line and arc may specify one shared endpoint.",
 } as const;
 
 export interface CanvasConstraintAnnotation {
@@ -179,13 +180,12 @@ export function withCanvasConstraintReferences(
     case "tangent":
       valid =
         count === 2 &&
-        points === 0 &&
-        (rounds ||
+        (Boolean(sharedArcTangentEndpoint(sketch, entityIds, pointIds)) || (points === 0 && (rounds ||
           (entityIds.filter((id) => sketch.entities[id].type === "line")
             .length === 1 &&
             entityIds.filter((id) =>
               ["circle", "arc"].includes(sketch.entities[id].type),
-            ).length === 1));
+            ).length === 1))));
       break;
   }
   if (!valid)
