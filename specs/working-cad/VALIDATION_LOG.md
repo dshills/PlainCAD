@@ -11,8 +11,8 @@ missing or the count cannot be determined, establish a baseline with the full ga
 - Date: 2026-11-30.
 - Change: Connected file saves, pocket edge treatments, native shop drawing dimensions, multi-solid STEP import, and connected-path Sweep.
 - Result: `npm run release:check` passed: type checks, 1720 unit/component tests, 6 native WASM contracts, production build and bundle budget (72 bundles, largest 499.51 kB), 363 development and 88 production browser tests.
-- Completed items since that full gate: **2**.
-- Next full gate: after 3 more completed items.
+- Completed items since that full gate: **3**.
+- Next full gate: after 2 more completed items.
 
 ## Completed batch
 
@@ -2207,3 +2207,19 @@ builds diagonal slots in a local chart before native placement.
   sixteen production browser smoke tests.
 - Three focused Chromium workflows proved horizontal and diagonal slots and a
   sketch fillet, exact native volume after dimension edits, save/open and STL.
+
+## Native solid Combine (priority 2 of 5, 2026-12-01)
+
+Combine previews Cut or Join between two existing single native solids, with
+viewport selection and optional retention of the tool. It preserves both body
+identities when keeping the tool and rebuilds against direct placement changes.
+Cross-component joint-driven placement is diagnosed before cache reuse.
+
+- Independent internal review and re-review passed, including native cache scope
+  and placement-preview dependency checks.
+- Reduced gate passed: type checks, 1724 unit/component tests, six WASM
+  contracts, 73 production bundles (largest 478.82 kB), six development and
+  sixteen production browser smoke tests.
+- Two development and two built Chromium cases passed, including exact native
+  Cut/Join volumes, STEP tools, reactivation proof, Move component, undo/redo,
+  save/open, and unchanged history for rejected geometry.

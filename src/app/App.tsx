@@ -1,3 +1,5 @@
+import { cancelCombine } from "../ui/commands/combineCommand";
+import { useCombine } from "../ui/commands/interactionDraftState";
 import { ReusablePartPanel } from "../ui/panels/ReusablePartPanel";
 import { FacePocketPanel } from "../ui/panels/FacePocketPanel";
 import { cancelFacePocket, useFacePocket } from "../ui/commands/facePocketCommand";
@@ -53,6 +55,7 @@ const CanvasSelectionActions = lazy(() => import("../ui/panels/CanvasSelectionAc
 const ManufacturingCoachPanel = lazy(() => import("../ui/panels/ManufacturingCoachPanel").then(module => ({ default: module.ManufacturingCoachPanel })));
 const ProductFamilyPanel = lazy(() => import("../ui/panels/ProductFamilyPanel").then(module => ({ default: module.ProductFamilyPanel })));
 const ShopDrawingPanel = lazy(() => import("../ui/panels/ShopDrawingPanel").then(module => ({ default: module.ShopDrawingPanel })));
+const CombinePanel = lazy(() => import("../ui/panels/CombinePanel").then(module => ({ default: module.CombinePanel })));
 const FittedPartPanel = lazy(() => import("../ui/panels/FittedPartPanel").then(module => ({ default: module.FittedPartPanel })));
 const ShellPanel = lazy(() => import("../ui/panels/ShellPanel").then(module => ({ default: module.ShellPanel })));
 const HoleCreationPanel = lazy(() => import("../ui/panels/HoleCreationPanel").then(module => ({ default: module.HoleCreationPanel })));
@@ -197,6 +200,7 @@ const toolbarGroups: ToolbarGroup[] = [
   {
     label: "Create",
     buttons: [
+      { command: "feature.combine", label: "Combine", icon: "±", title: "Cut or join two existing solids", ariaLabel: "Combine solids" },
       {
         command: "feature.extrude",
         label: "Extrude",
@@ -452,6 +456,7 @@ export function App() {
         void runCommand("view.fit", commandContext);
       }
       if (!isTyping && event.key === "Escape") {
+        if (useCombine.getState().frame) { cancelCombine(); return; }
         if (useFacePocket.getState().frame) { cancelFacePocket(); return; }
         select(undefined);
       }
@@ -638,6 +643,7 @@ export function App() {
             {stepImportOpen ? <Suspense fallback={<p role="status">Loading STEP import…</p>}><StepImportPanel /></Suspense> : null}
             {stepExportOpen ? <Suspense fallback={<p role="status">Loading STEP export…</p>}><StepExportPanel /></Suspense> : null}
             {!sketchActive ? <><SketchSolidHandoffPanel /><OperationDropPanel /></> : null}
+            <Suspense fallback={null}><CombinePanel /></Suspense>
             <Suspense fallback={null}><ModelUpdateFeedback /></Suspense>
             <div className="model-view" hidden={Boolean(sketchActive)}>
               <LazyPanelBoundary label="3D viewer"><Suspense fallback={<p role="status">Loading 3D viewer…</p>}><CadViewer /></Suspense></LazyPanelBoundary>

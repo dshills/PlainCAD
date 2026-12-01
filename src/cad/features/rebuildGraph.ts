@@ -1,3 +1,4 @@
+import { buildCombine, combineScope } from "./combineBodies";
 import { isNativeGeometrySource } from "../kernel/geometrySource";
 import { createFittedPartShape, followFittedPlacements } from "./fittedPart";
 import { matchingLeadJointFeatures, resolveAssemblyPlacements } from "../document/assemblyJoints";
@@ -329,7 +330,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
             }
           }
         }
-        if (affectedIds.some((id) => id && failedBodies.has(id))) {
+        if (affectedIds.some(id => failedBodies.has(id)) || (feature.type === "combine" && failedBodies.has(feature.toolBodyId))) {
           errors.push({
             id: `feature:${feature.id}:upstream`,
             source: "feature",
@@ -389,6 +390,9 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
           });
           continue;
         }
+        // A joint or Follow source position can change effective placement
+        // without editing an authored component pose or an upstream body.
+        if (feature.type === "combine") combineScope(document, feature.targetBodyId, feature.toolBodyId);
         if (canReuseNative) {
           const pocketRefs = feature.type === "fillet" || feature.type === "chamfer" ? feature.targetEdgeRefs.filter(ref => isPocketEdgeRole(ref.role)) : [];
           if (pocketRefs.every(ref => nativePlanes?.pocketEdges.find(ref)))
@@ -417,6 +421,13 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
         }
         operationCount += 1;
         options.onNativeProgress?.("native_feature");
+        if (feature.type === "combine") {
+          const id = feature.targetBodyId, target = runtimeBodies.get(id), tool = runtimeBodies.get(feature.toolBodyId);
+          if (!target || !tool) throw new Error("Combine target or tool is unavailable at this step. Restore both upstream bodies or move Combine after them.");
+          const { shape, mesh } = buildCombine(document, feature, kernel, target, tool, shapesToDispose);
+          publishPreparedBodies(runtimeBodies, [{ ...target, bodyId: id, shape, mesh: withStableBodyId(mesh, id) }], absorbedBodyIds(feature));
+          continue;
+        }
         if (feature.type === "stepImport") {
           try {
             if (!kernel.importStep) throw new Error("STEP import requires the native STEP reader.");
@@ -707,7 +718,7 @@ function rebuildDocumentInternal(document: CadDocument, options: RebuildOptions)
         // before disposing replaced bodies or admitting cached copies.
         if (errors.length > errorsBefore) {
           for (const id of affectedIds) if (id) failedBodies.add(id);
-        } else if (!capture) nativePlanes?.afterFeature(feature.id, affectedIds);
+        } else if (!capture) nativePlanes?.afterFeature(feature.id, feature.type === "combine" ? [...affectedIds, ...absorbedBodyIds(feature)] : affectedIds);
         releaseInactiveShapes();
         // Publish cache deltas only after the feature's atomic native publication.
         if (!reused && beforeBodies && errors.length === errorsBefore) {
@@ -1628,6 +1639,10 @@ function publishOperationOutputs(
     mesh: withStableBodyId(activeKernel.tessellate(output.shape, TESSELLATION_LOD.default), output.bodyId),
     planeKey: newPlaneKey ?? output.planeKey,
   }));
+  publishPreparedBodies(bodies, prepared, removedBodyIds);
+}
+
+function publishPreparedBodies(bodies: Map<string, RuntimeBody>, prepared: OperationOutput[], removedBodyIds: string[]) {
   const prospective = new Map(bodies);
   for (const id of removedBodyIds) prospective.delete(id);
   for (const output of prepared) prospective.set(output.bodyId, output);

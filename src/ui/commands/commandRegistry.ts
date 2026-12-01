@@ -29,6 +29,7 @@ import { useWorkspaceState } from "../../state/useWorkspaceState";
 import { canOpenSketchProjection, openSketchProjection } from "./sketchProjectionCommand";
 import { beginInsertProject, canInsertProject } from "./reusablePartCommand";
 import { beginFacePocket, canBeginFacePocket, cancelFacePocket, useFacePocket } from "./facePocketCommand";
+import { beginCombine, combineBodies } from "./combineCommand";
 import { interactionDraftBusy } from "./interactionDraftState";
 import { openSketchReplication, canOpenSketchReplication } from "./sketchReplicationCommand";
 import { openSketchOffset, canOpenSketchOffset } from "./sketchOffsetCommand";
@@ -236,6 +237,7 @@ export interface CommandEnablement {
   moveLater: boolean;
   createHole: boolean;
   createFeaturePattern: boolean;
+  createCombine: boolean;
   createGuidedHole: boolean;
   guidedHoleActive: boolean;
   outsideGuidedHole: boolean;
@@ -314,7 +316,8 @@ export function selectCommandEnablement(state: CadStore, scopeCaptureBusy = useT
     createLeadScrew: !targetPickerActive && threadReady && spaceForHardware,
     createLeadNut: !targetPickerActive && threadReady && spaceForHardware && Boolean(selectedLeadScrew(state)),
     suppressFeature: !targetPickerActive && !canvasActive && Boolean(selectedFeature) &&
-      (!helicalSelected || !selectedFeature?.suppressed || threadReady),
+      (!helicalSelected || !selectedFeature?.suppressed || threadReady) &&
+      (!selectedFeature?.suppressed || selectedFeature.type !== "combine" || isRegisteredCommandAvailable("plan.preview", "domain")),
     newComponent: !targetPickerActive && !guidedHoleStartBlocked && !state.fileBusy && !canvasActive && Object.keys(state.history.present.components).length < MODEL_RESOURCE_LIMITS.maxComponents,
     createSketch: !targetPickerActive && !state.fileBusy && !canvasActive,
     finishSketch: !targetPickerActive && canvasActive,
@@ -347,6 +350,7 @@ export function selectCommandEnablement(state: CadStore, scopeCaptureBusy = useT
     moveEarlier: !targetPickerActive && !canvasActive && !planTimelineMove(state.history.present, state.selection.selectedIds[0], "earlier").reason,
     moveLater: !targetPickerActive && !canvasActive && !planTimelineMove(state.history.present, state.selection.selectedIds[0], "later").reason,
     createHole: !targetPickerActive && !canvasActive && Boolean(holeCreationContext(state)),
+    createCombine: !targetPickerActive && !canvasActive && !guidedHoleStartBlocked && !scopeCaptureBusy && combineBodies(state).length >= 2,
     createFeaturePattern: !targetPickerActive && !canvasActive && Boolean(selectedPatternSource(state)),
     captureTargetScope: !targetPickerActive && !canvasActive && canCaptureTargetScope(state,scopeCaptureBusy),
   };
@@ -418,6 +422,7 @@ export const commands: CadCommand[] = [
     const state = useCadStore.getState();
     useHardwarePreset.setState({ frame: { document: state.history.present, session: state.documentSession, componentId: state.activeComponentId } });
   } },
+  { id: "feature.combine", label: "Combine solids", description: "Cut or join two existing solids with a validated native preview.", enablementKey: "createCombine", run: beginCombine },
   { id: "feature.pattern", label: "Repeat Hole or Pocket", description: "Select a single-center Hole or distance Cut Extrude, then create a linked linear or circular native feature pattern.", enablementKey: "createFeaturePattern", run: beginFeaturePattern },
   {
     id: "file.renameProject", internal: true, label: "Rename Project", enablementKey: "editProject",
@@ -797,6 +802,12 @@ export const commands: CadCommand[] = [
       const state = useCadStore.getState();
       const feature = getSelectedFeature();
       if (!feature) return;
+      if (feature.type === "combine" && feature.suppressed) {
+        return executeCommand({ command: "plan.preview", session: state.documentSession, arguments: {
+          label: `Restore ${feature.name}`,
+          steps: [{ command: "cad.feature.update", arguments: { featureId: feature.id, suppressed: false } }],
+        } }).then(response => { if (!response.ok) throw new Error(response.error.message); });
+      }
       if (feature.type === "thread" && feature.suppressed) return openThread(feature.targetBodyId, feature.id, true);
       if ((feature.type === "leadScrew" || feature.type === "leadNut") && feature.suppressed) return openLead({ editId: feature.id, reactivate: true });
       if (feature.type === "leadScrew" && activeMatchingNuts(state.history.present, feature.id).length) {

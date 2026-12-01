@@ -1,6 +1,6 @@
 import type { CadDocument, SelectionRef } from "./schema";
 import { documentTimeline } from "./timelineOrdering";
-import { absorbedBodyIds, targetBodyIds } from "./bodyScopes";
+import { absorbedBodyIds, featureBodyInputs, targetBodyIds } from "./bodyScopes";
 import { stableBodyIdForFeature } from "../features/featureGraph";
 import { secondarySketchId } from "../features/featureMetadata";
 import {
@@ -122,7 +122,7 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
       .map((f) => [stableBodyIdForFeature(f.id), f]),
   );
   const bodyWriters = new Map<string, string>();
-  const absorbed = new Map<string, string>();
+  const absorbed = new Map<string, CadDocument["features"][number]>();
   for (const item of documentTimeline(document)) {
     if (item.kind === "sketch") {
       for (const projection of item.sketch.projections ?? [])
@@ -164,12 +164,13 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
     if (f.type === "fillet" || f.type === "chamfer")
       for (const ref of f.targetEdgeRefs)
         if (ref.targetBodyId) connect(reference("feature", ref.featureId), to, "Pocket edge owner");
-    for (const bodyId of new Set(targetBodyIds(f))) {
+    for (const bodyId of new Set(featureBodyInputs(f))) {
       const owner = owners.get(bodyId);
       const activeWriter = bodyWriters.get(bodyId);
-      const writer = absorbed.get(bodyId) ?? activeWriter ?? owner?.id;
-      const reason = absorbed.has(bodyId)
-        ? "Target body / absorbed by preceding join — reselect surviving body"
+      const consumer = absorbed.get(bodyId);
+      const writer = consumer?.id ?? activeWriter ?? owner?.id;
+      const reason = consumer
+        ? consumer.type === "combine" ? "Target body / consumed by Combine — reselect surviving body" : "Target body / absorbed by preceding join — reselect surviving body"
         : activeWriter
           ? "Target body / preceding modifier"
           : owner?.suppressed
@@ -186,7 +187,7 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
               `Lost target body ${bodyId}`,
             ),
         to,
-        reason,
+        f.type === "combine" && bodyId === f.toolBodyId ? reason.replace(/^Target body/, "Combine tool") : reason,
       );
     }
     // Suppressed operations retain authored edges but never become an active writer.
@@ -200,7 +201,7 @@ export function buildDependencyGraph(document: CadDocument): DependencyGraph {
         for (const bodyId of targetBodyIds(f))
           if (!absorbed.has(bodyId)) bodyWriters.set(bodyId, f.id);
       for (const id of absorbedBodyIds(f)) {
-        absorbed.set(id, f.id);
+        absorbed.set(id, f);
         bodyWriters.delete(id);
       }
     }

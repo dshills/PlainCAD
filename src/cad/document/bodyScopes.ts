@@ -10,6 +10,7 @@ export function edgeTargetBodyId(ref: TopologyRef): string | undefined {
 }
 
 export function targetBodyIds(feature: Feature): string[] {
+  if (feature.type === "combine") return [feature.targetBodyId];
   if (feature.type === "thread") return [feature.targetBodyId];
   if (feature.type === "shell") return [stableBodyIdForFeature(feature.sourceFeatureId)];
   if (feature.type === "pattern") return feature.targetBodyIds;
@@ -31,8 +32,14 @@ export function targetBodyIds(feature: Feature): string[] {
   return feature.operation === "newBody" ? [] : (feature.targetBodyIds ?? []);
 }
 
+/** A kept Combine tool is read here without becoming a downstream writer. */
+export function featureBodyInputs(feature: Feature): string[] {
+  return feature.type === "combine" ? [feature.targetBodyId, feature.toolBodyId] : targetBodyIds(feature);
+}
+
 // Saved scope order chooses the surviving body; suppression restores all targets.
 export function absorbedBodyIds(feature: Feature): string[] {
+  if (feature.type === "combine") return !feature.suppressed && !feature.keepTool ? [feature.toolBodyId] : [];
   return !feature.suppressed &&
     (feature.type === "extrude" || feature.type === "revolve") &&
     feature.operation === "join"

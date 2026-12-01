@@ -88,6 +88,11 @@ const migrations = new Map<number, Migration>([
       return { ...base, pathEntityIds: [pathEntityId] };
     }),
   })],
+  [32, document => {
+    if (Array.isArray(document.features) && document.features.some(feature => feature?.type === "combine"))
+      throw new Error("Combine features require project schema 33 or later.");
+    return { ...document, schemaVersion: 33 };
+  }],
 ]);
 
 function migrateV16ToV17(document: CadDocument): CadDocument {
@@ -465,6 +470,7 @@ function sanitizeFeature(feature: Feature): Feature | undefined {
     createdAt: feature.createdAt,
   };
   if (feature.type === "stepImport") return { ...base, type: "stepImport", operation: feature.operation, stepSource: feature.stepSource };
+  if (feature.type === "combine") return { ...base, type: "combine", operation: feature.operation, targetBodyId: feature.targetBodyId, toolBodyId: feature.toolBodyId, keepTool: feature.keepTool };
   if (feature.type === "sweep") return { ...base, type: "sweep", operation: feature.operation, sketchId: feature.sketchId,
     profileId: feature.profileId, pathSketchId: feature.pathSketchId, pathEntityIds: feature.pathEntityIds };
   if (feature.type === "loft") return { ...base, type: "loft", operation: feature.operation, sketchId: feature.sketchId,

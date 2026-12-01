@@ -179,6 +179,7 @@ export function appendProject(target: CadDocument, source: CadDocument, options:
       case "loft": return { ...f, id: base.id, componentId: base.componentId, sketchId: remap(f.sketchId), profileId: profile(f.sketchId, f.profileId),
         endSketchId: remap(f.endSketchId), endProfileId: profile(f.endSketchId, f.endProfileId) };
       case "fit": return { ...f, id: base.id, componentId: base.componentId, sourceBodyId: body(f.sourceBodyId) };
+      case "combine": return { ...f, id: base.id, componentId: base.componentId, targetBodyId: body(f.targetBodyId), toolBodyId: body(f.toolBodyId) };
       case "shell": return { ...f, id: base.id, componentId: base.componentId, sourceFeatureId: remap(f.sourceFeatureId) };
       case "thread": return { ...f, id: base.id, componentId: base.componentId, targetBodyId: body(f.targetBodyId) };
       case "extrude": return { ...base, ...f, id: base.id, componentId: base.componentId, sketchId: remap(f.sketchId), profileId: profile(f.sketchId, f.profileId), ...(f.targetBodyIds ? { targetBodyIds: f.targetBodyIds.map(body) } : {}), ...(f.termination?.type === "toFace" ? { termination: { ...f.termination, faceRef: topology(f.termination.faceRef) } } : {}) };
@@ -294,6 +295,7 @@ function occupiedDocumentIds(document: CadDocument): Set<string> {
       case "sweep": ids.add(feature.pathSketchId); feature.pathEntityIds.forEach(id => ids.add(id)); break;
       case "loft": ids.add(feature.endSketchId); break;
       case "fit": addBody(feature.sourceBodyId); break;
+      case "combine": addBody(feature.targetBodyId); addBody(feature.toolBodyId); break;
       case "shell": ids.add(feature.sourceFeatureId); break;
       case "thread": addBody(feature.targetBodyId); break;
       case "pattern": ids.add(feature.sourceFeatureId); break;

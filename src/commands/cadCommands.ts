@@ -81,6 +81,8 @@ export const CAD_COMMAND_SCHEMAS = {
   },
   "cad.feature.loft": objectSchema({ name: nameSchema, sketchId: referenceSchema, profileId: referenceSchema,
     endSketchId: referenceSchema, endProfileId: referenceSchema, as: aliasSchema }, ["sketchId", "endSketchId"]),
+  "cad.feature.combine": objectSchema({ name: nameSchema, targetBodyId: referenceSchema, toolBodyId: referenceSchema,
+    operation: enumSchema(["cut", "join"]), keepTool: bool, as: aliasSchema }, ["targetBodyId", "toolBodyId", "operation", "keepTool"]),
   "cad.feature.hole": {
     ...objectSchema({ ...holeFields, diameter: expressionSchema, preset: holePreset }, holeRequired),
     oneOf: [
@@ -108,6 +110,7 @@ export const CAD_COMMANDS: CommandDescriptor[] = (Object.keys(CAD_COMMAND_SCHEMA
     id === "cad.hardware.leadScrew" ? "Plan-only lead screw component. Select nominal trapezoidal or Acme, hand, 1–4 starts and length expressions. Returns the feature ID for a matching nut." :
     id === "cad.hardware.leadNut" ? "Plan-only matching nut component. Links to a lead screw feature, with a nut length and radial clearance. Native preview verifies coaxial fit." :
     id === "cad.feature.shell" ? "Plan-only native Shell. Choose one supported rectangular extrusion cap and inward wall thickness; Apply requires a valid cavity proof." :
+    id === "cad.feature.combine" ? "Plan-only native Cut or Join of two existing solids. Choose a target and tool body, and whether to keep the tool." :
     id === "cad.feature.sweep" ? "Plan-only native Sweep. Choose a perpendicular circular section and one line or arc, or give ordered IDs for a tangent-connected path in PlainSolid." :
     id === "cad.feature.loft" ? "Plan-only native Loft. Two axis-aligned rectangles in this component on distinct parallel planes with matching axes." :
     "Immutable semantic CAD edit. Geometry requires a successful current native rebuild; use command plans for preview and one-step Undo.",

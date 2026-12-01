@@ -41,6 +41,13 @@ and file actions. `document.import` takes `{text}`; `file.openProject` takes
 Some commands open dialogs, such as multi-body STL export; discover and use their
 mounted controls to configure and apply the task.
 
+Stage `cad.feature.combine` through `plan.preview` with
+`{targetBodyId, toolBodyId, operation: "cut" | "join", keepTool: boolean}`.
+Use current body IDs from `runtime.snapshot`. A successful preview returns a
+validated `planId` for `plan.apply`; the project stays unchanged until Apply.
+The result references the surviving target body, and Undo restores the prior tool
+if it was consumed.
+
 Use `cad.component.appearance` with a component ID and a `finish` of
 `steel`, `aluminum`, `brass`, `polymer`, or `default` to restore the
 studio finish. `file.exportProjectPng` accepts `pngResolution` of `viewport`,

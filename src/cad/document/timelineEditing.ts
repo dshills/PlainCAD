@@ -1,5 +1,5 @@
 import { featureComponentId, sketchComponentId } from "./components";
-import { absorbedBodyIds, targetBodyIds } from "./bodyScopes";
+import { absorbedBodyIds, featureBodyInputs } from "./bodyScopes";
 export { absorbedBodyIds, targetBodyIds } from "./bodyScopes";
 import { CadDocument, Feature, SelectionRef } from "./schema";
 import { touchDocument } from "./CadDocument";
@@ -168,7 +168,7 @@ export function timelineDependencyErrors(document: CadDocument): string[] {
   for (const item of documentTimeline(document)) {
     if (item.kind !== "feature") continue;
     const feature = item.feature;
-    for (const target of targetBodyIds(feature)) {
+    for (const target of featureBodyInputs(feature)) {
       const owner = bodyOwners.get(target);
       const join = absorbed.get(target);
       if (join && !feature.suppressed)
@@ -212,7 +212,7 @@ function modifierOrderError(
     const result = new Map<string, string[]>();
     for (const item of documentTimeline(document)) {
       if (item.kind !== "feature") continue;
-      for (const id of targetBodyIds(item.feature))
+      for (const id of featureBodyInputs(item.feature))
         result.set(id, [...(result.get(id) ?? []), item.feature.id]);
     }
     return result;

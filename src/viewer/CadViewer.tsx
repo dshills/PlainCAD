@@ -1,3 +1,5 @@
+import { currentCombine, pickCombineBody } from "../ui/commands/combineCommand";
+import { useCombine } from "../ui/commands/interactionDraftState";
 import { clearAiCanvasPreview, currentAiCanvasPreview, useAiCanvasPreview } from "../state/aiCanvasPreview";
 import type { AiProposalMeshes } from "./aiProposalMeshes";
 import { openCanvasContext, useCanvasContext } from "../ui/commands/canvasContextState";
@@ -132,6 +134,7 @@ export function CadViewer() {
   const hiddenSketches = view.session === session ? view.hiddenSketchIds : [];
   const hiddenComponents = view.session === session ? view.hiddenComponentIds : [];
   const documentId = useCadStore((state) => state.history.present.id);
+  const combine = useCombine(state => state.frame);
   const selectedBodyId = useCadStore((state) => {
     const selection = state.selection.selectedIds[0];
     return selection?.kind === "body" ? selection.id : undefined;
@@ -558,6 +561,11 @@ export function CadViewer() {
     const selectBody = (event: MouseEvent) => {
       if (currentAiCanvasPreview(useCadStore.getState())) return undefined;
       const bodyId = pickBody(event);
+      const combineFrame = useCombine.getState().frame;
+      if (combineFrame && currentCombine(combineFrame)) {
+        if (bodyId) pickCombineBody(bodyId);
+        return bodyId;
+      }
       selectRef.current(bodyId ? { kind: "body", id: bodyId, documentId: documentIdRef.current } : undefined);
       return bodyId;
     };
@@ -806,11 +814,12 @@ export function CadViewer() {
   }, [session, section.session, section.axis, section.offset, section.positive]);
 
   useEffect(() => {
-    selectedBodyIdRef.current = selectedBodyId;
-    highlightedBodyIdsRef.current = currentHighlight?.bodyIds ?? [];
+    const target = combine?.targetBodyId ?? selectedBodyId;
+    selectedBodyIdRef.current = target;
+    highlightedBodyIdsRef.current = combine?.toolBodyId ? [combine.toolBodyId] : currentHighlight?.bodyIds ?? [];
     const runtime = runtimeRef.current;
-    if (runtime) { applySelection(runtime.modelGroup, selectedBodyId, highlightedBodyIdsRef.current); runtime.invalidate(); }
-  }, [selectedBodyId, currentHighlight]);
+    if (runtime) { applySelection(runtime.modelGroup, target, highlightedBodyIdsRef.current); runtime.invalidate(); }
+  }, [selectedBodyId, currentHighlight, combine]);
 
   return <div ref={hostRef} className="viewer-canvas" onDragOver={event => {
     if (!event.dataTransfer.types.includes(PART_LIBRARY_DRAG_TYPE)) return;

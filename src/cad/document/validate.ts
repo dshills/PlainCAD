@@ -440,6 +440,12 @@ export function validateDocument(document: CadDocument, mode: "modeling" | "stor
         !isShellSource(document.features.find(item => item.id === feature.sourceFeatureId))) {
       issues.push({ source: "feature", sourceId: feature.id, message: "Shell opening owner was lost, suppressed or changed. Restore its positive distance extrusion or suppress the Shell feature." });
     }
+    if (feature.type === "combine" && !feature.suppressed) {
+      const owners = [feature.targetBodyId, feature.toolBodyId].map(id => document.features.find(item =>
+        "operation" in item && item.operation === "newBody" && `body:${item.id}` === id));
+      if (owners.some(owner => !owner || owner.suppressed))
+        issues.push({ source: "feature", sourceId: feature.id, message: "Combine target or tool was lost or suppressed. Restore both source bodies or suppress Combine." });
+    }
     if (feature.type === "thread" && !feature.suppressed &&
         !document.features.some(item => !item.suppressed && "operation" in item && item.operation === "newBody" && `body:${item.id}` === feature.targetBodyId)) {
       issues.push({ source: "feature", sourceId: feature.id, message: "Thread target was lost or suppressed. Restore the source body or suppress Thread." });
@@ -732,6 +738,12 @@ function validatePersistedFields(document: CadDocument): ValidationIssue[] {
         typeof feature.sketchId === "string",
         "Sketch reference must be an ID.",
       );
+    if (feature.type === "combine") {
+      const bodyId = (id: unknown) => typeof id === "string" && id.startsWith("body:") && id.length > 5 && id.length <= 320;
+      checkFeature((feature.operation === "cut" || feature.operation === "join") && bodyId(feature.targetBodyId) &&
+        bodyId(feature.toolBodyId) && feature.targetBodyId !== feature.toolBodyId && typeof feature.keepTool === "boolean",
+      "Combine requires Cut or Join, two distinct body IDs and an explicit Keep tool setting.");
+    }
     if (feature.type === "stepImport") {
       const sourceError = stepSourceDiagnostic(feature.stepSource);
       if (sourceError) checkFeature(false, sourceError);

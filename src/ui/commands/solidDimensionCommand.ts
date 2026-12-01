@@ -59,6 +59,7 @@ export async function previewSolidDimensionEdit(frame: SolidDimensionEditFrame, 
   const feature = document.features.find((item) => item.id === frame.dimension.featureId)!;
   if (feature.type === "sweep" || feature.type === "loft") throw new Error("Edit the source sketches to change Sweep or Loft dimensions.");
   if (feature.type === "pattern") throw new Error("Use Edit Feature to change pattern settings.");
+  if (feature.type === "combine") throw new Error("Combine does not have authored dimensions.");
   if (feature.type === "stepImport") throw new Error("Imported STEP bodies do not have authored dimensions.");
   if (feature.type === "fit") throw new Error("Use Edit fitted part to change fitted part settings.");
   if (feature.type === "shell") throw new Error("Use Edit Feature to change Shell settings.");

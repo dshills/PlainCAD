@@ -4,7 +4,8 @@ import type { ProfileDetectionResult } from "../sketch/profileDetection";
 import type { SketchPlaneTransform } from "../sketch/planes";
 import { evaluateExpressionRef } from "../parameters/expressionEvaluator";
 import type { Quantity } from "../parameters/units";
-import { targetBodyIds } from "../document/bodyScopes";
+import { featureBodyInputs } from "../document/bodyScopes";
+import { bodyComponentId } from "../document/components";
 import { stableBodyIdForFeature } from "./featureGraph";
 
 /** Exact values, never a lossy hash. Upstream body versions identify validated
@@ -25,7 +26,7 @@ export function nativeFeatureSignature(
   const sketchId = source && "sketchId" in source ? source.sketchId : undefined;
   const solved = sketchId ? sketches.get(sketchId) : undefined;
   if (sketchId && (!solved || solved.errors.length || !planes.has(sketchId))) return undefined;
-  const dependencies = new Set(targetBodyIds(feature));
+  const dependencies = new Set(featureBodyInputs(feature));
   if (feature.type === "fit") dependencies.add(feature.sourceBodyId);
   if (feature.type === "leadNut") dependencies.add(stableBodyIdForFeature(feature.screwFeatureId));
   if (feature.type === "extrude" && feature.termination?.type === "toFace") dependencies.add(stableBodyIdForFeature(feature.termination.faceRef.featureId));
@@ -38,6 +39,7 @@ export function nativeFeatureSignature(
       sketchId && normalize(profiles.get(sketchId)?.profiles, parameters),
       sketchId && normalize(planes.get(sketchId), parameters),
       [...dependencies].map(id => [id, bodyVersions.get(id)]),
+      feature.type === "combine" && [...dependencies].map(id => document.components[bodyComponentId(document, id) ?? ""]?.placement),
     ]);
     return signature.length <= 262144 ? signature : undefined;
   } catch (error) {

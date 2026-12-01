@@ -1,0 +1,20 @@
+.combine-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+}
+.combine-controls label {
+  display: grid;
+  min-width: 0;
+}
+.combine-controls label:has(input) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.combine-controls button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--selected-bg);
+  border-color: var(--accent);
+}

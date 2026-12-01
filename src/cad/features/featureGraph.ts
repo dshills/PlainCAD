@@ -2,7 +2,7 @@ import { featureComponentId, sketchComponentId } from "../document/components";
 import { secondarySketchId } from "./featureMetadata";
 import { stableBodyIdForFeature } from "../document/ids";
 export { stableBodyIdForFeature } from "../document/ids";
-import { targetBodyIds } from "../document/bodyScopes";
+import { absorbedBodyIds, featureBodyInputs, targetBodyIds } from "../document/bodyScopes";
 import { MODEL_RESOURCE_LIMITS } from "../resourceLimits";
 import { CadDocument, Feature, ValidationIssue } from "../document/schema";
 
@@ -134,7 +134,7 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
     if (feature.type === "fit") depth = Math.max(depth, 1 + (bodyDepths.get(feature.sourceBodyId) ?? 0));
     if (feature.type === "pattern") depth = Math.max(depth, 1 + (featureDepths.get(feature.sourceFeatureId) ?? 0));
     if (feature.type === "leadNut") depth = Math.max(depth, 1 + (featureDepths.get(feature.screwFeatureId) ?? 0));
-    for (const id of targets)
+    for (const id of featureBodyInputs(feature))
       depth = Math.max(depth, 1 + (bodyDepths.get(id) ?? 0));
     if ("sketchId" in feature) {
       for (const projection of document.sketches[feature.sketchId]?.projections ?? [])
@@ -160,7 +160,7 @@ export function planFeatureGraph(document: CadDocument): FeatureGraphPlan {
       feature.operation === "newBody"
     )
       bodyDepths.set(stableBodyIdForFeature(feature.id), depth);
-    else for (const id of targets) bodyDepths.set(id, depth);
+    else for (const id of [...targets, ...absorbedBodyIds(feature)]) bodyDepths.set(id, depth);
     if (depth > MODEL_RESOURCE_LIMITS.maxFeatureDependencyDepth)
       errors.push({
         id: `feature:${feature.id}:depth`,

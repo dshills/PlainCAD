@@ -3,7 +3,7 @@ import * as documentIds from "../cad/document/ids";
 import type { Sketch } from "../cad/document/schema";
 import { appendProject } from "../persistence/appendProject";
 import { createBoxTemplate, createMountingPlateTemplate } from "../templates/templates";
-import { createEmptyDocument, upsertParameter, upsertSketch } from "../cad/document/CadDocument";
+import { createEmptyDocument, upsertFeature, upsertParameter, upsertSketch } from "../cad/document/CadDocument";
 import { serializeProject } from "../persistence/exportProject";
 import { importProjectText } from "../persistence/projectCodec";
 import { validateDocument } from "../cad/document/validate";
@@ -61,6 +61,22 @@ describe("editable project insertion", () => {
     const next = rebuildDocument(edited);
     expect(next.meshes[0].bounds.max[0]).toBe(40);
     expect(next.meshes[1].bounds.max[0]).toBe(60);
+  });
+  it("round-trips a Combine and remaps both body links when inserting its components together", () => {
+    const plate = createBoxTemplate(), tool = createBoxTemplate();
+    const model = appendProject(plate, tool).document;
+    const [target, cutter] = model.features;
+    const combined = upsertFeature(model, { id: "combine-cut", name: "Combine Cut", type: "combine", operation: "cut",
+      targetBodyId: `body:${target.id}`, toolBodyId: `body:${cutter.id}`, keepTool: false, componentId: model.rootComponentId });
+    const serialized = serializeProject(combined);
+    expect(importProjectText(serialized).features.at(-1)).toEqual(combined.features.at(-1));
+    expect(() => importProjectText(JSON.stringify({ ...JSON.parse(serialized), schemaVersion: 32 }))).toThrow(/schema 33/);
+
+    const inserted = appendProject(createEmptyDocument(), combined).document;
+    expect(inserted.features.at(-1)).toMatchObject({ type: "combine", keepTool: false,
+      targetBodyId: `body:${inserted.features[0].id}`, toolBodyId: `body:${inserted.features[1].id}`,
+      componentId: inserted.features[0].componentId });
+    expect(() => appendProject(createEmptyDocument(), combined, { componentId: model.rootComponentId })).toThrow(/outside|lost/);
   });
   it("remaps an explicit entity named all while preserving the whole-perimeter sentinel", () => {
     const source = createBoxTemplate(), owner = source.features[0], sketch = Object.values(source.sketches)[0];

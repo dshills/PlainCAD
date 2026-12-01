@@ -1,3 +1,4 @@
+import { combineScope } from "../cad/features/combineBodies";
 import { validSweepPathIds } from "../cad/document/sweepPath";
 import { withComponentAppearance, type ComponentAppearance } from "../cad/document/componentAppearance";
 import type { CadDocument, ExpressionRef, ExtrudeTermination, FacePlaneReference, Feature, LeadNutFeature, LeadScrewFeature, OriginPlane, Sketch, SketchDimension, ThreadFeature } from "../cad/document/schema";
@@ -319,6 +320,15 @@ export function applyCadCommand(document: CadDocument, call: CadCommandCall | Ty
       if (lineId && sketch.entities[lineId]?.type !== "line") throw new Error("Revolve axis must be a current sketch line.");
       putFeature({ ...base, type: "revolve", angle: positive(string("angle")!, "Angle", true), axis: lineId ? { type: "sketchLine", sketchId: sketch.id, lineId } : { type: "origin", axis: string("axis", "Y") as "X" | "Y" | "Z" } });
     }
+  } else if (call.command === "cad.feature.combine") {
+    const targetBodyId = reference(args.targetBodyId, "Target body");
+    const toolBodyId = reference(args.toolBodyId, "Tool body");
+    const { target } = combineScope(document, targetBodyId, toolBodyId);
+    const operation = args.operation as "cut" | "join";
+    putFeature({ type: "combine", id: createId("feature"), createdAt: nowIso(), componentId: target,
+      name: string("name", operation === "cut" ? "Combine Cut" : "Combine Join")!, operation, targetBodyId, toolBodyId,
+      keepTool: args.keepTool === true });
+    result.bodyId = targetBodyId;
   } else if (call.command === "cad.feature.sweep" || call.command === "cad.feature.loft") {
     const sweep = call.command === "cad.feature.sweep";
     const start = getSketch(), secondId = reference(sweep ? args.pathSketchId : args.endSketchId, sweep ? "pathSketchId" : "endSketchId");

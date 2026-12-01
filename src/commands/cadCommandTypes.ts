@@ -43,6 +43,7 @@ export type CadCommandArguments = {
   "cad.feature.extrude": FeatureInput & ExtrudeEnd & { direction?: Direction };
   "cad.feature.pocket": Named & { sketchId: string; profileId?: string; targetBodyId: string } & ({ distance: string; throughAll?: never } | { throughAll: true; distance?: never });
   "cad.feature.revolve": FeatureInput & { angle: string; axis?: "X" | "Y" | "Z"; axisLineId?: string };
+  "cad.feature.combine": Named & { targetBodyId: string; toolBodyId: string; operation: "cut" | "join"; keepTool: boolean };
   "cad.feature.sweep": Named & { sketchId: string; profileId?: string; pathSketchId: string } &
     ({ pathEntityId: string; pathEntityIds?: never } | { pathEntityIds: string[]; pathEntityId?: never });
   "cad.feature.loft": Named & { sketchId: string; profileId?: string; endSketchId: string; endProfileId?: string };
